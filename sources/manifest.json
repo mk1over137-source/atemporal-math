@@ -1,0 +1,403 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-17",
+  "records": [
+    {
+      "id": "training-mathlib",
+      "kind": "revision",
+      "title": "Mathlib training revision",
+      "scope": "The experiment used the August 2026 source tree. Use the commit to identify the tree independently of archive compression.",
+      "page": "https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474"
+    },
+    {
+      "id": "rh",
+      "kind": "archive",
+      "title": "Riemann hypothesis and Dirichlet GRH",
+      "scope": "The evaluation proof. See src/Main.lean for the endpoints. The experiment used compiled references and did not replay this development.",
+      "page": "https://github.com/leanprover-community/riemann-hypothesis/tree/6825a87285a4e3f7504c68d78a5963a2c93ed67c",
+      "url": "https://codeload.github.com/leanprover-community/riemann-hypothesis/tar.gz/6825a87285a4e3f7504c68d78a5963a2c93ed67c",
+      "bytes": 8523426,
+      "sha256": "2d9a3c68c742f7878143370c363b26f40bd00caf13374cdbf30ac2f282065bbc",
+      "related": [
+        "rh-literature-links",
+        "rh-tauceti",
+        "rh-mathlib",
+        "rh-plausible",
+        "rh-leansearchclient",
+        "rh-import-graph",
+        "rh-proofwidgets4",
+        "rh-aesop",
+        "rh-quote4",
+        "rh-batteries",
+        "rh-lean4-cli"
+      ]
+    },
+    {
+      "id": "mathlib",
+      "kind": "archive",
+      "title": "Mathlib",
+      "scope": "December 17 source snapshot for comparison. The training and proof revisions differ from this one.",
+      "page": "https://github.com/leanprover-community/mathlib4/tree/d1c498f425a8c846ec17cad75e5c72d0392c96ac",
+      "url": "https://codeload.github.com/leanprover-community/mathlib4/tar.gz/d1c498f425a8c846ec17cad75e5c72d0392c96ac",
+      "bytes": 24661362,
+      "sha256": "feeedc118038a8f0dc0e330013f76aec6aa146c61ee1b6bfba658a6e063a6f8b"
+    },
+    {
+      "id": "conjectures",
+      "kind": "archive",
+      "title": "Formal Conjectures",
+      "scope": "Research statements and upstream labels. Placeholders can remain in statements with external solutions.",
+      "page": "https://github.com/google-deepmind/formal-conjectures/tree/cd5d26b46778dbeb2ad60c63f965dcf478ab7135",
+      "url": "https://codeload.github.com/google-deepmind/formal-conjectures/tar.gz/cd5d26b46778dbeb2ad60c63f965dcf478ab7135",
+      "bytes": 3817897,
+      "sha256": "ba49def156f81d9d617e0936e8d226b1daf66e790e99fc89f09a25c6bf68388b",
+      "related": [
+        "conjectures-mathlib"
+      ]
+    },
+    {
+      "id": "conjectures-mathlib",
+      "kind": "archive",
+      "title": "Mathlib for Formal Conjectures",
+      "scope": "Version required by the Formal Conjectures Lake manifest.",
+      "page": "https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612",
+      "url": "https://codeload.github.com/leanprover-community/mathlib4/tar.gz/d13f23b723b8a846827a245b89c10fc7d3f11612",
+      "bytes": 23846080,
+      "sha256": "a8c019444a1edd6091d8416e492e218a311db340dafbea96c61c6dc358c28f05"
+    },
+    {
+      "id": "palomar",
+      "kind": "registry",
+      "title": "Palomar",
+      "scope": "The public browse index had 2,907 IDs and 3,200 versions through December 16. Registry decisions and source licenses belong to individual records. The index can change.",
+      "page": "https://palomar-registry.org/",
+      "url": "https://data.palomar-registry.org/browse/index.json",
+      "bytes": 219,
+      "sha256": "cfcb49d1397db4de226223b087e722253811b1e65584f2d92eb2ad5c524f7118"
+    },
+    {
+      "id": "navier",
+      "kind": "archive",
+      "title": "Navier–Stokes and Euler",
+      "scope": "Forced Navier–Stokes breakdown on Euclidean and periodic domains. The unforced Euler result concerns another equation.",
+      "page": "https://github.com/openai/NavierStokesAndEuler/tree/f9e8bc5b38b6e212696e8a30e3e91517af887bbd",
+      "url": "https://codeload.github.com/openai/NavierStokesAndEuler/tar.gz/f9e8bc5b38b6e212696e8a30e3e91517af887bbd",
+      "bytes": 6543801,
+      "sha256": "9832374e0926a8a9dfb19699e50bf8ddb957fb9e961e7cc85b8fb689eda2b1b7"
+    },
+    {
+      "id": "oai-math",
+      "kind": "archive",
+      "title": "OpenAI mathematics",
+      "scope": "Includes 752 manuscripts at this revision. The formalization catalog records unchecked review status. This archive is about one gigabyte.",
+      "page": "https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676",
+      "url": "https://codeload.github.com/openai/math/tar.gz/d8a83e95f2784780115951f4e26343f0de305676",
+      "bytes": 1025909597,
+      "sha256": "c04b9fe441191641d0fb708e4259c91ac4d9f558d4bc61572f2b94cedcf46449"
+    },
+    {
+      "id": "erdos-straus",
+      "kind": "archive",
+      "title": "Erdős–Straus",
+      "scope": "An improved exceptional-set bound that still permits exceptions.",
+      "page": "https://github.com/sushaan-k/erdos-straus-lean/tree/f6c99eaaca6ec7a7226a7a16bef1cd2b09e36660",
+      "url": "https://codeload.github.com/sushaan-k/erdos-straus-lean/tar.gz/f6c99eaaca6ec7a7226a7a16bef1cd2b09e36660",
+      "bytes": 691358,
+      "sha256": "b9b01f92c2b24c9b6329904e84e1e8c7237ee47d06c5521e709b156d26835645"
+    },
+    {
+      "id": "pnt",
+      "kind": "archive",
+      "title": "Prime number theorem",
+      "scope": "Includes MediumPNT, WeakPNT and WeakPNT_AP. Some modules contain placeholders.",
+      "page": "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/471f10c8164d59ed782680c5cd5d884e632e43c9",
+      "url": "https://codeload.github.com/AlexKontorovich/PrimeNumberTheoremAnd/tar.gz/471f10c8164d59ed782680c5cd5d884e632e43c9",
+      "bytes": 2046249,
+      "sha256": "ce2702ba429cb70e096674eb1150cf58e740098ff2a849b6e840df395bbc9742"
+    },
+    {
+      "id": "packing",
+      "kind": "archive",
+      "title": "Sphere packing",
+      "scope": "Optimality in dimensions eight and twenty-four.",
+      "page": "https://github.com/math-inc/Sphere-Packing-Lean/tree/1e98fb493088948ca7bbf47d7faed49cc5b39fc4",
+      "url": "https://codeload.github.com/math-inc/Sphere-Packing-Lean/tar.gz/1e98fb493088948ca7bbf47d7faed49cc5b39fc4",
+      "bytes": 2101190,
+      "sha256": "2c4576fd3c4924e0d52d01c9c1c20eb1cbcd908d63861c5a0283aa59b2c62e66"
+    },
+    {
+      "id": "pfr",
+      "kind": "archive",
+      "title": "Polynomial Freiman–Ruzsa",
+      "scope": "See PFR.Main for the proof development. Challenge statements are separate.",
+      "page": "https://github.com/teorth/pfr/tree/f494b1178185ae80757f60a08276e1b2fbdbc66f",
+      "url": "https://codeload.github.com/teorth/pfr/tar.gz/f494b1178185ae80757f60a08276e1b2fbdbc66f",
+      "bytes": 316178,
+      "sha256": "1cfe8d1f21dc118858881b0ef98354011ff75ccb1c450bf61759f609fd6336d1"
+    },
+    {
+      "id": "flt",
+      "kind": "archive",
+      "title": "Fermat’s Last Theorem",
+      "scope": "The Lean development was incomplete at this revision.",
+      "page": "https://github.com/ImperialCollegeLondon/FLT/tree/c507a322670425d83dfe50d92647a4a3a6e35812",
+      "url": "https://codeload.github.com/ImperialCollegeLondon/FLT/tar.gz/c507a322670425d83dfe50d92647a4a3a6e35812",
+      "bytes": 4303878,
+      "sha256": "9927fefff81b1e3938ff7859408afd6cee9b20e4269b1e705c1ae6dc3891263b"
+    },
+    {
+      "id": "bsd",
+      "kind": "statement",
+      "title": "Birch and Swinnerton-Dyer conjecture",
+      "scope": "Compare rank equality with the stronger leading coefficient formula.",
+      "page": "https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/",
+      "url": "https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf",
+      "bytes": 142908,
+      "sha256": "c25dc966dd0051a60ac04593aef344d8aa89a51abedccbedadc5dc42099ddc6a",
+      "related": [
+        "conjectures"
+      ]
+    },
+    {
+      "id": "hodge",
+      "kind": "statement",
+      "title": "Hodge conjecture",
+      "scope": "Rational Hodge classes on smooth complex projective varieties. Statement only.",
+      "page": "https://www.claymath.org/millennium/hodge-conjecture/",
+      "url": "https://www.claymath.org/wp-content/uploads/2022/06/hodge.pdf",
+      "bytes": 146894,
+      "sha256": "e308d945ea3cf5dad8b187a06509013712c467b589039eb41b365cc4c988f0c8"
+    },
+    {
+      "id": "navier-stokes",
+      "kind": "statement",
+      "title": "Navier–Stokes existence and smoothness",
+      "scope": "Distinguish forced breakdown from unforced regularity when reading the linked sources.",
+      "page": "https://www.claymath.org/millennium/navier-stokes-equation/",
+      "url": "https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf",
+      "bytes": 203736,
+      "sha256": "c1b5f27b1a64705cfaf1afceea513db5deedca8a18ca56ab32e7f86445a06d0c",
+      "related": [
+        "navier",
+        "navier-paper"
+      ]
+    },
+    {
+      "id": "p-vs-np",
+      "kind": "statement",
+      "title": "P versus NP",
+      "scope": "The official question asks whether P equals NP. The linked formal conjecture proposes inequality.",
+      "page": "https://www.claymath.org/millennium/p-vs-np/",
+      "url": "https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf",
+      "bytes": 176204,
+      "sha256": "018f3d473d16c35e807e8cdfbd0bed3ccf7a56452e3e10c6b1d84b56eaf2cf59",
+      "related": [
+        "conjectures"
+      ]
+    },
+    {
+      "id": "poincare",
+      "kind": "statement",
+      "title": "Poincaré conjecture",
+      "scope": "The three-dimensional topological question. See the three Ricci flow papers for the proof development.",
+      "page": "https://www.claymath.org/millennium/poincare-conjecture/",
+      "url": "https://www.claymath.org/wp-content/uploads/2022/06/poincare.pdf",
+      "bytes": 974610,
+      "sha256": "909f35c9020280d8b5a2301231bb203613b7e7868f9312fd7824c0a521b6229c",
+      "related": [
+        "entropy",
+        "surgery",
+        "extinction"
+      ]
+    },
+    {
+      "id": "riemann",
+      "kind": "statement",
+      "title": "Riemann hypothesis",
+      "scope": "Classical zeta zeros. Dirichlet GRH is a separate generalization in the linked Lean development.",
+      "page": "https://www.claymath.org/millennium/riemann-hypothesis/",
+      "url": "https://www.claymath.org/wp-content/uploads/2022/05/riemann.pdf",
+      "bytes": 159267,
+      "sha256": "1454b2909f99271726ffb68b056aef45b7d3e6893a66282cad596339d69bafa9",
+      "related": [
+        "rh"
+      ]
+    },
+    {
+      "id": "yang-mills",
+      "kind": "statement",
+      "title": "Yang–Mills and mass gap",
+      "scope": "The problem requires both existence and a positive spectral gap. Statement only.",
+      "page": "https://www.claymath.org/millennium/yang-mills-the-maths-gap/",
+      "url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
+      "bytes": 195976,
+      "sha256": "3558403ca14c11e382f73a09e548222708540bfdf478cf96aa11c52d43e23e09"
+    },
+    {
+      "id": "entropy",
+      "kind": "paper",
+      "title": "Perelman on entropy",
+      "scope": "The first paper on Ricci flow. Read theorem 12.2 alongside the correction in the surgery paper.",
+      "page": "https://arxiv.org/abs/math/0211159",
+      "url": "https://arxiv.org/pdf/math/0211159",
+      "bytes": 325949,
+      "sha256": "945e278613c45ea1ab617b28c3095783d0e68958dc0546dfcfa9b42b9674fbe1"
+    },
+    {
+      "id": "surgery",
+      "kind": "paper",
+      "title": "Perelman on surgery",
+      "scope": "Includes a correction to the entropy paper in section 6.2.",
+      "page": "https://arxiv.org/abs/math/0303109",
+      "url": "https://arxiv.org/pdf/math/0303109",
+      "bytes": 274776,
+      "sha256": "6290421ec45e459a16a5ecad86d1162eecfed9f2c2646c7b2728f0503de8f706"
+    },
+    {
+      "id": "extinction",
+      "kind": "paper",
+      "title": "Perelman on finite extinction",
+      "scope": "Finite extinction under Ricci flow with surgery for a class of three-manifolds.",
+      "page": "https://arxiv.org/abs/math/0307245",
+      "url": "https://arxiv.org/pdf/math/0307245",
+      "bytes": 110519,
+      "sha256": "460606386f35a6b719970471a94452ecea7769e8c2caeff8820b8a483aebe0c6"
+    },
+    {
+      "id": "navier-paper",
+      "kind": "paper",
+      "title": "Finite time blowup for Navier–Stokes",
+      "scope": "Author manuscript linked by the Navier–Stokes and Euler project.",
+      "page": "https://github.com/openai/NavierStokesAndEuler/tree/f9e8bc5b38b6e212696e8a30e3e91517af887bbd",
+      "url": "https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf",
+      "bytes": 2959204,
+      "sha256": "0e779481c4da40bd28d1e642e1d8ca57447d129610df28dfa5a11e9af8ae228f",
+      "related": [
+        "navier"
+      ]
+    },
+    {
+      "id": "euler-paper",
+      "kind": "paper",
+      "title": "Finite time blowup for the Euler equation",
+      "scope": "Author manuscript linked by the Navier–Stokes and Euler project.",
+      "page": "https://github.com/openai/NavierStokesAndEuler/tree/f9e8bc5b38b6e212696e8a30e3e91517af887bbd",
+      "url": "https://cdn.openai.com/pdf/315b36cd-ec98-4023-8342-93345194ece1/euler.pdf",
+      "bytes": 535142,
+      "sha256": "a0c234518e6c489e16996805023eb2e75c00b7c03455f7a3a5be2c124954bfdd",
+      "related": [
+        "navier"
+      ]
+    },
+    {
+      "id": "rh-literature-links",
+      "kind": "archive",
+      "title": "literature-links for RH",
+      "scope": "Pinned dependency from the Riemann proof’s Lake manifest.",
+      "page": "https://github.com/mathlib-initiative/literature-links/tree/330833d6e53fcc9a67e69549fce9b9db908deaf6",
+      "url": "https://codeload.github.com/mathlib-initiative/literature-links/tar.gz/330833d6e53fcc9a67e69549fce9b9db908deaf6",
+      "bytes": 132480,
+      "sha256": "dde4439584b6217e726fe456b7307f90e6b652479ef98bff366cad065ed05318"
+    },
+    {
+      "id": "rh-tauceti",
+      "kind": "archive",
+      "title": "TauCeti for RH",
+      "scope": "Pinned dependency from the Riemann proof’s Lake manifest.",
+      "page": "https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8",
+      "url": "https://codeload.github.com/TauCetiProject/TauCeti/tar.gz/8da081f38942c3b2b4930ac863f772106d6ef9d8",
+      "bytes": 205215250,
+      "sha256": "c50a3e9125be68b1faaae36a6f57d49b795efa6db960b22288a7f7db264c8574"
+    },
+    {
+      "id": "rh-mathlib",
+      "kind": "archive",
+      "title": "mathlib4 for RH",
+      "scope": "Pinned dependency from the Riemann proof’s Lake manifest.",
+      "page": "https://github.com/leanprover-community/mathlib4/tree/b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+      "url": "https://codeload.github.com/leanprover-community/mathlib4/tar.gz/b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+      "bytes": 24632112,
+      "sha256": "cab533a1acbdaec1fa4d6eb86a6b7e341a47c3735575b1594b8177652fa97753"
+    },
+    {
+      "id": "rh-plausible",
+      "kind": "archive",
+      "title": "plausible for RH",
+      "scope": "Pinned dependency from the Riemann proof’s Lake manifest.",
+      "page": "https://github.com/leanprover-community/plausible/tree/a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+      "url": "https://codeload.github.com/leanprover-community/plausible/tar.gz/a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+      "bytes": 43044,
+      "sha256": "480b62979b1c22db75e4fe603cdc41e62d8ca648a8f0a52d1463e6bfcaba515c"
+    },
+    {
+      "id": "rh-leansearchclient",
+      "kind": "archive",
+      "title": "LeanSearchClient for RH",
+      "scope": "Pinned dependency from the Riemann proof’s Lake manifest.",
+      "page": "https://github.com/leanprover-community/LeanSearchClient/tree/bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+      "url": "https://codeload.github.com/leanprover-community/LeanSearchClient/tar.gz/bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+      "bytes": 13222,
+      "sha256": "bf8b884639e4da7e26824e27f74bfefa0192c9ca21a8ff8e26997af0cc4d391b"
+    },
+    {
+      "id": "rh-import-graph",
+      "kind": "archive",
+      "title": "import-graph for RH",
+      "scope": "Pinned dependency from the Riemann proof’s Lake manifest.",
+      "page": "https://github.com/leanprover-community/import-graph/tree/f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+      "url": "https://codeload.github.com/leanprover-community/import-graph/tar.gz/f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+      "bytes": 204004,
+      "sha256": "d7e7556d08911778480d7ce8d142c83ffdcc21d28576a73da14a1530975731be"
+    },
+    {
+      "id": "rh-proofwidgets4",
+      "kind": "archive",
+      "title": "ProofWidgets4 for RH",
+      "scope": "Pinned dependency from the Riemann proof’s Lake manifest.",
+      "page": "https://github.com/leanprover-community/ProofWidgets4/tree/b73b2425e20b658d63cd5ae2ed30be6348834470",
+      "url": "https://codeload.github.com/leanprover-community/ProofWidgets4/tar.gz/b73b2425e20b658d63cd5ae2ed30be6348834470",
+      "bytes": 3900382,
+      "sha256": "cf0054d56581cc4c800e21b1b3835566d3d3ca371404eaf73d378882838f7ecc"
+    },
+    {
+      "id": "rh-aesop",
+      "kind": "archive",
+      "title": "aesop for RH",
+      "scope": "Pinned dependency from the Riemann proof’s Lake manifest.",
+      "page": "https://github.com/leanprover-community/aesop/tree/ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+      "url": "https://codeload.github.com/leanprover-community/aesop/tar.gz/ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+      "bytes": 207956,
+      "sha256": "1b45e193bc9fe6187d0d1e6a109e0e08fac24e4c5267502909a17ce28616c4f9"
+    },
+    {
+      "id": "rh-quote4",
+      "kind": "archive",
+      "title": "quote4 for RH",
+      "scope": "Pinned dependency from the Riemann proof’s Lake manifest.",
+      "page": "https://github.com/leanprover-community/quote4/tree/18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+      "url": "https://codeload.github.com/leanprover-community/quote4/tar.gz/18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+      "bytes": 33044,
+      "sha256": "dfd9bb253e718ac420b03f4b0eccc8dea2ac2b2b6406c78c7766ec1399363501"
+    },
+    {
+      "id": "rh-batteries",
+      "kind": "archive",
+      "title": "batteries for RH",
+      "scope": "Pinned dependency from the Riemann proof’s Lake manifest.",
+      "page": "https://github.com/leanprover-community/batteries/tree/18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+      "url": "https://codeload.github.com/leanprover-community/batteries/tar.gz/18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+      "bytes": 383245,
+      "sha256": "86e01592294b3700f6c35155ad08c8ac79f52f4c93c46cb5d34326862c6d6a7b"
+    },
+    {
+      "id": "rh-lean4-cli",
+      "kind": "archive",
+      "title": "lean4-cli for RH",
+      "scope": "Pinned dependency from the Riemann proof’s Lake manifest.",
+      "page": "https://github.com/leanprover/lean4-cli/tree/34f029c3662d55f9d83b8231c636030769aaa555",
+      "url": "https://codeload.github.com/leanprover/lean4-cli/tar.gz/34f029c3662d55f9d83b8231c636030769aaa555",
+      "bytes": 23878,
+      "sha256": "e693ae8eb24e270391b3fe9f2c49e2ed3a718be1750b1e8c1b6bd1a6ac5e83af"
+    }
+  ]
+}

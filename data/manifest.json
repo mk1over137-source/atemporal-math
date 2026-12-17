@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "release": "v0.1.0",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "riemann": "6825a87285a4e3f7504c68d78a5963a2c93ed67c",
+  "files": {
+    "labels.jsonl.gz": {
+      "bytes": 11559863,
+      "sha256": "a6c9b41b38afb083fa35e5259ce8d2c0e2b7b808148c7fb8b0c66b6bb61a56fd",
+      "raw_sha256": "3e2a47f32a21a0783f44a9110ecdfd34ae7073d905daf21b580720938d7b70af",
+      "rows": 313107
+    },
+    "rh-terms.jsonl.gz": {
+      "bytes": 21717816,
+      "sha256": "72df2f94c314e1fcb9309658a03a1eea216c497be85d49e4951e239325a5b889",
+      "raw_sha256": "f86b8c946ec45a77b276cf32da9a9d6417e0254d62cd5f6af17e041b5d8476e6",
+      "rows": 61518
+    },
+    "train.jsonl.gz": {
+      "bytes": 44304587,
+      "sha256": "17df2e8bc748045f13273ffd520e8cb01b95877442ecf8f189526cc3311e364c",
+      "raw_sha256": "19674184d53a84335c9ebc52f72d90b1b19aa009e3f40289b39e40bfb3ede0d0",
+      "rows": 313107
+    }
+  }
+}

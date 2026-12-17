@@ -1,0 +1,13 @@
+{
+  "08e498ba3cdaa9df": "Nat.instAtLeastTwoHAddOfNat",
+  "4719604ea0905f6a": "Function.update_congr",
+  "535071444e02b714": "riemannZeta_def_of_ne_zero",
+  "54fbee63f871d58d": "Function.update_self",
+  "6f43e69d2ccf0da3": "riemannZeta_zero",
+  "7c7f95cf03c996ba": "HurwitzZeta.hurwitzZetaEven_one_sub",
+  "7d0db7de9822e385": "HurwitzZeta.hurwitzZetaEven_zero",
+  "95d6dee4dd99bdd8": "riemannZeta_one_sub",
+  "9a55070c2b035282": "HurwitzZeta.cosZeta_zero",
+  "de3e76bfb5deb768": "completedRiemannZeta_eq",
+  "e8683dbcba75a709": "riemannZeta_eq_completedRiemannZeta₀"
+}

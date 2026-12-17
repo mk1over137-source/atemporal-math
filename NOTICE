@@ -1,0 +1,24 @@
+Math without history
+Copyright 2026 Math without history contributors
+Original code and documentation are provided under Apache License 2.0.
+
+The public data files are derived from the sources below. They contain
+transformed metadata about formal declarations, rather than the original
+source files. This project is independent of the upstream authors.
+
+Lean Mathlib, copyright the Mathlib authors, Apache License 2.0
+https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474
+The training export filters declarations, hashes names, records distinct
+references and separates source locations. The example is an induced graph.
+See attribution/mathlib-headers.txt for collected upstream file notices.
+
+Lean community Riemann hypothesis project, Apache License 2.0
+https://github.com/leanprover-community/riemann-hypothesis/tree/6825a87285a4e3f7504c68d78a5963a2c93ed67c
+The exported references and source locations were extracted from the
+community readable edition of the proof credited to Levent Alpöge with
+Claude. This project adds derived paths, predictions and evaluations.
+The original upstream notices are preserved in attribution/NOTICE and
+attribution/ATTRIBUTION.md. See LICENSE for the full license text.
+
+Source links in the ledger are references only. A listed paper, external
+dataset, software package or build artifact retains its own license.

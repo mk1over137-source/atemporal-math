@@ -1,0 +1,66 @@
+# Math without history
+
+**What could you learn from a library of mathematics if you lost the order in which people discovered it?**
+
+Start with the Riemann hypothesis. Give a predictor its statement and an earlier library of Lean theorems. Strip away names, dates, file paths and subject headings. Which ingredients of a later proof can it anticipate?
+
+[Download the interactive viewer](https://github.com/mk1over137-source/math-without-history/releases/download/v0.1.0/math-without-history.html) · [Read the experiment](experiments/riemann/README.md) · [Get the data](data/README.md) · [Find the proof sources](sources/README.md)
+
+[![Interactive viewer comparing seven rankings and tracing a predicted theorem to its caller](docs/overview.png)](https://github.com/mk1over137-source/math-without-history/releases/download/v0.1.0/math-without-history.html)
+
+Open the downloaded HTML file in a browser. It works offline, including the score table, all 350 suggestions, and paths to matched references. Links to original source lines need internet access.
+
+## Try it locally
+
+Use Python 3.11 or newer. The CLI uses only the standard library. Run the commands from the checkout.
+
+```sh
+git clone https://github.com/mk1over137-source/math-without-history.git
+cd math-without-history
+python3 -m mathatlas sample
+python3 -m mathatlas sample --reveal
+python3 -m mathatlas verify
+python3 -m mathatlas trace 2
+```
+
+The ten-node sample contains three zeta theorems that share a dependency. Compare the two views. Can you tell which node they share before seeing its name?
+
+## Reproduce the benchmark
+
+```sh
+python3 -m mathatlas fetch
+python3 -m mathatlas reproduce
+```
+
+The download is about 74 MiB. Each asset is pinned by size and SHA-256. Reproduction runs the frozen predictor in a temporary directory, then reconstructs the reachable proof graph and checks the saved paths. The earlier library contains 313,107 declarations, including **251,931 theorems**. The held-out build contains 61,094 distinct declaration names. No local Lean installation is needed for these commands.
+
+| Ranking | Matches in first 10 | Matches in first 50 |
+| --- | ---: | ---: |
+| Hybrid, chosen before scoring | 5 | 23 |
+| Similar statements | 0 | 0 |
+| Neighbor votes | 10 | 45 |
+| Global popularity | 10 | 49 |
+| Popularity among zeta proofs | 10 | 50 |
+| Deterministic hash order | 0 | 1 |
+| Hybrid with zeta statements filtered out | 8 | 31 |
+
+**The popularity baseline beat the primary method.** All five of the hybrid’s first ten hits were routine arithmetic or typeclass facts. This metric rewards widely used infrastructure. It tells us little about discovering the central argument.
+
+Our test measures retrieval against a [pinned Lean community edition](https://github.com/leanprover-community/riemann-hypothesis/tree/6825a87285a4e3f7504c68d78a5963a2c93ed67c). The Riemann and Dirichlet GRH endpoints share the same eligible target set. Treat them as one experiment. This project has extracted dependency references from the upstream build. Independent kernel verification and prize evaluation are separate questions. [Clay’s announcement](https://www.claymath.org/news/millennium-prize-problems-update/) gives the context.
+
+## Use the atlas
+
+| Goal | Start here |
+| --- | --- |
+| Explore the proof without installing tools | Open [docs/index.html](docs/index.html) from the clone |
+| Follow an earlier theorem’s dependencies | After fetching, run `python3 -m mathatlas lookup riemannZeta_zero` |
+| Test your own ranking | [Blind inputs, schema and scoring](data/README.md#try-another-ranking) |
+| Inspect formal proof sources or Millennium statements | [Public source ledger](sources/README.md) and `python3 scripts/sources.py list` |
+| Regenerate data from the pinned builds | [Lean extraction guide](extract/README.md) |
+| Suggest an experiment or add a source | [Contributing](CONTRIBUTING.md) and [maintenance](docs/maintenance.md) |
+
+This is a research sample. Discovery dates are absent from the predictor, but mathematical choices made by library authors remain visible in the structure. The public edition distributes reference graphs, selected reproducible results and a source ledger. Third-party papers, compiler caches and entire dependency archives stay with their respective providers.
+
+## License and attribution
+
+Original project code and documentation are available under [Apache 2.0](LICENSE). See [NOTICE](NOTICE) for transformations, upstream authors and data terms. Linked upstream projects retain their own licenses. Please cite the version you used with [CITATION.cff](CITATION.cff).

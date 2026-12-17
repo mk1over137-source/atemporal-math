@@ -1,0 +1,112 @@
+[
+  {
+    "name": "riemannZeta_neg_two_mul_nat_add_one",
+    "hit": false,
+    "path": "Mathlib/NumberTheory/LSeries/RiemannZeta.lean",
+    "new_path": "Mathlib/NumberTheory/LSeries/RiemannZeta.lean",
+    "old_line": 173,
+    "line_sha256": "d0755821fed50063ba50ad680fa14ba685d018c82bb037f5a53e04ba64b37b81",
+    "matching_lines": [
+      175
+    ]
+  },
+  {
+    "name": "Nat.instAtLeastTwoHAddOfNat",
+    "hit": true,
+    "path": "Mathlib/Data/Nat/Init.lean",
+    "new_path": "Mathlib/Data/Nat/Init.lean",
+    "old_line": 430,
+    "line_sha256": "72f287a85e873ef7fe1d5ad9ec73c88e8d429b2432d02e15477e49c758ef2850",
+    "matching_lines": [
+      457
+    ]
+  },
+  {
+    "name": "riemannZeta_zero",
+    "hit": false,
+    "path": "Mathlib/NumberTheory/LSeries/RiemannZeta.lean",
+    "new_path": "Mathlib/NumberTheory/LSeries/RiemannZeta.lean",
+    "old_line": 151,
+    "line_sha256": "bca1fbcf7ecb1e524f14ef9b95a6d105c343be9a91b65e8cbad9da8d58cb29e9",
+    "matching_lines": [
+      153
+    ]
+  },
+  {
+    "name": "Complex.instCharZero",
+    "hit": true,
+    "path": "Mathlib/Data/Complex/Basic.lean",
+    "new_path": "Mathlib/Basic/Complex/Basic.lean",
+    "old_line": 790,
+    "line_sha256": "18454f2d1de675e62dcb5d80ec6e74880e47613a8aabe9b1b497d5f1ea78d85f",
+    "matching_lines": [
+      784
+    ]
+  },
+  {
+    "name": "riemannZeta_one_ne_zero",
+    "hit": false,
+    "path": "Mathlib/NumberTheory/Harmonic/ZetaAsymp.lean",
+    "new_path": "Mathlib/NumberTheory/Harmonic/ZetaAsymp.lean",
+    "old_line": 441,
+    "line_sha256": "75050e54bb56a6f41ce72457d302242093f834ded524057b180a19541d861178",
+    "matching_lines": [
+      439
+    ]
+  },
+  {
+    "name": "Nat.cast_one",
+    "hit": true,
+    "path": "Mathlib/Data/Nat/Cast/Defs.lean",
+    "new_path": "Mathlib/Data/Nat/Cast/Defs.lean",
+    "old_line": 95,
+    "line_sha256": "4f5a98f54d7232e07288a95c764dd015f9fea0b194e46331c45e8f1a308fa05b",
+    "matching_lines": [
+      99
+    ]
+  },
+  {
+    "name": "riemannZeta_eventually_ne_zero_nhds_one",
+    "hit": false,
+    "path": "Mathlib/NumberTheory/Harmonic/ZetaAsymp.lean",
+    "new_path": "Mathlib/NumberTheory/Harmonic/ZetaAsymp.lean",
+    "old_line": 484,
+    "line_sha256": "ab35914b0e6d7e8eafc53195337aecb5ec08d32c8d5579a5086e89720bf07499",
+    "matching_lines": [
+      510
+    ]
+  },
+  {
+    "name": "CharZero.NeZero.two",
+    "hit": true,
+    "path": "Mathlib/Algebra/Ring/CharZero.lean",
+    "new_path": "Mathlib/Algebra/Ring/CharZero.lean",
+    "old_line": 33,
+    "line_sha256": "31c8df8c3a7c94deeb326e69a176eb475c18047d73f4023483394c458fe093da",
+    "matching_lines": [
+      37
+    ]
+  },
+  {
+    "name": "riemannZeta_ne_zero_of_one_le_re",
+    "hit": false,
+    "path": "Mathlib/NumberTheory/LSeries/Nonvanishing.lean",
+    "new_path": "Mathlib/NumberTheory/LSeries/Nonvanishing.lean",
+    "old_line": 411,
+    "line_sha256": "c7f4cb43b28076a5722784cabfeb180489336b3cd2ec616e3d3ef80346ace036",
+    "matching_lines": [
+      420
+    ]
+  },
+  {
+    "name": "two_ne_zero",
+    "hit": true,
+    "path": "Mathlib/Algebra/NeZero.lean",
+    "new_path": "Mathlib/Algebra/NeZero.lean",
+    "old_line": 36,
+    "line_sha256": "ef215c3445a6dc09f7a93d4ccf431b3e4f12122c98e3823cdaac59031b973d93",
+    "matching_lines": [
+      40
+    ]
+  }
+]

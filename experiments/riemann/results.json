@@ -1,0 +1,122 @@
+{
+  "training": 251931,
+  "frozen_at": "Thu Dec 17 13:44:27 UTC 2026",
+  "protocol_sha256": "63da9b11b9a782b1af33da45df5810c59519d3fcf2e25fa628fac15ecf5b92a3",
+  "predictions_sha256": "fca2437fa3508bc193535bc456fe4a1d25b5b49067c9cecc8c1dffa7425f9e63",
+  "terms_sha256": "72df2f94c314e1fcb9309658a03a1eea216c497be85d49e4951e239325a5b889",
+  "reproduced": true,
+  "results": {
+    "rh": {
+      "reachable_old_theorems": 16886,
+      "variant_sensitive": [],
+      "archive_all": 17018,
+      "controls": {
+        "hybrid": {
+          "n": 50,
+          "top10": 5,
+          "top50": 23,
+          "ambiguous": 0,
+          "archive_top50": 23
+        },
+        "near": {
+          "n": 50,
+          "top10": 0,
+          "top50": 0,
+          "ambiguous": 0,
+          "archive_top50": 0
+        },
+        "votes": {
+          "n": 50,
+          "top10": 10,
+          "top50": 45,
+          "ambiguous": 0,
+          "archive_top50": 45
+        },
+        "popular": {
+          "n": 50,
+          "top10": 10,
+          "top50": 49,
+          "ambiguous": 0,
+          "archive_top50": 49
+        },
+        "zeta_popular": {
+          "n": 50,
+          "top10": 10,
+          "top50": 50,
+          "ambiguous": 0,
+          "archive_top50": 50
+        },
+        "hash": {
+          "n": 50,
+          "top10": 0,
+          "top50": 1,
+          "ambiguous": 0,
+          "archive_top50": 1
+        },
+        "outside_zeta": {
+          "n": 50,
+          "top10": 8,
+          "top50": 31,
+          "ambiguous": 0,
+          "archive_top50": 31
+        }
+      }
+    },
+    "grh": {
+      "reachable_old_theorems": 16886,
+      "variant_sensitive": [],
+      "archive_all": 17018,
+      "controls": {
+        "hybrid": {
+          "n": 50,
+          "top10": 5,
+          "top50": 23,
+          "ambiguous": 0,
+          "archive_top50": 23
+        },
+        "near": {
+          "n": 50,
+          "top10": 0,
+          "top50": 0,
+          "ambiguous": 0,
+          "archive_top50": 0
+        },
+        "votes": {
+          "n": 50,
+          "top10": 10,
+          "top50": 45,
+          "ambiguous": 0,
+          "archive_top50": 45
+        },
+        "popular": {
+          "n": 50,
+          "top10": 10,
+          "top50": 49,
+          "ambiguous": 0,
+          "archive_top50": 49
+        },
+        "zeta_popular": {
+          "n": 50,
+          "top10": 10,
+          "top50": 50,
+          "ambiguous": 0,
+          "archive_top50": 50
+        },
+        "hash": {
+          "n": 50,
+          "top10": 0,
+          "top50": 1,
+          "ambiguous": 0,
+          "archive_top50": 1
+        },
+        "outside_zeta": {
+          "n": 50,
+          "top10": 8,
+          "top50": 31,
+          "ambiguous": 0,
+          "archive_top50": 31
+        }
+      }
+    }
+  }
+}
