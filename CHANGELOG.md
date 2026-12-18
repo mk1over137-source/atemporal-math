@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added a separate Cogentic source collection, offline proof guide, static Lean import graphs and PDF reference indexes. The frozen benchmark and release files are unchanged.
+
 ## 0.1.0 · 2026-12-17
 
 - Published a ten-node example, an offline viewer and seven rankings against two closely related proof endpoints.

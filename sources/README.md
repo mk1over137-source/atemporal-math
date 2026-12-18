@@ -2,6 +2,8 @@
 
 [manifest.json](manifest.json) records the sources used for the **17 December 2026** snapshot. Use the source IDs to distinguish the training library, the proof revision, and the later reference collection. Keep this ledger out of blinded predictor inputs because the names, dates and links reveal the holdout.
 
+The separate [18 December Cogentic collection](cogentic/README.md) has its own versioned file ledger, import graphs and reader. The commands below apply to the original snapshot.
+
 ## Find a source
 
 Run from the repository root with Python 3.11 or later. These commands work offline.

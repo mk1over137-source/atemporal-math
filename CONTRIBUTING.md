@@ -11,6 +11,7 @@ python3 -m unittest discover -v
 python3 -m mathatlas verify
 python3 scripts/build_demo.py --check
 python3 scripts/sources.py verify
+python3 -m mathatlas.cogentic verify
 ```
 
 These checks need neither a token nor a network connection. For a change to traversal, evaluation or extraction, also run the [full benchmark](README.md#reproduce-the-benchmark). If you edit the viewer template, run `python3 scripts/build_demo.py` and test both targets in your browser. Optional formatting uses Ruff with the checked-in configuration. Never run formatting tools on the frozen experiment files.

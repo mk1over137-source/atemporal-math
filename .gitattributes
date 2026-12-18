@@ -3,3 +3,5 @@
 *.gz binary
 experiments/riemann/rankings.jsonl linguist-generated=true
 data/sample/*.jsonl linguist-generated=true
+sources/cogentic/graphs/*.json linguist-generated=true
+sources/cogentic/references.json linguist-generated=true
