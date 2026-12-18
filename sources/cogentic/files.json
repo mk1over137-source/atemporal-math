@@ -1,0 +1,347 @@
+{
+  "arxiv/2609.40324v2.pdf": {
+    "url": "https://arxiv.org/pdf/2609.40324v2",
+    "bytes": 459393,
+    "sha256": "e2ef4fbdf62bcd9ad3e040da88d8bb48f6e7a2737d912cfec89f9cdd44b17693"
+  },
+  "arxiv/2611.25011v1.pdf": {
+    "url": "https://arxiv.org/pdf/2611.25011v1",
+    "bytes": 573393,
+    "sha256": "07136190096dbaad8c5e8b8338fb5ad31acc31e10845a5e651dd7b2f111be9f2"
+  },
+  "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/AllPathsDefs.lean": {
+    "url": "https://raw.githubusercontent.com/google-deepmind/superhuman/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/FutureMath/Erdos-Hajnal/ErdosHajnal/AllPathsDefs.lean",
+    "bytes": 16793,
+    "sha256": "0bbb86f10fe4eb6841c3e86b24b5de779d68c88a29ecb702f8bc8725ba625192"
+  },
+  "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/BasicLemmas.lean": {
+    "url": "https://raw.githubusercontent.com/google-deepmind/superhuman/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/FutureMath/Erdos-Hajnal/ErdosHajnal/BasicLemmas.lean",
+    "bytes": 11349,
+    "sha256": "6173474118994a89d1d2fbca06988e1a037257ea3c0281d324597dc71a6be42e"
+  },
+  "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/BirdBroomsForestsAndTowers.lean": {
+    "url": "https://raw.githubusercontent.com/google-deepmind/superhuman/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/FutureMath/Erdos-Hajnal/ErdosHajnal/BirdBroomsForestsAndTowers.lean",
+    "bytes": 256398,
+    "sha256": "d20557d35a986d40d938a027acbd45719884f91cff188c19bd58bb6687943455"
+  },
+  "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/CombModules.lean": {
+    "url": "https://raw.githubusercontent.com/google-deepmind/superhuman/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/FutureMath/Erdos-Hajnal/ErdosHajnal/CombModules.lean",
+    "bytes": 117382,
+    "sha256": "7d64dfbf3764792cc0874c29bfb5f69942afbf626a7c23f38f74503a456d66b6"
+  },
+  "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/Defs.lean": {
+    "url": "https://raw.githubusercontent.com/google-deepmind/superhuman/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/FutureMath/Erdos-Hajnal/ErdosHajnal/Defs.lean",
+    "bytes": 11621,
+    "sha256": "4ad003ed2bbf26e783467d238c75b71e6c224e799f47bac767721377cb2e6fa3"
+  },
+  "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/GallaiAndCombDichotomy.lean": {
+    "url": "https://raw.githubusercontent.com/google-deepmind/superhuman/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/FutureMath/Erdos-Hajnal/ErdosHajnal/GallaiAndCombDichotomy.lean",
+    "bytes": 139428,
+    "sha256": "152a2ef37e7a7a4467c3c6e503440e095b686e1c650894a1fe8df15d7cd6db49"
+  },
+  "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/GenDefs.lean": {
+    "url": "https://raw.githubusercontent.com/google-deepmind/superhuman/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/FutureMath/Erdos-Hajnal/ErdosHajnal/GenDefs.lean",
+    "bytes": 37404,
+    "sha256": "b271669f9482e078b596ece12f2dae2e08ed42725e76669802f0707f1ea38314"
+  },
+  "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/LayoutAndSparsification.lean": {
+    "url": "https://raw.githubusercontent.com/google-deepmind/superhuman/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/FutureMath/Erdos-Hajnal/ErdosHajnal/LayoutAndSparsification.lean",
+    "bytes": 106754,
+    "sha256": "afae8d831349aa97ccea1b4c7a38fe8457c353ae145879e4261772fbe3050d40"
+  },
+  "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/P6Baseline.lean": {
+    "url": "https://raw.githubusercontent.com/google-deepmind/superhuman/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/FutureMath/Erdos-Hajnal/ErdosHajnal/P6Baseline.lean",
+    "bytes": 180394,
+    "sha256": "cb283122c0f5d25de65bf9b3ff7fbbfe2ec40745bbaafd43f170fe6097bb6755"
+  },
+  "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/P9BaselineProof.lean": {
+    "url": "https://raw.githubusercontent.com/google-deepmind/superhuman/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/FutureMath/Erdos-Hajnal/ErdosHajnal/P9BaselineProof.lean",
+    "bytes": 99748,
+    "sha256": "b273db507dccdd74fc3d139091e2faa15b4ee34bac5351944760b6db4197e35e"
+  },
+  "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/Problem.lean": {
+    "url": "https://raw.githubusercontent.com/google-deepmind/superhuman/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/FutureMath/Erdos-Hajnal/ErdosHajnal/Problem.lean",
+    "bytes": 19128,
+    "sha256": "87bf013a7271a152346058155b51ae5bf5158ef9781751799acef024e5884ccf"
+  },
+  "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/Proof.lean": {
+    "url": "https://raw.githubusercontent.com/google-deepmind/superhuman/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/FutureMath/Erdos-Hajnal/ErdosHajnal/Proof.lean",
+    "bytes": 24753,
+    "sha256": "6203d21a63ad9db41ef91658daa37f3cd3d62f87b41186b5be5a79e372ff2a77"
+  },
+  "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/RecursiveGallaiAndStage1.lean": {
+    "url": "https://raw.githubusercontent.com/google-deepmind/superhuman/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/FutureMath/Erdos-Hajnal/ErdosHajnal/RecursiveGallaiAndStage1.lean",
+    "bytes": 409535,
+    "sha256": "5c4c9ffc4df535fa9834884150be177419809eaa3b0b6c24eeca383b7251b374"
+  },
+  "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/SmallTreesAndInfiniteTowers.lean": {
+    "url": "https://raw.githubusercontent.com/google-deepmind/superhuman/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/FutureMath/Erdos-Hajnal/ErdosHajnal/SmallTreesAndInfiniteTowers.lean",
+    "bytes": 189175,
+    "sha256": "fe436f2270fb7396218542f1c1ff48ec0f55668be7bb26fee614fa4baed4ac01"
+  },
+  "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/SpidersAndBirdsStage1.lean": {
+    "url": "https://raw.githubusercontent.com/google-deepmind/superhuman/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/FutureMath/Erdos-Hajnal/ErdosHajnal/SpidersAndBirdsStage1.lean",
+    "bytes": 26555,
+    "sha256": "ebff8e442e9c5d6cfa269038f72d025aeb926121b57bad7acf841b35e2afe92f"
+  },
+  "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/SpidersAndBirdsStage1Dichotomy.lean": {
+    "url": "https://raw.githubusercontent.com/google-deepmind/superhuman/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/FutureMath/Erdos-Hajnal/ErdosHajnal/SpidersAndBirdsStage1Dichotomy.lean",
+    "bytes": 159177,
+    "sha256": "560c976c089e7fd56a04ae49d505f0cd8eece9f20f2cbe8837027857f1e223b3"
+  },
+  "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/SpidersAndBirdsStage1Escape.lean": {
+    "url": "https://raw.githubusercontent.com/google-deepmind/superhuman/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/FutureMath/Erdos-Hajnal/ErdosHajnal/SpidersAndBirdsStage1Escape.lean",
+    "bytes": 53531,
+    "sha256": "9af153a4412d7d67b8dff23f660725a249e34d557d1292b81e652fa0b1df674e"
+  },
+  "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/SpidersAndBirdsWitnesses.lean": {
+    "url": "https://raw.githubusercontent.com/google-deepmind/superhuman/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/FutureMath/Erdos-Hajnal/ErdosHajnal/SpidersAndBirdsWitnesses.lean",
+    "bytes": 143383,
+    "sha256": "2fb432a1921a085b123568fac793c295358ce72c7f73daebc7250f980d4d0a69"
+  },
+  "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/Stage2Reduction.lean": {
+    "url": "https://raw.githubusercontent.com/google-deepmind/superhuman/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/FutureMath/Erdos-Hajnal/ErdosHajnal/Stage2Reduction.lean",
+    "bytes": 225869,
+    "sha256": "26a1cba146ad4bdef1953828014e74886a61fcfa173eaff45a3f152e06919f0c"
+  },
+  "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/Stage2Witnesses.lean": {
+    "url": "https://raw.githubusercontent.com/google-deepmind/superhuman/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/FutureMath/Erdos-Hajnal/ErdosHajnal/Stage2Witnesses.lean",
+    "bytes": 126940,
+    "sha256": "2ea188faa15373cc86726244a1e8d384ff9d7e0e61f735793395cd58a6982b4f"
+  },
+  "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/SymmetricStage12Interface.lean": {
+    "url": "https://raw.githubusercontent.com/google-deepmind/superhuman/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/FutureMath/Erdos-Hajnal/ErdosHajnal/SymmetricStage12Interface.lean",
+    "bytes": 475215,
+    "sha256": "cfd583fbe47479056f6eaa7a51153bd0d16b8c3e2049ce9b14c0a0383b23460d"
+  },
+  "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/UniversalTerminalPathAndAllPaths.lean": {
+    "url": "https://raw.githubusercontent.com/google-deepmind/superhuman/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/FutureMath/Erdos-Hajnal/ErdosHajnal/UniversalTerminalPathAndAllPaths.lean",
+    "bytes": 145262,
+    "sha256": "631f883a832ba80159c0b6276a6cb2215316fa8b5bc7e8b56c34518de6f14735"
+  },
+  "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/ViralityAndClosures.lean": {
+    "url": "https://raw.githubusercontent.com/google-deepmind/superhuman/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/FutureMath/Erdos-Hajnal/ErdosHajnal/ViralityAndClosures.lean",
+    "bytes": 242185,
+    "sha256": "39b32f7e3b4f27b9496a616999385785c604bcdf187b9562f108cf6f4ab271d4"
+  },
+  "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/WitnessGraph.lean": {
+    "url": "https://raw.githubusercontent.com/google-deepmind/superhuman/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/FutureMath/Erdos-Hajnal/ErdosHajnal/WitnessGraph.lean",
+    "bytes": 86743,
+    "sha256": "a22282eae81b42ac21fbced1e7043f2363491bd293eeb3e4177d4090223e03bb"
+  },
+  "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/Erdos_Hajnal.pdf": {
+    "url": "https://raw.githubusercontent.com/google-deepmind/superhuman/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/FutureMath/Erdos-Hajnal/Erdos_Hajnal.pdf",
+    "bytes": 745194,
+    "sha256": "521e16e8eaf9c9bb743c2d096e6b2e3101f33743d0ab70cbf173f5188395f453"
+  },
+  "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/README.md": {
+    "url": "https://raw.githubusercontent.com/google-deepmind/superhuman/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/FutureMath/Erdos-Hajnal/README.md",
+    "bytes": 3866,
+    "sha256": "b128f8ae77234e630fed3d13b8851eac585451b181bca81d750922ba41749a2f"
+  },
+  "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/comparator.json": {
+    "url": "https://raw.githubusercontent.com/google-deepmind/superhuman/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/FutureMath/Erdos-Hajnal/comparator.json",
+    "bytes": 655,
+    "sha256": "d22032aa4c8ebf8ed789ca00d5a5ab3b1b38e3459cdab3199ffb7ece1426f587"
+  },
+  "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/lake-manifest.json": {
+    "url": "https://raw.githubusercontent.com/google-deepmind/superhuman/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/FutureMath/Erdos-Hajnal/lake-manifest.json",
+    "bytes": 3122,
+    "sha256": "a170eb41d9c8572b6775b285f9b1166ad9868e51ecd96e9635bb513b1f44f7c4"
+  },
+  "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/lakefile.toml": {
+    "url": "https://raw.githubusercontent.com/google-deepmind/superhuman/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/FutureMath/Erdos-Hajnal/lakefile.toml",
+    "bytes": 273,
+    "sha256": "e71a3e8a40d1a806a1067c52e43c8dcc47eb040cf141cb4cbf6883721e8031b4"
+  },
+  "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/lean-toolchain": {
+    "url": "https://raw.githubusercontent.com/google-deepmind/superhuman/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/FutureMath/Erdos-Hajnal/lean-toolchain",
+    "bytes": 25,
+    "sha256": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb"
+  },
+  "google-deepmind/superhuman/LICENSE": {
+    "url": "https://raw.githubusercontent.com/google-deepmind/superhuman/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/LICENSE",
+    "bytes": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  "google-deepmind/superhuman/cohen_lenstra/README.md": {
+    "url": "https://raw.githubusercontent.com/google-deepmind/superhuman/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/cohen_lenstra/README.md",
+    "bytes": 4760,
+    "sha256": "e413e7600d2b5c5ca0016ceca3427faa3890e36babd65373a218a7f7d588ad02"
+  },
+  "google-deepmind/superhuman/cohen_lenstra/SHA256SUMS": {
+    "url": "https://raw.githubusercontent.com/google-deepmind/superhuman/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/cohen_lenstra/SHA256SUMS",
+    "bytes": 208,
+    "sha256": "05987b6426e87ae83f40ead60d573245ab717d741af6a03d71e7bbccce6b6ab4"
+  },
+  "google-deepmind/superhuman/cohen_lenstra/average_5_torsion.pdf": {
+    "url": "https://raw.githubusercontent.com/google-deepmind/superhuman/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/cohen_lenstra/average_5_torsion.pdf",
+    "bytes": 1900324,
+    "sha256": "766b23298f7ff32fe18f603384f8cd30033207bc286e1d7cbdb53d11e0f312b3"
+  },
+  "google-deepmind/superhuman/cohen_lenstra/cohen_lenstra_3_torsion_second_moment.tar.gz": {
+    "url": "https://raw.githubusercontent.com/google-deepmind/superhuman/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/cohen_lenstra/cohen_lenstra_3_torsion_second_moment.tar.gz",
+    "bytes": 1574547,
+    "sha256": "84e672e2158123f4f4e2695c616b0620e03ce07b8e44a54619a42357a5aaf315"
+  },
+  "google-deepmind/superhuman/cohen_lenstra/cohen_lenstra_5_torsion.tar.gz": {
+    "url": "https://raw.githubusercontent.com/google-deepmind/superhuman/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/cohen_lenstra/cohen_lenstra_5_torsion.tar.gz",
+    "bytes": 42194951,
+    "sha256": "196f7f85a9b1f14df5cba214877a454edf187d3d9100b1d0b3f3517f47ecc99f"
+  },
+  "google-deepmind/superhuman/cohen_lenstra/second_moment_3_torsion.pdf": {
+    "url": "https://raw.githubusercontent.com/google-deepmind/superhuman/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/cohen_lenstra/second_moment_3_torsion.pdf",
+    "bytes": 973501,
+    "sha256": "00d9bf0014513479d8c938495f937d2e114adffd74a9cc6f0fc4cb847b8c642c"
+  },
+  "google-research/google-research/LICENSE": {
+    "url": "https://raw.githubusercontent.com/google-research/google-research/49a903f099d140bc4793760b115ded6cc2845e2b/LICENSE",
+    "bytes": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  "google-research/google-research/cogentic_research_papers/bimatrix_nash_equilibrium/README.md": {
+    "url": "https://raw.githubusercontent.com/google-research/google-research/49a903f099d140bc4793760b115ded6cc2845e2b/cogentic_research_papers/bimatrix_nash_equilibrium/README.md",
+    "bytes": 2579,
+    "sha256": "d9bea66d831838eb36088c81ed3cdae23856f7052d31872f4f2983bc2c3e66f6"
+  },
+  "google-research/google-research/cogentic_research_papers/bimatrix_nash_equilibrium/paper.pdf": {
+    "url": "https://raw.githubusercontent.com/google-research/google-research/49a903f099d140bc4793760b115ded6cc2845e2b/cogentic_research_papers/bimatrix_nash_equilibrium/paper.pdf",
+    "bytes": 736245,
+    "sha256": "32196e6a64d13fbd216c7e7353a3b44a46e8389eb3d15bad48ffb3dd926cc337"
+  },
+  "google-research/google-research/cogentic_research_papers/cohen_lenstra/README.md": {
+    "url": "https://raw.githubusercontent.com/google-research/google-research/49a903f099d140bc4793760b115ded6cc2845e2b/cogentic_research_papers/cohen_lenstra/README.md",
+    "bytes": 2862,
+    "sha256": "7bc6760498be74ef85bed6cb374ba4ea6c71e82083331b0760e0919b7c56b98c"
+  },
+  "google-research/google-research/cogentic_research_papers/edge_reconstruction/README.md": {
+    "url": "https://raw.githubusercontent.com/google-research/google-research/49a903f099d140bc4793760b115ded6cc2845e2b/cogentic_research_papers/edge_reconstruction/README.md",
+    "bytes": 2479,
+    "sha256": "c90353c7b7031fa9e8a2c9bef72003c976ff1d1323664eee0a548b6cf4f8c023"
+  },
+  "google-research/google-research/cogentic_research_papers/edge_reconstruction/paper.pdf": {
+    "url": "https://raw.githubusercontent.com/google-research/google-research/49a903f099d140bc4793760b115ded6cc2845e2b/cogentic_research_papers/edge_reconstruction/paper.pdf",
+    "bytes": 789868,
+    "sha256": "170b2fc1f241cc8325e0b5573d444e061b1b7bb8fb3083a3ac88cabd0ce4f196"
+  },
+  "google-research/google-research/cogentic_research_papers/fictitious_play_convergence/Fictitious_Play_Convergence.pdf": {
+    "url": "https://raw.githubusercontent.com/google-research/google-research/49a903f099d140bc4793760b115ded6cc2845e2b/cogentic_research_papers/fictitious_play_convergence/Fictitious_Play_Convergence.pdf",
+    "bytes": 607380,
+    "sha256": "341d3948c3ff9048579f75e33dabb597d5923b2e73df42939cab449fade8049f"
+  },
+  "google-research/google-research/cogentic_research_papers/fictitious_play_convergence/README.md": {
+    "url": "https://raw.githubusercontent.com/google-research/google-research/49a903f099d140bc4793760b115ded6cc2845e2b/cogentic_research_papers/fictitious_play_convergence/README.md",
+    "bytes": 3595,
+    "sha256": "d6cc62242b5d39bbefbad6ef3736a560cf0f7de17ac75a263cbc61689ee902c7"
+  },
+  "google-research/google-research/cogentic_research_papers/logrank_conjecture/README.md": {
+    "url": "https://raw.githubusercontent.com/google-research/google-research/49a903f099d140bc4793760b115ded6cc2845e2b/cogentic_research_papers/logrank_conjecture/README.md",
+    "bytes": 2514,
+    "sha256": "0125de488c93f40c6a03471cf12333a481bf3087ddc0ef594ccb98ddf97660cd"
+  },
+  "google-research/google-research/cogentic_research_papers/logrank_conjecture/paper.pdf": {
+    "url": "https://raw.githubusercontent.com/google-research/google-research/49a903f099d140bc4793760b115ded6cc2845e2b/cogentic_research_papers/logrank_conjecture/paper.pdf",
+    "bytes": 823350,
+    "sha256": "9c941a918c5e5cea1624adee676c010efb85b60b3cd77455640cd578f54f6bc9"
+  },
+  "google-research/google-research/cogentic_research_papers/vc_sample_compression/Near_Quadratic_Sample_Compression.pdf": {
+    "url": "https://raw.githubusercontent.com/google-research/google-research/49a903f099d140bc4793760b115ded6cc2845e2b/cogentic_research_papers/vc_sample_compression/Near_Quadratic_Sample_Compression.pdf",
+    "bytes": 579302,
+    "sha256": "ed69fd1b1ff7fe6486dfa63447bf00fe3bbec5893e2adf94702b8268dc13da45"
+  },
+  "google-research/google-research/cogentic_research_papers/vc_sample_compression/README.md": {
+    "url": "https://raw.githubusercontent.com/google-research/google-research/49a903f099d140bc4793760b115ded6cc2845e2b/cogentic_research_papers/vc_sample_compression/README.md",
+    "bytes": 1615,
+    "sha256": "b94054b5b936934a4a1988fa8da1eba885f5921fae341d708773d3f7367d2d02"
+  },
+  "packages/Cli-55c37290ff6186e2e965d68cf853a57c0702db82.tar.gz": {
+    "url": "https://codeload.github.com/leanprover/lean4-cli/tar.gz/55c37290ff6186e2e965d68cf853a57c0702db82",
+    "bytes": 23874,
+    "sha256": "bc48fd601f02e68ff7acc4ad35ca7c80a2fff236b5b8d88533aa819af5e40eeb"
+  },
+  "packages/Cli-6130a47896ce867c6a4a55373441e59e565bad0f.tar.gz": {
+    "url": "https://codeload.github.com/leanprover/lean4-cli/tar.gz/6130a47896ce867c6a4a55373441e59e565bad0f",
+    "bytes": 23874,
+    "sha256": "a9327b57e2bf81f132612804ec835277e523f02648a8265c6911aa3b031caa46"
+  },
+  "packages/LeanSearchClient-5ce7f0a355f522a952a3d678d696bd563bb4fd28.tar.gz": {
+    "url": "https://codeload.github.com/leanprover-community/LeanSearchClient/tar.gz/5ce7f0a355f522a952a3d678d696bd563bb4fd28",
+    "bytes": 12980,
+    "sha256": "3e5326571fcb63818fa23a718973690b5bd5d4bc2e672838d78c6d665c0d3940"
+  },
+  "packages/LeanSearchClient-5f4d51b81cbd3f6b32b156bfad9056621a040404.tar.gz": {
+    "url": "https://codeload.github.com/leanprover-community/LeanSearchClient/tar.gz/5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "bytes": 13132,
+    "sha256": "c2ab5c8f1f784ce6d6db5bca2fc9c17ba546964c46e72e3a4c04d76950482f31"
+  },
+  "packages/Qq-92c15be17b7caf78c2ad767ec40f89052d908d81.tar.gz": {
+    "url": "https://codeload.github.com/leanprover-community/quote4/tar.gz/92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "bytes": 33008,
+    "sha256": "dc91b0aa60373eb486c1144859384f51ea829074fc91d741d1bf93879828ddce"
+  },
+  "packages/Qq-bd58c9efe2086d56ca361807014141a860ddbf8c.tar.gz": {
+    "url": "https://codeload.github.com/leanprover-community/quote4/tar.gz/bd58c9efe2086d56ca361807014141a860ddbf8c",
+    "bytes": 31821,
+    "sha256": "852d048115468a9ad9487a485f35bf6098a7183917592e8348729f9b0d7543f0"
+  },
+  "packages/aesop-3448c0bcc5ce01b2d1546e483ec3620e32df3d0e.tar.gz": {
+    "url": "https://codeload.github.com/leanprover-community/aesop/tar.gz/3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "bytes": 208009,
+    "sha256": "631f56cc06bbee196bdd4611b54751c18a28139ffbfc23f2301f25cc27ee0179"
+  },
+  "packages/aesop-cb837cc26236ada03c81837bebe0acd9c70ced7d.tar.gz": {
+    "url": "https://codeload.github.com/leanprover-community/aesop/tar.gz/cb837cc26236ada03c81837bebe0acd9c70ced7d",
+    "bytes": 207922,
+    "sha256": "a6505be5865d782b47fce6bd0badd5bcfcf92fbf6f786be1d1c35eddf6450be3"
+  },
+  "packages/batteries-4488d40d070b9700d4d5a6aa342f0d40c31b2a2d.tar.gz": {
+    "url": "https://codeload.github.com/leanprover-community/batteries/tar.gz/4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "bytes": 364888,
+    "sha256": "34dbf9bdf569593df8aaa740b513565b4c47d87a84758b19dd287d6744ab6725"
+  },
+  "packages/batteries-b25b36a7caf8e237e7d1e6121543078a06777c8a.tar.gz": {
+    "url": "https://codeload.github.com/leanprover-community/batteries/tar.gz/b25b36a7caf8e237e7d1e6121543078a06777c8a",
+    "bytes": 324415,
+    "sha256": "c6730cd4ea4bc0086e033d9ec569c7a19f554a7d6e69f782e57109fa19914a93"
+  },
+  "packages/importGraph-16f02aa7642864af59f1ff0e384a015994db9118.tar.gz": {
+    "url": "https://codeload.github.com/leanprover-community/import-graph/tar.gz/16f02aa7642864af59f1ff0e384a015994db9118",
+    "bytes": 106346,
+    "sha256": "38c89aeb92ea23d97b837ddb94952e5bdaa96f1fa6b5947a826e863a42d28ee3"
+  },
+  "packages/importGraph-8f497d55985a189cea8020d9dc51260af1e41ad2.tar.gz": {
+    "url": "https://codeload.github.com/leanprover-community/import-graph/tar.gz/8f497d55985a189cea8020d9dc51260af1e41ad2",
+    "bytes": 103565,
+    "sha256": "f9afb9e647c8fceda17f03493ec398e451c99405abeab4df5e72915c0e0f96f7"
+  },
+  "packages/mathlib-0df444a360eaa60ab8c11dca51a86af692955474.tar.gz": {
+    "url": "https://codeload.github.com/leanprover-community/mathlib4/tar.gz/0df444a360eaa60ab8c11dca51a86af692955474",
+    "bytes": 23413113,
+    "sha256": "4906567b829fea7e354022c603aeebead7dd2f4ad1a39a91cc42ffae5de46326"
+  },
+  "packages/mathlib-a3a10db0e9d66acbebf76c5e6a135066525ac900.tar.gz": {
+    "url": "https://codeload.github.com/leanprover-community/mathlib4/tar.gz/a3a10db0e9d66acbebf76c5e6a135066525ac900",
+    "bytes": 20838442,
+    "sha256": "b5994f74b067b10e83c81d5dc52dd595a7a03c99c8ed68774f0734c3d408fc48"
+  },
+  "packages/plausible-009dc1e6f2feb2c96c081537d80a0905b2c6498f.tar.gz": {
+    "url": "https://codeload.github.com/leanprover-community/plausible/tar.gz/009dc1e6f2feb2c96c081537d80a0905b2c6498f",
+    "bytes": 39542,
+    "sha256": "dd0ef8d8cf28c309087ae9167c21e9d3e8725c10fb1b0882e888b8177f9c74f4"
+  },
+  "packages/plausible-b7eb3304aeae834b12dda98993a37f6a41f6f0bb.tar.gz": {
+    "url": "https://codeload.github.com/leanprover-community/plausible/tar.gz/b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "bytes": 42954,
+    "sha256": "87803609f486ebaa9c65484982df3ea1dbf6e4dc489f57fb90a512d89a1c5d43"
+  },
+  "packages/proofwidgets-4be2e3d5087eeb272cf5a8853b8f9dd025ef5957.tar.gz": {
+    "url": "https://codeload.github.com/leanprover-community/ProofWidgets4/tar.gz/4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "bytes": 3895022,
+    "sha256": "f8163e84efa0def5d9e67adf7ae20c158372d484b39471ae6ac2d41b45a5d913"
+  },
+  "packages/proofwidgets-c04225ee7c0585effbd933662b3151f01b600e40.tar.gz": {
+    "url": "https://codeload.github.com/leanprover-community/ProofWidgets4/tar.gz/c04225ee7c0585effbd933662b3151f01b600e40",
+    "bytes": 320915,
+    "sha256": "0a6658d6a74828b20cefad2853f0c7f25ede00dc60d43e9a1ab06c508dedd268"
+  }
+}

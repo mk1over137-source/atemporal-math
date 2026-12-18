@@ -10,6 +10,15 @@ Start with the Riemann hypothesis. Give a predictor its statement and an earlier
 
 Open the downloaded HTML file in a browser. It works offline, including the score table, all 350 suggestions, and paths to matched references. Links to original source lines need internet access.
 
+## Explore recent proofs
+
+The [Cogentic collection](sources/cogentic/README.md) links eight full manuscripts, three Lean projects and their pinned dependencies. The offline reader traces 64 selected proof steps to the pages where they occur. These sources remain separate from the frozen Riemann experiment.
+
+```sh
+python3 -m mathatlas.cogentic fetch all
+python3 -m mathatlas.cogentic reader
+```
+
 ## Try it locally
 
 Use Python 3.11 or newer. The CLI uses only the standard library. Run the commands from the checkout.

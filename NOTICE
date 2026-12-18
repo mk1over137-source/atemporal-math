@@ -22,3 +22,11 @@ attribution/ATTRIBUTION.md. See LICENSE for the full license text.
 
 Source links in the ledger are references only. A listed paper, external
 dataset, software package or build artifact retains its own license.
+
+Cogentic collection, 18 December 2026
+Google Research and Google DeepMind, copyright 2026 Google LLC and contributors.
+https://research.google/blog/mathematical-proof-discovery-with-gemini/
+See sources/cogentic/README.md and collection.json for individual author
+credits, upstream revisions and terms. This project adds AI-assisted reading
+notes, source locations, hashes, static import graphs and citation indexes.
+Original publications and software retain their own notices and terms.

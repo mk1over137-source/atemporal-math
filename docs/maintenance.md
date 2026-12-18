@@ -22,6 +22,10 @@ At each release, inspect stale links, compare upstream licenses, review dependen
 
 Use semantic versions. A patch corrects software or documentation without changing the data contract. A minor release can add snapshots, independent experiments or backwards-compatible fields. A breaking data or CLI change needs a migration note and an increment of the schema number. Before 1.0, explicitly flag breaking changes in the changelog.
 
+## Discovery collections
+
+For new external results, use the [Cogentic source checks](../sources/cogentic/README.md#reproduce-and-maintain) as a worked example. Review changes to paper versions, package pins, licensing, formal coverage and competing priority claims. Check new proof source before changing an announced result to source available. Document independent verification separately. Add a dated snapshot with stable identifiers and retain older pins when changing upstream versions.
+
 ## Release checklist
 
 - [ ] Review the exact Git file list and release contents for private paths, identities, secrets, unpublished results, redistribution permissions and third-party notices.

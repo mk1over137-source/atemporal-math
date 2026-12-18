@@ -1,0 +1,701 @@
+{
+  "schema": 1,
+  "snapshot": "2026-12-18",
+  "announcement": "https://research.google/blog/mathematical-proof-discovery-with-gemini/",
+  "repositories": {
+    "google-research/google-research": "49a903f099d140bc4793760b115ded6cc2845e2b",
+    "google-deepmind/superhuman": "40c1a885f5c9a8fee7fd857fce1d661ceb8210d9"
+  },
+  "methods": {
+    "title": "Cogentic: Multi-Agent Orchestration for Automated Proof Discovery",
+    "authors": [
+      "Yang Cai",
+      "Vineet Gupta",
+      "Yanchen Jiang",
+      "Christopher Liaw",
+      "Aranyak Mehta",
+      "Grigoris Velegkas",
+      "Di Wang"
+    ],
+    "page": "https://arxiv.org/abs/2609.40324v2",
+    "pdf": "arxiv/2609.40324v2.pdf",
+    "license": "CC BY-NC-SA 4.0 per arXiv version record."
+  },
+  "records": {
+    "five-torsion": {
+      "title": "The average 5-torsion in class groups of imaginary quadratic fields",
+      "authors": [
+        "Carlo Pagano"
+      ],
+      "result": "For imaginary quadratic fields ordered by absolute discriminant, the mean size of the 5-torsion subgroup of the ideal class group tends to 2.",
+      "outline": [
+        {
+          "from": "Theorem 1.1",
+          "uses": "Proposition 5.2",
+          "page": 57,
+          "why": "The decomposition separates the central region of the smoothed count from the error regions."
+        },
+        {
+          "from": "Theorem 1.1",
+          "uses": "Theorem 5.5",
+          "page": 57,
+          "why": "The thin regions contribute controlled errors in equation (6.6)."
+        },
+        {
+          "from": "Theorem 1.1",
+          "uses": "Theorem 5.6",
+          "page": 57,
+          "why": "Estimates for atypical shapes bound the remaining errors in equation (6.6)."
+        },
+        {
+          "from": "Theorem 1.1",
+          "uses": "Theorem 5.8",
+          "page": 58,
+          "why": "The normalized count in the central region can be compared with its expected value."
+        },
+        {
+          "from": "Theorem 5.8",
+          "uses": "Theorem 5.7",
+          "page": 56,
+          "why": "Cancellation in the truncated quintic Dickson theta sum makes the error smaller than the linear main term."
+        },
+        {
+          "from": "Theorem 5.7",
+          "uses": "Lemma E.25",
+          "page": 57,
+          "why": "The correlation vanishes in both cases of the joining dichotomy from Theorem E.24."
+        },
+        {
+          "from": "Theorem 1.1",
+          "uses": "Corollary 4.17",
+          "page": 58,
+          "why": "Taking the auxiliary limits in order gives the same main term on both sides of the estimate."
+        },
+        {
+          "from": "Theorem 1.1",
+          "uses": "Theorem 5.4",
+          "page": 58,
+          "why": "Removing the smoothing window recovers the count of nonidentity 5-torsion elements."
+        }
+      ],
+      "limits": "This establishes one average in the Cohen–Lenstra heuristics. The upstream Lean project covers the main asymptotic. The class field theory correspondence used in Corollary 1.2 lies outside its stated scope.",
+      "attribution": "google-deepmind/superhuman/cohen_lenstra/README.md",
+      "page": "https://github.com/google-deepmind/superhuman/blob/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/cohen_lenstra/average_5_torsion.pdf",
+      "pdf": "google-deepmind/superhuman/cohen_lenstra/average_5_torsion.pdf",
+      "license": "CC-BY-4.0",
+      "pages": 191,
+      "formal": {
+        "status": "source",
+        "project": "google-deepmind/superhuman/cohen_lenstra/cohen_lenstra_5_torsion.tar.gz",
+        "graph": "graphs/five-torsion.json",
+        "graph_sha256": "d081d943b21f41eaa331ab817bd7b33a3bf02455e3898b7b79e21cd2134ca6f8",
+        "libraries": [
+          "packages/mathlib-0df444a360eaa60ab8c11dca51a86af692955474.tar.gz",
+          "packages/plausible-b7eb3304aeae834b12dda98993a37f6a41f6f0bb.tar.gz",
+          "packages/LeanSearchClient-5f4d51b81cbd3f6b32b156bfad9056621a040404.tar.gz",
+          "packages/importGraph-16f02aa7642864af59f1ff0e384a015994db9118.tar.gz",
+          "packages/proofwidgets-4be2e3d5087eeb272cf5a8853b8f9dd025ef5957.tar.gz",
+          "packages/aesop-3448c0bcc5ce01b2d1546e483ec3620e32df3d0e.tar.gz",
+          "packages/Qq-92c15be17b7caf78c2ad767ec40f89052d908d81.tar.gz",
+          "packages/batteries-4488d40d070b9700d4d5a6aa342f0d40c31b2a2d.tar.gz",
+          "packages/Cli-6130a47896ce867c6a4a55373441e59e565bad0f.tar.gz"
+        ]
+      },
+      "assets": [
+        "google-deepmind/superhuman/LICENSE",
+        "google-deepmind/superhuman/cohen_lenstra/README.md",
+        "google-deepmind/superhuman/cohen_lenstra/SHA256SUMS",
+        "google-deepmind/superhuman/cohen_lenstra/average_5_torsion.pdf",
+        "google-deepmind/superhuman/cohen_lenstra/cohen_lenstra_5_torsion.tar.gz",
+        "google-research/google-research/cogentic_research_papers/cohen_lenstra/README.md"
+      ],
+      "review": "The project specifies Lean 4.33.1. Its lakefile.toml pins Mathlib directly. We derived the other eight pins from that revision’s lake-manifest.json."
+    },
+    "three-torsion": {
+      "title": "The second moment of the 3-torsion in class groups of quadratic fields is bounded",
+      "authors": [
+        "Carlo Pagano"
+      ],
+      "result": "For each of the real and imaginary quadratic families, the sum of squared 3-torsion subgroup sizes over absolute discriminants up to X is O(X). In each family a positive proportion of class numbers are divisible by 3.",
+      "outline": [
+        {
+          "from": "Theorem 1.1",
+          "uses": "Davenport–Heilbronn [9], Theorem 3",
+          "page": 67,
+          "why": "The first moment bounds the contribution of pairs spanning dimension at most one over the field of three elements."
+        },
+        {
+          "from": "Theorem 1.1",
+          "uses": "Equation (3.14)",
+          "page": 67,
+          "why": "The rank-two subgroup count is split into four strata on each dyadic interval."
+        },
+        {
+          "from": "Theorem 1.1",
+          "uses": "Propositions 4.1–4.3",
+          "page": 67,
+          "why": "The three degenerate strata contribute terms of strictly smaller order than the interval scale."
+        },
+        {
+          "from": "Theorem 1.1",
+          "uses": "Proposition 7.1",
+          "page": 67,
+          "why": "The bound for the nondegenerate stratum gives a linear estimate after summing the dyadic intervals."
+        },
+        {
+          "from": "Proposition 7.1",
+          "uses": "Lemma 6.5",
+          "page": 67,
+          "why": "Decay of the box contributions allows summation over the peak boxes in the final case."
+        },
+        {
+          "from": "Corollary 1.2",
+          "uses": "Scholz’s reflection theorem [21]",
+          "page": 68,
+          "why": "Reflection compares each real quadratic 3-rank with an imaginary quadratic 3-rank."
+        },
+        {
+          "from": "Corollary 1.2",
+          "uses": "Theorem 1.1",
+          "page": 68,
+          "why": "An injective discriminant map transfers the imaginary quadratic bound at cutoff 3X."
+        },
+        {
+          "from": "Corollary 1.3",
+          "uses": "Equation (7.7)",
+          "page": 68,
+          "why": "Cauchy–Schwarz combines the first moments with the two second-moment bounds to give positive lower densities."
+        }
+      ],
+      "limits": "The paper bounds the second moments without computing their conjectured limiting values. The upstream Lean theorem covers the imaginary quadratic bound only.",
+      "attribution": "google-deepmind/superhuman/cohen_lenstra/README.md",
+      "page": "https://github.com/google-deepmind/superhuman/blob/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/cohen_lenstra/second_moment_3_torsion.pdf",
+      "pdf": "google-deepmind/superhuman/cohen_lenstra/second_moment_3_torsion.pdf",
+      "license": "CC-BY-4.0",
+      "pages": 70,
+      "formal": {
+        "status": "source",
+        "project": "google-deepmind/superhuman/cohen_lenstra/cohen_lenstra_3_torsion_second_moment.tar.gz",
+        "graph": "graphs/three-torsion.json",
+        "graph_sha256": "25b23dcb9272d89d7497e8681cf4758e5d8eb58552f6a790991cfebfac70b943",
+        "libraries": [
+          "packages/mathlib-0df444a360eaa60ab8c11dca51a86af692955474.tar.gz",
+          "packages/plausible-b7eb3304aeae834b12dda98993a37f6a41f6f0bb.tar.gz",
+          "packages/LeanSearchClient-5f4d51b81cbd3f6b32b156bfad9056621a040404.tar.gz",
+          "packages/importGraph-16f02aa7642864af59f1ff0e384a015994db9118.tar.gz",
+          "packages/proofwidgets-4be2e3d5087eeb272cf5a8853b8f9dd025ef5957.tar.gz",
+          "packages/aesop-3448c0bcc5ce01b2d1546e483ec3620e32df3d0e.tar.gz",
+          "packages/Qq-92c15be17b7caf78c2ad767ec40f89052d908d81.tar.gz",
+          "packages/batteries-4488d40d070b9700d4d5a6aa342f0d40c31b2a2d.tar.gz",
+          "packages/Cli-6130a47896ce867c6a4a55373441e59e565bad0f.tar.gz"
+        ]
+      },
+      "assets": [
+        "google-deepmind/superhuman/LICENSE",
+        "google-deepmind/superhuman/cohen_lenstra/README.md",
+        "google-deepmind/superhuman/cohen_lenstra/SHA256SUMS",
+        "google-deepmind/superhuman/cohen_lenstra/cohen_lenstra_3_torsion_second_moment.tar.gz",
+        "google-deepmind/superhuman/cohen_lenstra/second_moment_3_torsion.pdf",
+        "google-research/google-research/cogentic_research_papers/cohen_lenstra/README.md"
+      ],
+      "review": "The root manifest names eight packages and specifies Lean 4.33.0 in its toolchain file. The pinned Mathlib uses 4.33.1 and additionally requires LeanSearchClient. We include the exact ninth archive from Mathlib’s lock and preserve the original project files. Build compatibility remains untested."
+    },
+    "erdos-hajnal": {
+      "title": "The Erdős–Hajnal Property for All Induced Paths and Infinite Families of Sparse Graphs",
+      "authors": [
+        "Cogentic (Gemini 4 Argon)"
+      ],
+      "result": "For every fixed finite path or its complement H, each n-vertex graph with no induced copy of H has a clique or independent set of size at least n^c for some c = c(H) > 0. The paper also treats selected families of spiders, birds, brooms, sawtooths and small trees.",
+      "outline": [
+        {
+          "from": "Theorem 1.1(1)",
+          "uses": "Nguyen, Scott and Seymour [21]",
+          "page": 30,
+          "why": "The five-vertex path supplies the base for induction on longer paths."
+        },
+        {
+          "from": "Theorem 1.1(1)",
+          "uses": "Corollary 4.4",
+          "page": 30,
+          "why": "The first stage gives the required structure for the path and its complement."
+        },
+        {
+          "from": "Corollary 4.4",
+          "uses": "Theorem 4.3",
+          "page": 23,
+          "why": "The recursive comb dichotomy supplies the sparse or complementary sparse blocks used in the first stage."
+        },
+        {
+          "from": "Theorem 1.1(1)",
+          "uses": "Proposition 5.2",
+          "page": 30,
+          "why": "The second stage constructs a witness for the next path length using the induction hypothesis."
+        },
+        {
+          "from": "Proposition 5.2",
+          "uses": "Lemma 5.1",
+          "page": 27,
+          "why": "The terminal-path construction either finds the desired path in one arm or joins the two exit paths through a new vertex."
+        },
+        {
+          "from": "Theorem 1.1(1)",
+          "uses": "Theorem 3.5",
+          "page": 30,
+          "why": "The two-stage theorem combines both structural inputs with the shorter path obtained by deleting a leaf."
+        },
+        {
+          "from": "Theorem 1.1(1)",
+          "uses": "Proposition 2.4(1)",
+          "page": 30,
+          "why": "Vertex substitution at the ends of paths gives brooms and double brooms."
+        },
+        {
+          "from": "Theorem 1.1",
+          "uses": "Theorem 6.1",
+          "page": 31,
+          "why": "The small-tree classification extends the established families to further trees and forests."
+        }
+      ],
+      "limits": "The result covers specified graph families. The manuscript credits Tung H. Nguyen with priority for all paths and Junehyuk Jung and Joonkyung Lee with manuscript review. It lists no individual author byline.",
+      "attribution": "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/README.md",
+      "page": "https://github.com/google-deepmind/superhuman/blob/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/FutureMath/Erdos-Hajnal/Erdos_Hajnal.pdf",
+      "pdf": "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/Erdos_Hajnal.pdf",
+      "license": "CC-BY-4.0",
+      "related": {
+        "https://arxiv.org/abs/2610.24887": "Tung H. Nguyen, prior proof for paths"
+      },
+      "review": "Page 30 calls all paths through four vertices cographs, conflicting with the definition on page 7 for the four-vertex path itself. Excluding an induced four-vertex path also excludes the five-vertex path, so the stated five-vertex result suffices for that case. The Lean proof instead uses the baseline for up to nine vertices and an embedding into the six-vertex path.",
+      "review_sources": [
+        "https://github.com/google-deepmind/superhuman/blob/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/FutureMath/Erdos-Hajnal/ErdosHajnal/UniversalTerminalPathAndAllPaths.lean#L2357-L2358",
+        "https://github.com/google-deepmind/superhuman/blob/40c1a885f5c9a8fee7fd857fce1d661ceb8210d9/FutureMath/Erdos-Hajnal/ErdosHajnal/P9BaselineProof.lean#L837-L839"
+      ],
+      "pages": 33,
+      "formal": {
+        "status": "source",
+        "project": "google-deepmind/superhuman/FutureMath/Erdos-Hajnal",
+        "graph": "graphs/erdos-hajnal.json",
+        "graph_sha256": "772c138f2a0b628dfc82eff3887000ab8052b3cca35d238198d18608b49ef264",
+        "libraries": [
+          "packages/mathlib-a3a10db0e9d66acbebf76c5e6a135066525ac900.tar.gz",
+          "packages/plausible-009dc1e6f2feb2c96c081537d80a0905b2c6498f.tar.gz",
+          "packages/LeanSearchClient-5ce7f0a355f522a952a3d678d696bd563bb4fd28.tar.gz",
+          "packages/importGraph-8f497d55985a189cea8020d9dc51260af1e41ad2.tar.gz",
+          "packages/proofwidgets-c04225ee7c0585effbd933662b3151f01b600e40.tar.gz",
+          "packages/aesop-cb837cc26236ada03c81837bebe0acd9c70ced7d.tar.gz",
+          "packages/Qq-bd58c9efe2086d56ca361807014141a860ddbf8c.tar.gz",
+          "packages/batteries-b25b36a7caf8e237e7d1e6121543078a06777c8a.tar.gz",
+          "packages/Cli-55c37290ff6186e2e965d68cf853a57c0702db82.tar.gz"
+        ]
+      },
+      "assets": [
+        "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/AllPathsDefs.lean",
+        "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/BasicLemmas.lean",
+        "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/BirdBroomsForestsAndTowers.lean",
+        "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/CombModules.lean",
+        "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/Defs.lean",
+        "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/GallaiAndCombDichotomy.lean",
+        "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/GenDefs.lean",
+        "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/LayoutAndSparsification.lean",
+        "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/P6Baseline.lean",
+        "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/P9BaselineProof.lean",
+        "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/Problem.lean",
+        "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/Proof.lean",
+        "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/RecursiveGallaiAndStage1.lean",
+        "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/SmallTreesAndInfiniteTowers.lean",
+        "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/SpidersAndBirdsStage1.lean",
+        "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/SpidersAndBirdsStage1Dichotomy.lean",
+        "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/SpidersAndBirdsStage1Escape.lean",
+        "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/SpidersAndBirdsWitnesses.lean",
+        "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/Stage2Reduction.lean",
+        "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/Stage2Witnesses.lean",
+        "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/SymmetricStage12Interface.lean",
+        "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/UniversalTerminalPathAndAllPaths.lean",
+        "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/ViralityAndClosures.lean",
+        "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/ErdosHajnal/WitnessGraph.lean",
+        "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/Erdos_Hajnal.pdf",
+        "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/README.md",
+        "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/comparator.json",
+        "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/lake-manifest.json",
+        "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/lakefile.toml",
+        "google-deepmind/superhuman/FutureMath/Erdos-Hajnal/lean-toolchain",
+        "google-deepmind/superhuman/LICENSE"
+      ]
+    },
+    "nash": {
+      "title": "An Exact Polynomial-Time Algorithm for 1/5-Approximate Nash Equilibria in Bimatrix Games",
+      "authors": [
+        "Cogentic (Gemini 4)"
+      ],
+      "result": "For two-player games with rational payoffs in [0,1], MaximinKiteNE finds rational mixed strategies with maximum unilateral regret at most 1/5 in deterministic polynomial time.",
+      "outline": [
+        {
+          "from": "Theorem 1.1",
+          "uses": "Lemma 2.2",
+          "page": 12,
+          "why": "The security values bound both players’ regret when the initial minimax test succeeds."
+        },
+        {
+          "from": "Theorem 1.1",
+          "uses": "Lemma 2.3(b)",
+          "page": 12,
+          "why": "The successful linear program returns a profile with the required regret."
+        },
+        {
+          "from": "Theorem 1.1",
+          "uses": "Lemma 2.1(b)",
+          "page": 12,
+          "why": "Rounding the iterates keeps their rational encodings polynomial in the input length."
+        },
+        {
+          "from": "Theorem 1.1",
+          "uses": "Theorem 5.5",
+          "page": 14,
+          "why": "A run without a successful exit would give a solution to the forbidden Volterra system."
+        },
+        {
+          "from": "Theorem 5.5",
+          "uses": "Proposition 4.1(2)",
+          "page": 35,
+          "why": "The reduction gives a triple of real parameters and a lower bound on the certificate function."
+        },
+        {
+          "from": "Theorem 5.5",
+          "uses": "Lemma 5.2",
+          "page": 35,
+          "why": "The upper bound for z between 1/4 and 1 contradicts the lower bound."
+        },
+        {
+          "from": "Theorem 5.5",
+          "uses": "Lemma 5.4",
+          "page": 35,
+          "why": "The second interval, from 1 to 4, exhausts the remaining possible values of z."
+        },
+        {
+          "from": "Proposition 4.1",
+          "uses": "Lemma 3.2",
+          "page": 22,
+          "why": "The filter estimates bound the error in replacing the adjoint averages by forward averages."
+        }
+      ],
+      "limits": "The exact guarantee concerns a regret threshold of 1/5. The algorithm may return a profile with positive regret.",
+      "attribution": "google-research/google-research/cogentic_research_papers/bimatrix_nash_equilibrium/README.md",
+      "page": "https://github.com/google-research/google-research/blob/49a903f099d140bc4793760b115ded6cc2845e2b/cogentic_research_papers/bimatrix_nash_equilibrium/paper.pdf",
+      "pdf": "google-research/google-research/cogentic_research_papers/bimatrix_nash_equilibrium/paper.pdf",
+      "license": "CC-BY-4.0",
+      "pages": 41,
+      "formal": {
+        "status": "announced",
+        "lean": "4.35.0"
+      },
+      "assets": [
+        "google-research/google-research/LICENSE",
+        "google-research/google-research/cogentic_research_papers/bimatrix_nash_equilibrium/README.md",
+        "google-research/google-research/cogentic_research_papers/bimatrix_nash_equilibrium/paper.pdf"
+      ]
+    },
+    "edge-reconstruction": {
+      "title": "Unconditional Edge Reconstruction of Simple Graphs of Linear Density",
+      "authors": [
+        "Cogentic (Gemini 4)"
+      ],
+      "result": "A finite simple undirected graph on n ≥ 4 vertices with at least 1000n edges is determined up to isomorphism by the multiset of its single-edge-deleted spanning graphs.",
+      "outline": [
+        {
+          "from": "Theorem 1.1",
+          "uses": "Lemma 3.3(2)",
+          "page": 46,
+          "why": "Any counterexample forces two contributions to component entropy to sum to more than 0.15 times the number of edges."
+        },
+        {
+          "from": "Theorem 1.1",
+          "uses": "Proposition 6.5(3)",
+          "page": 46,
+          "why": "The component polynomial estimate controls the contribution from components with multiple vertices."
+        },
+        {
+          "from": "Theorem 1.1",
+          "uses": "Proposition 7.3(2)",
+          "page": 46,
+          "why": "The twin quotient controls the contribution from classes of at least three vertices with identical open neighborhoods."
+        },
+        {
+          "from": "Theorem 1.1",
+          "uses": "Proposition 8.4(3)",
+          "page": 46,
+          "why": "The estimate on the remaining small twin classes completes the contradictory entropy upper bound."
+        },
+        {
+          "from": "Lemma 3.3",
+          "uses": "Lemma 2.3",
+          "page": 19,
+          "why": "Removing isolated vertices reduces the problem to connected graphs with matching degree sequences and decks."
+        },
+        {
+          "from": "Lemma 3.3",
+          "uses": "Lemma 3.1(3)",
+          "page": 19,
+          "why": "The spanning tree across dyadic degree thresholds yields the lower bound on the component sum."
+        },
+        {
+          "from": "Proposition 7.3",
+          "uses": "Lemma 7.2(2)",
+          "page": 39,
+          "why": "The multiplicity-band estimate controls the sum over the larger twin classes."
+        },
+        {
+          "from": "Proposition 8.4",
+          "uses": "Lemma 8.3(2)",
+          "page": 44,
+          "why": "Restrictions on deck-compatible maps limit the branching of the counting argument."
+        }
+      ],
+      "limits": "This covers a density range. The full edge reconstruction conjecture also includes much sparser graphs.",
+      "attribution": "google-research/google-research/cogentic_research_papers/edge_reconstruction/README.md",
+      "page": "https://github.com/google-research/google-research/blob/49a903f099d140bc4793760b115ded6cc2845e2b/cogentic_research_papers/edge_reconstruction/paper.pdf",
+      "pdf": "google-research/google-research/cogentic_research_papers/edge_reconstruction/paper.pdf",
+      "license": "CC-BY-4.0",
+      "pages": 47,
+      "formal": {
+        "status": "announced",
+        "lean": "4.33.0"
+      },
+      "assets": [
+        "google-research/google-research/LICENSE",
+        "google-research/google-research/cogentic_research_papers/edge_reconstruction/README.md",
+        "google-research/google-research/cogentic_research_papers/edge_reconstruction/paper.pdf"
+      ]
+    },
+    "fictitious-play": {
+      "title": "Polynomial Dimension Dependence for Fictitious Play Convergence",
+      "authors": [
+        "Cogentic (Gemini 4)"
+      ],
+      "result": "For each integer d ≥ 1, a rational skew-symmetric game with 4d² + 14d − 10 total actions has simultaneous fictitious play with unique replies after round one and empirical duality gap at least κ_d T^(−1/(d+1)) for all sufficiently large T, with κ_d > 0.",
+      "outline": [
+        {
+          "from": "Theorem 1",
+          "uses": "Lemma 4",
+          "page": 18,
+          "why": "The augmented game has unique best replies for both players from the second round."
+        },
+        {
+          "from": "Theorem 1",
+          "uses": "Lemma 6",
+          "page": 18,
+          "why": "The gap estimate holds at every sufficiently late round."
+        },
+        {
+          "from": "Lemma 6",
+          "uses": "Lemma 5",
+          "page": 18,
+          "why": "Elapsed time and utility at consecutive cycle boundaries give a lower bound in terms of the round number."
+        },
+        {
+          "from": "Lemma 6",
+          "uses": "Lemma 2",
+          "page": 18,
+          "why": "Monotonicity carries the utility bound from a cycle boundary to intermediate rounds."
+        },
+        {
+          "from": "Lemma 6",
+          "uses": "Lemma 1",
+          "page": 18,
+          "why": "Skew symmetry expresses the two-player duality gap through one player’s cumulative utilities."
+        },
+        {
+          "from": "Lemma 4",
+          "uses": "Lemma 3",
+          "page": 31,
+          "why": "Clearing denominators allows the initial action to start the prescribed trajectory without subsequent ties."
+        },
+        {
+          "from": "Lemma 5",
+          "uses": "Lemma 30",
+          "page": 32,
+          "why": "The inductive cycle construction specifies its duration and the utility at the start of the next cycle."
+        },
+        {
+          "from": "Lemma 5",
+          "uses": "Lemma 10",
+          "page": 32,
+          "why": "Dominance of the leading binomial term gives the required polynomial estimates."
+        }
+      ],
+      "limits": "This is a lower bound for a family of games starting from zero counts with fixed lexicographic tie-breaking. The optimal worst-case exponent remains open in this paper.",
+      "attribution": "google-research/google-research/cogentic_research_papers/fictitious_play_convergence/README.md",
+      "page": "https://github.com/google-research/google-research/blob/49a903f099d140bc4793760b115ded6cc2845e2b/cogentic_research_papers/fictitious_play_convergence/Fictitious_Play_Convergence.pdf",
+      "pdf": "google-research/google-research/cogentic_research_papers/fictitious_play_convergence/Fictitious_Play_Convergence.pdf",
+      "license": "Apache-2.0",
+      "related": {
+        "https://arxiv.org/abs/2610.08768": "Abernethy, Lazarsfeld and Wibisono, concurrent results"
+      },
+      "pages": 32,
+      "formal": {
+        "status": "paper"
+      },
+      "assets": [
+        "google-research/google-research/LICENSE",
+        "google-research/google-research/cogentic_research_papers/fictitious_play_convergence/Fictitious_Play_Convergence.pdf",
+        "google-research/google-research/cogentic_research_papers/fictitious_play_convergence/README.md"
+      ]
+    },
+    "log-rank": {
+      "title": "Breaking the Square-Root Barrier for the Log-Rank Conjecture",
+      "authors": [
+        "Cogentic (Gemini 4)"
+      ],
+      "result": "For Boolean matrices of real rank r ≥ 2, deterministic two-party communication complexity is O(r^(1/2 − ε)) for ε = 0.000005. The paper also bounds monochromatic rectangle density for r ≥ 1.",
+      "outline": [
+        {
+          "from": "Theorem 1.1",
+          "uses": "Lemma 3.2",
+          "page": 14,
+          "why": "Gaussian rounding supplies a monochromatic rectangle in the low-density case."
+        },
+        {
+          "from": "Theorem 1.1",
+          "uses": "Lemma 3.3",
+          "page": 14,
+          "why": "Biasing the product distribution supplies a sign matrix and a measure for the large-rank case."
+        },
+        {
+          "from": "Theorem 1.1",
+          "uses": "Theorem 3.1",
+          "page": 15,
+          "why": "Absence of a large rectangle would force a biased sign matrix with forbidden stability under relative-entropy perturbations."
+        },
+        {
+          "from": "Theorem 1.1",
+          "uses": "Proposition A.3",
+          "page": 15,
+          "why": "The Nisan–Wigderson rank-halving argument converts the rectangle estimate to a communication protocol."
+        },
+        {
+          "from": "Theorem 3.1",
+          "uses": "Proposition 5.3",
+          "page": 33,
+          "why": "The singular vectors yield a weighted quadratic slice with a lower bound on its size."
+        },
+        {
+          "from": "Theorem 3.1",
+          "uses": "Proposition 6.3",
+          "page": 33,
+          "why": "Applying the upper bound to the transpose contradicts the extracted slice estimate."
+        },
+        {
+          "from": "Proposition 5.3",
+          "uses": "Proposition 4.3",
+          "page": 25,
+          "why": "Regularization controls singular vectors in two spectral ranges."
+        },
+        {
+          "from": "Proposition 5.3",
+          "uses": "Lemma 5.2",
+          "page": 27,
+          "why": "The fourth-moment estimate produces a direction for the slice construction."
+        }
+      ],
+      "limits": "The exponent improves the square-root bound. The conjectured polylogarithmic dependence on rank remains open in this paper.",
+      "attribution": "google-research/google-research/cogentic_research_papers/logrank_conjecture/README.md",
+      "page": "https://github.com/google-research/google-research/blob/49a903f099d140bc4793760b115ded6cc2845e2b/cogentic_research_papers/logrank_conjecture/paper.pdf",
+      "pdf": "google-research/google-research/cogentic_research_papers/logrank_conjecture/paper.pdf",
+      "license": "CC-BY-4.0",
+      "pages": 37,
+      "formal": {
+        "status": "announced",
+        "lean": "4.33.0"
+      },
+      "assets": [
+        "google-research/google-research/LICENSE",
+        "google-research/google-research/cogentic_research_papers/logrank_conjecture/README.md",
+        "google-research/google-research/cogentic_research_papers/logrank_conjecture/paper.pdf"
+      ]
+    },
+    "sample-compression": {
+      "title": "Near-Quadratic Sample Compression for All VC Classes",
+      "authors": [
+        "Yang Cai",
+        "Vineet Gupta",
+        "Yanchen Jiang",
+        "Christopher Liaw",
+        "Aranyak Mehta",
+        "Shay Moran",
+        "Grigoris Velegkas",
+        "Di Wang",
+        "Manfred K. Warmuth"
+      ],
+      "result": "Every binary concept class of VC dimension d ≥ 1 admits labeled sample compression using O(d² log² d) examples and O(d log² d) additional bits.",
+      "outline": [
+        {
+          "from": "Theorem 1.1",
+          "uses": "Lemma 3.1",
+          "page": 13,
+          "why": "Each round either finishes the construction or increases entropy. The bound on the number of cells forces termination."
+        },
+        {
+          "from": "Theorem 1.1",
+          "uses": "Lemma 2.2",
+          "page": 13,
+          "why": "Multiplicative weights reconstructs a consistent prediction rule using the final pool of representatives."
+        },
+        {
+          "from": "Section 2",
+          "uses": "Lemma A.2",
+          "page": 9,
+          "why": "Compactness extends a uniform compression bound on finite restrictions to arbitrary domains."
+        },
+        {
+          "from": "Lemma 3.1",
+          "uses": "Claim 4.1",
+          "page": 19,
+          "why": "The minimax argument supplies a maximal lottery on concepts that preserves the current cell masses."
+        },
+        {
+          "from": "Lemma 3.1",
+          "uses": "Lemma 4.2",
+          "page": 19,
+          "why": "The disagreement bound gives a distribution on points when the current pool does not suffice."
+        },
+        {
+          "from": "Lemma 3.1",
+          "uses": "Lemma 4.3",
+          "page": 19,
+          "why": "When concentrated cells dominate, a small enlargement of the witness set gives a sufficient pool."
+        },
+        {
+          "from": "Lemma 3.1",
+          "uses": "Lemma 4.5",
+          "page": 19,
+          "why": "When spread cells dominate, sampling witnesses increases the entropy by a fixed amount."
+        },
+        {
+          "from": "Lemma 4.2",
+          "uses": "Claim 4.6",
+          "page": 21,
+          "why": "The bound on the dual multipliers permits their normalization to a distribution."
+        }
+      ],
+      "limits": "The bound is polynomial. The stronger linear-size conjecture and the computational cost of encoding and reconstruction are separate questions.",
+      "attribution": "google-research/google-research/cogentic_research_papers/vc_sample_compression/README.md",
+      "page": "https://arxiv.org/abs/2611.25011v1",
+      "pdf": "arxiv/2611.25011v1.pdf",
+      "license": "See arXiv version record. Google repository edition under Apache-2.0.",
+      "alternate": "google-research/google-research/cogentic_research_papers/vc_sample_compression/Near_Quadratic_Sample_Compression.pdf",
+      "pages": 30,
+      "formal": {
+        "status": "paper"
+      },
+      "assets": [
+        "arxiv/2611.25011v1.pdf",
+        "google-research/google-research/LICENSE",
+        "google-research/google-research/cogentic_research_papers/vc_sample_compression/Near_Quadratic_Sample_Compression.pdf",
+        "google-research/google-research/cogentic_research_papers/vc_sample_compression/README.md"
+      ]
+    }
+  },
+  "bibliography_only": [
+    "Integer factorization",
+    "Deterministic integer factorization",
+    "Discrete logarithms in small characteristic"
+  ]
+}
