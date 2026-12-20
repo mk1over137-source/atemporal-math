@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/mark.svg" width="144" height="144" alt=""></p>
+<p align="center"><img src="docs/mark.png" width="320" alt="A teal and copper serpent forms an infinity symbol among mathematical symbols and geometric arcs."></p>
 <h1 align="center">Atemporal Math</h1>
 
 <p align="center"><strong>What would mathematics look like if we forgot the order of discovery?</strong></p>
@@ -7,9 +7,9 @@ Atemporal Math maps the connections between theorems in Lean. Each arrow leads f
 
 Our first experiment starts with the Riemann hypothesis. Given just its statement and an earlier library of theorems, can a predictor anticipate which results a later proof will use?
 
-[Download the interactive viewer](https://github.com/mk1over137-source/atemporal-math/releases/download/v0.1.0/atemporal-math.html) · [Read the experiment](experiments/riemann/README.md) · [Get the data](data/README.md) · [Find the proof sources](sources/README.md)
+[Download the interactive viewer](https://github.com/mk1over137-source/atemporal-math/releases/download/v0.1.0/atemporal-math-infinity.html) · [Read the experiment](experiments/riemann/README.md) · [Get the data](data/README.md) · [Find the proof sources](sources/README.md)
 
-[![Interactive viewer comparing seven rankings and tracing a predicted theorem to its caller](docs/overview.png)](https://github.com/mk1over137-source/atemporal-math/releases/download/v0.1.0/atemporal-math.html)
+[![Interactive viewer comparing seven rankings and tracing a predicted theorem to its caller](docs/overview.png)](https://github.com/mk1over137-source/atemporal-math/releases/download/v0.1.0/atemporal-math-infinity.html)
 
 Open the downloaded HTML file in a browser. Try the second prediction under **Hybrid** and follow the path to the arithmetic fact it found. All 350 predictions and their scores work offline. Links to the original source lines need internet access.
 

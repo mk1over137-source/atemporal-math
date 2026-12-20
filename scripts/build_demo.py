@@ -1,4 +1,4 @@
-"""Refresh the embedded logo and public results in the standalone viewer."""
+"""Refresh the public results or export the viewer with its artwork embedded."""
 
 import argparse
 import base64
@@ -92,23 +92,36 @@ def build():
     summary = json.loads((SOURCE / "results.json").read_text(encoding="utf-8"))
     with (SOURCE / "rankings.jsonl").open(encoding="utf-8") as rows:
         obj = project(summary, map(json.loads, rows))
-    page = embed(PAGE.read_text(encoding="utf-8"), obj)
-    logo = base64.b64encode(PAGE.with_name("mark.svg").read_bytes()).decode("ascii")
-    page, count = re.subn(
-        r'data:image/svg\+xml;base64,[^"]*', "data:image/svg+xml;base64," + logo, page
-    )
-    require(count == 2, "expected the favicon and header logo")
+    return embed(PAGE.read_text(encoding="utf-8"), obj)
+
+
+def standalone(page):
+    """Keep the full-size PNG out of the checked-in HTML and include it once per download."""
+    for attr, name, mime in (("href", "favicon.svg", "svg+xml"), ("src", "mark.png", "png")):
+        ref = f'{attr}="{name}"'
+        require(page.count(ref) == 1, f"expected one reference to {name}")
+        data = base64.b64encode(PAGE.with_name(name).read_bytes()).decode("ascii")
+        page = page.replace(ref, f'{attr}="data:image/{mime};base64,{data}"')
     return page
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="fail if the viewer data is stale")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="fail if the viewer data is stale")
+    mode.add_argument(
+        "--standalone", action="store_true", help="export one offline HTML file in .cache"
+    )
     args = parser.parse_args()
     output = build()
     if args.check:
         if PAGE.read_text(encoding="utf-8") != output:
-            raise SystemExit("Viewer data or logo has changed. Run python3 scripts/build_demo.py")
+            raise SystemExit("Viewer data has changed. Run python3 scripts/build_demo.py")
+    elif args.standalone:
+        dest = ROOT / ".cache" / "atemporal-math-infinity.html"
+        dest.parent.mkdir(exist_ok=True)
+        dest.write_bytes(standalone(output).encode("utf-8"))
+        print(dest)
     else:
         PAGE.write_text(output, encoding="utf-8")
     print("Verified both targets across seven rankings in docs/index.html")

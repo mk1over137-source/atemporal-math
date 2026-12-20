@@ -50,6 +50,8 @@ class CogenticTests(unittest.TestCase):
         src = {k: c.graph(k, r) for k, r in self.rows.items() if r["formal"]["status"] == "source"}
         html = render(self.data, c.read(c.DATA / "references.json"), src)
         self.assertIn("<title>Atemporal Math · ", html)
+        self.assertEqual(html.count("data:image/png;base64,"), 1)
+        self.assertEqual(html.count("data:image/svg+xml;base64,"), 1)
         for key, r in self.rows.items():
             self.assertIn(f'id="{key}"', html)
             self.assertIn(r["pdf"] + "#page=", html)

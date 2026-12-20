@@ -11,12 +11,14 @@ The repository owner maintains the release keys, settings and merge queue. Commu
 | data/ | Versioned release manifest, schema and tiny offline sample |
 | extract/ | Optional Lean readers and packers |
 | sources/ | Revision-specific bibliography and source checks |
-| docs/ | Standalone HTML viewer, preview and contributor guidance |
+| docs/ | Offline viewer, artwork, preview and contributor guidance |
 | scripts/ and tests/ | Offline checks, generation tools and regression fixtures |
 
 ## Atemporal Math artwork
 
-The [trefoil](mark.svg) carries `01000001`, the ASCII letter A. At small sizes the digits disappear. The README uses the SVG directly. After editing it, run `python3 scripts/build_demo.py` to embed it in the standalone viewer, then refresh the screenshot in `docs/overview.png`. The Cogentic reader embeds the same file when generated.
+The README and both viewers use the original [infinity serpent](mark.png). Browser tabs use a simplified [infinity symbol](favicon.svg). Keep these two files next to `index.html` in a checkout.
+
+Run `python3 scripts/build_demo.py --standalone` to produce `.cache/atemporal-math-infinity.html` with both images embedded. The Cogentic reader embeds them when generated. Refresh `docs/overview.png` when the viewer changes.
 
 ## Keep the benchmark stable
 
