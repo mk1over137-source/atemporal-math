@@ -1,0 +1,1585 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-20",
+  "scope": "Public research releases and selected reading notes. The evidence is static. No independent kernel replay.",
+  "papers": {
+    "invariant": {
+      "title": "A counterexample to the invariant subspace problem on ℓ²",
+      "authors": [
+        "Claude (Anthropic)"
+      ],
+      "source": "https://hexagonmath.org/2612.00240v1",
+      "evidence": "Preprint · publisher review · Lean source",
+      "description": "The paper constructs a bounded operator on complex ℓ² and argues that its only closed invariant subspaces are zero and the whole space.",
+      "limits": "The release describes differences between the manuscript and the Lean development in DEVIATIONS.md. The atlas traced three solution declarations without running Lean.",
+      "pages": 5,
+      "outline": [
+        {
+          "from": "The construction in §4",
+          "uses": "Lemma 3.2",
+          "page": 3,
+          "why": "The step lemma supplies the next block and controls its perturbation."
+        },
+        {
+          "from": "The splitting step in §5",
+          "uses": "Lemma 3.2(c)",
+          "page": 4,
+          "why": "The proof applies the splitting estimate to the preceding level of the construction."
+        },
+        {
+          "from": "Theorem 1.1",
+          "uses": "§§4–5",
+          "page": 1,
+          "why": "The author separates the operator construction from the argument excluding a proper nonzero invariant subspace."
+        }
+      ],
+      "review": "Anthropic credits an internal Claude model with the argument and formalization. Anthropic researchers report checking the paper. The Hexagon TeX agrees with the repository version after removal of its three license lines.",
+      "collection": "anthropic",
+      "pdf": {
+        "url": "https://hexagonmath.org/pdf/2612.00240v1",
+        "sha256": "c97cc18a34e554f3984d1fc700c3c127263e876a4202daaeda8dd12113be3f74",
+        "bytes": 411476,
+        "license": "CC BY 4.0"
+      },
+      "tex": {
+        "url": "https://hexagonmath.org/src/2612.00240v1",
+        "sha256": "e8294aeed86241441ec772e58a5cfdb4d248f4e3d24887458a3941563def8423",
+        "bytes": 22030,
+        "license": "CC BY 4.0"
+      },
+      "project": "invariant"
+    },
+    "fermat": {
+      "title": "Formalizing Fermat’s Last Theorem in Lean",
+      "authors": [
+        "Anthropic"
+      ],
+      "source": "https://www.anthropic.com/research/formalizing-fermats-last-theorem",
+      "evidence": "Formalization of a known theorem · publisher checks · Lean source",
+      "description": "Anthropic released a Lean formalization of the classical theorem. The report describes the run and checks. The archive contains the full Lean project, the proof map in PROOF-PATH.md and credits for adapted sources.",
+      "limits": "The 17-page report is a companion to the formal proof. Kernel checks described in §4 were reported by the authors. The atlas checked only the archived files, static imports and pins.",
+      "pages": 17,
+      "outline": [
+        {
+          "from": "The reduction to a Frey curve in §2",
+          "uses": "the Imperial College London FLT blueprint and special cases of Mazur’s theorem",
+          "page": 2,
+          "why": "The report explains the opening reduction and where the irreducibility input enters."
+        },
+        {
+          "from": "The modularity argument in §2",
+          "uses": "Langlands–Tunnell and the Wiles and Taylor–Wiles lifting argument",
+          "page": 2,
+          "why": "The account identifies the cases needed for the Frey curve and the switch between primes."
+        },
+        {
+          "from": "The final contradiction in §2",
+          "uses": "Ribet’s level lowering",
+          "page": 2,
+          "why": "The report traces the reduction to weight two at level two."
+        },
+        {
+          "from": "The checks described in §4",
+          "uses": "a separate reference statement and kernel replay",
+          "page": 14,
+          "why": "The authors distinguish the statement comparison from replay of the formal proof."
+        }
+      ],
+      "review": "The report credits Mathlib, Imperial College London’s FLT project and flt-regular. The release metadata classifies the project review as self-assessed.",
+      "collection": "anthropic",
+      "pdf": {
+        "url": "https://assets.claude.com/9e431dff043da6538d99d6c2d231b670aa3da263.pdf",
+        "sha256": "0e469ae87a0318cef9aa9fc653aabaeead0d5ebd3e31f3f1fa9b077be746a118",
+        "bytes": 181893,
+        "license": "Anthropic publication. No separate redistribution license identified."
+      },
+      "project": "fermat"
+    },
+    "zeta23": {
+      "title": "More than two thirds of the zeta zeros are simple and on the critical line",
+      "authors": [
+        "Levent Alpöge",
+        "Ralph Furman"
+      ],
+      "source": "https://arxiv.org/abs/2608.13637v2",
+      "evidence": "Preprint · author review · Lean source",
+      "description": "The paper gives unconditional asymptotic lower bounds for simple zeros on the critical line and for distinct zeros. It also treats fixed primitive Dirichlet characters.",
+      "limits": "These bounds alone do not establish the Riemann hypothesis. The archive includes a separate companion for ξ′. The atlas located the solution declarations and inspected imports without running the proof.",
+      "pages": 21,
+      "outline": [
+        {
+          "from": "The proof of Theorem A",
+          "uses": "Lemma 3.2 and the decomposition in §4",
+          "page": 11,
+          "why": "The rank estimate is applied to the part representing simple zeros on the line."
+        },
+        {
+          "from": "The numerical bounds in §6",
+          "uses": "Proposition 4.2 and Theorem 5.7",
+          "page": 11,
+          "why": "The proof cites the trace and second moment estimates before giving the two bounds."
+        },
+        {
+          "from": "Theorem B",
+          "uses": "the primitive character version of the explicit formula",
+          "page": 12,
+          "why": "The authors list the changes for a fixed primitive Dirichlet character."
+        }
+      ],
+      "review": "Alpöge and Furman report checking the proof. They credit Claude for the argument and text, Jarred Sumner for the question and guidance, and Eric Easley for coordinating formalization.",
+      "collection": "anthropic",
+      "pdf": {
+        "url": "https://arxiv.org/pdf/2608.13637v2",
+        "sha256": "6de3b156342e7b4a802c34f8ef40432567e9dabe006938da04233f19fc4ef444",
+        "bytes": 478663,
+        "license": "arXiv non-exclusive distribution license."
+      },
+      "tex": {
+        "url": "https://arxiv.org/src/2608.13637v2",
+        "sha256": "d6a2e5ca0b1d2cece6597ccdfc6cbb0f458739113f28ca4ce84ac307de6b682d",
+        "bytes": 31280,
+        "license": "arXiv non-exclusive distribution license."
+      },
+      "project": "zeta23",
+      "supplements": [
+        {
+          "url": "https://assets.claude.com/d7f3ecf1d01392d887f8bc974ca187e2a121b1ed.pdf",
+          "sha256": "271aba2d2083ffa778a53c2994f2061fad7fdda450bc296ec49c7cc41e91dd2d",
+          "bytes": 1058230
+        },
+        {
+          "url": "https://assets.claude.com/23455459f8832d06bb175cc0f88d019aed962ef8.pdf",
+          "sha256": "45e0330ad37965e5531fa1f4f11e5bebcae147a5237a3e5b3d029efa7ddf759d",
+          "bytes": 191249
+        },
+        {
+          "url": "https://assets.claude.com/95c246936988e43127bc6b2ceb7077c1dad2d68e.pdf",
+          "sha256": "19f827bee5834d61aa6dd756cdaea582492703ddbfd6bdc2058de10b93f7e814",
+          "bytes": 458932
+        }
+      ]
+    },
+    "convex-ce": {
+      "title": "Intractability of Approximate Correlated Equilibria in Two-Player Convex Games",
+      "authors": [
+        "Cogentic"
+      ],
+      "source": "https://github.com/google-research/google-research/blob/49a903f099d140bc4793760b115ded6cc2845e2b/cogentic_research_papers/ce_convex_games/CE_in_Convex_Games.pdf",
+      "evidence": "Proof manuscript · selected dependencies",
+      "description": "For two-player convex games on Euclidean unit balls of total dimension d, the paper gives an exp(Ω(d^(1/16))) first-order query lower bound for finding a normal-form 1/d-correlated equilibrium with success probability at least 2/3. The games have bounded costs that are strongly convex in each player’s own action.",
+      "limits": "The manuscript is dated October 27, 2026. The October 30 release credits Cogentic in the README. The PDF has no named byline. The bound concerns black-box access and inverse-linear accuracy. The paper discusses faster algorithms for fixed accuracy or weaker equilibrium concepts on page 16. No formal proof was checked.",
+      "pages": 17,
+      "outline": [
+        {
+          "from": "Theorem 2",
+          "uses": "Lemma 5",
+          "page": 15,
+          "why": "The construction satisfies the cost, convexity, Lipschitz and separation-oracle requirements."
+        },
+        {
+          "from": "Theorem 2",
+          "uses": "Lemma 9",
+          "page": 16,
+          "why": "A short deterministic query transcript usually leaves the output almost entirely outside the region that activates the hidden root."
+        },
+        {
+          "from": "Theorem 2",
+          "uses": "Lemma 8",
+          "page": 16,
+          "why": "If the hidden root is rarely active, at least one player has swap regret greater than 1/d."
+        },
+        {
+          "from": "Theorem 2",
+          "uses": "External Result 1",
+          "page": 16,
+          "why": "Yao’s minimax principle converts the bound under a distribution of games into a worst-case instance for each randomized algorithm."
+        },
+        {
+          "from": "Lemma 9",
+          "uses": "Lemma 4",
+          "page": 15,
+          "why": "Concentration bounds control the unrevealed random directions given the simulated transcript."
+        },
+        {
+          "from": "Lemma 9",
+          "uses": "Lemma 2",
+          "page": 15,
+          "why": "Prefix blocking makes later terms vanish near each query, so the simulated local replies agree with the full oracle."
+        },
+        {
+          "from": "Lemma 8",
+          "uses": "Lemma 7",
+          "page": 13,
+          "why": "Conditional expectations turn the two swap inequalities into an upper bound on the residual paired with the test field."
+        },
+        {
+          "from": "Lemma 8",
+          "uses": "Lemma 1",
+          "page": 13,
+          "why": "The tree weights bound the test field and its inner product with a point before root activation."
+        },
+        {
+          "from": "Lemma 8",
+          "uses": "Lemma 3",
+          "page": 14,
+          "why": "The intersection identity for ordered paths gives positive drift after the two sample points are exchanged and averaged."
+        }
+      ],
+      "collection": "cogentic-additions",
+      "pdf": {
+        "url": "https://github.com/google-research/google-research/blob/49a903f099d140bc4793760b115ded6cc2845e2b/cogentic_research_papers/ce_convex_games/CE_in_Convex_Games.pdf",
+        "sha256": "9f937cc115aeddbabedc540ab0732f91318d0dbb0979cafef1d52918b37d1f5f",
+        "bytes": 480489,
+        "license": "Apache-2.0"
+      }
+    },
+    "subadditive-prophet": {
+      "title": "Nearly Tight O(log log log m) Prophet Inequalities for Subadditive Combinatorial Auctions",
+      "authors": [
+        "Yang Cai",
+        "Vineet Gupta",
+        "Yanchen Jiang",
+        "Christopher Liaw",
+        "Aranyak Mehta",
+        "Grigoris Velegkas",
+        "Di Wang",
+        "Mingfei Zhao"
+      ],
+      "source": "https://github.com/google-research/google-research/blob/49a903f099d140bc4793760b115ded6cc2845e2b/cogentic_research_papers/subadditive_prophet_inequalities/Subadditive_Prophet_Inequalities.pdf",
+      "evidence": "Proof manuscript · selected dependencies",
+      "description": "For m items and independent, finitely supported monotone subadditive buyer valuations, static anonymous item prices achieve an O(log log log m) welfare approximation. A two-buyer example forces a loss of Ω(log log log m / log log log log m) even with randomized static prices.",
+      "limits": "The November 23, 2026 release credits Cogentic with Gemini 4 on page 1. Page 3 credits Fotakis, Kritharidis, Platanos and Tolias with concurrent matching welfare bounds. The two-buyer example assumes a fixed order. The adaptive-order extension uses a separate construction. No formal proof was checked.",
+      "pages": 36,
+      "outline": [
+        {
+          "from": "Theorem 1.2",
+          "uses": "Theorem 2.4",
+          "page": 7,
+          "why": "The lower bound on the unequal-marginals game supplies the approximation factor."
+        },
+        {
+          "from": "Theorem 1.2",
+          "uses": "Proposition 2.2",
+          "page": 7,
+          "why": "The proposition translates a uniform game bound into a welfare guarantee for static prices."
+        },
+        {
+          "from": "Proposition 2.2",
+          "uses": "Lemma 2.1",
+          "page": 7,
+          "why": "Linear programming duality yields item prices for the expected offline-optimal valuation, followed by a ghost-sample argument."
+        },
+        {
+          "from": "Theorem 2.4",
+          "uses": "Lemma 2.3",
+          "page": 12,
+          "why": "Each induction step squares the exponent while increasing the loss by a constant."
+        },
+        {
+          "from": "Theorem 1.3",
+          "uses": "Theorem 3.1",
+          "page": 13,
+          "why": "The low-value buyer arrives first and usually leaves only bundles of low value that the second buyer can afford."
+        },
+        {
+          "from": "Theorem 3.1",
+          "uses": "Lemma 3.7",
+          "page": 23,
+          "why": "The affordable remaining bundles fall in the family used to define the second buyer’s set-cover valuation."
+        },
+        {
+          "from": "Theorem 3.1",
+          "uses": "Lemma 3.8",
+          "page": 24,
+          "why": "Empirical density bounds verify the scale estimates needed for the no-cover criterion."
+        },
+        {
+          "from": "Theorem 3.1",
+          "uses": "Lemma 3.2",
+          "page": 24,
+          "why": "The no-cover criterion keeps the value of the full set large despite the low values of affordable bundles."
+        },
+        {
+          "from": "Theorem A.2",
+          "uses": "Lemma A.1",
+          "page": 25,
+          "why": "A stronger affordability cap permits symmetrizing the blocking example across buyers to handle adaptive arrival."
+        }
+      ],
+      "collection": "cogentic-additions",
+      "pdf": {
+        "url": "https://github.com/google-research/google-research/blob/49a903f099d140bc4793760b115ded6cc2845e2b/cogentic_research_papers/subadditive_prophet_inequalities/Subadditive_Prophet_Inequalities.pdf",
+        "sha256": "f49ea5630c1aaead322a0b7f87ac145181af4e86c574df5965cf9e30ba7b31aa",
+        "bytes": 812579,
+        "license": "Apache-2.0"
+      }
+    },
+    "inverse-optimization": {
+      "title": "Efficient Online Inverse Optimization with O(d) Regret",
+      "authors": [
+        "Cai, Yang",
+        "Gupta, Anupam",
+        "Gupta, Vineet",
+        "Guruganesh, Guru",
+        "Jiang, Yanchen",
+        "Liaw, Christopher",
+        "Mehta, Aranyak",
+        "Leme, Renato Paes",
+        "Velegkas, Grigoris",
+        "Wang, Di"
+      ],
+      "source": "https://arxiv.org/abs/2609.13440v1",
+      "evidence": "Proof manuscript and TeX · selected dependencies",
+      "description": "The deterministic method bounds total regret by 11dR uniformly over time for the stated strong separation oracle.",
+      "limits": "The guarantee assumes a radius bound R. The corruption and adaptive variants have separate hypotheses.",
+      "pages": 16,
+      "outline": [
+        {
+          "from": "Theorem 2.5",
+          "uses": "Lemma 2.1",
+          "page": 8,
+          "why": "A contraction estimate makes the radius condition propagate."
+        },
+        {
+          "from": "Theorem 2.5",
+          "uses": "Lemma 2.3",
+          "page": 8,
+          "why": "The cumulative squared step sizes bound the loss term when the contraction inequalities telescope."
+        }
+      ],
+      "collection": "cogentic-additions",
+      "pdf": {
+        "url": "https://arxiv.org/pdf/2609.13440v1",
+        "sha256": "429a911b5aa0527a1d9b6d3ee620fb10d53946924ad79c660154aa74cbe7d623",
+        "bytes": 436093,
+        "license": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "tex": {
+        "url": "https://arxiv.org/src/2609.13440v1",
+        "sha256": "ceb2dd2fd17e6daf8371a9a84627e7766ef0f1c54398121a673641e3f418517c",
+        "bytes": 22360,
+        "license": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    "experts": {
+      "title": "Prediction with Expert Advice: Anytime Regret with Many Experts Matches the Fixed-Time Constant",
+      "authors": [
+        "Cai, Yang",
+        "Gupta, Vineet",
+        "Jiang, Yanchen",
+        "Liaw, Christopher",
+        "Mehta, Aranyak",
+        "Velegkas, Grigoris",
+        "Wang, Di"
+      ],
+      "source": "https://arxiv.org/abs/2609.27206v1",
+      "evidence": "Proof manuscript and TeX · selected dependencies",
+      "description": "A horizon-free expert algorithm attains the fixed-horizon leading constant as the number of experts grows.",
+      "limits": "The leading constant is asymptotic in the number of experts. The paper gives a separate finite-size estimate.",
+      "pages": 15,
+      "outline": [
+        {
+          "from": "Theorem 1.1",
+          "uses": "Lemma 4.6",
+          "page": 11,
+          "why": "The parameter choice is admissible for the master algorithm at every horizon."
+        },
+        {
+          "from": "Lemma 4.6",
+          "uses": "Lemma 4.5",
+          "page": 11,
+          "why": "The bound for the chosen expert controls the second term of the regret decomposition."
+        }
+      ],
+      "collection": "cogentic-additions",
+      "pdf": {
+        "url": "https://arxiv.org/pdf/2609.27206v1",
+        "sha256": "23cdb5dd51ba39d61b6d3093220cdedeb8c4e6f20c3a64640067a6e6659fb420",
+        "bytes": 474547,
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      },
+      "tex": {
+        "url": "https://arxiv.org/src/2609.27206v1",
+        "sha256": "d47c7206ff421d737b5ff9f69dda96ac40091c6b05d133d3590e1b7c8af5c851",
+        "bytes": 18023,
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      }
+    },
+    "two-traders": {
+      "title": "The Power of Recruiting the Smaller Side: Two Additional Traders Suffice in Two-Sided Markets",
+      "authors": [
+        "Cai, Yang",
+        "Gupta, Vineet",
+        "Jiang, Yanchen",
+        "Liaw, Christopher",
+        "Mehta, Aranyak",
+        "Velegkas, Grigoris",
+        "Wang, Di",
+        "Zhao, Mingfei"
+      ],
+      "source": "https://arxiv.org/abs/2609.27304v3",
+      "evidence": "Proof manuscript and TeX · selected dependencies",
+      "description": "With at least as many buyers as sellers and first-order stochastic dominance, adding two sellers suffices to match the original expected optimal gains from trade.",
+      "limits": "The main theorem assumes finite expected optimal gains. The lower bound for a single recruit has mechanism restrictions.",
+      "pages": 40,
+      "outline": [
+        {
+          "from": "Theorem 1.1",
+          "uses": "Lemma 3.8",
+          "page": 17,
+          "why": "Each threshold contribution has an integral lower bound."
+        },
+        {
+          "from": "Theorem 1.1",
+          "uses": "Lemma 3.9",
+          "page": 17,
+          "why": "The integral is nonnegative at each rank."
+        },
+        {
+          "from": "Theorem 1.1",
+          "uses": "Lemma 3.1",
+          "page": 17,
+          "why": "Summing over ranks and integrating over thresholds recovers the welfare comparison."
+        }
+      ],
+      "collection": "cogentic-additions",
+      "pdf": {
+        "url": "https://arxiv.org/pdf/2609.27304v3",
+        "sha256": "62aea0cceca828cfcedef2df09d19cc294c7d9e48dbdcf3b4911394bd8ca0497",
+        "bytes": 584582,
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      },
+      "tex": {
+        "url": "https://arxiv.org/src/2609.27304v3",
+        "sha256": "53a8ebb82671ab50c2c75c4797bf47f40878dde8fc648c4f96e18f8e1b81491a",
+        "bytes": 44885,
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      }
+    },
+    "selling-separately": {
+      "title": "Improved Revenue Guarantees for Selling Separately and Bundling",
+      "authors": [
+        "Cai, Yang",
+        "Gupta, Vineet",
+        "Jiang, Yanchen",
+        "Liaw, Christopher",
+        "Mehta, Aranyak",
+        "Velegkas, Grigoris",
+        "Wang, Di"
+      ],
+      "source": "https://arxiv.org/abs/2609.28873v1",
+      "evidence": "Proof manuscript and TeX · selected dependencies",
+      "description": "For one additive buyer with independent item values, optimal expected revenue is at most 3.52 times the better of separate sales and bundling.",
+      "limits": "The theorem concerns independent values. The constant is an upper bound.",
+      "pages": 11,
+      "outline": [
+        {
+          "from": "Theorem 6.1",
+          "uses": "Corollary 4.4",
+          "page": 10,
+          "why": "The revenue bound splits into separate sales and the expected truncated sum."
+        },
+        {
+          "from": "Theorem 6.1",
+          "uses": "Lemma 5.3",
+          "page": 10,
+          "why": "The truncated sum costs at most 2.5168 times the better benchmark."
+        }
+      ],
+      "collection": "cogentic-additions",
+      "pdf": {
+        "url": "https://arxiv.org/pdf/2609.28873v1",
+        "sha256": "8dccbb72b0f69387518aee06a9c70e9274aade33fcbe255343bf89acea16cf9e",
+        "bytes": 304802,
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      },
+      "tex": {
+        "url": "https://arxiv.org/src/2609.28873v1",
+        "sha256": "4fdd69b6d7d0d6aa3e73184e6a1c8582dfe95505342a57fa315dc3936f0ab5db",
+        "bytes": 13268,
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      }
+    },
+    "proportional-auctions": {
+      "title": "Efficiency of Generalized Proportional First-Price Auctions Under Auto-bidding",
+      "authors": [
+        "Cai, Yang",
+        "Gupta, Vineet",
+        "Jiang, Yanchen",
+        "Liaw, Christopher",
+        "Mehta, Aranyak",
+        "Velegkas, Grigoris",
+        "Wang, Di"
+      ],
+      "source": "https://arxiv.org/abs/2609.38698v1",
+      "evidence": "Proof manuscript and TeX · selected dependencies",
+      "description": "For n bidders with n at least two, the 2n-proportional first-price rule gives a price of anarchy below 2 for every undominated bid profile in the model.",
+      "limits": "The margin below 2 depends on n. The two-bidder analysis has a different parameter choice.",
+      "pages": 21,
+      "outline": [
+        {
+          "from": "Theorem 5.5",
+          "uses": "Lemma 5.3",
+          "page": 17,
+          "why": "The liquid-welfare comparison bounds inefficiency by a function of an infimum."
+        },
+        {
+          "from": "Theorem 5.5",
+          "uses": "Lemma 5.4",
+          "page": 17,
+          "why": "A characteristic equation controls the infimum for exponent 2n."
+        }
+      ],
+      "collection": "cogentic-additions",
+      "pdf": {
+        "url": "https://arxiv.org/pdf/2609.38698v1",
+        "sha256": "edb156d629d0b524879bbb65c5f39aa93fb36e9fa9315c596641ca089a6513e3",
+        "bytes": 403327,
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      },
+      "tex": {
+        "url": "https://arxiv.org/src/2609.38698v1",
+        "sha256": "ccaf07c6d818d17155f6a136752fd8da0e28639fa5a1aeb007bdd40b5e874cc1",
+        "bytes": 22563,
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      }
+    },
+    "cycles": {
+      "title": "Mechanized Padé Linear-Form Bounds and Verified 2-Adic Certificates for Collatz m-Cycles (m <= 100) in Lean 4",
+      "authors": [
+        "Hamed Sadeghi",
+        "Evelyn Ma",
+        "Rama Kumar Pasumarthi"
+      ],
+      "source": "https://hexagonmath.org/2612.00599v2",
+      "evidence": "Conditional theorem · Lean source and native checks reported upstream",
+      "description": "Under the finite convergence assumption through 2^71, the preprint excludes nontrivial shortcut Collatz cycles with at most 100 local minima. Here m counts local minima per period.",
+      "limits": "The result leaves larger cycles and divergent trajectories open. The authors report a Lean proof with an external convergence assumption and native evaluations above 91. The registry review covers the conditional theorem through 91 and the terminal bound only, plus four supporting statements.",
+      "pages": 10,
+      "outline": [
+        {
+          "page": 2,
+          "from": "Theorem 1.1",
+          "uses": "Convergence through 2^71",
+          "why": "Every positive integer up to this limit is assumed to reach one. A nontrivial cycle must stay above it."
+        },
+        {
+          "page": 4,
+          "from": "Lemma 3.1",
+          "uses": "Section 2 and Lemma 2.1",
+          "why": "The odd and even runs around a period give a product bound for the logarithmic gap."
+        },
+        {
+          "page": 5,
+          "from": "Section 3",
+          "uses": "Lemmas 3.2 and 3.4",
+          "why": "A cyclic shift and bounds on suffixes constrain the successive local minima."
+        },
+        {
+          "page": 6,
+          "from": "Case m ≤ 91",
+          "uses": "Lemma 3.5 and Theorem 4.1",
+          "why": "The finite chain of inequalities forces the odd-step count to the threshold ruled out by the terminal logarithmic inequality."
+        },
+        {
+          "page": 8,
+          "from": "Cases 92 ≤ m ≤ 100",
+          "uses": "Lemma 5.1 and Table 2",
+          "why": "The authors combine checker soundness with finite computations. The native evaluations add a separate trust requirement."
+        }
+      ],
+      "review": "The terminal lemma and conditional theorem through 91 reach five and sixteen modules, respectively. Neither import closure contains placeholders or native evaluations. Main.lean uses collatz_conjecture_of_le_two_pow_71 from Spec.lean as an assumption. Spec.lean contains seven sorry tokens in total, including unrelated benchmark statements. The authors report 51 native checks for the bound through 100. There are 53 native_decide sites in the imported files. A lexical count does not establish how many the final proof uses. No kernel or interval verification ran in the atlas.",
+      "collection": "collatz",
+      "pdf": {
+        "url": "https://hexagonmath.org/pdf/2612.00599v2",
+        "sha256": "a63bb0febe532f81cab80eb3e380baf62e0a3dcf2cb2984d60129d235dd420ae",
+        "bytes": 412982,
+        "license": "CC-BY-4.0"
+      },
+      "tex": {
+        "url": "https://hexagonmath.org/src/2612.00599v2",
+        "sha256": "ece76feac22f1ea7a14e2a7342b29454c6b25c4fda22942cd742fca711b836dc",
+        "bytes": 64446,
+        "license": "CC-BY-4.0"
+      },
+      "project": "cycles"
+    },
+    "measures": {
+      "title": "Effective Simultaneous Padé Measures for 1, ln 2, ln 3",
+      "authors": [
+        "Hamed Sadeghi",
+        "Evelyn Ma",
+        "Rama Kumar Pasumarthi"
+      ],
+      "source": "https://hexagonmath.org/2612.01142v1",
+      "evidence": "Preprint · rational and interval checks reported upstream",
+      "description": "Theorems 1.1 and 1.2 give explicit lower bounds for integer linear forms in 1, ln 2 and ln 3 at height H ≥ 2 and for |(K + L) ln 2 − K ln 3| with K ≥ 2 and L ≥ 1.",
+      "limits": "The paper reports exact rational and interval calculations. The Lean package treats the distinct terminal regime of the cycle argument. It does not formalize both general bounds.",
+      "pages": 7,
+      "outline": [
+        {
+          "page": 3,
+          "from": "Section 3",
+          "uses": "Lemmas 2.2 and 3.1",
+          "why": "The integral identities and denominator clearing furnish integer coefficients and small remainders."
+        },
+        {
+          "page": 5,
+          "from": "Lemma 5.1",
+          "uses": "Section 4",
+          "why": "The authors use bounds on coefficients and remainders to exclude vanishing determinants."
+        },
+        {
+          "page": 6,
+          "from": "Theorems 1.1–1.2",
+          "uses": "Lemma 5.1 and finite checks",
+          "why": "The last section combines the determinant argument and finite interval verification to obtain explicit estimates."
+        }
+      ],
+      "review": "The manuscript includes a verification script. Its dependency allows mpmath 1.3.0 or later. The file digest identifies version 1.3.0. The authors did not pin that version.",
+      "collection": "collatz",
+      "pdf": {
+        "url": "https://hexagonmath.org/pdf/2612.01142v1",
+        "sha256": "418d262c7ee0f836976ff3a0420525700c8dac3c402918edac77ead8ce948ed6",
+        "bytes": 373764,
+        "license": "CC-BY-4.0"
+      },
+      "tex": {
+        "url": "https://hexagonmath.org/src/2612.01142v1",
+        "sha256": "bc59b6d247878a562c4b1facda9cdc5d5b097cc73d776e101e55001a07d2dce7",
+        "bytes": 48109,
+        "license": "CC-BY-4.0"
+      },
+      "reference_package": {
+        "url": "https://files.pythonhosted.org/packages/e0/47/dd32fa426cc72114383ac549964eecb20ecfd886d1e5ccf5340b55b02f57/mpmath-1.3.0.tar.gz",
+        "sha256": "7a28eb2a9774d00c7bc92411c19a89209d5da7c4c9a9e227be8330a23a25b91f",
+        "bytes": 508106
+      }
+    },
+    "sha-number-fields": {
+      "title": "Finiteness of Tate–Shafarevich groups of abelian varieties over number fields",
+      "authors": [
+        "OpenAI"
+      ],
+      "source": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf",
+      "evidence": "Preprint · Lean catalog entry",
+      "description": "The authors claim finiteness of Tate–Shafarevich groups of abelian varieties over number fields.",
+      "limits": "The Lean guide distinguishes the general abelian variety statement and the elliptic curve statement over the rationals.",
+      "pages": 606,
+      "outline": [
+        {
+          "from": "Theorem 1.1",
+          "uses": "finite descent",
+          "page": 1,
+          "why": "The cited result controls each fixed torsion order. A uniform bound is still required."
+        },
+        {
+          "from": "Theorem 1.1",
+          "uses": "Lemma 1.3",
+          "page": 3,
+          "why": "The reduction treats a putative failure using a principally polarized case."
+        }
+      ],
+      "collection": "openai-386",
+      "pdf": {
+        "url": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf",
+        "sha256": "37b8295c9791446bcef53fa201846a115a2c92cab465f51270330e49e1c9a8ee",
+        "bytes": 3337658,
+        "license": "Apache-2.0"
+      },
+      "tex": {
+        "url": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/build/main.tex",
+        "sha256": "214b3e25ee3dc8a41ee104ddaf2df62ea3df59bf48789fcce0d62b93640d99f1",
+        "bytes": 2450879,
+        "license": "Apache-2.0"
+      },
+      "project": "openai-386",
+      "comparators": [
+        "ComparatorChallenges.ShaAV",
+        "ComparatorChallenges.ShaFiniteness"
+      ],
+      "review": "Upstream review marked unchecked. Static imports only."
+    },
+    "bsd-rank": {
+      "title": "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over ℚ",
+      "authors": [
+        "OpenAI"
+      ],
+      "source": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf",
+      "evidence": "Preprint · Lean catalog entry",
+      "description": "The paper claims equality of the rational rank and the order of vanishing at the central point for elliptic curves over the rationals.",
+      "limits": "The leading coefficient in general remains outside this result. The October 7 paper covers a restricted case.",
+      "pages": 896,
+      "outline": [
+        {
+          "from": "Theorem 1.1",
+          "uses": "Theorem 1.2",
+          "page": 2,
+          "why": "Independent points give one direction of the rank comparison."
+        },
+        {
+          "from": "Theorem 1.1",
+          "uses": "Theorem 1.3",
+          "page": 2,
+          "why": "The reverse direction obtains points from vanishing."
+        }
+      ],
+      "collection": "openai-386",
+      "pdf": {
+        "url": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf",
+        "sha256": "3f159abc3488649cae83cd96397c596d8ed66684a8a33dc85411d2880c05e465",
+        "bytes": 4767165,
+        "license": "Apache-2.0"
+      },
+      "tex": {
+        "url": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/build/main.tex",
+        "sha256": "aa26ec0068ed70e5c10946955c071b14e724c1193859699f76f7aa595c60e756",
+        "bytes": 3634790,
+        "license": "Apache-2.0"
+      },
+      "project": "openai-386",
+      "comparators": [
+        "ComparatorChallenges.BSD"
+      ],
+      "review": "Upstream review marked unchecked. Static imports only."
+    },
+    "elliptic-rh": {
+      "title": "The Riemann hypothesis for elliptic curves over ℚ and their symmetric powers",
+      "authors": [
+        "OpenAI"
+      ],
+      "source": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf",
+      "evidence": "Preprint · partial Lean coverage within BSD",
+      "description": "The paper treats zeros of completed L-functions for elliptic curves over the rationals and their symmetric powers.",
+      "limits": "The Lean guide includes the elliptic curve case inside the rank argument. The higher symmetric powers are outside the formalization. This paper has no separate main-result entry in the formal catalog.",
+      "pages": 988,
+      "outline": [
+        {
+          "from": "Theorem 1.1",
+          "uses": "modularity theorem",
+          "page": 1,
+          "why": "The introductory argument uses modularity to specify the completed function and its analytic properties."
+        },
+        {
+          "from": "Corollary 1.4",
+          "uses": "Theorem 1.1",
+          "page": 3,
+          "why": "The elliptic case supplies the hypothesis for the cited weighted count."
+        }
+      ],
+      "collection": "openai-386",
+      "pdf": {
+        "url": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf",
+        "sha256": "295c550cb8050dfc14c0258b193fe875fe3b8213bd3c93cbdebc8d090cd56b6d",
+        "bytes": 5247005,
+        "license": "Apache-2.0"
+      },
+      "tex": {
+        "url": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex",
+        "sha256": "54f32184eb39b15c5a567d847c6425fc6e8799ba484889baf247d7a4fd237830",
+        "bytes": 3948705,
+        "license": "Apache-2.0"
+      },
+      "project": "openai-386",
+      "comparators": [
+        "ComparatorChallenges.BSD"
+      ],
+      "review": "Upstream review marked unchecked. Static imports only."
+    },
+    "tate-divisors": {
+      "title": "The Tate conjecture for divisors in positive characteristic",
+      "authors": [
+        "OpenAI"
+      ],
+      "source": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf",
+      "evidence": "Preprint · Lean catalog entry",
+      "description": "The manuscript treats divisors in positive characteristic and deduces the Birch and Swinnerton-Dyer formula for abelian varieties over global function fields.",
+      "limits": "The Lean guide restricts the divisor statement to smooth projective schemes of dimension at most two over finite fields. Its function-field target includes the leading coefficient.",
+      "pages": 79,
+      "outline": [
+        {
+          "from": "Main theorem",
+          "uses": "Theorem 1.1",
+          "page": 1,
+          "why": "The authors begin the reduction with the finite-field surface case."
+        },
+        {
+          "from": "Function-field formula",
+          "uses": "Kato and Trihan",
+          "page": 2,
+          "why": "The introduction identifies the finiteness hypothesis needed for the cited formula."
+        }
+      ],
+      "collection": "openai-386",
+      "pdf": {
+        "url": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf",
+        "sha256": "554975cf84b7c4b76d1f65b3b6efff0ea379d4cdd36c28679829feac8d5cc831",
+        "bytes": 951373,
+        "license": "Apache-2.0"
+      },
+      "tex": {
+        "url": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/build/main.tex",
+        "sha256": "d73acd897ea2c02ebd181b69b0e86de4b694e69177f11aa0cf679962bb369115",
+        "bytes": 319644,
+        "license": "Apache-2.0"
+      },
+      "project": "openai-386",
+      "comparators": [
+        "ComparatorChallenges.TateDivisorsSurface",
+        "ComparatorChallenges.FunctionFieldBSD"
+      ],
+      "review": "Upstream review marked unchecked. Static imports only."
+    },
+    "hayden": {
+      "title": "Robust Passive Quantum Memory in Three Dimensions, Part I: Thermal and Zero-Temperature Perturbative Stability",
+      "authors": [
+        "Patrick Hayden"
+      ],
+      "source": "https://arxiv.org/abs/2611.21749v1",
+      "evidence": "Preprint and Lean source · static imports",
+      "description": "Theorem 7.5 constructs a family of three-dimensional passive quantum memories. It treats thermal noise without static perturbations and weak, rapidly decaying perturbations at zero temperature separately.",
+      "limits": "Part I is a preprint. Section 8.2 previews simultaneous heat and perturbations. A second Lean target covers finite-range perturbations in a bounded inverse-temperature window and a logarithmic cooling regime. The separate Part II manuscript was not located. Appendix A details differences between the paper and the formal statements, including approximate ground-space invariance.",
+      "pages": 84,
+      "outline": [
+        {
+          "from": "Proposition 5.7(iii)",
+          "uses": "Theorem 5.5(ii)",
+          "page": 49,
+          "why": "The classical free-energy estimate bounds Gibbs weight outside the safe subspace for the two error sectors."
+        },
+        {
+          "from": "Theorem 5.8",
+          "uses": "Proposition 5.7(ii–iii)",
+          "page": 52,
+          "why": "Local errors preserve the decoded observables on the safe subspace. The Gibbs bound controls the contribution from its complement."
+        },
+        {
+          "from": "Theorem 7.4",
+          "uses": "Theorem 7.3(i–ii)",
+          "page": 67,
+          "why": "The relative form bounds control the gap and splitting of the dressed energy levels at full perturbation strength."
+        },
+        {
+          "from": "Theorem 7.4",
+          "uses": "Proposition 5.7(ii)",
+          "page": 67,
+          "why": "The local commutator vanishes on the safe subspace before dressing, which leaves a tail estimate for the dressed observable."
+        },
+        {
+          "from": "Theorem 7.5(I–II)",
+          "uses": "Proposition 2.6 and Theorem 3.9",
+          "page": 70,
+          "why": "The three-layer construction gives bounded geometry and relative cone acyclicity at the required scales."
+        },
+        {
+          "from": "Theorem 7.5(I–II)",
+          "uses": "Definition 5.6 and Proposition 5.7",
+          "page": 70,
+          "why": "Embedding the code on open cubic boxes realizes local checks and a growing region of protection."
+        },
+        {
+          "from": "Theorem 7.5(III)",
+          "uses": "Proposition 5.7(iii) and Theorem 5.8",
+          "page": 70,
+          "why": "At positive temperature with zero perturbation, Gibbs concentration and the dynamical bounds give a stretched-exponential lifetime under the specified baths."
+        },
+        {
+          "from": "Theorem 7.5(IV)",
+          "uses": "Theorems 7.3 and 7.4",
+          "page": 70,
+          "why": "At zero temperature, weak perturbations with superpolynomial decay preserve a bulk gap and give superpolynomial memory lifetime for dressed observables."
+        }
+      ],
+      "review": "The author reports comparator verification of two existential statements. We checked static imports and package revisions only. The two placeholder tokens occur in Challenge.lean, outside the Solution import closure. Solution.lean lines 279 and 314 are the targets. Appendix A, pages 76–78, maps their scope. No local execution or kernel replay.",
+      "collection": "passive-memory",
+      "pdf": {
+        "url": "https://arxiv.org/pdf/2611.21749v1",
+        "sha256": "23ea4d25ca7cc0130f7d5a405e50a6986f7e8eb9f24b521333bd226d66045572",
+        "bytes": 1906333,
+        "license": "CC-BY-4.0"
+      },
+      "tex": {
+        "url": "https://arxiv.org/src/2611.21749v1",
+        "sha256": "084ac49940ec25191aac4a7e850ea55222b013210936962649a614c9c4e57e34",
+        "bytes": 853788,
+        "license": "CC-BY-4.0"
+      },
+      "project": "hayden"
+    }
+  },
+  "projects": {
+    "openai-386": {
+      "source_id": "oai-math-20261219",
+      "dependency_ids": [
+        "conjectures-mathlib",
+        "dep-absorptioncutoff-41c45c6d72e9",
+        "dep-aintlib-160e446617a2",
+        "dep-belyi-9ce4d3f793d3",
+        "dep-bibtexquery-4d8616fd4870",
+        "dep-carleson-306ae5b29300",
+        "dep-checkdecls-3d425859e73f",
+        "dep-classfieldtheory-2eb22d6485af",
+        "dep-complexitylib-242879e6913c",
+        "dep-cslib-254e30e6d429",
+        "dep-doc-gen4-953c8992d174",
+        "dep-elliptic-curves-bebec3fc9f26",
+        "dep-fixed-point-theorems-lean4-770940ddf987",
+        "dep-formal-schemes-51aa93507953",
+        "dep-genl-ea2846c877d1",
+        "dep-gromov-8db79f13cf21",
+        "dep-heights-721496ca4c15",
+        "dep-hex-arith-28ee623fae98",
+        "dep-hex-bareiss-fea7d537c145",
+        "dep-hex-bareiss-mathlib-cd1d120172a3",
+        "dep-hex-basic-38d0794d2a3d",
+        "dep-hex-determinant-dedc6f2f05b2",
+        "dep-hex-determinant-mathlib-001818150bfe",
+        "dep-hex-gram-schmidt-b429e7229f1a",
+        "dep-hex-gram-schmidt-mathlib-c5c8f0561e94",
+        "dep-hex-lll-5676b60afa84",
+        "dep-hex-lll-theory-761108380d7b",
+        "dep-hex-matrix-3ce0f3dcaf3b",
+        "dep-hex-matrix-mathlib-60118ab8450f",
+        "dep-hex-row-reduce-e0457cf4a48e",
+        "dep-hex-row-reduce-mathlib-22934275fd44",
+        "dep-iut-d9465c111ec4",
+        "dep-lean4-unicode-basic-0e569d08b644",
+        "dep-leanarchitect-468e8f58fb4a",
+        "dep-leancert-7f91b6eb3567",
+        "dep-leansqlite-f9cdb9eacb5c",
+        "dep-lemmata-a2dd430f283f",
+        "dep-md4lean-31907cc18f48",
+        "dep-oka-75dcdc3faadd",
+        "dep-orbicurve-cores-61616dcd77fb",
+        "dep-pi1-ca7def953193",
+        "dep-primecert-0803c2f6bd28",
+        "dep-primenumbertheoremand-c39a751132c8",
+        "dep-rellich-kondrachov-70f85d4c1bf9",
+        "dep-schoenflies-lean-05a43d29cde0",
+        "dep-sphere-eversion-9c53f91e2a28",
+        "dep-strongpnt-2f5835c32231",
+        "dep-tate-curves-theta-ca6c2279d3ce",
+        "dep-tauceti-3bed7e37f3c5",
+        "dep-tempered-fundamental-groups-2006651f52b7",
+        "dep-zeta-3-irrational-e8785315a01c",
+        "fc-aesop-355695d523e4",
+        "fc-batteries-f2effa3d803f",
+        "fc-cli-e92c9f15fdfa",
+        "fc-importgraph-e928b7254487",
+        "fc-leansearchclient-ddf04cf3949f",
+        "fc-plausible-118aa17ee846",
+        "fc-proofwidgets-106ff4fafc74",
+        "fc-qq-6a489d9af5d0"
+      ],
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "modules": 235902,
+      "review": "unchecked",
+      "comparator_guide": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/386.md",
+      "reachable_modules": 19775,
+      "internal_imports_in_closures": 53753,
+      "comparators": [
+        {
+          "path": "lean/ComparatorChallenges/BSD.json",
+          "solution": "OAI.NumberTheory.BSD.WeakBSD",
+          "challenge": "ComparatorChallenges.BSD",
+          "names": [
+            "WeierstrassCurve.Affine.Rat.weakBSD"
+          ],
+          "modules": 14694,
+          "project_imports": 39775,
+          "placeholders": 0
+        },
+        {
+          "path": "lean/ComparatorChallenges/FunctionFieldBSD.json",
+          "solution": "OAI.AlgebraicGeometry.FunctionFieldBSD.Comparator",
+          "challenge": "ComparatorChallenges.FunctionFieldBSD",
+          "names": [
+            "OAI.ArithmeticGeometry.FunctionField.Comparator.birch_swinnerton_dyer"
+          ],
+          "modules": 3585,
+          "project_imports": 10016,
+          "placeholders": 0
+        },
+        {
+          "path": "lean/ComparatorChallenges/ShaAV.json",
+          "solution": "OAI.NumberTheory.ShaAV.Comparator",
+          "challenge": "ComparatorChallenges.ShaAV",
+          "names": [
+            "SAV.AbVar.finite_tateShafarevich"
+          ],
+          "modules": 5493,
+          "project_imports": 11015,
+          "placeholders": 0
+        },
+        {
+          "path": "lean/ComparatorChallenges/ShaFiniteness.json",
+          "solution": "OAI.NumberTheory.ShaFiniteness.Comparator",
+          "challenge": "ComparatorChallenges.ShaFiniteness",
+          "names": [
+            "WeierstrassCurve.Affine.Rat.finite_tateShafarevich"
+          ],
+          "modules": 4946,
+          "project_imports": 9641,
+          "placeholders": 0
+        },
+        {
+          "path": "lean/ComparatorChallenges/TateDivisorsSurface.json",
+          "solution": "OAI.AlgebraicGeometry.FunctionFieldBSD.Comparator",
+          "challenge": "ComparatorChallenges.TateDivisorsSurface",
+          "names": [
+            "OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface",
+            "OAI.ArithmeticGeometry.FunctionField.Comparator.tate_divisors_surface_integral"
+          ],
+          "modules": 3585,
+          "project_imports": 10016,
+          "placeholders": 0
+        }
+      ]
+    },
+    "invariant": {
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "dependency_ids": [
+        "conjectures-mathlib",
+        "fc-aesop-355695d523e4",
+        "fc-batteries-f2effa3d803f",
+        "fc-cli-e92c9f15fdfa",
+        "fc-importgraph-e928b7254487",
+        "fc-leansearchclient-ddf04cf3949f",
+        "fc-plausible-118aa17ee846",
+        "fc-proofwidgets-106ff4fafc74",
+        "fc-qq-6a489d9af5d0"
+      ],
+      "counts": {
+        "modules": 16,
+        "internal_imports": 19,
+        "external_imports": 2,
+        "external_modules": 1,
+        "lexical_markers": 3
+      },
+      "targets": [
+        {
+          "module": "Solution",
+          "entry": "Solution",
+          "role": "solution",
+          "name": "Solution.onL2",
+          "line": 18,
+          "reachable_modules": 13,
+          "lexical_markers_in_closure": 0
+        },
+        {
+          "module": "Solution",
+          "entry": "Solution",
+          "role": "solution",
+          "name": "Solution.not_ISP",
+          "line": 22,
+          "reachable_modules": 13,
+          "lexical_markers_in_closure": 0
+        },
+        {
+          "module": "Solution",
+          "entry": "Solution",
+          "role": "solution",
+          "name": "Solution.hilbert_space_form",
+          "line": 32,
+          "reachable_modules": 13,
+          "lexical_markers_in_closure": 0
+        }
+      ],
+      "source_tree": "https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces",
+      "file_group": "invariant",
+      "license": "Apache-2.0"
+    },
+    "fermat": {
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "dependency_ids": [
+        "dep-aesop-3448c0bcc5ce",
+        "dep-batteries-4488d40d070b",
+        "dep-import-graph-16f02aa76428",
+        "dep-lean4-cli-6130a47896ce",
+        "dep-leansearchclient-5f4d51b81cbd",
+        "dep-mathlib4-db584cd6d46c",
+        "dep-plausible-b7eb3304aeae",
+        "dep-proofwidgets4-4be2e3d5087e",
+        "dep-quote4-92c15be17b7c"
+      ],
+      "counts": {
+        "modules": 60478,
+        "internal_imports": 437897,
+        "external_imports": 59303,
+        "external_modules": 1707,
+        "lexical_markers": 2
+      },
+      "targets": [
+        {
+          "module": "verification.comparator.Solution",
+          "entry": "verification.comparator.Solution",
+          "role": "solution",
+          "name": "FLT_for_comparator",
+          "line": 5,
+          "reachable_modules": 60475,
+          "lexical_markers_in_closure": 0
+        },
+        {
+          "module": "verification.comparator.Solution",
+          "entry": "verification.comparator.Solution",
+          "role": "solution",
+          "name": "FLT_mathlib_for_comparator",
+          "line": 11,
+          "reachable_modules": 60475,
+          "lexical_markers_in_closure": 0
+        },
+        {
+          "module": "Theorems.Thm_fermat_last_theorem",
+          "entry": "Theorems.Thm_fermat_last_theorem",
+          "role": "solution",
+          "name": "fermat_last_theorem",
+          "line": 128,
+          "reachable_modules": 60474,
+          "lexical_markers_in_closure": 0
+        },
+        {
+          "module": "FinalCheck",
+          "entry": "FinalCheck",
+          "role": "solution",
+          "name": "flt_mathlib",
+          "line": 7,
+          "reachable_modules": 60475,
+          "lexical_markers_in_closure": 0
+        },
+        {
+          "module": "FinalCheck",
+          "entry": "FinalCheck",
+          "role": "solution",
+          "name": "flt_pinned",
+          "line": 6,
+          "reachable_modules": 60475,
+          "lexical_markers_in_closure": 0
+        }
+      ],
+      "source_id": "claude-fermat",
+      "toolchain_note": "Mathlib at the pinned revision declares Lean v4.33.0. The parent project pins v4.33.1."
+    },
+    "zeta23": {
+      "toolchain": "leanprover/lean4:v4.33.0-rc2",
+      "dependency_ids": [
+        "dep-aesop-7db819008534",
+        "dep-batteries-76e1c118b070",
+        "dep-import-graph-bb3469a87774",
+        "dep-lean4-cli-1319485273bf",
+        "dep-leansearchclient-f5c090429dff",
+        "dep-mathlib4-51e6992efd06",
+        "dep-plausible-123d15766ba4",
+        "dep-proofwidgets4-222c58dad770",
+        "dep-quote4-ef42f8944eaf"
+      ],
+      "counts": {
+        "modules": 326,
+        "internal_imports": 832,
+        "external_imports": 302,
+        "external_modules": 159,
+        "lexical_markers": 23
+      },
+      "targets": [
+        {
+          "module": "Solution",
+          "entry": "Solution",
+          "role": "solution",
+          "name": "two_thirds_on_critical_line",
+          "line": 52,
+          "reachable_modules": 190,
+          "lexical_markers_in_closure": 0
+        },
+        {
+          "module": "Solution",
+          "entry": "Solution",
+          "role": "solution",
+          "name": "two_thirds_on_critical_line_cumulative",
+          "line": 56,
+          "reachable_modules": 190,
+          "lexical_markers_in_closure": 0
+        },
+        {
+          "module": "Solution",
+          "entry": "Solution",
+          "role": "solution",
+          "name": "two_thirds_simple_on_critical_line",
+          "line": 60,
+          "reachable_modules": 190,
+          "lexical_markers_in_closure": 0
+        },
+        {
+          "module": "Solution",
+          "entry": "Solution",
+          "role": "solution",
+          "name": "two_thirds_simple_on_critical_line_cumulative",
+          "line": 64,
+          "reachable_modules": 190,
+          "lexical_markers_in_closure": 0
+        },
+        {
+          "module": "Solution",
+          "entry": "Solution",
+          "role": "solution",
+          "name": "five_sixths_distinct",
+          "line": 68,
+          "reachable_modules": 190,
+          "lexical_markers_in_closure": 0
+        },
+        {
+          "module": "Solution",
+          "entry": "Solution",
+          "role": "solution",
+          "name": "five_sixths_distinct_cumulative",
+          "line": 72,
+          "reachable_modules": 190,
+          "lexical_markers_in_closure": 0
+        },
+        {
+          "module": "Solution",
+          "entry": "Solution",
+          "role": "solution",
+          "name": "montgomery_taylor_on_critical_line",
+          "line": 76,
+          "reachable_modules": 190,
+          "lexical_markers_in_closure": 0
+        },
+        {
+          "module": "Solution",
+          "entry": "Solution",
+          "role": "solution",
+          "name": "montgomery_taylor_simple_on_critical_line_mult",
+          "line": 82,
+          "reachable_modules": 190,
+          "lexical_markers_in_closure": 0
+        },
+        {
+          "module": "Solution",
+          "entry": "Solution",
+          "role": "solution",
+          "name": "montgomery_taylor_simple_on_critical_line_mult_cumulative",
+          "line": 88,
+          "reachable_modules": 190,
+          "lexical_markers_in_closure": 0
+        },
+        {
+          "module": "Solution",
+          "entry": "Solution",
+          "role": "solution",
+          "name": "montgomery_taylor_distinct_mult",
+          "line": 94,
+          "reachable_modules": 190,
+          "lexical_markers_in_closure": 0
+        },
+        {
+          "module": "Solution",
+          "entry": "Solution",
+          "role": "solution",
+          "name": "montgomery_taylor_distinct_mult_cumulative",
+          "line": 100,
+          "reachable_modules": 190,
+          "lexical_markers_in_closure": 0
+        },
+        {
+          "module": "Solution",
+          "entry": "Solution",
+          "role": "solution",
+          "name": "dirichlet_two_thirds_on_critical_line",
+          "line": 106,
+          "reachable_modules": 190,
+          "lexical_markers_in_closure": 0
+        },
+        {
+          "module": "Solution",
+          "entry": "Solution",
+          "role": "solution",
+          "name": "dirichlet_two_thirds_simple_on_critical_line",
+          "line": 111,
+          "reachable_modules": 190,
+          "lexical_markers_in_closure": 0
+        },
+        {
+          "module": "Solution",
+          "entry": "Solution",
+          "role": "solution",
+          "name": "dirichlet_five_sixths_distinct",
+          "line": 116,
+          "reachable_modules": 190,
+          "lexical_markers_in_closure": 0
+        },
+        {
+          "module": "Solution",
+          "entry": "Solution",
+          "role": "solution",
+          "name": "dirichlet_montgomery_taylor_on_critical_line",
+          "line": 121,
+          "reachable_modules": 190,
+          "lexical_markers_in_closure": 0
+        },
+        {
+          "module": "Solution",
+          "entry": "Solution",
+          "role": "solution",
+          "name": "dirichlet_montgomery_taylor_simple_on_critical_line_mult",
+          "line": 128,
+          "reachable_modules": 190,
+          "lexical_markers_in_closure": 0
+        },
+        {
+          "module": "Solution",
+          "entry": "Solution",
+          "role": "solution",
+          "name": "dirichlet_montgomery_taylor_distinct_mult",
+          "line": 135,
+          "reachable_modules": 190,
+          "lexical_markers_in_closure": 0
+        },
+        {
+          "module": "Solution.XiPrime",
+          "entry": "Solution.XiPrime",
+          "role": "solution",
+          "name": "xiPrime_zeros_in_open_critical_strip",
+          "line": 13,
+          "reachable_modules": 256,
+          "lexical_markers_in_closure": 0
+        },
+        {
+          "module": "Solution.XiPrime",
+          "entry": "Solution.XiPrime",
+          "role": "solution",
+          "name": "xiPrime_over_xi_re_pos",
+          "line": 18,
+          "reachable_modules": 256,
+          "lexical_markers_in_closure": 0
+        },
+        {
+          "module": "Solution.XiPrime",
+          "entry": "Solution.XiPrime",
+          "role": "solution",
+          "name": "xiPrime_simple_zeros_on_critical_line",
+          "line": 25,
+          "reachable_modules": 256,
+          "lexical_markers_in_closure": 0
+        },
+        {
+          "module": "Solution.XiPrime",
+          "entry": "Solution.XiPrime",
+          "role": "solution",
+          "name": "xiPrime_simple_zeros_on_critical_line_cumulative",
+          "line": 32,
+          "reachable_modules": 256,
+          "lexical_markers_in_closure": 0
+        },
+        {
+          "module": "Solution.XiPrime",
+          "entry": "Solution.XiPrime",
+          "role": "solution",
+          "name": "xiPrime_simple_zeros_on_critical_line_quartic",
+          "line": 40,
+          "reachable_modules": 256,
+          "lexical_markers_in_closure": 0
+        },
+        {
+          "module": "Solution.XiPrime",
+          "entry": "Solution.XiPrime",
+          "role": "solution",
+          "name": "xiPrime_simple_zeros_on_critical_line_quartic_cumulative",
+          "line": 48,
+          "reachable_modules": 256,
+          "lexical_markers_in_closure": 0
+        }
+      ],
+      "source_tree": "https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/zeta23",
+      "file_group": "zeta23",
+      "license": "Apache-2.0"
+    },
+    "cycles": {
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "dependency_ids": [
+        "fc-palomar-aesop-4a174c490d87",
+        "fc-palomar-batteries-66e469188fe0",
+        "fc-palomar-cli-c24fe6078c63",
+        "fc-palomar-importgraph-a41f0e9a4dea",
+        "fc-palomar-leansearchclient-d6b4c7be5be7",
+        "fc-palomar-mathlib-56a005855ea1",
+        "fc-palomar-plausible-dfa4f38190d0",
+        "fc-palomar-proofwidgets-df72b022e558",
+        "fc-palomar-qq-dce0ad79c486"
+      ],
+      "counts": {
+        "modules": 41,
+        "internal_imports": 111,
+        "external_imports": 9,
+        "external_modules": 1,
+        "native_decide_sites": 53,
+        "placeholders": 7
+      },
+      "targets": [
+        {
+          "name": "CollatzMCycles.Diophantine.terminal",
+          "role": "source",
+          "entry": "CollatzMCycles.Diophantine.Terminal",
+          "module": "CollatzMCycles.Diophantine.Terminal",
+          "line": 63,
+          "reachable_modules": 5,
+          "placeholders_in_imports": 0,
+          "native_decide_sites_in_imports": 0
+        },
+        {
+          "name": "CollatzMCycles.not_isMCycle_of_le_91_of_barina",
+          "role": "source",
+          "entry": "CollatzMCycles.Le91",
+          "module": "CollatzMCycles.Le91",
+          "line": 125,
+          "reachable_modules": 16,
+          "placeholders_in_imports": 0,
+          "native_decide_sites_in_imports": 0
+        },
+        {
+          "name": "CollatzMCycles.not_isMCycle_of_le_100",
+          "role": "source",
+          "entry": "CollatzMCycles.Main",
+          "module": "CollatzMCycles.Main",
+          "line": 1021,
+          "reachable_modules": 40,
+          "placeholders_in_imports": 7,
+          "native_decide_sites_in_imports": 53
+        }
+      ],
+      "source_tree": "https://github.com/google-research/google-research/tree/49a903f099d140bc4793760b115ded6cc2845e2b/collatz_mcycles",
+      "file_group": "cycles",
+      "license": "Apache-2.0"
+    },
+    "hayden": {
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "dependency_ids": [
+        "fc-palomar-aesop-4a174c490d87",
+        "fc-palomar-batteries-66e469188fe0",
+        "fc-palomar-cli-c24fe6078c63",
+        "fc-palomar-importgraph-a41f0e9a4dea",
+        "fc-palomar-leansearchclient-d6b4c7be5be7",
+        "fc-palomar-mathlib-56a005855ea1",
+        "fc-palomar-plausible-dfa4f38190d0",
+        "fc-palomar-proofwidgets-df72b022e558",
+        "fc-palomar-qq-dce0ad79c486"
+      ],
+      "counts": {
+        "modules": 233,
+        "internal_imports": 460,
+        "external_imports": 78,
+        "external_modules": 51
+      },
+      "targets": [
+        {
+          "name": "PassiveQuantumMemory.part1_thermally_and_perturbatively_stable_memory",
+          "role": "solution",
+          "entry": "Solution",
+          "module": "Solution",
+          "line": 279,
+          "reachable_modules": 232
+        },
+        {
+          "name": "PassiveQuantumMemory.part2_fixed_temp_perturbative_thermal_and_kms_stability",
+          "role": "solution",
+          "entry": "Solution",
+          "module": "Solution",
+          "line": 314,
+          "reachable_modules": 232
+        }
+      ],
+      "source_id": "passive-quantum-memory"
+    }
+  },
+  "methods": {
+    "claude-conjectures": {
+      "title": "Claude Conjectures · research hypotheses",
+      "evidence": "Anthropic announcement · December 17, 2026",
+      "description": "A catalog of proposed life-science hypotheses. Use this record to distinguish hypothesis generation, evidence review and validation. It carries no mathematical proof or experimental finding.",
+      "provider": "Anthropic",
+      "source": "https://www.anthropic.com/conjectures",
+      "links": [
+        {
+          "label": "Project catalog",
+          "url": "https://conjectures.claude.com/"
+        }
+      ],
+      "classification": "announcement"
+    },
+    "claude-conjecture-01": {
+      "title": "Claude Conjecture 01 · corpus-relative possibility",
+      "evidence": "Independent case study · static source inspection",
+      "description": "Tuomo Kiiskinen defines possibility relative to accepted refutations. The admitted list is empty. The formal witness assigns all eight Boolean coordinates true. The stated result concerns consistency with the encoded constraints. It supplies no experimental evidence for the biological hypothesis.",
+      "provider": "Independent",
+      "source": "https://github.com/yuj1r0/claude-conjecture-01/tree/4c1f1f8d73685f159d9fd786f3e6343d20bd5bce",
+      "authors": [
+        "Tuomo Kiiskinen"
+      ],
+      "revision": "4c1f1f8d73685f159d9fd786f3e6343d20bd5bce",
+      "lean_toolchain": "leanprover/lean4:v4.16.0",
+      "links": [
+        {
+          "label": "Definition of possibility",
+          "url": "https://github.com/yuj1r0/claude-conjecture-01/blob/4c1f1f8d73685f159d9fd786f3e6343d20bd5bce/lean/ClaudeConjecture01/Core.lean#L108-L115"
+        },
+        {
+          "label": "Audited corpus",
+          "url": "https://github.com/yuj1r0/claude-conjecture-01/blob/4c1f1f8d73685f159d9fd786f3e6343d20bd5bce/lean/ClaudeConjecture01/Corpus.lean#L23-L24"
+        },
+        {
+          "label": "Witness and theorem",
+          "url": "https://github.com/yuj1r0/claude-conjecture-01/blob/4c1f1f8d73685f159d9fd786f3e6343d20bd5bce/lean/ClaudeConjecture01/Main.lean#L17-L54"
+        }
+      ],
+      "classification": "methods",
+      "review": "The author reports a Lean kernel check. No independent replay. No repository license was located, so only citations, hashes and import metadata are indexed.",
+      "proof_replayed": false,
+      "files": {
+        "lean/ClaudeConjecture01.lean": {
+          "git_blob": "42a0713ded98115ca6c535bc16e97b057d03c8b5",
+          "imports": [
+            "ClaudeConjecture01.Core",
+            "ClaudeConjecture01.Corpus",
+            "ClaudeConjecture01.Main"
+          ],
+          "bytes": 95
+        },
+        "lean/lean-toolchain": {
+          "git_blob": "2586f88620e615a804a1aaac30a9d5a04719f452",
+          "imports": [],
+          "bytes": 25
+        },
+        "lean/lake-manifest.json": {
+          "git_blob": "1246b9dfc79b2fad04ec7722f45ad36752943ad6",
+          "imports": [],
+          "bytes": 124
+        },
+        "lean/ClaudeConjecture01/Core.lean": {
+          "git_blob": "88a2156bfc2dfa4ceef299eb8153b74705aa5ba5",
+          "imports": [],
+          "bytes": 7261
+        },
+        "lean/ClaudeConjecture01/Main.lean": {
+          "git_blob": "9add213beaf855644018cd4d6d63b35a6588e3ce",
+          "imports": [
+            "ClaudeConjecture01.Core",
+            "ClaudeConjecture01.Corpus"
+          ],
+          "bytes": 5316
+        },
+        "lean/ClaudeConjecture01/Corpus.lean": {
+          "git_blob": "de0ff2d627a890ac49515b7ac8f64440fd9b6356",
+          "imports": [
+            "ClaudeConjecture01.Core"
+          ],
+          "bytes": 744
+        },
+        "lean/lakefile.lean": {
+          "git_blob": "fc0c81d58ea9345fe960e52b35d5f434dbfbfd67",
+          "imports": [
+            "Lake"
+          ],
+          "bytes": 142
+        }
+      }
+    }
+  }
+}

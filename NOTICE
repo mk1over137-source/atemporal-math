@@ -30,3 +30,10 @@ See sources/cogentic/README.md and collection.json for individual author
 credits, upstream revisions and terms. This project adds AI-assisted reading
 notes, source locations, hashes, static import graphs and citation indexes.
 Original publications and software retain their own notices and terms.
+
+Research sources, 20 December 2026
+The guide and indexes in sources/2026-12-20 credit OpenAI, Anthropic,
+Google Research, Google DeepMind, the Palomar registrants and the authors
+and maintainers identified in each record. The reading notes and static
+source indexes are AI-assisted. Publisher files and third-party software
+are linked by revision or edition and retain their original terms.

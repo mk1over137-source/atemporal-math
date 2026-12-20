@@ -13,6 +13,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "sources" / "manifest.json"
+MANIFESTS = (MANIFEST, MANIFEST.parent / "2026-12-20" / "manifest.json")
 CACHE = ROOT / ".cache" / "sources"
 KINDS = ("archive", "revision", "statement", "paper", "registry")
 TREE = re.compile(r"https://github\.com/([\w-]+/[\w.-]+)/tree/([0-9a-f]{40})", re.ASCII)
@@ -25,41 +26,74 @@ def archive_url(row):
     return f"https://codeload.github.com/{match[1]}/tar.gz/{match[2]}"
 
 
-def load(path=MANIFEST):
+def _origin(row):
+    if row["kind"] not in ("archive", "revision"):
+        return row["url"]
+    url = archive_url(row)
+    if row["kind"] == "archive" and row["url"] != url:
+        raise ValueError(f"Archive URL must match the repository and commit for {row['id']}")
+    # A revision and its archive identify the same case-insensitive GitHub repository.
+    return url.lower()
+
+
+def _read_manifest(path, *, dated):
     data = json.loads(path.read_text(encoding="utf-8"))
     if data["schema_version"] != 1:
         raise ValueError("Unsupported source schema")
-    date.fromisoformat(data["as_of"])
-    records = {}
+    as_of = date.fromisoformat(data["as_of"])
+    if dated and path.parent.name != as_of.isoformat():
+        raise ValueError(f"Source date does not match directory for {path}")
+    if not isinstance(data["records"], list) or not data["records"]:
+        raise ValueError(f"Expected a nonempty list of source records for {path}")
     for row in data["records"]:
         key = row["id"]
-        if key in records or not re.fullmatch(r"[a-z0-9][a-z0-9-]*", key):
-            raise ValueError(f"Invalid or duplicate source ID {key!r}")
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", key):
+            raise ValueError(f"Invalid source ID {key!r}")
         if row["kind"] not in KINDS or not row["title"].strip() or not row["scope"].strip():
             raise ValueError(f"Invalid description for {key}")
         if row["kind"] == "revision":
-            archive_url(row)  # Validate the commit even for reference-only sources.
+            if {"url", "bytes", "sha256"}.intersection(row):
+                raise ValueError(f"Revision {key} cannot include download metadata")
         else:
             if type(row["bytes"]) is not int or row["bytes"] <= 0:
                 raise ValueError(f"Invalid size for {key}")
             if not re.fullmatch(r"[0-9a-f]{64}", row["sha256"]):
                 raise ValueError(f"Invalid SHA-256 for {key}")
-            if row["kind"] == "archive" and row["url"] != archive_url(row):
-                raise ValueError(f"Archive URL must match the repository and commit for {key}")
         for url in (row["page"], row.get("url", row["page"])):
             parts = urlsplit(url)
             if parts.scheme != "https" or not parts.hostname or parts.username is not None:
                 raise ValueError(f"Invalid public URL for {key}")
-        records[key] = row
+        yield row
+
+
+def load(path=None):
+    """Load all released manifests, or check one standalone manifest by path."""
+    records = {}
+    origins = {}
+    paths = MANIFESTS if path is None else (path,)
+    for index, manifest in enumerate(paths):
+        for row in _read_manifest(manifest, dated=index > 0):
+            key = row["id"]
+            if key in records:
+                raise ValueError(f"Duplicate source ID {key!r}")
+            origin = _origin(row)
+            if origin in origins:
+                raise ValueError(f"Duplicate source for {key} and {origins[origin]}")
+            origins[origin] = key
+            records[key] = row
+    # Resolve links only after loading every release, including earlier dependencies.
     for key, row in records.items():
-        for other in row.get("related", []):
+        related = row.get("related", [])
+        if not isinstance(related, list):
+            raise ValueError(f"Invalid related list for {key}")
+        for other in related:
             if other not in records:
                 raise ValueError(f"Unknown link from {key} to {other}")
     return records
 
 
 def check_file(row, path):
-    if row["kind"] == "revision":
+    if row.get("kind") == "revision":
         raise ValueError("This record identifies a commit without a file digest")
     if not path.is_file() or path.stat().st_size != row["bytes"]:
         raise ValueError(f"Missing file or unexpected byte size for {path}")

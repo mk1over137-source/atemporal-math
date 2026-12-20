@@ -18,7 +18,7 @@ class SourceTests(unittest.TestCase):
         self.root = Path(temp.name)
         self.enterContext(patch.object(sources, "CACHE", self.root / "cache"))
         self.connection = self.enterContext(patch("http.client.HTTPSConnection"))
-        self.entries = sources.load()
+        self.entries = sources.load(sources.MANIFEST)
         self.data = b"simulated archive"
         self.row = dict(
             self.entries["rh"],
@@ -31,12 +31,78 @@ class SourceTests(unittest.TestCase):
         response.status = status
         self.connection.return_value.getresponse.return_value = response
 
+    def prepare_supplement(self):
+        path = self.root / "2026-12-20" / "manifest.json"
+        path.parent.mkdir()
+        self.enterContext(patch.object(sources, "MANIFESTS", (sources.MANIFEST, path)))
+        row = dict(
+            self.row,
+            id="new-archive",
+            page=f"https://github.com/example/project/tree/{'a' * 40}",
+            related=["rh"],
+        )
+        row["url"] = sources.archive_url(row)
+        return path, row
+
+    def cli(self, *args):
+        with patch("sys.argv", ["sources.py", *args]), patch("sys.stdout", io.StringIO()) as output:
+            sources.main()
+            return output.getvalue()
+
     def test_offline_records(self):
         self.assertEqual(
             {r["id"] for r in self.entries.values() if r["kind"] == "statement"},
             {"bsd", "hodge", "navier-stokes", "p-vs-np", "poincare", "riemann", "yang-mills"},
         )
         self.assertEqual(len(self.entries["rh"]["related"]), 11)
+        self.connection.assert_not_called()
+
+    def test_combined_ledger_and_cache(self):
+        path, row = self.prepare_supplement()
+        path.write_text(json.dumps({"schema_version": 1, "as_of": "2026-12-20", "records": [row]}))
+        self.assertEqual(sources.load(), {**self.entries, row["id"]: row})
+        listing = self.cli("list")
+        self.assertIn("new-archive", listing)
+        self.assertIn("training-mathlib", listing)
+        self.assertEqual(json.loads(self.cli("show", row["id"])), row)
+        self.connection.assert_not_called()
+        self.respond(self.data)
+        cached = Path(self.cli("fetch", row["id"]).strip())
+        self.assertEqual(cached.read_bytes(), self.data)
+        self.assertIn("Verified new-archive", self.cli("verify", row["id"]))
+        self.assertIn(f"{len(self.entries) + 1} records and 1 cached", self.cli("verify"))
+        self.connection.assert_called_once_with("codeload.github.com", timeout=60)
+
+    def test_reject_missing_or_misdated_supplement(self):
+        path, row = self.prepare_supplement()
+        with self.assertRaises(FileNotFoundError):
+            sources.load()
+        path.write_text(json.dumps({"schema_version": 1, "as_of": "2026-12-19", "records": [row]}))
+        with self.assertRaisesRegex(ValueError, "date"):
+            sources.load()
+
+    def test_reject_conflicts_between_releases(self):
+        path, row = self.prepare_supplement()
+        duplicate_revision = {
+            "kind": "revision",
+            "id": "old-commit",
+            "title": "Existing revision",
+            "scope": "Alias of an existing project",
+            "page": self.row["page"].replace("leanprover-community", "LeanProver-Community"),
+        }
+        for entry, error in (
+            (dict(row, id="rh"), "Duplicate source ID"),
+            (dict(self.row, id="alias"), "Duplicate source"),
+            (duplicate_revision, "Duplicate source"),
+            (dict(row, related=["missing"]), "Unknown link"),
+            (dict(row, related="rh"), "Invalid related list"),
+        ):
+            with self.subTest(entry=entry):
+                path.write_text(
+                    json.dumps({"schema_version": 1, "as_of": "2026-12-20", "records": [entry]})
+                )
+                with self.assertRaisesRegex(ValueError, error):
+                    sources.load()
         self.connection.assert_not_called()
 
     def test_reject_invalid_ledger(self):
