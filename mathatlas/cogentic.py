@@ -1,4 +1,4 @@
-"""Inspect the Cogentic snapshot offline or fetch exact copies from the authors."""
+"""Explore the Atemporal Math collection of Cogentic proofs or fetch the original files."""
 
 import argparse
 import hashlib
@@ -150,7 +150,7 @@ def fetch(key, file, pins):
     with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
         target = Path(tmp) / "download"
         with closing(http.client.HTTPSConnection(u.hostname, timeout=90)) as conn:
-            conn.request("GET", u.path, headers={"User-Agent": "math-without-history/0.1"})
+            conn.request("GET", u.path, headers={"User-Agent": "atemporal-math/0.1"})
             with conn.getresponse() as response, target.open("xb") as out:
                 if response.status != 200:
                     raise ValueError(f"HTTP {response.status} for {key}")

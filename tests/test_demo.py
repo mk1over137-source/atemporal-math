@@ -1,5 +1,6 @@
 """The single-file viewer must match every row of the published answer key."""
 
+import base64
 import json
 import unittest
 
@@ -34,6 +35,17 @@ class DemoTests(unittest.TestCase):
                 self.assertEqual(witness["callers"], route["direct_callers"])
                 self.assertEqual(witness["module"], route["caller_module"])
                 self.assertEqual(witness["line"], route["caller_line"])
+
+    def test_standalone_embeds_original_artwork_once_and_keeps_rankings(self):
+        export = build_demo.standalone(self.page)
+        self.assertEqual(self.snapshot(export), self.snapshot(self.page))
+        for name, mime in (("mark.png", "png"), ("favicon.svg", "svg+xml")):
+            prefix = f"data:image/{mime};base64,"
+            self.assertEqual(export.count(prefix), 1)
+            payload = export.split(prefix, 1)[1].split('"', 1)[0]
+            self.assertEqual(
+                base64.b64decode(payload), build_demo.PAGE.with_name(name).read_bytes()
+            )
 
     def test_displayed_example_and_headline(self):
         data = self.snapshot(self.page)
