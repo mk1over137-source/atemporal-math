@@ -51,24 +51,32 @@ def verify_report():
         report["predictions_sha256"] == digest(EXPERIMENT / "predictions.json"),
         "Predictions digest",
     )
-    models = load("predictions.json")["predictions"]
+    frozen = load("predictions.json")
+    require(report["training"] == frozen["training"], "Training theorem count")
+    models = frozen["predictions"]
     rows = saved_rows()
     by_rank = {(r["method"], r["rank"]): r for r in rows}
     require(len(rows) == len(by_rank) == 350, "Expected 350 unique ranking rows")
     for method, ids in models.items():
         require(len(set(ids)) == len(ids) == 50, f"Invalid ranking: {method}")
         hits = {key: set() for key in ROOTS}
+        archive_count = 0
         for rank, uid in enumerate(ids, 1):
             row = by_rank[method, rank]
             require(uid == row["id"] == id_for(row["name"]), "Ranking ID mismatch")
+            require(isinstance(row["in_archive"], bool), "Invalid archive flag")
+            archive_count += row["in_archive"]
             for key, root in ROOTS.items():
                 proof = row[key]
                 if proof is not None:
+                    require(row["in_archive"], "Witness outside archive")
                     path = proof["chain"]
                     require(path[0] == root and path[-1] == row["name"], "Invalid witness")
                     hits[key].add(uid)
         for key in ROOTS:
             expected = report["results"][key]["controls"][method]
+            require(expected["n"] == len(ids), f"Ranking length: {method}")
+            require(expected["archive_top50"] == archive_count, f"Archive top 50: {key}/{method}")
             for metric, n in score(ids, hits[key]).items():
                 require(n == expected[metric], f"Wrong {metric} for {method}")
     return report
@@ -105,7 +113,8 @@ def read_labels(folder):
             names[uid] = name
             if features["kind"] == "theorem":
                 theorems[uid] = name
-    require(len(names) == 313107 and len(theorems) == 251931, "Training size")
+    require(len(names) == FILES[TRAIN]["rows"], "Training size")
+    require(len(theorems) == load("predictions.json")["training"], "Training theorem count")
     query = set(load("query.json"))
     masked = load("target.json")
     require(masked["query"] == sorted(k for k, v in names.items() if v in query), "Query mask")
@@ -143,6 +152,22 @@ def traverse(graph, root, eligible, *, value_only=False):
     return distance, hits
 
 
+def check_archive(graph, known, rows, report):
+    """Check the archive diagnostic, including declarations unreachable from either root."""
+    archive = {
+        ref
+        for declarations in graph.values()
+        for _, values in declarations
+        for ref in values
+        if ref in known and ref not in graph
+    }
+    for key in ROOTS:
+        require(len(archive) == report["results"][key]["archive_all"], f"Archive count: {key}")
+    for row in rows:
+        name = row["name"]
+        require(row["in_archive"] is (name in archive), f"Archive membership: {name}")
+
+
 def check_witness(row, key, graph, locations, distance, hits):
     name, witness = row["name"], row[key]
     require((name in hits) == (witness is not None), f"Hit mismatch: {name}")
@@ -170,6 +195,8 @@ def reproduce(folder, rebuilt=False):
     graph, locations = read_terms(folder / TERMS, wanted)
     require(len(graph) == 61094, "Proof graph size")
     known = set(labels.values())
+    rows = saved_rows()
+    check_archive(graph, known, rows, report)
     for key, root in ROOTS.items():
         distance, hits = traverse(graph, root, known)
         _, strict = traverse(graph, root, known, value_only=True)
@@ -180,7 +207,7 @@ def reproduce(folder, rebuilt=False):
             for metric, n in score(names, hits).items():
                 require(n == expected["controls"][method][metric], f"Recomputed {metric}: {method}")
             require(score(names, strict) == score(names, hits), f"Sensitivity check: {method}")
-        for row in saved_rows():
+        for row in rows:
             check_witness(row, key, graph, locations, distance, hits)
         print(
             f"{key}: {len(distance):,} reachable names, {len(hits):,} matches, {len(strict):,} value-only."

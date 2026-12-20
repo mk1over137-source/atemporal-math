@@ -63,13 +63,18 @@ def render(collection, references, graphs, prefix=""):
                 f'<article id="{key}"><div class="eyebrow">{i:02d} / {len(rows):02d} · {r["pages"]} pages</div>',
                 f"<h2>{esc(r['title'])}</h2><small>{esc(', '.join(r['authors']))}</small>",
                 f"<p>{esc(r['result'])}</p><p>{esc(r['limits'])}</p>",
-                "<p>"
-                + link(pdf, "Open full proof")
-                + " · "
-                + link(r["attribution"], "Attribution and terms")
-                + "</p>",
             ]
         )
+        if key == "sample-compression":
+            links = [
+                link(pdf, "arXiv edition"),
+                link(r["alternate"], "Google edition"),
+                link(r["attribution"], "Google edition attribution and terms"),
+            ]
+            out.append(f"<p>Page links refer to the arXiv edition. {esc(r['license'])}</p>")
+        else:
+            links = [link(pdf, "Open full proof"), link(r["attribution"], "Attribution and terms")]
+        out.append("<p>" + " · ".join(links) + "</p>")
         if r.get("review"):
             out.append("<aside><strong>Review note</strong> " + esc(r["review"]) + "</aside>")
         status = r["formal"]["status"]

@@ -94,6 +94,8 @@ def load():
             raise ValueError("Invalid result or evidence status")
         if not {r["pdf"], r["attribution"]} <= set(r["assets"]):
             raise ValueError(f"Missing paper or attribution for {key}")
+        if key == "sample-compression" and r.get("alternate") not in r["assets"]:
+            raise ValueError(f"Missing alternate edition for {key}")
         included.update(assets(r))
         ref = refs[key]
         pages = [e["page"] for e in r["outline"]] + list(ref["bibliography"].values())

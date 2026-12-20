@@ -10,7 +10,15 @@ from unittest.mock import patch
 
 from mathatlas import ROOT
 from mathatlas.assets import FILES, MANIFEST, TRAIN, fetch
-from mathatlas.benchmark import id_for, saved_rows, score, traverse, verify_report
+from mathatlas.benchmark import (
+    check_archive,
+    id_for,
+    load,
+    saved_rows,
+    score,
+    traverse,
+    verify_report,
+)
 
 
 class BenchmarkTests(unittest.TestCase):
@@ -19,6 +27,37 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(report["results"]["rh"]["controls"]["hybrid"]["top10"], 5)
         self.assertEqual(report["results"]["grh"]["controls"]["popular"]["top50"], 49)
         self.assertEqual(len(saved_rows()), 350)
+
+    def test_rejects_changed_training_and_archive_counts(self):
+        report = load("results.json")
+        files = {"results.json": report, "predictions.json": load("predictions.json")}
+        control = report["results"]["grh"]["controls"]["hybrid"]
+        with patch("mathatlas.benchmark.load", side_effect=files.__getitem__):
+            for obj, key, message in (
+                (report, "training", "Training theorem count"),
+                (control, "archive_top50", "Archive top 50"),
+                (control, "n", "Ranking length"),
+            ):
+                with self.subTest(key=key), patch.dict(obj, {key: obj[key] + 1}):
+                    with self.assertRaisesRegex(ValueError, message):
+                        verify_report()
+
+    def test_archive_includes_unreachable_values_and_checks_individual_flags(self):
+        graph = {
+            "root": [(["type-only"], ["x", "root", "unknown"])],
+            "unreachable": [([], ["x"]), ([], ["y"])],
+        }
+        known = {"x", "y", "type-only", "root"}
+        rows = [{"name": "y", "in_archive": True}, {"name": "type-only", "in_archive": False}]
+        report = {"results": {"rh": {"archive_all": 2}, "grh": {"archive_all": 2}}}
+        check_archive(graph, known, rows, report)
+        with patch.dict(report["results"]["rh"], archive_all=1):
+            with self.assertRaisesRegex(ValueError, "Archive count: rh"):
+                check_archive(graph, known, rows, report)
+        # Swapping flags preserves the total but changes which entries match.
+        rows[0]["in_archive"], rows[1]["in_archive"] = False, True
+        with self.assertRaisesRegex(ValueError, "Archive membership: y"):
+            check_archive(graph, known, rows, report)
 
     def test_traversal_includes_types_but_final_link_requires_value(self):
         graph = {

@@ -60,6 +60,47 @@ class CogenticTests(unittest.TestCase):
         self.assertNotIn("https://", html)
         self.http.assert_not_called()
 
+    def test_reader_distinguishes_sample_compression_editions(self):
+        row = self.rows["sample-compression"]
+        html = render(self.data, c.read(c.DATA / "references.json"), {}, prefix="offline/")
+        article = html.split('<article id="sample-compression">')[1].split("</article>")[0]
+        for field, label in (
+            ("pdf", "arXiv edition"),
+            ("alternate", "Google edition"),
+            ("attribution", "Google edition attribution and terms"),
+        ):
+            self.assertIn(f'<a href="offline/{row[field]}">{label}</a>', article)
+        self.assertIn(row["license"], article)
+        self.assertIn(f'href="offline/{row["pdf"]}#page=', article)
+        self.assertNotIn(row["alternate"] + "#page=", article)
+
+    def test_reader_requires_pinned_alternate(self):
+        read = c.read
+
+        def edited(path):
+            data = read(path)
+            if path.name == "collection.json":
+                data["records"]["sample-compression"]["alternate"] = "other.pdf"
+            return data
+
+        with patch.object(c, "read", side_effect=edited):
+            with self.assertRaisesRegex(ValueError, "Missing alternate edition"):
+                c.load()
+
+    def test_reader_requires_all_downloads(self):
+        path = c.local(self.key)
+        path.parent.mkdir(parents=True)
+        path.write_bytes(self.body)
+        files = {**self.files, self.key: self.file}
+        with (
+            patch.object(c, "load", return_value=(self.data, files)),
+            patch("sys.argv", ["cogentic", "reader"]),
+        ):
+            with self.assertRaisesRegex(SystemExit, "Missing or altered file"):
+                c.main()
+        self.assertFalse(c.local("index.html").exists())
+        self.http.assert_not_called()
+
     def test_download(self):
         self.response(self.body)
         c.fetch(self.key, self.file, self.pins)

@@ -17,14 +17,18 @@ The announcement's three results on integer factoring and discrete logarithms ha
 
 ## Read the papers offline
 
-From the repository root with Python 3.11 or newer, run
+The offline reader requires all 69 files (about 100 MiB). From the repository root with Python 3.11 or newer, run
 
 ```sh
 python3 -m mathatlas.cogentic fetch all
 python3 -m mathatlas.cogentic reader
 ```
 
-Open the printed path, `.cache/cogentic/index.html`. The reader works offline with the adjacent downloads. It links proof steps to the 481 pages in the eight primary papers. Most PDF viewers support page links. Otherwise use the physical page number. For a smaller download, replace `all` with a result ID or `methods`. Each result includes its available Lean sources and libraries. Only `fetch` contacts the network. It checks each file’s size and SHA-256 before placing it in the cache, refuses redirects and leaves existing files intact. The full collection is 69 files, about 100 MiB. Nothing from a proof project is executed.
+Open the printed path, `.cache/cogentic/index.html`. The reader works offline with the adjacent downloads. It links selected proof steps to pages in the eight primary papers, which span 481 pages. Most PDF viewers support page links. Otherwise use the physical page number.
+
+To read just one paper, run `python3 -m mathatlas.cogentic fetch nash`. Replace `nash` with any result ID or `methods` for the methods paper. Open the PDF directly using the path printed by `fetch`. Each result includes its available Lean sources and libraries. To build the reader later, run both commands above.
+
+Only `fetch` contacts the network. It checks each file’s size and SHA-256 before placing it in the cache, refuses redirects and leaves existing files intact. Nothing from a proof project is executed.
 
 ## Inspect the evidence
 

@@ -5,6 +5,10 @@
 
 Atemporal Math maps the connections between theorems in Lean. Each arrow leads from a theorem to a result it uses. Hide the names and dates, and you can explore the structure of a proof on its own.
 
+Explore [eight recent proofs](#explore-recent-proofs) or try the [ten-node example](#try-it-locally).
+
+## Predict which theorems a proof uses
+
 Our first experiment starts with the Riemann hypothesis. Given just its statement and an earlier library of theorems, can a predictor anticipate which results a later proof will use?
 
 [Download the interactive viewer](https://github.com/mk1over137-source/atemporal-math/releases/download/v0.1.0/atemporal-math-infinity.html) · [Read the experiment](experiments/riemann/README.md) · [Get the data](data/README.md) · [Find the proof sources](sources/README.md)
@@ -12,15 +16,6 @@ Our first experiment starts with the Riemann hypothesis. Given just its statemen
 [![Interactive viewer comparing seven rankings and tracing a predicted theorem to its caller](docs/overview.png)](https://github.com/mk1over137-source/atemporal-math/releases/download/v0.1.0/atemporal-math-infinity.html)
 
 Open the downloaded HTML file in a browser. Try the second prediction under **Hybrid** and follow the path to the arithmetic fact it found. All 350 predictions and their scores work offline. Links to the original source lines need internet access.
-
-## Explore recent proofs
-
-The [Cogentic collection](sources/cogentic/README.md) links eight full manuscripts, three Lean projects and their pinned dependencies. The offline reader traces 64 selected proof steps to the pages where they occur. These sources remain separate from the frozen Riemann experiment.
-
-```sh
-python3 -m mathatlas.cogentic fetch all
-python3 -m mathatlas.cogentic reader
-```
 
 ## Try it locally
 
@@ -36,6 +31,15 @@ python3 -m mathatlas trace 2
 ```
 
 The ten-node sample contains three zeta theorems that share a dependency. Compare the two views. Can you tell which node they share before seeing its name?
+
+## Explore recent proofs
+
+The [Cogentic collection](sources/cogentic/README.md) links eight full manuscripts, three Lean projects and their pinned dependencies. The offline reader traces 64 selected proof steps to the pages where they occur. These sources remain separate from the frozen Riemann experiment.
+
+```sh
+python3 -m mathatlas.cogentic fetch all
+python3 -m mathatlas.cogentic reader
+```
 
 ## Reproduce the benchmark
 
@@ -56,7 +60,7 @@ The download is about 74 MiB. Each asset is pinned by size and SHA-256. Reproduc
 | Deterministic hash order | 0 | 1 |
 | Hybrid with zeta statements filtered out | 8 | 31 |
 
-**The popularity baseline beat the primary method.** All five of the hybrid’s first ten hits were routine arithmetic or typeclass facts. This metric rewards widely used infrastructure. It tells us little about discovering the central argument.
+**The popularity baseline beat the primary method.** Of the hybrid’s first ten predictions, five matched. All five were routine arithmetic or typeclass facts. This metric rewards widely used infrastructure. It tells us little about discovering the central argument.
 
 Our test measures retrieval against a [pinned Lean community edition](https://github.com/leanprover-community/riemann-hypothesis/tree/6825a87285a4e3f7504c68d78a5963a2c93ed67c). The Riemann and Dirichlet GRH endpoints share the same eligible target set. Treat them as one experiment. This project has extracted dependency references from the upstream build. Independent kernel verification and prize evaluation are separate questions. [Clay’s announcement](https://www.claymath.org/news/millennium-prize-problems-update/) gives the context.
 
@@ -75,4 +79,10 @@ This is a research sample. Discovery dates are absent from the predictor, but ma
 
 ## License and attribution
 
-Original project code and documentation are available under [Apache 2.0](LICENSE). See [NOTICE](NOTICE) for transformations, upstream authors and data terms. Linked upstream projects retain their own licenses. Please cite the version you used with [CITATION.cff](CITATION.cff).
+Original project code and documentation are available under [Apache 2.0](LICENSE). See [NOTICE](NOTICE) for transformations, upstream authors and data terms. Linked upstream projects retain their own licenses.
+
+Use [CITATION.cff](CITATION.cff) to cite the project and credit the upstream proof sources separately. The Cogentic reader and current artwork arrived after the original release.
+
+- For the original benchmark, cite `v0.1.0`.
+- For the Cogentic reader, cite the commit shown by `git rev-parse HEAD`.
+- For the standalone viewer, cite its exact filename and checksum from the [release notes](https://github.com/mk1over137-source/atemporal-math/releases/tag/v0.1.0).
