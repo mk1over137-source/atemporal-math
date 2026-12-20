@@ -32,6 +32,8 @@ Use semantic versions. A patch corrects software or documentation without changi
 
 For new external results, use the [Cogentic source checks](../sources/cogentic/README.md#reproduce-and-maintain) as a worked example. Review changes to paper versions, package pins, licensing, formal coverage and competing priority claims. Check new proof source before changing an announced result to source available. Document independent verification separately. Add a dated snapshot with stable identifiers and retain older pins when changing upstream versions.
 
+The [December 20 index](../sources/2026-12-20/README.md) demonstrates a cross-publisher update. Review new revisions and corrections against the preceding successful check for each source. Add the new manifest path to `scripts/sources.py`. Retain existing archive IDs for shared dependencies. For individual paper and source checks, record file identity separately from the project’s claim and upstream review. Run `python3 -m unittest tests.test_research tests.test_sources` and check the underlying files against their digests before publishing links.
+
 ## Release checklist
 
 - [ ] Review the exact Git file list and release contents for private paths, identities, secrets, unpublished results, redistribution permissions and third-party notices.

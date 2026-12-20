@@ -2,7 +2,7 @@
 
 [manifest.json](manifest.json) records the sources used for the **17 December 2026** snapshot. Use the source IDs to distinguish the training library, the proof revision, and the later reference collection. Keep this ledger out of blinded predictor inputs because the names, dates and links reveal the holdout.
 
-The separate [18 December Cogentic collection](cogentic/README.md) has its own versioned file ledger, import graphs and reader. The commands below apply to the original snapshot.
+The separate [18 December Cogentic collection](cogentic/README.md) has its own versioned file ledger, import graphs and reader. The [December 20 research guide](2026-12-20/README.md) adds 17 papers and reports, two methods records and 146 archive records. The source commands below read the original and dated manifests together. The independent Cogentic CLI still uses its own ledger.
 
 ## Find a source
 
@@ -35,13 +35,13 @@ Only `fetch` uses the network. It contacts GitHub’s archive host over HTTPS fo
 | `palomar` | [Public registry index](https://data.palomar-registry.org/browse/index.json). The digest describes the index response at collection time. Individual records and their licenses can be found through the [registry](https://palomar-registry.org/). |
 | `navier`, `oai-math`, `erdos-straus`, `pnt`, `packing`, `pfr`, `flt` | Seven independent Lean projects. Inspect each scope note before interpreting a theorem or counting a result. Some developments are unfinished. |
 
-The seven `statement` records link to [Clay’s official Millennium problems](https://www.claymath.org/millennium-problems/). The five `paper` records point to Perelman’s three papers and the Navier–Stokes and Euler manuscripts. These links preserve attribution and let you check existing copies with `verify ID --file PATH`. Only records with kind `archive` support automatic downloads. Check upstream terms before sharing any source.
+In the December 17 snapshot, the seven `statement` records link to [Clay’s official Millennium problems](https://www.claymath.org/millennium-problems/). The five `paper` records point to Perelman’s three papers and the Navier–Stokes and Euler manuscripts. These links preserve attribution and let you check existing copies with `verify ID --file PATH`. Only records with kind `archive` support automatic downloads. Check upstream terms before sharing any source.
 
 ## Maintain the ledger
 
 Each record has a stable ID, kind, title, scope and public page. File records include an HTTPS URL, exact byte count and lowercase SHA-256 digest. Optional `related` links connect records by ID. A file digest confirms byte identity. A declaration’s mathematical status, independent kernel replay, and prize recognition require separate evidence.
 
-1. Preserve released snapshots and the frozen experiment. Use a new ID for a distinct revision when the earlier one is still needed.
+1. Add each new dated manifest to `MANIFESTS` in `scripts/sources.py`. Resolve shared dependencies by their existing IDs. Preserve released snapshots and the frozen experiment. Use a new ID for a distinct revision when the earlier one is still needed.
 2. For GitHub archives, check the repository and full 40-character commit against upstream. Record the exact codeload URL, byte count and digest of the compressed response.
 3. If an archive fails verification, check the revision, response format and upstream history. GitHub can regenerate compressed archives. Document the cause before proposing a digest change.
 4. Run `python3 scripts/sources.py verify` and `python3 -m unittest discover -s tests -p test_sources.py`. Keep downloaded files out of commits.

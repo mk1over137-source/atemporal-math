@@ -34,6 +34,14 @@ The ten-node sample contains three zeta theorems that share a dependency. Compar
 
 ## Explore recent proofs
 
+The [December 20 research guide](sources/2026-12-20/README.md) covers 17 papers and reports from OpenAI, Anthropic, Google Research, DeepMind and their collaborators. It links full manuscripts, available proof sources and pinned dependencies. The guide separates upstream claims and reported checks from static source evidence. The [registry index](sources/2026-12-20/registry.json) follows two updates to Formal Conjectures and their Palomar references.
+
+```sh
+python3 scripts/research.py list
+python3 scripts/research.py show bsd-rank
+python3 scripts/sources.py show claude-fermat
+```
+
 The [Cogentic collection](sources/cogentic/README.md) links eight full manuscripts, three Lean projects and their pinned dependencies. The offline reader traces 64 selected proof steps to the pages where they occur. These sources remain separate from the frozen Riemann experiment.
 
 ```sh

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added the [December 20 source guide](sources/2026-12-20/README.md) with 17 publications, 63 reading notes, 146 additional archive records and two registry updates. The offline checker can verify individual papers and selected project directories. The benchmark and earlier manifests are unchanged.
 - Renamed the public atlas to **Atemporal Math**. The Python command remains `python3 -m mathatlas`. The original data and scores are unchanged.
 - Added a separate Cogentic source collection, offline proof guide, static Lean import graphs and PDF reference indexes. The frozen benchmark is unchanged.
 - Added two standalone viewers to the existing release. The release notes list their checksums separately. The original files and tag are unchanged.
