@@ -1,7 +1,10 @@
 """Render a self-contained guide next to the downloaded, unmodified proof files."""
 
+import base64
 from html import escape as esc
 from pathlib import Path
+
+from . import ROOT
 
 STYLE = """
 *{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#192f38;font:17px/1.55 system-ui}
@@ -13,6 +16,8 @@ h2{margin:.45em 0}small,footer{color:#4a5962}code{overflow-wrap:anywhere}
 aside{background:#efede2;padding:.9em 1.1em;border-left:4px solid #b26839;margin:1em 0}
 details{border-top:1px solid #c4cec9;padding:.85em 0}li{padding:.3em 0;overflow-wrap:anywhere}
 .eyebrow{font-weight:650;letter-spacing:.12em;font-size:.77rem;color:#91502c;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:10px;font:28px/1 Georgia,serif;letter-spacing:-.04em}
+header .eyebrow{margin-top:2.5em}
 nav{display:flex;flex-wrap:wrap;gap:.5em 1em;margin:1.4em 0}nav a{font-size:1rem}
 li::marker{color:#975034}strong{font-weight:620}footer{border-top:1px solid #bac3bb;padding:1.5em 0}
 @media print{details>*{display:block}article{break-before:page}}
@@ -26,11 +31,15 @@ def render(collection, references, graphs, prefix=""):
 
     rows = collection["records"]
     title = "Mathematical proofs with Cogentic"
+    logo = base64.b64encode((ROOT / "docs/mark.svg").read_bytes()).decode("ascii")
     out = [
         '<!doctype html><html lang="en"><meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width,initial-scale=1">',
-        f'<title>{title}</title><style>{STYLE}</style><main id="top"><header>',
-        f'<div class="eyebrow">Math without history · {esc(collection["snapshot"])}</div>',
+        f'<link rel="icon" href="data:image/svg+xml;base64,{logo}">',
+        f'<title>Atemporal Math · {title}</title><style>{STYLE}</style><main id="top"><header>',
+        f'<div class="brand"><img width="38" height="38" alt="" src="data:image/svg+xml;base64,{logo}">'
+        "Atemporal Math</div>",
+        f'<div class="eyebrow">Cogentic collection · {esc(collection["snapshot"])}</div>',
         f"<h1>{title}</h1>",
         f"<p>{len(rows)} manuscripts · {sum(r['pages'] for r in rows.values())} pages · {len(graphs)} Lean projects</p>",
         "<p>Follow a mathematical step to the page that uses it. The numbered links open the original PDFs. "

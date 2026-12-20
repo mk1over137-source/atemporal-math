@@ -49,6 +49,7 @@ class CogenticTests(unittest.TestCase):
     def test_guide(self):
         src = {k: c.graph(k, r) for k, r in self.rows.items() if r["formal"]["status"] == "source"}
         html = render(self.data, c.read(c.DATA / "references.json"), src)
+        self.assertIn("<title>Atemporal Math · ", html)
         for key, r in self.rows.items():
             self.assertIn(f'id="{key}"', html)
             self.assertIn(r["pdf"] + "#page=", html)
@@ -62,6 +63,8 @@ class CogenticTests(unittest.TestCase):
         c.fetch(self.key, self.file, self.pins)
         c.fetch(self.key, self.file, self.pins)
         self.http.assert_called_once()
+        headers = self.http.return_value.request.call_args.kwargs["headers"]
+        self.assertTrue(headers["User-Agent"].startswith("atemporal-math/"))
         path = c.local(self.key)
         self.assertEqual(path.read_bytes(), self.body)
         path.write_bytes(b"x" * len(self.body))

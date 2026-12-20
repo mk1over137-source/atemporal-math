@@ -1,6 +1,7 @@
-"""Refresh only the embedded data block in docs/index.html using the public results."""
+"""Refresh the embedded logo and public results in the standalone viewer."""
 
 import argparse
+import base64
 import hashlib
 import json
 import re
@@ -91,7 +92,13 @@ def build():
     summary = json.loads((SOURCE / "results.json").read_text(encoding="utf-8"))
     with (SOURCE / "rankings.jsonl").open(encoding="utf-8") as rows:
         obj = project(summary, map(json.loads, rows))
-    return embed(PAGE.read_text(encoding="utf-8"), obj)
+    page = embed(PAGE.read_text(encoding="utf-8"), obj)
+    logo = base64.b64encode(PAGE.with_name("mark.svg").read_bytes()).decode("ascii")
+    page, count = re.subn(
+        r'data:image/svg\+xml;base64,[^"]*', "data:image/svg+xml;base64," + logo, page
+    )
+    require(count == 2, "expected the favicon and header logo")
+    return page
 
 
 def main():
@@ -101,7 +108,7 @@ def main():
     output = build()
     if args.check:
         if PAGE.read_text(encoding="utf-8") != output:
-            raise SystemExit("Viewer data has changed. Run python3 scripts/build_demo.py")
+            raise SystemExit("Viewer data or logo has changed. Run python3 scripts/build_demo.py")
     else:
         PAGE.write_text(output, encoding="utf-8")
     print("Verified both targets across seven rankings in docs/index.html")

@@ -14,6 +14,10 @@ The repository owner maintains the release keys, settings and merge queue. Commu
 | docs/ | Standalone HTML viewer, preview and contributor guidance |
 | scripts/ and tests/ | Offline checks, generation tools and regression fixtures |
 
+## Atemporal Math artwork
+
+The [trefoil](mark.svg) carries `01000001`, the ASCII letter A. At small sizes the digits disappear. The README uses the SVG directly. After editing it, run `python3 scripts/build_demo.py` to embed it in the standalone viewer, then refresh the screenshot in `docs/overview.png`. The Cogentic reader embeds the same file when generated.
+
 ## Keep the benchmark stable
 
 The original freeze is a historical record. Never replace its contents, silently update old assets or move a published tag. Correct a mistake through an issue and a documented new version. For a withdrawn or unsafe asset, remove public access if necessary and leave a visible explanation. A refreshed date or source revision belongs in a new snapshot.

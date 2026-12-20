@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="110 100 1034 1034" role="img" aria-labelledby="title">
+  <title id="title">Atemporal Math — a trefoil ouroboros bearing the letter A in binary</title>
+  <style>
+    @media (max-width: 80px) { .bits { display: none } }
+    @media (prefers-color-scheme: dark) { .ribbon { fill: #65d8b7 } .bits { stroke: #063d37 } }
+  </style>
+  <g class="ribbon" fill="#056455">
+    <path d="M507 887C421 787 372 678 374 567C377 395 504 178 627 178C741 178 849 386 867 518Q805 472 735 453C702 371 661 311 627 289C566 326 493 452 490 565C488 661 545 755 613 826Q570 864 507 887Z"/>
+    <path d="M524 472C624 447 761 460 857 539C990 648 1128 840 1079 958C1038 1055 829 1081 645 994Q701 961 753 911C844 941 939 927 972 898C989 845 862 655 756 602C682 565 563 571 504 591Q501 532 524 472Z"/>
+    <path d="M356 567Q355 644 380 705C327 757 289 819 273 873L328 905Q341 914 330 924L242 941L311 989L277 946L331 926C507 936 694 841 761 622Q816 654 854 699C790 916 595 1049 384 1049C267 1049 186 1008 166 933C138 829 241 660 356 567Z"/>
+  </g>
+  <circle fill="#ee642e" cx="261" cy="898" r="14"/>
+  <g class="bits" fill="none" stroke="#fffdf5" stroke-width="10" stroke-linejoin="round">
+    <!-- ASCII A, 01000001, read from the tail up the curve. -->
+    <defs>
+      <rect id="zero" x="-15" y="-22" width="30" height="44" rx="8"/>
+      <path id="one" d="M-14-13L0-22V22M-15 22H15"/>
+    </defs>
+    <use href="#zero" transform="translate(363 985) rotate(3)"/>
+    <use href="#one" transform="translate(429 984) rotate(-5)"/>
+    <use href="#zero" transform="translate(495 974) rotate(-13)"/>
+    <use href="#zero" transform="translate(559 954) rotate(-21)"/>
+    <use href="#zero" transform="translate(618 926) rotate(-30)"/>
+    <use href="#zero" transform="translate(672 888) rotate(-39)"/>
+    <use href="#zero" transform="translate(721 841) rotate(-49)"/>
+    <use href="#one" transform="translate(762 785) rotate(-60)"/>
+  </g>
+</svg>

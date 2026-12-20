@@ -9,7 +9,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from mathatlas import ROOT
-from mathatlas.assets import FILES, TRAIN, fetch
+from mathatlas.assets import FILES, MANIFEST, TRAIN, fetch
 from mathatlas.benchmark import id_for, saved_rows, score, traverse, verify_report
 
 
@@ -82,3 +82,8 @@ class DownloadTests(unittest.TestCase):
             fetch(self.folder, TRAIN)
         self.assertEqual(path.read_bytes(), b"edit")
         request.assert_called_once()
+        self.assertEqual(
+            request.call_args.args[0],
+            "https://github.com/mk1over137-source/atemporal-math/releases/download/"
+            f"{MANIFEST['release']}/{TRAIN}",
+        )

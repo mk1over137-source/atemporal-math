@@ -1,4 +1,4 @@
-"""Public CLI. Use python3 -m mathatlas --help from the checkout."""
+"""Explore the Atemporal Math atlas and reproduce the Riemann benchmark."""
 
 import argparse
 import gzip

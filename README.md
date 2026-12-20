@@ -1,14 +1,17 @@
-# Math without history
+<p align="center"><img src="docs/mark.svg" width="144" height="144" alt=""></p>
+<h1 align="center">Atemporal Math</h1>
 
-**What could you learn from a library of mathematics if you lost the order in which people discovered it?**
+<p align="center"><strong>What would mathematics look like if we forgot the order of discovery?</strong></p>
 
-Start with the Riemann hypothesis. Give a predictor its statement and an earlier library of Lean theorems. Strip away names, dates, file paths and subject headings. Which ingredients of a later proof can it anticipate?
+Atemporal Math maps the connections between theorems in Lean. Each arrow leads from a theorem to a result it uses. Hide the names and dates, and you can explore the structure of a proof on its own.
 
-[Download the interactive viewer](https://github.com/mk1over137-source/math-without-history/releases/download/v0.1.0/math-without-history.html) · [Read the experiment](experiments/riemann/README.md) · [Get the data](data/README.md) · [Find the proof sources](sources/README.md)
+Our first experiment starts with the Riemann hypothesis. Given just its statement and an earlier library of theorems, can a predictor anticipate which results a later proof will use?
 
-[![Interactive viewer comparing seven rankings and tracing a predicted theorem to its caller](docs/overview.png)](https://github.com/mk1over137-source/math-without-history/releases/download/v0.1.0/math-without-history.html)
+[Download the interactive viewer](https://github.com/mk1over137-source/atemporal-math/releases/download/v0.1.0/atemporal-math.html) · [Read the experiment](experiments/riemann/README.md) · [Get the data](data/README.md) · [Find the proof sources](sources/README.md)
 
-Open the downloaded HTML file in a browser. It works offline, including the score table, all 350 suggestions, and paths to matched references. Links to original source lines need internet access.
+[![Interactive viewer comparing seven rankings and tracing a predicted theorem to its caller](docs/overview.png)](https://github.com/mk1over137-source/atemporal-math/releases/download/v0.1.0/atemporal-math.html)
+
+Open the downloaded HTML file in a browser. Try the second prediction under **Hybrid** and follow the path to the arithmetic fact it found. All 350 predictions and their scores work offline. Links to the original source lines need internet access.
 
 ## Explore recent proofs
 
@@ -24,8 +27,8 @@ python3 -m mathatlas.cogentic reader
 Use Python 3.11 or newer. The CLI uses only the standard library. Run the commands from the checkout.
 
 ```sh
-git clone https://github.com/mk1over137-source/math-without-history.git
-cd math-without-history
+git clone https://github.com/mk1over137-source/atemporal-math.git
+cd atemporal-math
 python3 -m mathatlas sample
 python3 -m mathatlas sample --reveal
 python3 -m mathatlas verify

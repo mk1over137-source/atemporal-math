@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: "Please cite the version of the atlas and the upstream proof sources used in your analysis."
-title: "Math without history"
+title: "Atemporal Math"
 type: software
 authors:
-  - name: "Math without history contributors"
-repository-code: "https://github.com/mk1over137-source/math-without-history"
+  - name: "Atemporal Math contributors"
+repository-code: "https://github.com/mk1over137-source/atemporal-math"
 license: Apache-2.0
 version: 0.1.0
 date-released: 2026-12-17
