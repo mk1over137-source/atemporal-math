@@ -34,6 +34,8 @@ The ten-node sample contains three zeta theorems that share a dependency. Compar
 
 ## Explore recent proofs
 
+Mohan Kolli’s [Antipodal placement minimizes the Dirichlet energy of two plates in a ball](https://hexagonmath.org/2612.05601v1) classifies all minimizing pairs of centers under a common Lipschitz bound. For the Lean 4.33.1 proof, download [the archive from Zenodo](https://doi.org/10.5281/zenodo.25502511) or choose `two-plates-lean-v1.0.0.zip` from the [GitHub release](https://github.com/mk1over137-source/atemporal-math/releases/tag/two-plates-v1.0.0). Start with `WeightedAntipodal.lean` for the classification.
+
 Mohan Kolli’s [A Lean proof of Yong Li’s Lieb–Oxford bound and a numerical refinement](https://hexagonmath.org/2612.05146v1) appeared on Hexagon on 21 December 2026. For the Lean 4.33.1 sources and verification logs, download [the proof ZIP from Zenodo](https://doi.org/10.5281/zenodo.25466960) or choose `lieb-oxford-li-lean-v1.0.0.zip` from the [GitHub release](https://github.com/mk1over137-source/atemporal-math/releases/tag/lieb-oxford-li-v1.0.0). The proof is distributed separately from the benchmark.
 
 The [December 20 research guide](sources/2026-12-20/README.md) covers 17 papers and reports from OpenAI, Anthropic, Google Research, DeepMind and their collaborators. It links full manuscripts, available proof sources and pinned dependencies. The guide separates upstream claims and reported checks from static source evidence. The [registry index](sources/2026-12-20/registry.json) follows two updates to Formal Conjectures and their Palomar references.
