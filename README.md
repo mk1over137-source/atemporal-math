@@ -93,6 +93,11 @@ Our test measures retrieval against a [pinned Lean community edition](https://gi
 
 This is a research sample. Discovery dates are absent from the predictor, but mathematical choices made by library authors remain visible in the structure. The public edition distributes reference graphs, selected reproducible results and a source ledger. Third-party papers, compiler caches and entire dependency archives stay with their respective providers.
 
+## Contact
+
+- **Research and collaboration** — [research@atemporalmath.org](mailto:research@atemporalmath.org)
+- **General inquiries** — [contact@atemporalmath.org](mailto:contact@atemporalmath.org)
+
 ## License and attribution
 
 Original project code and documentation are available under [Apache 2.0](LICENSE). See [NOTICE](NOTICE) for transformations, upstream authors and data terms. Linked upstream projects retain their own licenses.
