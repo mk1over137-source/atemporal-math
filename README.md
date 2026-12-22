@@ -1,7 +1,9 @@
 <p align="center"><img src="docs/mark.png" width="320" alt="A teal and copper serpent forms an infinity symbol among mathematical symbols and geometric arcs."></p>
 <h1 align="center">Atemporal Math</h1>
 
-<p align="center"><strong>What would mathematics look like if we forgot the order of discovery?</strong></p>
+<p align="center"><em>Mathematics without a timeline.</em></p>
+
+What would mathematics look like if we forgot the order of discovery?
 
 Atemporal Math maps the connections between theorems in Lean. Each arrow leads from a theorem to a result it uses. Hide the names and dates, and you can explore the structure of a proof on its own.
 
