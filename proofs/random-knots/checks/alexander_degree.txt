@@ -1,0 +1,23 @@
+1. Determinant formula: for 60 random grids of size 5 to 12 (8 with a nontrivial polynomial)
+   the polynomial is symmetric, is +-1 at t = 1, and its second Conway coefficient equals the
+   Casson invariant of the grid diagram. Passed.
+   Grid form of a petal diagram: for 60 random petal diagrams with 5 to 13 petals (22 with a
+   nontrivial polynomial) the same holds with the Casson invariant of the petal diagram. Passed.
+   Torus knots of type (n, n + 1), n = 2 to 7, as petal diagrams with the heights n i mod 2n + 1:
+   breadth = first = matchings = columns = floor(N^2 / 4) - (N - 1) = n (n - 1), twice the genus. Passed.
+
+2. Random grid diagrams of size N and random petal diagrams with N petals.
+   Means divided by N^1.5, with standard errors. breadth: of the Alexander polynomial, on the given
+   number of samples; first, matchings, columns: the upper bounds for twice the genus, on 400 samples.
+
+   model  N    samples  smallest breadth/N  breadth         first           matchings       columns
+   grid   50   100      0.24                0.075 +- 0.002  0.202 +- 0.002  0.217 +- 0.002  0.439 +- 0.005
+   grid   100  100      0.68                0.095 +- 0.001  0.261 +- 0.002  0.272 +- 0.002  0.514 +- 0.004
+   grid   200  40       1.23                0.107 +- 0.002  0.295 +- 0.002  0.304 +- 0.002  0.562 +- 0.005
+   grid   400  8        2.04                0.117 +- 0.005  0.322 +- 0.002  0.330 +- 0.002  0.596 +- 0.004
+   petal  51   100      0.63                0.142 +- 0.004  0.277 +- 0.003  0.281 +- 0.003  0.579 +- 0.006
+   petal  101  100      1.05                0.165 +- 0.003  0.326 +- 0.003  0.328 +- 0.003  0.651 +- 0.006
+   petal  201  40       1.76                0.174 +- 0.004  0.362 +- 0.003  0.363 +- 0.003  0.693 +- 0.006
+
+   In every sample: breadth <= first <= matchings <= columns <= floor(N^2 / 4) - (N - 1).
+   Every mean of columns is below 4 sqrt(2) N^1.5, the bound proved in the paper. Passed.

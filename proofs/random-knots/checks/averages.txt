@@ -1,0 +1,11 @@
+petals: E a_4 for n = 2, 3, 4, 5: 0, 1/30, 13/80, 23/48
+   from n = 3, 4: E a_4 = n(n-1)(n-2)(7/5760 n + 11/5760)
+   value at n = 5: equal
+   leading coefficient 7/5760, moment formula 7/5760
+   moment formula for grids 31/4147200
+closed 3-braids: limits of E a_2 / l and E a_4 / l^2 from Theorem 4: 0.1250000, 0.0078125
+   l=100: 0.1216667, 0.0072420
+   l=200: 0.1233333, 0.0075245
+   l=400: 0.1241667, 0.0076678
+   l=800: 0.1245833, 0.0077400
+   l=1600: 0.1247917, 0.0077762

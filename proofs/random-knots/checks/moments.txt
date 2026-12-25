@@ -1,0 +1,15 @@
+petals: moment of v2 = 1/24; published value 1/24, equal
+petals: moment of v2^2 = 7/960; published value 7/960, equal
+petals: moment of v2^3 = 5119/2419200; published value 5119/2419200, equal
+petals: moment of v3 = 0; published value 0, equal
+petals: moment of v3^2 = 4649/2721600; published value 4649/2721600, equal
+grids: moment of v2 = 1/288; published value 1/288, equal
+grids: moment of v2^2 = 299/6220800; published value 299/6220800, equal
+grids: moment of v2^3 = 331687/438939648000
+grids: moment of v3 = 0
+grids: moment of v3^2 = 22441/41150592000
+Gaussian polygons: E Lambda^2 / 8 = 0.002022 +- 0.000008
+   n=16: mean of v_2 / n^2 = 0.000993 +- 0.000018
+   n=32: mean of v_2 / n^2 = 0.001487 +- 0.000023
+   n=64: mean of v_2 / n^2 = 0.001710 +- 0.000039
+   leading coefficient of the quadratic fit 0.001917 +- 0.000115

@@ -1,0 +1,15 @@
+Limit laws for finite type invariants of random knots — Lean 4 formalization and programs
+Version 1.0.0
+Copyright 2026 Mohan Kolli
+https://orcid.org/0009-0008-0270-2045
+
+Original software is distributed under the Apache License 2.0.
+The manuscript is a separate work.
+
+Lean, Mathlib, NumPy and SciPy are external dependencies with their own licenses.
+https://github.com/leanprover/lean4/tree/v4.33.1
+https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474
+
+Anthropic's Claude generated the proof modules and the programs. OpenAI Codex
+and Anthropic's Claude generated the verification scripts. Mohan Kolli directed
+the work.

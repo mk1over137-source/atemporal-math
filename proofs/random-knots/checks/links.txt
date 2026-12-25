@@ -1,0 +1,13 @@
+cube: E lk^2 / (n n') for n = 3, n' = 3: 0.016930 +- 0.000009, linked with probability 0.15237, L/8 = 0.002116
+cube: E lk^2 / (n n') for n = 4, n' = 7: 0.016916 +- 0.000015
+sphere: E lk^2 / (n n') for n = 3, n' = 3: 0.019562 +- 0.000009, linked with probability 0.17606, L/8 = 0.002445
+sphere: E lk^2 / (n n') for n = 4, n' = 7: 0.019564 +- 0.000017
+gauss: E lk^2 / (n n') for n = 3, n' = 3: 0.016129 +- 0.000009, linked with probability 0.14516, L/8 = 0.002016
+gauss: E lk^2 / (n n') for n = 4, n' = 7: 0.016127 +- 0.000014
+cube: E |lk| / n for n = n' = 25: 0.1029, E lk^2 / n^2: 0.01715
+cube: E |lk| / n for n = n' = 50: 0.1028, E lk^2 / n^2: 0.01685
+cube: E |lk| / n for n = n' = 100: 0.1028, E lk^2 / n^2: 0.01664
+cube: mean of v_2 for n = 8: 0.02581 +- 0.00016
+cube: mean of v_2 for n = 16: 0.28014 +- 0.00091
+cube: mean of v_2 for n = 32: 1.60724 +- 0.00506
+cube: leading coefficient of the quadratic through the three means 0.002131 +- 0.000015, predicted L/8 = 0.002116
