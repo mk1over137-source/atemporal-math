@@ -1,0 +1,13 @@
+1. the crossing signs of the star diagram are those of the formula with the opposite sign, and w is invariant under rotations
+2. 3 petals: 2 diagrams up to rotation of heights, 2 reduce to one strand, all of these have |w| <= 1; largest |w| = 1 = n^2
+2. 5 petals: 24 diagrams up to rotation of heights, 22 reduce to one strand, all of these have |w| <= 2; largest |w| = 4 = n^2
+2. 7 petals: 720 diagrams up to rotation of heights, 562 reduce to one strand, all of these have |w| <= 3; largest |w| = 9 = n^2
+2. 9 petals: 40320 diagrams up to rotation of heights, 24830 reduce to one strand, all of these have |w| <= 4; largest |w| = 16 = n^2
+3. 3 petals: heights (0, 1, 2) have |w| = 1 and |v_2| = 0, as the torus knot (1, 2)
+3. 5 petals: heights (0, 2, 4, 1, 3) have |w| = 4 and |v_2| = 1, as the torus knot (2, 3)
+3. 7 petals: heights (0, 3, 6, 2, 5, 1, 4) have |w| = 9 and |v_2| = 5, as the torus knot (3, 4)
+3. 9 petals: heights (0, 4, 8, 3, 7, 2, 6, 1, 5) have |w| = 16 and |v_2| = 15, as the torus knot (4, 5)
+4. limit W: variance 0.6615 (exact 2/3), P(|W| > 1) = 0.2016, E(|W| - 1)^+ / 2 = 0.0448
+   n = 25: var(w/n) = 0.6645, P(|w| > n) = 0.1832, mean of the bound / n = 0.0451
+   n = 100: var(w/n) = 0.6871, P(|w| > n) = 0.2112, mean of the bound / n = 0.0482
+   n = 400: var(w/n) = 0.6914, P(|w| > n) = 0.2140, mean of the bound / n = 0.0476

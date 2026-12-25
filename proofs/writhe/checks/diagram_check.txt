@@ -1,0 +1,26 @@
+Example   orientations  W  B   M    S
+R                    2  3  2   3   24
+L                    2  2  3  -3  -24
+LLR                  2  3  4   5   32
+RLL                  2  3  4   5   32
+LRL                  4  3  4  -1  -10
+length   words   two_components   orientations
+     0       1                1              4
+     1       2                0              4
+     2       4                2             12
+     3       8                2             20
+     4      16                6             44
+     5      32               10             84
+     6      64               22            172
+     7     128               42            340
+     8     256               86            684
+     9     512              170           1364
+    10    1024              342           2732
+    11    2048              682           5460
+    12    4096             1366          10924
+    13    8192             2730          21844
+    14   16384             5462          43692
+    15   32768            10922          87380
+    16   65536            21846         174764
+Total   131071            43691         349524
+All face counts, opposite-sector checks, alternation and oriented signs passed.

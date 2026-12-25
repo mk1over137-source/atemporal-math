@@ -1,0 +1,8 @@
+b = 1: H_b vanishes on at most 1 terms, H_b(sum of 1 trefoils) = -8
+b = 2: H_b vanishes on at most 2 terms, H_b(sum of 2 trefoils) = -4096
+b = 3: H_b vanishes on at most 3 terms, H_b(sum of 3 trefoils) = 339738624
+b = 4: H_b vanishes on at most 4 terms, H_b(sum of 4 trefoils) = 8549802417586176
+b = 5: H_b vanishes on at most 5 terms, H_b(sum of 5 trefoils) = -105059972107298930688000000
+b = 6: H_b vanishes on at most 6 terms, H_b(sum of 6 trefoils) = -925160754962618126258435826647040000000
+b = 7: H_b vanishes on at most 7 terms, H_b(sum of 7 trefoils) = 8053115489439426595097694952355353894026058137600000000
+m_0 = 1, m_1 = 0, m_2 = -8 N on N trefoils; m_3 = -48 and +48 on the two trefoils

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite this software version when using the formal proofs or the programs."
+title: "Linking number, signature and writhe of random two-component two-bridge links — Lean 4 formalization and programs"
+type: software
+authors:
+  - family-names: "Kolli"
+    given-names: "Mohan"
+    orcid: "https://orcid.org/0009-0008-0270-2045"
+version: "1.0.0"
+date-released: "2026-12-25"
+license: Apache-2.0
+doi: 10.5281/zenodo.25642616
+keywords:
+  - Lean 4
+  - formal verification
+  - two-bridge links
+  - linking number
+  - signature
+  - local limit theorem

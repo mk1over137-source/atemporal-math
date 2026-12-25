@@ -1,0 +1,5 @@
+alternating: 0 of 4500 sums over three crossings are not zero
+             3236 of 4500 sums over two crossings are not zero, so the order is two
+             0 of 300 sums over an ignored bit and two crossings are not zero
+rotate:      0 failures in 2000 petal diagrams, 601 with a nonzero value
+remove:      0 failures in 2000 petal diagrams, 611 with a nonzero value
