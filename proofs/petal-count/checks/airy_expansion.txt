@@ -1,0 +1,6 @@
+mu = 9*a**2*e**4/2 - 3*a*e**2 - 12*e**3*rho + 1
+averages at order e^3 give {p: 3/2, rho: 1/12, s: 5*a/6}
+rho = 1/12, Q_1 and the last term of G_T agree with the paper
+the orders e^0, ..., e^3 vanish identically
+order e^4, factor of f : -(39*a**2 + 90*a*x**3*y - 270*a*x**2*y**2 + 180*a*x*y**3 + 638*a*x + 288*a*y + 162*x**4*y - 648*x**3*y**2 + 972*x**2*y**3 + 807*x**2 - 810*x*y**4 + 648*x*y + 324*y**5)/36
+order e^4, factor of f': -(25*a**2*x + 90*a*x**2 + 90*a*x*y + 81*x**3 + 486*x**2*y - 972*x*y**2 + 648*y**3 + 159)/18

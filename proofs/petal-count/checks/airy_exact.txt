@@ -1,0 +1,11 @@
+U_0, ..., U_6 = [1, 1, 7, 109, 2767, 99385, 4662859]
+largest relative difference between walk and exact integers, 1 <= n <= 1600: 1.7e-13
+n =    10   kappa_n = 4.33179   from exact integers: 4.33179
+n =   100   kappa_n = 3.70168   from exact integers: 3.70168
+n =   400   kappa_n = 3.48277   from exact integers: 3.48277
+n =   800   kappa_n = 3.40663   from exact integers: 3.40663
+n =  1600   kappa_n = 3.34666   from exact integers: 3.34666
+n =  3000   kappa_n = 3.30334   from exact integers: --
+n =  6000   kappa_n = 3.26524   from exact integers: --
+extrapolation of kappa_n:                       kappa_A = 3.1209
+extrapolation of 9/2 12^(-2/3) M_T/Ai'(a_1):    kappa_A = 3.1209

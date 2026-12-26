@@ -1,0 +1,8 @@
+lower bound: (P1), (P2), (P4) and the rational function in t are correct
+upper bound: the identities are correct; minimum of the bracket on [0, 8/3]: 0.1303
+A_n(1) = (3/2) 27^n n! H_n(1;0,1) holds exactly for 1 <= n <= 15
+T psi >= psi at all states with T <= 3000 and T = 10^4, 10^5, 10^6; smallest quotient 1.000033
+last display of the lower bound: smallest value 7.340 for n < 10^5
+one-stage inequality on the tested m, k: smallest difference 5.782e-04
+the potential bounds Sigma(m,p) for all n <= 25, and Sigma(0,1) = 2^n U_n
+the explicit bounds hold for 1 <= n <= 60
