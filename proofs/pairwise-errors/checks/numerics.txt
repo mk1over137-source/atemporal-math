@@ -1,0 +1,49 @@
+60000 random families with 2 to 6 states in dimensions 1 to 6, smallest right side minus left side
+  1 - (Tr T)^2 <= u/(1+u): 1.0e-10
+  square measurement <= 1 - (Tr T)^2: 3.4e-13
+  pretty good measurement <= u/(1+u): 8.0e-11
+  1 - (Tr T)^2 <= quadratic bound: -7.8e-16
+  pretty good measurement <= quadratic bound: -1.2e-11
+equality for the regular simplex and for the states of the second example, error of the two measurements and bound
+  simplex N=3: 0.333333333333 0.333333333333 0.333333333333   error/p = 2.488033872   C_N = 2.488033872
+  simplex N=4: 0.250000000000 0.250000000000 0.250000000000   error/p = 2.914213562   C_N = 2.914213562
+  simplex N=5: 0.200000000000 0.200000000000 0.200000000000   error/p = 3.149193338   C_N = 3.149193338
+  simplex N=6: 0.166666666667 0.166666666667 0.166666666667   error/p = 3.299659829   C_N = 3.299659829
+  simplex N=7: 0.142857142857 0.142857142857 0.142857142857   error/p = 3.404594224   C_N = 3.404594224
+  rank two N=5 d=4: 0.600000000000 0.600000000000 0.600000000000   error/p = 1.432455532   C_N = 3.149193338
+the smallest of the three bounds for E_opt changes at (N - 1 - sqrt(N(N-1)/2))/2 and at (N - 2)/2
+  N=3: 0.1340 0.5000
+  N=4: 0.2753 1.0000
+  N=5: 0.4189 1.5000
+  N=6: 0.5635 2.0000
+  N=7: 0.7087 2.5000
+  N=8: 0.8542 3.0000
+the complements (1 - P_i)/(N(N-2)) for the regular simplex: p, error of a measurement, 1 - Tr H, bound in terms of the complements
+  N=3: 0.133974596 0.333333333 0.333333333 0.333333333
+  N=4: 0.792893219 0.625000000 0.625000000 0.625000000
+  N=5: 1.354502776 0.733333333 0.733333333 0.733333333
+  N=6: 1.887627564 0.791666667 0.791666667 0.791666667
+  N=7: 2.408392022 0.828571429 0.828571429 0.828571429
+  N=8: 2.922649731 0.854166667 0.854166667 0.854166667
+small errors: the N vectors (1,0), x(1, sqrt((m-1)b) x_j), m = N-1, with the best b, error/p for the pretty good measurement
+  N=3: x = 0.01, 0.001, 0.0001: 2.76202, 2.77887, 2.78059   L_N = 2.78078   4-4/N = 2.66667   C_N = 2.48803
+  N=4: x = 0.01, 0.001, 0.0001: 3.06736, 3.09408, 3.09686   L_N = 3.09717   4-4/N = 3.00000   C_N = 2.91421
+  N=5: x = 0.01, 0.001, 0.0001: 3.23888, 3.27225, 3.27578   L_N = 3.27617   4-4/N = 3.20000   C_N = 3.14919
+  N=6: x = 0.01, 0.001, 0.0001: 3.35068, 3.38876, 3.39287   L_N = 3.39333   4-4/N = 3.33333   C_N = 3.29966
+  N=7: x = 0.01, 0.001, 0.0001: 3.43010, 3.47161, 3.47616   L_N = 3.47667   4-4/N = 3.42857   C_N = 3.40459
+one state against the others, four vectors in dimension three: sum of the errors and 4p
+  3.859639576 3.810247367
+known points for three and four states: p, error of a measurement, 1 - Tr H with H >= A_i, upper bounds
+  trine: 0.133974596 0.333333333 0.333333333   0.333333 0.333333 0.377992
+  two equal states: 0.500000000 0.500000000 0.500000000   1.244017 0.500000 0.500000
+  three equal states: 1.000000000 0.666666667 0.666666667   2.488034 0.727671 0.666667
+  complements of the tetrahedron: 0.792893219 0.625000000 0.625000000   2.310660 0.625000 0.632149
+  a plane and three vectors: 0.185332915 0.400000000 0.400000000   0.540100 0.502768 0.530889
+  complements of these matrices: 0.560952082 0.571428571 0.571428571   1.634734 0.578337 0.593492
+  complements of the trine and zero: 0.680384758 0.600000000 0.600000000   1.982786 0.602365 0.613397
+  the plane with weight 0.195: 0.185536740 0.400703812 0.400703812   0.540694 0.502809 0.530923
+  the last point is above the polygon through the others: 0.400704 > 0.400227
+frames from random subsets of Z/N with N/d = 2, p close to 1/4: pair sum, error and 4p/(1+4p)
+  d = 50: 0.251526 0.500000 0.501522
+  d = 200: 0.250310 0.500000 0.500309
+  d = 800: 0.250078 0.500000 0.500078

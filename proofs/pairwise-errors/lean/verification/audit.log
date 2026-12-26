@@ -1,0 +1,664 @@
+@PairErrors.isLeast_simplexConst : ∀ {N : ℕ},
+  2 ≤ N → IsLeast {C | PairErrors.IsPairConst N C} (PairErrors.simplexConst ↑N)
+'PairErrors.isLeast_simplexConst' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.optError_le_simplexConst_mul : ∀ {ι : Type u_1} {d : Type u_2} {𝕜 : Type u_3} [inst : Fintype ι]
+  [inst_1 : LinearOrder ι] [inst_2 : Fintype d] [inst_3 : DecidableEq d] [inst_4 : RCLike 𝕜] {A : ι → Matrix d d 𝕜},
+  2 ≤ Fintype.card ι →
+    (∀ (i : ι), (A i).PosSemidef) →
+      PairErrors.optError A ≤ PairErrors.simplexConst ↑(Fintype.card ι) * PairErrors.pairSum A
+'PairErrors.optError_le_simplexConst_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.optError_le_mul_pairSum : ∀ {ι : Type u_1} {d : Type u_2} {𝕜 : Type u_3} [inst : Fintype ι]
+  [inst_1 : LinearOrder ι] [inst_2 : Fintype d] [inst_3 : DecidableEq d] [inst_4 : RCLike 𝕜],
+  5 ≤ Fintype.card ι →
+    ∀ {A : ι → Matrix d d 𝕜},
+      (∀ (i : ι), (A i).PosSemidef) →
+        PairErrors.optError A ≤ PairErrors.simplexConst ↑(Fintype.card ι) * PairErrors.pairSum A
+'PairErrors.optError_le_mul_pairSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.optError_bounds : ∀ {ι : Type u_1} {d : Type u_2} {𝕜 : Type u_3} [inst : Fintype ι] [inst_1 : LinearOrder ι]
+  [inst_2 : Fintype d] [inst_3 : DecidableEq d] [inst_4 : RCLike 𝕜] {A : ι → Matrix d d 𝕜},
+  3 ≤ Fintype.card ι →
+    (∀ (i : ι), (A i).PosSemidef) →
+      ∑ i, PairErrors.rtr (A i) = 1 →
+        2 * PairErrors.pairSum A / ↑(Fintype.card ι) ≤ PairErrors.optError A ∧
+          PairErrors.optError A ≤ PairErrors.regionBound (↑(Fintype.card ι)) (PairErrors.pairSum A)
+'PairErrors.optError_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.isGreatest_errorRegion : ∀ {N : ℕ},
+  3 ≤ N →
+    ∀ {p : ℝ},
+      0 ≤ p ∧ p ≤ (↑N - 1 - √(↑N * (↑N - 2))) / 2 ∨ (↑N - 1 - √(↑N / (↑N - 2))) / 2 ≤ p ∧ p ≤ (↑N - 1) / 2 →
+        IsGreatest {e | (p, e) ∈ PairErrors.errorRegion N} (PairErrors.regionBound (↑N) p)
+'PairErrors.isGreatest_errorRegion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.isLeast_errorRegion : ∀ {N : ℕ},
+  1 ≤ N → ∀ {p : ℝ}, 0 ≤ p → p ≤ (↑N - 1) / 2 → IsLeast {e | (p, e) ∈ PairErrors.errorRegion N} (2 * p / ↑N)
+'PairErrors.isLeast_errorRegion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.exists_measurement_of_tournament : ∀ {d : Type u_1} {𝕜 : Type u_2} [Fintype d] [inst : DecidableEq d]
+  [inst_1 : RCLike 𝕜] {N : ℕ},
+  2 ≤ N →
+    ∀ {F : Fin N → Fin N → Matrix d d 𝕜},
+      PairErrors.IsTournament F →
+        ∃ M,
+          PairErrors.IsMeasurement M ∧
+            ∀ (i : Fin N), (M i - (1 - PairErrors.simplexConst ↑N • ∑ j ∈ Finset.univ.erase i, F i j)).PosSemidef
+'PairErrors.exists_measurement_of_tournament' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.isLeast_tournamentConst : ∀ {N : ℕ},
+  2 ≤ N → IsLeast {C | PairErrors.IsTournamentConst N C} (PairErrors.simplexConst ↑N)
+'PairErrors.isLeast_tournamentConst' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.optError_three_bounds : ∀ {d : Type u_1} {𝕜 : Type u_2} [inst : Fintype d] [inst_1 : DecidableEq d]
+  [inst_2 : RCLike 𝕜] {A : Fin 3 → Matrix d d 𝕜},
+  (∀ (i : Fin 3), (A i).PosSemidef) →
+    ∑ i, PairErrors.rtr (A i) = 1 →
+      2 * PairErrors.pairSum A / 3 ≤ PairErrors.optError A ∧
+        PairErrors.optError A ≤
+          min ((4 + 2 * √3) / 3 * PairErrors.pairSum A)
+            (min ((5 - √3) / 12 + (1 + √3) / 6 * PairErrors.pairSum A) ((1 + PairErrors.pairSum A) / 3))
+'PairErrors.optError_three_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.mem_errorRegion_three_iff : ∀ {p e : ℝ},
+  (p, e) ∈ PairErrors.errorRegion 3 ↔
+    2 * p / 3 ≤ e ∧ e ≤ min ((4 + 2 * √3) / 3 * p) (min ((5 - √3) / 12 + (1 + √3) / 6 * p) ((1 + p) / 3))
+'PairErrors.mem_errorRegion_three_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairErrors.errorRegion_three : PairErrors.errorRegion 3 =
+  (convexHull ℝ) {(0, 0), (1 - √3 / 2, 1 / 3), (1 / 2, 1 / 2), (1, 2 / 3)}
+'PairErrors.errorRegion_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.optError_four_bounds : ∀ {d : Type u_1} {𝕜 : Type u_2} [inst : Fintype d] [inst_1 : DecidableEq d]
+  [inst_2 : RCLike 𝕜] {A : Fin 4 → Matrix d d 𝕜},
+  (∀ (i : Fin 4), (A i).PosSemidef) →
+    ∑ i, PairErrors.rtr (A i) = 1 →
+      PairErrors.pairSum A / 2 ≤ PairErrors.optError A ∧
+        PairErrors.optError A ≤
+          min ((3 + 2 * √2) / 2 * PairErrors.pairSum A)
+            (min ((7 - √2) / 12 + (1 + √2) / 12 * PairErrors.pairSum A) (1 / 2 + PairErrors.pairSum A / 6))
+'PairErrors.optError_four_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.isGreatest_errorRegion_four : ∀ {p : ℝ},
+  0 ≤ p ∧ p ≤ (3 - 2 * √2) / 2 ∨ (3 - √2) / 2 ≤ p ∧ p ≤ 3 / 2 →
+    IsGreatest {e | (p, e) ∈ PairErrors.errorRegion 4}
+      (min ((3 + 2 * √2) / 2 * p) (min ((7 - √2) / 12 + (1 + √2) / 12 * p) (1 / 2 + p / 6)))
+'PairErrors.isGreatest_errorRegion_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairErrors.isLeast_three : IsLeast {C | PairErrors.IsPairConst 3 C} (PairErrors.simplexConst 3)
+'PairErrors.isLeast_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairErrors.isLeast_four : IsLeast {C | PairErrors.IsPairConst 4 C} (PairErrors.simplexConst 4)
+'PairErrors.isLeast_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.pairSum_le_optError : ∀ {ι : Type u_1} {d : Type u_2} {𝕜 : Type u_3} [inst : Fintype ι]
+  [inst_1 : LinearOrder ι] [inst_2 : Fintype d] [inst_3 : DecidableEq d] [inst_4 : RCLike 𝕜] {A : ι → Matrix d d 𝕜}
+  [Nonempty ι], (∀ (i : ι), (A i).PosSemidef) → 2 * PairErrors.pairSum A ≤ ↑(Fintype.card ι) * PairErrors.optError A
+'PairErrors.pairSum_le_optError' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.optError_le_random_pair : ∀ {ι : Type u_1} {d : Type u_2} {𝕜 : Type u_3} [inst : Fintype ι]
+  [inst_1 : LinearOrder ι] [inst_2 : Fintype d] [inst_3 : DecidableEq d] [inst_4 : RCLike 𝕜] {A : ι → Matrix d d 𝕜},
+  (∀ (i : ι), (A i).PosSemidef) →
+    ↑(Fintype.card ι) * (↑(Fintype.card ι) - 1) * PairErrors.optError A ≤
+      (↑(Fintype.card ι) - 1) * (↑(Fintype.card ι) - 2) * ∑ i, PairErrors.rtr (A i) + 2 * PairErrors.pairSum A
+'PairErrors.optError_le_random_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairErrors.convex_errorRegion : ∀ (N : ℕ) [NeZero N], Convex ℝ (PairErrors.errorRegion N)
+'PairErrors.convex_errorRegion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.exists_blockForm : ∀ {ι : Type u_1} {d : Type u_2} {𝕜 : Type u_3} [inst : Fintype ι]
+  [inst_1 : DecidableEq ι] [inst_2 : Fintype d] [inst_3 : DecidableEq d] [inst_4 : RCLike 𝕜] [Nonempty ι]
+  {A : ι → Matrix d d 𝕜},
+  (∀ (i : ι), (A i).PosSemidef) →
+    ∃ a D X,
+      (∀ (i : ι), a i * (a i).conjTranspose = A i) ∧
+        (∀ (i : ι), (D i).PosSemidef) ∧
+          X.PosSemidef ∧
+            (∀ (i : ι), PairErrors.block X i i = 1) ∧
+              (∀ (i j : ι), (a i).conjTranspose * a j = PairErrors.block (X * Matrix.blockDiagonal D * X) i j) ∧
+                PairErrors.optError A =
+                  ∑ i, PairErrors.rtr (PairErrors.block (X * Matrix.blockDiagonal D * X) i i) -
+                    ∑ i, PairErrors.rtr (D i)
+'PairErrors.exists_blockForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.two_rtr_le_pairError : ∀ {d : Type u_1} {𝕜 : Type u_2} [inst : Fintype d] [inst_1 : DecidableEq d]
+  [inst_2 : RCLike 𝕜] (a b z : Matrix d d 𝕜),
+  2 * PairErrors.rtr (z * (b.conjTranspose * a)) ≤
+    PairErrors.pairError (a * a.conjTranspose) (b * b.conjTranspose) +
+        PairErrors.rtr (a.conjTranspose * a * PairErrors.halfRoot (z * z.conjTranspose)) +
+      PairErrors.rtr (b.conjTranspose * b * PairErrors.halfRoot (z.conjTranspose * z))
+'PairErrors.two_rtr_le_pairError' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.optError_le_of_cert : ∀ {ι : Type u_1} {d : Type u_2} {𝕜 : Type u_3} [inst : Fintype ι]
+  [inst_1 : LinearOrder ι] [inst_2 : Fintype d] [inst_3 : DecidableEq d] [inst_4 : RCLike 𝕜] [Nonempty ι] {C : ℝ},
+  0 < C →
+    ∀ {A : ι → Matrix d d 𝕜},
+      (∀ (i : ι), (A i).PosSemidef) →
+        (∀ (X : Matrix (d × ι) (d × ι) 𝕜),
+            X.PosSemidef →
+              (∀ (i : ι), PairErrors.block X i i = 1) →
+                ∃ J, J.IsHermitian ∧ ∀ (i : ι), (PairErrors.certT C J X i).PosSemidef) →
+          PairErrors.optError A ≤ C * PairErrors.pairSum A
+'PairErrors.optError_le_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.certT_posSemidef : ∀ {ι : Type u_1} {d : Type u_2} {𝕜 : Type u_3} [inst : Fintype ι]
+  [inst_1 : LinearOrder ι] [inst_2 : Fintype d] [inst_3 : DecidableEq d] [inst_4 : RCLike 𝕜] {C n : ℝ},
+  0 < C →
+    0 < n →
+      ↑(Fintype.card ι) = n + 1 →
+        ∀ {J X : Matrix (d × ι) (d × ι) 𝕜},
+          J.IsHermitian →
+            X.PosSemidef →
+              (∀ (i : ι), PairErrors.block X i i = 1) →
+                ∀ {z : ι → Matrix d d 𝕜},
+                  (∀ (i : ι), (z i).PosSemidef) →
+                    (∀ (i : ι), (PairErrors.certG C n J z i).PosSemidef) →
+                      (∀ (i : ι),
+                          (C • (PairErrors.certH C n z i * PairErrors.certS J X i * PairErrors.certH C n z i) +
+                              PairErrors.certG C n J z i).PosSemidef) →
+                        ∀ (i : ι), (PairErrors.certT C J X i).PosSemidef
+'PairErrors.certT_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.exists_certificate : ∀ {ι : Type u_1} {d : Type u_2} {𝕜 : Type u_3} [inst : Fintype ι]
+  [inst_1 : LinearOrder ι] [inst_2 : Fintype d] [inst_3 : DecidableEq d] [inst_4 : RCLike 𝕜] {s : ℝ},
+  0 < s →
+    s < 1 →
+      ↑(Fintype.card ι) * PairErrors.cNu s = 1 →
+        (∀ (x : ℝ),
+            0 ≤ x →
+              x * PairErrors.cNu s ≤ 1 →
+                ∀ (v w u : ℝ),
+                  0 ≤
+                    PairErrors.formG s (-5 * PairErrors.cNu s ^ 2 * s) x (PairErrors.cF s x) (PairErrors.cK x) v w u) →
+          (∀ (x : ℝ),
+              0 ≤ x →
+                x * PairErrors.cNu s ≤ 1 →
+                  ∀ (v w u z : ℝ), 0 ≤ PairErrors.formT s x (PairErrors.cF s x) (PairErrors.cK x) v w u z) →
+            ∀ {X : Matrix (d × ι) (d × ι) 𝕜},
+              X.PosSemidef →
+                (∀ (i : ι), PairErrors.block X i i = 1) →
+                  ∃ J z,
+                    J.IsHermitian ∧
+                      (∀ (i : ι), (z i).PosSemidef) ∧
+                        (∀ (i : ι), (PairErrors.certG ((1 + s) ^ 2) (↑(Fintype.card ι) - 1) J z i).PosSemidef) ∧
+                          ∀ (i : ι),
+                            ((1 + s) ^ 2 •
+                                  (PairErrors.certH ((1 + s) ^ 2) (↑(Fintype.card ι) - 1) z i * PairErrors.certS J X i *
+                                    PairErrors.certH ((1 + s) ^ 2) (↑(Fintype.card ι) - 1) z i) +
+                                PairErrors.certG ((1 + s) ^ 2) (↑(Fintype.card ι) - 1) J z i).PosSemidef
+'PairErrors.exists_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.Spectral.pinching_le : ∀ {ι : Type u_1} {d : Type u_2} {𝕜 : Type u_3} [inst : Fintype ι]
+  [inst_1 : DecidableEq ι] [inst_2 : Fintype d] [inst_3 : DecidableEq d] [inst_4 : RCLike 𝕜] {s : ℝ},
+  0 < s →
+    s < 1 →
+      ↑(Fintype.card ι) * PairErrors.cNu s = 1 →
+        ∀ (X : Matrix (d × ι) (d × ι) 𝕜) (i : ι) (p : d → 𝕜) (y : d × ι → 𝕜),
+          y =
+              (PairErrors.Spectral.opK X).mulVec ((PairErrors.Spectral.emb i) p) -
+                  (PairErrors.Spectral.opTh s X).mulVec
+                    ((PairErrors.Spectral.opK X).mulVec ((PairErrors.Spectral.emb i) p)) -
+                PairErrors.cNu s •
+                  ((PairErrors.Spectral.emb i) p +
+                    (PairErrors.Spectral.emb i) ((PairErrors.Spectral.opT s X i).mulVec p)) →
+            PairErrors.Spectral.ip y y ≤
+              (1 - PairErrors.cNu s) *
+                PairErrors.Spectral.ip ((PairErrors.Spectral.emb i) p)
+                  ((PairErrors.Spectral.opK X).mulVec ((PairErrors.Spectral.emb i) p))
+'PairErrors.Spectral.pinching_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.Spectral.pinching_nonneg : ∀ {ι : Type u_1} {d : Type u_2} {𝕜 : Type u_3} [inst : Fintype ι]
+  [inst_1 : DecidableEq ι] [inst_2 : Fintype d] [inst_3 : DecidableEq d] [inst_4 : RCLike 𝕜] {s : ℝ},
+  0 < s →
+    s < 1 →
+      ∀ {X : Matrix (d × ι) (d × ι) 𝕜},
+        (∀ (i : ι), PairErrors.block X i i = 1) →
+          ∀ (i : ι) (p : d → 𝕜) (W : d × ι → 𝕜),
+            W =
+                (1 - PairErrors.cNu s) •
+                    X.mulVec
+                      (PairErrors.cA s • (PairErrors.Spectral.emb i) p +
+                        PairErrors.cAz s • (PairErrors.Spectral.emb i) ((PairErrors.Spectral.opT s X i).mulVec p)) +
+                  PairErrors.cA s • (PairErrors.Spectral.opK X).mulVec ((PairErrors.Spectral.emb i) p) →
+              0 ≤
+                PairErrors.Spectral.ip
+                      (W - PairErrors.cA s • (PairErrors.Spectral.emb i) p -
+                        PairErrors.cGam s • (PairErrors.Spectral.emb i) ((PairErrors.Spectral.opT s X i).mulVec p))
+                      (W - PairErrors.cA s • (PairErrors.Spectral.emb i) p -
+                        PairErrors.cGam s • (PairErrors.Spectral.emb i) ((PairErrors.Spectral.opT s X i).mulVec p)) -
+                    PairErrors.Spectral.ip
+                      ((PairErrors.Spectral.opTh s X).mulVec W -
+                        (1 - PairErrors.cNu s) • (PairErrors.Spectral.emb i) ((PairErrors.Spectral.opT s X i).mulVec p))
+                      ((PairErrors.Spectral.opTh s X).mulVec W -
+                        (1 - PairErrors.cNu s) •
+                          (PairErrors.Spectral.emb i) ((PairErrors.Spectral.opT s X i).mulVec p)) +
+                  PairErrors.cKap s *
+                    PairErrors.Spectral.ip ((PairErrors.Spectral.emb i) ((PairErrors.Spectral.opT s X i).mulVec p))
+                      ((PairErrors.Spectral.opK X).mulVec
+                        ((PairErrors.Spectral.emb i) ((PairErrors.Spectral.opT s X i).mulVec p)))
+'PairErrors.Spectral.pinching_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.Spectral.sum_formG_le : ∀ {E : Type u_1} [inst : Fintype E] {s : ℝ} {x f k v w u : E → ℝ},
+  0 < s →
+    s < 1 →
+      ∀ (l : ℝ),
+        ∑ e, (x e - 1) * v e ^ 2 = 0 →
+          ∑ e, (x e - 1) * (v e * w e) = 0 →
+            ∑ e, (x e - 1) * w e ^ 2 = 0 →
+              ∑ e, (k e * v e - u e - PairErrors.cNu s * (v e + w e)) ^ 2 ≤
+                  (1 - PairErrors.cNu s) * ∑ e, k e * v e ^ 2 →
+                ∑ e, (k e * v e * w e - v e * u e) = 0 →
+                  ∑ e, (k e * w e ^ 2 - w e * u e) = 0 →
+                    ∑ e, (k e * v e ^ 2 - k e * w e ^ 2 - PairErrors.cNu s * (v e + w e) ^ 2) = 0 →
+                      ∑ e, PairErrors.formG s l (x e) (f e) (k e) (v e) (w e) (u e) ≤
+                        ∑ e, PairErrors.Spectral.intG s (f e) (k e) (v e) (w e) (u e)
+'PairErrors.Spectral.sum_formG_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.Spectral.sum_formT_le : ∀ {E : Type u_1} [inst : Fintype E] {s : ℝ} {x f k v w u t : E → ℝ},
+  0 < s →
+    s < 1 →
+      ∑ e, (x e - 1) * v e ^ 2 = 0 →
+        ∑ e, (x e - 1) * (v e * w e) = 0 →
+          ∑ e, (x e - 1) * w e ^ 2 = 0 →
+            ∑ e, (k e * v e - u e - PairErrors.cNu s * (v e + w e)) ^ 2 ≤ (1 - PairErrors.cNu s) * ∑ e, k e * v e ^ 2 →
+              ∑ e, (k e * v e * w e - v e * u e) = 0 →
+                ∑ e, (k e * w e ^ 2 - w e * u e) = 0 →
+                  ∑ e, (k e * v e ^ 2 - k e * w e ^ 2 - PairErrors.cNu s * (v e + w e) ^ 2) = 0 →
+                    0 ≤ ∑ e, PairErrors.Spectral.intB s (x e) (k e) (v e) (w e) (u e) (t e) →
+                      ∑ e,
+                          PairErrors.formT s (x e) (f e) (k e) (v e) (w e) (u e)
+                            ((1 - PairErrors.cNu s) * t e + PairErrors.cA s * u e) ≤
+                        ∑ e, PairErrors.Spectral.intT s (x e) (f e) (k e) (v e) (w e) (u e) (t e)
+'PairErrors.Spectral.sum_formT_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.formG_nonneg : ∀ {s x : ℝ},
+  10 / 13 < s →
+    s < 1 →
+      0 ≤ x →
+        x * PairErrors.cNu s ≤ 1 →
+          ∀ (v w u : ℝ),
+            0 ≤ PairErrors.formG s (-5 * PairErrors.cNu s ^ 2 * s) x (PairErrors.cF s x) (PairErrors.cK x) v w u
+'PairErrors.formG_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.formT_nonneg : ∀ {s x : ℝ},
+  10 / 13 < s →
+    s < 1 →
+      0 ≤ x →
+        x * PairErrors.cNu s ≤ 1 →
+          ∀ (v w u z : ℝ), 0 ≤ PairErrors.formT s x (PairErrors.cF s x) (PairErrors.cK x) v w u z
+'PairErrors.formT_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.HasMajorants.mul_optError_le : ∀ {ι : Type u_1} {d : Type u_2} {𝕜 : Type u_3} [inst : Fintype ι]
+  [inst_1 : LinearOrder ι] [inst_2 : Fintype d] [inst_3 : DecidableEq d] [inst_4 : RCLike 𝕜] {A : ι → Matrix d d 𝕜}
+  [Nonempty ι] {K g : ℝ},
+  PairErrors.HasMajorants ι (d ⊕ d) 𝕜 K g →
+    (∀ (i : ι), (A i).PosSemidef) →
+      (K - ↑(Fintype.card ι) * g) * PairErrors.optError A ≤
+        4 * PairErrors.pairSum A +
+          (K - ↑(Fintype.card ι) * g - 2 * (↑(Fintype.card ι) - 1 - g)) * ∑ i, PairErrors.rtr (A i)
+'PairErrors.HasMajorants.mul_optError_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.HasMajorants.neg : ∀ {ι : Type u_1} {d : Type u_2} {𝕜 : Type u_3} [inst : Fintype ι]
+  [inst_1 : LinearOrder ι] [inst_2 : Fintype d] [inst_3 : DecidableEq d] [inst_4 : RCLike 𝕜] {K g : ℝ},
+  PairErrors.HasMajorants ι d 𝕜 K g → PairErrors.HasMajorants ι d 𝕜 K (-g)
+'PairErrors.HasMajorants.neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.majorants_three : ∀ {d : Type u_1} {𝕜 : Type u_2} [inst : Fintype d] [inst_1 : DecidableEq d]
+  [inst_2 : RCLike 𝕜], PairErrors.HasMajorants (Fin 3) d 𝕜 (3 * √3) (3 * √3 - 4)
+'PairErrors.majorants_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.majorants_four : ∀ {d : Type u_1} {𝕜 : Type u_2} [inst : Fintype d] [inst_1 : DecidableEq d]
+  [inst_2 : RCLike 𝕜], PairErrors.HasMajorants (Fin 4) d 𝕜 (16 * √2 - 12) (8 * √2 - 9)
+'PairErrors.majorants_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairErrors.cert3_ok : PairErrors.cert3.ok 3 = true
+'PairErrors.cert3_ok' depends on axioms: [propext, Classical.choice]
+PairErrors.cert3_sum : PairErrors.cert3.sumOK 0 3 (-4) 3 PairErrors.ren3
+    [PairErrors.Ltr.a, PairErrors.Ltr.b, PairErrors.Ltr.c] =
+  true
+'PairErrors.cert3_sum' depends on axioms: [propext, Classical.choice]
+PairErrors.cert4_ok : PairErrors.cert4.ok 2 = true
+'PairErrors.cert4_ok' depends on axioms: [propext, Classical.choice]
+PairErrors.cert4_sum : PairErrors.cert4.sumOK (-12) 16 (-9) 8 PairErrors.ren4
+    [PairErrors.Ltr.a, PairErrors.Ltr.b, PairErrors.Ltr.c, PairErrors.Ltr.e] =
+  true
+'PairErrors.cert4_sum' depends on axioms: [propext, Classical.choice]
+@PairErrors.optError_le_tradeoff : ∀ {ι : Type u_1} {d : Type u_2} {𝕜 : Type u_3} [inst : Fintype ι]
+  [inst_1 : LinearOrder ι] [inst_2 : Fintype d] [inst_3 : DecidableEq d] [inst_4 : RCLike 𝕜] {A : ι → Matrix d d 𝕜},
+  2 ≤ Fintype.card ι →
+    (∀ (i : ι), (A i).PosSemidef) →
+      ∑ i, PairErrors.rtr (A i) = 1 →
+        PairErrors.optError A ≤ PairErrors.tradeoff (↑(Fintype.card ι) - 1) (PairErrors.pairSum A)
+'PairErrors.optError_le_tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.optError_le_squareMeas : ∀ {ι : Type u_1} {d : Type u_2} {𝕜 : Type u_3} [inst : Fintype ι]
+  [inst_1 : Fintype d] [inst_2 : DecidableEq d] [inst_3 : RCLike 𝕜] {A : ι → Matrix d d 𝕜} [Nonempty ι],
+  (∀ (i : ι), (A i).PosSemidef) → PairErrors.optError A ≤ PairErrors.measError A (PairErrors.squareMeas A)
+'PairErrors.optError_le_squareMeas' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.optError_le_prettyGood : ∀ {ι : Type u_1} {d : Type u_2} {𝕜 : Type u_3} [inst : Fintype ι]
+  [inst_1 : Fintype d] [inst_2 : DecidableEq d] [inst_3 : RCLike 𝕜] {A : ι → Matrix d d 𝕜} [Nonempty ι],
+  (∀ (i : ι), (A i).PosSemidef) → PairErrors.optError A ≤ PairErrors.measError A (PairErrors.prettyGood A)
+'PairErrors.optError_le_prettyGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.squareMeas_le : ∀ {ι : Type u_1} {d : Type u_2} {𝕜 : Type u_3} [inst : Fintype ι] [inst_1 : Fintype d]
+  [inst_2 : DecidableEq d] [inst_3 : RCLike 𝕜] {A : ι → Matrix d d 𝕜},
+  (∀ (i : ι), (A i).PosSemidef) →
+    ∑ i, PairErrors.rtr (A i) = 1 →
+      PairErrors.measError A (PairErrors.squareMeas A) ≤ 1 - PairErrors.rtr (PairErrors.rootSq A) ^ 2
+'PairErrors.squareMeas_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.one_sub_sq_rtr_rootSq_le : ∀ {ι : Type u_1} {d : Type u_2} {𝕜 : Type u_3} [inst : Fintype ι]
+  [inst_1 : LinearOrder ι] [inst_2 : Fintype d] [inst_3 : DecidableEq d] [inst_4 : RCLike 𝕜] {A : ι → Matrix d d 𝕜},
+  2 ≤ Fintype.card ι →
+    (∀ (i : ι), (A i).PosSemidef) →
+      ∑ i, PairErrors.rtr (A i) = 1 →
+        1 - PairErrors.rtr (PairErrors.rootSq A) ^ 2 ≤
+          PairErrors.tradeoff (↑(Fintype.card ι) - 1) (PairErrors.pairSum A)
+'PairErrors.one_sub_sq_rtr_rootSq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.prettyGood_le_tradeoff : ∀ {ι : Type u_1} {d : Type u_2} {𝕜 : Type u_3} [inst : Fintype ι]
+  [inst_1 : LinearOrder ι] [inst_2 : Fintype d] [inst_3 : DecidableEq d] [inst_4 : RCLike 𝕜],
+  2 ≤ Fintype.card ι →
+    ∀ {A : ι → Matrix d d 𝕜},
+      (∀ (i : ι), (A i).PosSemidef) →
+        ∑ i, PairErrors.rtr (A i) = 1 →
+          PairErrors.measError A (PairErrors.prettyGood A) ≤
+            PairErrors.tradeoff (↑(Fintype.card ι) - 1) (PairErrors.pairSum A)
+'PairErrors.prettyGood_le_tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.exists_dual : ∀ {ι : Type u_1} {d : Type u_2} {𝕜 : Type u_3} [inst : Fintype ι] [inst_1 : Fintype d]
+  [inst_2 : DecidableEq d] [inst_3 : RCLike 𝕜] {A : ι → Matrix d d 𝕜} [Nonempty ι],
+  (∀ (i : ι), (A i).PosSemidef) →
+    ∃ H, (∀ (i : ι), (H - A i).PosSemidef) ∧ PairErrors.rtr H = ∑ i, PairErrors.rtr (A i) - PairErrors.optError A
+'PairErrors.exists_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.exists_compl : ∀ {ι : Type u_1} {d : Type u_2} {𝕜 : Type u_3} [inst : Fintype ι] [inst_1 : Fintype d]
+  [inst_2 : DecidableEq d] [inst_3 : RCLike 𝕜] {A : ι → Matrix d d 𝕜} [inst_4 : LinearOrder ι] [Nonempty ι],
+  (∀ (i : ι), (A i).PosSemidef) →
+    ∑ i, PairErrors.rtr (A i) = 1 →
+      ∃ B,
+        (∀ (i : ι), (B i).PosSemidef) ∧
+          ∑ i, PairErrors.rtr (B i) = ↑(Fintype.card ι) * (1 - PairErrors.optError A) - 1 ∧
+            PairErrors.pairSum B =
+                PairErrors.pairSum A +
+                  (↑(Fintype.card ι) - 1) * (↑(Fintype.card ι) * (1 - PairErrors.optError A) - 2) / 2 ∧
+              ↑(Fintype.card ι) * (1 - PairErrors.optError A) - 1 - (1 - PairErrors.optError A) ≤ PairErrors.optError B
+'PairErrors.exists_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.optError_le_dualBound : ∀ {ι : Type u_1} {d : Type u_2} {𝕜 : Type u_3} [inst : Fintype ι]
+  [inst_1 : Fintype d] [inst_2 : DecidableEq d] [inst_3 : RCLike 𝕜] {A : ι → Matrix d d 𝕜} [inst_4 : LinearOrder ι],
+  2 ≤ Fintype.card ι →
+    (∀ (i : ι), (A i).PosSemidef) →
+      ∑ i, PairErrors.rtr (A i) = 1 →
+        PairErrors.optError A ≤ PairErrors.dualBound (↑(Fintype.card ι)) (PairErrors.pairSum A)
+'PairErrors.optError_le_dualBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.one_sub_sq_rtr_rootSq_le_quadBound : ∀ {ι : Type u_1} {d : Type u_2} {𝕜 : Type u_3} [inst : Fintype ι]
+  [inst_1 : LinearOrder ι] [inst_2 : Fintype d] [inst_3 : DecidableEq d] [inst_4 : RCLike 𝕜] {A : ι → Matrix d d 𝕜},
+  2 ≤ Fintype.card ι →
+    (∀ (i : ι), (A i).PosSemidef) →
+      ∑ i, PairErrors.rtr (A i) = 1 →
+        1 - PairErrors.rtr (PairErrors.rootSq A) ^ 2 ≤ PairErrors.quadBound (↑(Fintype.card ι)) (PairErrors.pairSum A)
+'PairErrors.one_sub_sq_rtr_rootSq_le_quadBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.prettyGood_le_quadBound : ∀ {ι : Type u_1} {d : Type u_2} {𝕜 : Type u_3} [inst : Fintype ι]
+  [inst_1 : LinearOrder ι] [inst_2 : Fintype d] [inst_3 : DecidableEq d] [inst_4 : RCLike 𝕜] {A : ι → Matrix d d 𝕜},
+  2 ≤ Fintype.card ι →
+    (∀ (i : ι), (A i).PosSemidef) →
+      ∑ i, PairErrors.rtr (A i) = 1 →
+        PairErrors.measError A (PairErrors.prettyGood A) ≤
+          PairErrors.quadBound (↑(Fintype.card ι)) (PairErrors.pairSum A)
+'PairErrors.prettyGood_le_quadBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.optError_le_simplexConst : ∀ {ι : Type u_1} {d : Type u_2} {𝕜 : Type u_3} [inst : Fintype ι]
+  [inst_1 : LinearOrder ι] [inst_2 : Fintype d] [inst_3 : DecidableEq d] [inst_4 : RCLike 𝕜] {A : ι → Matrix d d 𝕜},
+  2 ≤ Fintype.card ι →
+    (∀ (i : ι), (A i).PosSemidef) →
+      ∑ i, PairErrors.rtr (A i) = 1 →
+        1 / ↑(Fintype.card ι) ≤ PairErrors.optError A →
+          PairErrors.optError A ≤ PairErrors.simplexConst ↑(Fintype.card ι) * PairErrors.pairSum A
+'PairErrors.optError_le_simplexConst' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.prettyGood_le_simplexConst : ∀ {ι : Type u_1} {d : Type u_2} {𝕜 : Type u_3} [inst : Fintype ι]
+  [inst_1 : LinearOrder ι] [inst_2 : Fintype d] [inst_3 : DecidableEq d] [inst_4 : RCLike 𝕜],
+  2 ≤ Fintype.card ι →
+    ∀ {A : ι → Matrix d d 𝕜},
+      (∀ (i : ι), (A i).PosSemidef) →
+        ∑ i, PairErrors.rtr (A i) = 1 →
+          1 / ↑(Fintype.card ι) ≤ PairErrors.measError A (PairErrors.prettyGood A) →
+            PairErrors.measError A (PairErrors.prettyGood A) ≤
+              PairErrors.simplexConst ↑(Fintype.card ι) * PairErrors.pairSum A
+'PairErrors.prettyGood_le_simplexConst' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.audenaert_mosonyi : ∀ {ι : Type u_1} {d : Type u_2} {𝕜 : Type u_3} [inst : Fintype ι]
+  [inst_1 : LinearOrder ι] [inst_2 : Fintype d] [inst_3 : DecidableEq d] [inst_4 : RCLike 𝕜] {A : ι → Matrix d d 𝕜},
+  2 ≤ Fintype.card ι →
+    (∀ (i : ι), (A i).PosSemidef) →
+      ∑ i, PairErrors.rtr (A i) = 1 →
+        1 - PairErrors.rtr (PairErrors.rootSq A) ≤ 1 - 1 / √(1 + 4 * PairErrors.pairSum A) ∧
+          1 - 1 / √(1 + 4 * PairErrors.pairSum A) ≤ 2 * PairErrors.pairSum A
+'PairErrors.audenaert_mosonyi' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.optError_frameStates : ∀ {ι : Type u_1} {d : Type u_2} {𝕜 : Type u_3} [inst : Fintype ι]
+  [inst_1 : LinearOrder ι] [inst_2 : Fintype d] [inst_3 : DecidableEq d] [inst_4 : RCLike 𝕜],
+  2 ≤ Fintype.card ι →
+    ∀ (v : ι → d → 𝕜) (c : ℝ),
+      (∀ (i : ι), star (v i) ⬝ᵥ v i = 1) →
+        (∀ (i j : ι), i ≠ j → ‖star (v i) ⬝ᵥ v j‖ ^ 2 = c) →
+          ∑ i, Matrix.vecMulVec (v i) (star (v i)) = (↑(Fintype.card ι) / ↑(Fintype.card d)) • 1 →
+            PairErrors.optError (PairErrors.frameStates v) = 1 - ↑(Fintype.card d) / ↑(Fintype.card ι) ∧
+              PairErrors.optError (PairErrors.frameStates v) =
+                PairErrors.tradeoff (↑(Fintype.card ι) - 1) (PairErrors.pairSum (PairErrors.frameStates v))
+'PairErrors.optError_frameStates' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairErrors.optError_simplexVec : ∀ (𝕜 : Type u_1) [inst : RCLike 𝕜] {n : ℕ},
+  1 ≤ n →
+    PairErrors.optError (PairErrors.frameStates (PairErrors.realVec 𝕜 (PairErrors.simplexVec n))) = 1 / (↑n + 1) ∧
+      PairErrors.simplexConst (↑n + 1) *
+          PairErrors.pairSum (PairErrors.frameStates (PairErrors.realVec 𝕜 (PairErrors.simplexVec n))) =
+        1 / (↑n + 1)
+'PairErrors.optError_simplexVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairErrors.optError_trine : ∀ (𝕜 : Type u_1) [inst : RCLike 𝕜],
+  PairErrors.optError (PairErrors.frameStates (PairErrors.realVec 𝕜 PairErrors.trine)) = 1 / 3 ∧
+    PairErrors.simplexConst 3 * PairErrors.pairSum (PairErrors.frameStates (PairErrors.realVec 𝕜 PairErrors.trine)) =
+      1 / 3
+'PairErrors.optError_trine' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairErrors.optError_tetrahedron : ∀ (𝕜 : Type u_1) [inst : RCLike 𝕜],
+  PairErrors.optError (PairErrors.frameStates (PairErrors.realVec 𝕜 PairErrors.tetrahedron)) = 1 / 4 ∧
+    PairErrors.simplexConst 4 *
+        PairErrors.pairSum (PairErrors.frameStates (PairErrors.realVec 𝕜 PairErrors.tetrahedron)) =
+      1 / 4
+'PairErrors.optError_tetrahedron' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairErrors.optError_tetraCompl : PairErrors.pairSum PairErrors.tetraCompl = (3 - √2) / 2 ∧
+  PairErrors.optError PairErrors.tetraCompl = 5 / 8
+'PairErrors.optError_tetraCompl' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.pairError_eq : ∀ {d : Type u_1} {𝕜 : Type u_2} [inst : Fintype d] [inst_1 : DecidableEq d]
+  [inst_2 : RCLike 𝕜] {A B : Matrix d d 𝕜},
+  A.PosSemidef →
+    B.PosSemidef →
+      PairErrors.pairError A B = (PairErrors.rtr A + PairErrors.rtr B - PairErrors.traceNorm (A - B)) / 2 ∧
+        ∃ M, PairErrors.IsTest M ∧ PairErrors.testError A B M = PairErrors.pairError A B
+'PairErrors.pairError_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PairErrors.exists_optimal : ∀ {ι : Type u_1} {d : Type u_2} {𝕜 : Type u_3} [inst : Fintype ι] [inst_1 : Fintype d]
+  [inst_2 : DecidableEq d] [inst_3 : RCLike 𝕜] {A : ι → Matrix d d 𝕜} [Nonempty ι],
+  (∀ (i : ι), (A i).PosSemidef) → ∃ E, PairErrors.IsMeasurement E ∧ PairErrors.measError A E = PairErrors.optError A
+'PairErrors.exists_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PairErrors.rtr.{u_2, u_3} : {d : Type u_2} → {𝕜 : Type u_3} → [Fintype d] → [RCLike 𝕜] → Matrix d d 𝕜 → ℝ :=
+fun {d} {𝕜} [Fintype d] [RCLike 𝕜] Z => RCLike.re Z.trace
+def PairErrors.IsTest.{u_2, u_3} : {d : Type u_2} →
+  {𝕜 : Type u_3} → [DecidableEq d] → [RCLike 𝕜] → Matrix d d 𝕜 → Prop :=
+fun {d} {𝕜} [DecidableEq d] [RCLike 𝕜] M => M.PosSemidef ∧ (1 - M).PosSemidef
+def PairErrors.testError.{u_2, u_3} : {d : Type u_2} →
+  {𝕜 : Type u_3} → [Fintype d] → [DecidableEq d] → [RCLike 𝕜] → Matrix d d 𝕜 → Matrix d d 𝕜 → Matrix d d 𝕜 → ℝ :=
+fun {d} {𝕜} [Fintype d] [DecidableEq d] [RCLike 𝕜] A B M =>
+  PairErrors.rtr (A * (1 - M)) + PairErrors.rtr (B * (1 - (1 - M)))
+def PairErrors.pairError.{u_2, u_3} : {d : Type u_2} →
+  {𝕜 : Type u_3} → [Fintype d] → [DecidableEq d] → [RCLike 𝕜] → Matrix d d 𝕜 → Matrix d d 𝕜 → ℝ :=
+fun {d} {𝕜} [Fintype d] [DecidableEq d] [RCLike 𝕜] A B =>
+  sInf {r | ∃ M, PairErrors.IsTest M ∧ r = PairErrors.testError A B M}
+structure PairErrors.IsMeasurement.{u_1, u_2, u_3} {ι : Type u_1} {d : Type u_2} {𝕜 : Type u_3} [Fintype ι]
+  [DecidableEq d] [RCLike 𝕜] (E : ι → Matrix d d 𝕜) : Prop
+number of parameters: 7
+fields:
+  PairErrors.IsMeasurement.posSemidef : ∀ (i : ι), (E i).PosSemidef
+  PairErrors.IsMeasurement.sum_eq_one : ∑ i, E i = 1
+constructor:
+  PairErrors.IsMeasurement.mk.{u_1, u_2, u_3} {ι : Type u_1} {d : Type u_2} {𝕜 : Type u_3} [Fintype ι] [DecidableEq d]
+    [RCLike 𝕜] {E : ι → Matrix d d 𝕜} (posSemidef : ∀ (i : ι), (E i).PosSemidef) (sum_eq_one : ∑ i, E i = 1) :
+    PairErrors.IsMeasurement E
+def PairErrors.measError.{u_1, u_2, u_3} : {ι : Type u_1} →
+  {d : Type u_2} →
+    {𝕜 : Type u_3} →
+      [Fintype ι] → [Fintype d] → [DecidableEq d] → [RCLike 𝕜] → (ι → Matrix d d 𝕜) → (ι → Matrix d d 𝕜) → ℝ :=
+fun {ι} {d} {𝕜} [Fintype ι] [Fintype d] [DecidableEq d] [RCLike 𝕜] A E => ∑ i, PairErrors.rtr (A i * (1 - E i))
+def PairErrors.optError.{u_1, u_2, u_3} : {ι : Type u_1} →
+  {d : Type u_2} → {𝕜 : Type u_3} → [Fintype ι] → [Fintype d] → [DecidableEq d] → [RCLike 𝕜] → (ι → Matrix d d 𝕜) → ℝ :=
+fun {ι} {d} {𝕜} [Fintype ι] [Fintype d] [DecidableEq d] [RCLike 𝕜] A =>
+  sInf {r | ∃ E, PairErrors.IsMeasurement E ∧ r = PairErrors.measError A E}
+def PairErrors.pairs.{u_4} : (ι : Type u_4) → [Fintype ι] → [LinearOrder ι] → Finset (ι × ι) :=
+fun ι [Fintype ι] [LinearOrder ι] => {p | p.1 < p.2}
+def PairErrors.pairSum.{u_1, u_2, u_3} : {ι : Type u_1} →
+  {d : Type u_2} →
+    {𝕜 : Type u_3} →
+      [Fintype ι] → [LinearOrder ι] → [Fintype d] → [DecidableEq d] → [RCLike 𝕜] → (ι → Matrix d d 𝕜) → ℝ :=
+fun {ι} {d} {𝕜} [Fintype ι] [LinearOrder ι] [Fintype d] [DecidableEq d] [RCLike 𝕜] A =>
+  ∑ p ∈ PairErrors.pairs ι, PairErrors.pairError (A p.1) (A p.2)
+def PairErrors.tradeoff : ℝ → ℝ → ℝ :=
+fun n p => 4 * p * (1 - p / n) / (1 + 4 * p * (1 - p / n))
+def PairErrors.simplexConst : ℝ → ℝ :=
+fun N => (1 + √(1 - 2 / N)) ^ 2
+def PairErrors.dualBound : ℝ → ℝ → ℝ :=
+fun N p => 1 - ((√(N - 1) * (1 - 2 * p / (N - 1)) + √((N - 1) * (1 - 2 * p / (N - 1)) ^ 2 + 4 * N)) / (2 * N)) ^ 2
+def PairErrors.quadBound : ℝ → ℝ → ℝ :=
+fun N p => 1 - 1 / N - 2 * (N - 1) / N ^ 2 * (1 - 2 * p / (N - 1)) ^ 2
+def PairErrors.HasMajorants.{u_4, u_5, u_6} : (ι : Type u_4) →
+  (d : Type u_5) →
+    (𝕜 : Type u_6) → [Fintype ι] → [LinearOrder ι] → [Fintype d] → [DecidableEq d] → [RCLike 𝕜] → ℝ → ℝ → Prop :=
+fun ι d 𝕜 [Fintype ι] [LinearOrder ι] [Fintype d] [DecidableEq d] [RCLike 𝕜] K g =>
+  ∀ (X : ι → Matrix d d 𝕜),
+    (∀ (i : ι), (X i).conjTranspose = X i) →
+      (∀ (i : ι), X i * X i = 1) →
+        ∃ U,
+          (∀ p ∈ PairErrors.pairs ι, (U p - (X p.1 - X p.2)).PosSemidef ∧ (U p + (X p.1 - X p.2)).PosSemidef) ∧
+            ∑ p ∈ PairErrors.pairs ι, U p = K • 1 + g • ∑ i, X i
+def PairErrors.errorRegion : ℕ → Set (ℝ × ℝ) :=
+fun N =>
+  {x |
+    ∃ D x_1 x_2 A,
+      (∀ (i : Fin N), (A i).PosSemidef) ∧
+        ∑ i, PairErrors.rtr (A i) = 1 ∧ x = (PairErrors.pairSum A, PairErrors.optError A)}
+def PairErrors.IsPairConst : ℕ → ℝ → Prop :=
+fun N C =>
+  ∀ (D : ℕ) (A : Fin N → Matrix (Fin D) (Fin D) ℂ),
+    (∀ (i : Fin N), (A i).PosSemidef) → PairErrors.optError A ≤ C * PairErrors.pairSum A
+def PairErrors.regionBound : ℝ → ℝ → ℝ :=
+fun N p =>
+  min (PairErrors.simplexConst N * p)
+    (min
+      (1 -
+        (1 - √(1 - 2 / N)) / (2 * √(1 - 2 / N)) *
+          (PairErrors.simplexConst N - (1 + PairErrors.simplexConst N * p) / (N - 1)))
+      (1 - 2 / N + 2 * p / (N * (N - 1))))
+def PairErrors.IsTournament.{u_1, u_2, u_3} : {ι : Type u_1} →
+  {d : Type u_2} → {𝕜 : Type u_3} → [DecidableEq d] → [RCLike 𝕜] → (ι → ι → Matrix d d 𝕜) → Prop :=
+fun {ι} {d} {𝕜} [DecidableEq d] [RCLike 𝕜] F => ∀ (i j : ι), i ≠ j → (F i j).PosSemidef ∧ F i j + F j i = 1
+def PairErrors.IsTournamentConst : ℕ → ℝ → Prop :=
+fun N C =>
+  ∀ (D : ℕ) (F : Fin N → Fin N → Matrix (Fin D) (Fin D) ℂ),
+    PairErrors.IsTournament F →
+      ∃ M, PairErrors.IsMeasurement M ∧ ∀ (i : Fin N), (M i - (1 - C • ∑ j ∈ Finset.univ.erase i, F i j)).PosSemidef
+def PairErrors.block.{u_1, u_2, u_3} : {ι : Type u_1} →
+  {d : Type u_2} → {𝕜 : Type u_3} → Matrix (d × ι) (d × ι) 𝕜 → ι → ι → Matrix d d 𝕜 :=
+fun {ι} {d} {𝕜} Y i j s t => Y (s, i) (t, j)
+def PairErrors.certB.{u_1, u_2, u_3} : {ι : Type u_1} →
+  {d : Type u_2} →
+    {𝕜 : Type u_3} →
+      [Fintype ι] →
+        [DecidableEq ι] →
+          [Fintype d] → [DecidableEq d] → [RCLike 𝕜] → ℝ → Matrix (d × ι) (d × ι) 𝕜 → ι → Matrix d d 𝕜 :=
+fun {ι} {d} {𝕜} [Fintype ι] [DecidableEq ι] [Fintype d] [DecidableEq d] [RCLike 𝕜] C J i =>
+  PairErrors.block J i i - 1 -
+    C • ∑ j ∈ Finset.univ.erase i, PairErrors.halfRoot (C⁻¹ ^ 2 • (PairErrors.block J i j * PairErrors.block J j i))
+def PairErrors.certT.{u_1, u_2, u_3} : {ι : Type u_1} →
+  {d : Type u_2} →
+    {𝕜 : Type u_3} →
+      [Fintype ι] →
+        [DecidableEq ι] →
+          [Fintype d] →
+            [DecidableEq d] → [RCLike 𝕜] → ℝ → Matrix (d × ι) (d × ι) 𝕜 → Matrix (d × ι) (d × ι) 𝕜 → ι → Matrix d d 𝕜 :=
+fun {ι} {d} {𝕜} [Fintype ι] [DecidableEq ι] [Fintype d] [DecidableEq d] [RCLike 𝕜] C J X i =>
+  1 - PairErrors.block (X * (J - Matrix.blockDiagonal (PairErrors.certB C J)) * X) i i
+def PairErrors.certG.{u_1, u_2, u_3} : {ι : Type u_1} →
+  {d : Type u_2} →
+    {𝕜 : Type u_3} →
+      [Fintype ι] →
+        [DecidableEq ι] →
+          [Fintype d] →
+            [DecidableEq d] → [RCLike 𝕜] → ℝ → ℝ → Matrix (d × ι) (d × ι) 𝕜 → (ι → Matrix d d 𝕜) → ι → Matrix d d 𝕜 :=
+fun {ι} {d} {𝕜} [Fintype ι] [DecidableEq ι] [Fintype d] [DecidableEq d] [RCLike 𝕜] C n J z i =>
+  C • (PairErrors.block J i i - 1) +
+      n⁻¹ • (z i * (PairErrors.block J i i - 1) + (PairErrors.block J i i - 1) * z i - z i * z i) -
+    ∑ j ∈ Finset.univ.erase i, PairErrors.block J i j * PairErrors.block J j i
+def PairErrors.cNu : ℝ → ℝ :=
+fun s => (1 - s ^ 2) / 2
+def PairErrors.cA : ℝ → ℝ :=
+fun s => (1 + s) ^ 2 / (4 * s)
+def PairErrors.cAz : ℝ → ℝ :=
+fun s => (1 - s) ^ 2 / (4 * s)
+def PairErrors.cGam : ℝ → ℝ :=
+fun s => (1 - s) * (1 + s + 2 * s ^ 2) / (4 * s)
+def PairErrors.cKap : ℝ → ℝ :=
+fun s => PairErrors.cNu s ^ 2 * (1 - PairErrors.cNu s) / s ^ 2
+def PairErrors.cK : ℝ → ℝ :=
+fun x => if x ≤ 1 then (1 - x) ^ 2 else 0
+def PairErrors.cF : ℝ → ℝ → ℝ :=
+fun s x =>
+  if x ≤ 1 then 1 + (2 * PairErrors.cA s - PairErrors.cNu s) * (1 - x)
+  else x⁻¹ - (1 - x⁻¹) * (1 - PairErrors.cNu s - x⁻¹) ^ 2
+def PairErrors.formG : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun s l x f k v w u =>
+  (4 * PairErrors.cA s * (1 - PairErrors.cNu s) ^ 2 * x + PairErrors.cE s * (1 - k) ^ 2 -
+                (1 + 2 * PairErrors.cA s - PairErrors.cNu s - f) ^ 2) *
+              v ^ 2 +
+            2 *
+                (PairErrors.cNu s / s * (f - 1) + 2 * PairErrors.cGam s * f * k - PairErrors.cKap s +
+                      PairErrors.cE s * (PairErrors.cNu s - k) -
+                    PairErrors.cGam s * ((1 + s) ^ 2 + 2 + 2 * PairErrors.cNu s / s) * k -
+                  PairErrors.cNu s * (1 - PairErrors.cNu s) * (1 + s) * (x - 1)) *
+              (v * w) +
+          (-4 * PairErrors.cGam s ^ 2 * k ^ 2 -
+                    (4 * PairErrors.cGam s * PairErrors.cNu s / s + PairErrors.cE s * (1 - 2 * s - PairErrors.cNu s)) *
+                      k +
+                  PairErrors.cE s * PairErrors.cNu s -
+                PairErrors.cKap s -
+              l * (x - 1)) *
+            w ^ 2 +
+        2 * (2 * PairErrors.cGam s * (f - (1 - PairErrors.cNu s) - 2 * PairErrors.cA s * k)) * (v * u) +
+      2 * (2 * PairErrors.cGam s * (PairErrors.cNu s - 2 * PairErrors.cGam s * k)) * (w * u) +
+    4 * PairErrors.cGam s * (1 - PairErrors.cNu s) * u ^ 2
+def PairErrors.formT : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun s x f k v w u z =>
+  PairErrors.formG s (2 * PairErrors.cNu s ^ 3 / s) x f k v w u +
+      (1 + s) ^ 2 *
+        (x * (1 - x * f) * (PairErrors.cA s * v + PairErrors.cAz s * w) ^ 2 +
+          4 * PairErrors.cGam s * x * k *
+            ((PairErrors.cA s * v + PairErrors.cAz s * w) * ((z - PairErrors.cA s * u) / (1 - PairErrors.cNu s)))) -
+    PairErrors.cNu s *
+      (((1 - PairErrors.cNu s) * x * (PairErrors.cA s * v + PairErrors.cAz s * w) + PairErrors.cA s * k * v -
+                PairErrors.cA s * v -
+              PairErrors.cGam s * w) ^
+            2 -
+          (z - (1 - PairErrors.cNu s) * w) ^ 2 +
+        PairErrors.cKap s * k * w ^ 2)
+def PairErrors.Spectral.opTh.{u_1, u_2, u_3} : {ι : Type u_1} →
+  {d : Type u_2} →
+    {𝕜 : Type u_3} →
+      [Fintype ι] →
+        [DecidableEq ι] →
+          [Fintype d] → [DecidableEq d] → [RCLike 𝕜] → ℝ → Matrix (d × ι) (d × ι) 𝕜 → Matrix (d × ι) (d × ι) 𝕜 :=
+fun {ι} {d} {𝕜} [Fintype ι] [DecidableEq ι] [Fintype d] [DecidableEq d] [RCLike 𝕜] s X =>
+  Matrix.blockDiagonal (PairErrors.Spectral.opT s X)
+def PairErrors.Spectral.opJ.{u_1, u_2, u_3} : {ι : Type u_1} →
+  {d : Type u_2} →
+    {𝕜 : Type u_3} →
+      [Fintype ι] →
+        [DecidableEq ι] →
+          [Fintype d] → [DecidableEq d] → [RCLike 𝕜] → ℝ → Matrix (d × ι) (d × ι) 𝕜 → Matrix (d × ι) (d × ι) 𝕜 :=
+fun {ι} {d} {𝕜} [Fintype ι] [DecidableEq ι] [Fintype d] [DecidableEq d] [RCLike 𝕜] s X =>
+  cfc (PairErrors.cF s) X -
+    (2 * PairErrors.cGam s) •
+      (PairErrors.Spectral.opK X * PairErrors.Spectral.opTh s X +
+        PairErrors.Spectral.opTh s X * PairErrors.Spectral.opK X)
+def PairErrors.Spectral.opZ.{u_1, u_2, u_3} : {ι : Type u_1} →
+  {d : Type u_2} →
+    {𝕜 : Type u_3} →
+      [Fintype ι] →
+        [DecidableEq ι] →
+          [Fintype d] → [DecidableEq d] → [RCLike 𝕜] → ℝ → Matrix (d × ι) (d × ι) 𝕜 → ι → Matrix d d 𝕜 :=
+fun {ι} {d} {𝕜} [Fintype ι] [DecidableEq ι] [Fintype d] [DecidableEq d] [RCLike 𝕜] s X i =>
+  (PairErrors.cNu s * (1 - PairErrors.cNu s) / s) • (1 + PairErrors.Spectral.opT s X i)
+def PairErrors.prettyGood.{u_1, u_2, u_3} : {ι : Type u_1} →
+  {d : Type u_2} →
+    {𝕜 : Type u_3} → [Fintype ι] → [Fintype d] → [DecidableEq d] → [RCLike 𝕜] → (ι → Matrix d d 𝕜) → ι → Matrix d d 𝕜 :=
+fun {ι} {d} {𝕜} [Fintype ι] [Fintype d] [DecidableEq d] [RCLike 𝕜] A i =>
+  PairErrors.invSqrt (∑ j, A j) * A i * PairErrors.invSqrt (∑ j, A j)
+def PairErrors.squareMeas.{u_1, u_2, u_3} : {ι : Type u_1} →
+  {d : Type u_2} →
+    {𝕜 : Type u_3} → [Fintype ι] → [Fintype d] → [DecidableEq d] → [RCLike 𝕜] → (ι → Matrix d d 𝕜) → ι → Matrix d d 𝕜 :=
+fun {ι} {d} {𝕜} [Fintype ι] [Fintype d] [DecidableEq d] [RCLike 𝕜] A i =>
+  PairErrors.suppInv (PairErrors.rootSq A) * (A i * A i) * PairErrors.suppInv (PairErrors.rootSq A)
+def PairErrors.rootSq.{u_1, u_2, u_3} : {ι : Type u_1} →
+  {d : Type u_2} →
+    {𝕜 : Type u_3} → [Fintype ι] → [Fintype d] → [DecidableEq d] → [RCLike 𝕜] → (ι → Matrix d d 𝕜) → Matrix d d 𝕜 :=
+fun {ι} {d} {𝕜} [Fintype ι] [Fintype d] [DecidableEq d] [RCLike 𝕜] A => CFC.sqrt (∑ i, A i * A i)
+def PairErrors.traceNorm.{u_1, u_2} : {d : Type u_1} →
+  {𝕜 : Type u_2} → [Fintype d] → [DecidableEq d] → [RCLike 𝕜] → Matrix d d 𝕜 → ℝ :=
+fun {d} {𝕜} [Fintype d] [DecidableEq d] [RCLike 𝕜] D => PairErrors.rtr (CFC.sqrt (D.conjTranspose * D))
+def PairErrors.frameStates.{u_1, u_2, u_3} : {ι : Type u_1} →
+  {d : Type u_2} → {𝕜 : Type u_3} → [Fintype ι] → [RCLike 𝕜] → (ι → d → 𝕜) → ι → Matrix d d 𝕜 :=
+fun {ι} {d} {𝕜} [Fintype ι] [RCLike 𝕜] v i => (1 / ↑(Fintype.card ι)) • Matrix.vecMulVec (v i) (star (v i))
+def PairErrors.simplexVec : (n : ℕ) → Fin (n + 1) → Fin n → ℝ :=
+fun n i =>
+  Fin.lastCases (motive := fun x => Fin n → ℝ) (fun x => -(1 / √↑n))
+    (fun i k => (if i = k then √(1 + 1 / ↑n) else 0) + (1 / √↑n - √(1 + 1 / ↑n)) / ↑n) i
+def PairErrors.trine : Fin 3 → Fin 2 → ℝ :=
+![![1, 0], ![-1 / 2, √3 / 2], ![-1 / 2, -(√3 / 2)]]
+def PairErrors.tetrahedron : Fin 4 → Fin 3 → ℝ :=
+![![√3 / 3, √3 / 3, √3 / 3], ![√3 / 3, -(√3 / 3), -(√3 / 3)], ![-(√3 / 3), √3 / 3, -(√3 / 3)],
+  ![-(√3 / 3), -(√3 / 3), √3 / 3]]
+def PairErrors.tetraCompl : Fin 4 → Matrix (Fin 3) (Fin 3) ℂ :=
+fun i => (1 / 8) • (1 - PairErrors.tetraProj i)
