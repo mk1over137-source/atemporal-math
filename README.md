@@ -1,11 +1,11 @@
 <p align="center"><img src="docs/mark.png" width="320" alt="A teal and copper serpent forms an infinity symbol among mathematical symbols and geometric arcs."></p>
-<h1 align="center">Atemporal Math</h1>
+<h1 align="center">Atemporal Research</h1>
 
-<p align="center"><em>Mathematics without a timeline.</em></p>
+<p align="center"><em>Timeless knowledge.</em></p>
 
-What would mathematics look like if we forgot the order of discovery?
+[Atemporal Research](https://atemporalresearch.org) publishes new results in mathematics and physics as open preprints. This repository holds Lean proofs, programs and data for them.
 
-Atemporal Math maps the connections between theorems in Lean. Each arrow leads from a theorem to a result it uses. Hide the names and dates, and you can explore the structure of a proof on its own.
+It also holds Atemporal Math, our atlas of the connections between theorems in Lean. Each arrow leads from a theorem to a result it uses. Hide the names and dates, and you can explore the structure of a proof on its own.
 
 Explore [twelve recent proofs](#explore-recent-proofs) or try the [ten-node example](#try-it-locally).
 
