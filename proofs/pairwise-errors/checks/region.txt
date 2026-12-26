@@ -1,0 +1,13 @@
+3000 random families of three and four states, smallest value of upper bound minus E_opt: 4.9e-05
+N=3 slope 1.4000:   88 starts, largest value 0.145769 at p=0.13397 E=0.33333, known points 0.145769, upper bound on a grid 0.145769
+N=3 slope 0.8000:   75 starts, largest value 0.226154 at p=0.13397 E=0.33333, known points 0.226154, upper bound on a grid 0.226154
+N=3 slope 0.4553:   43 starts, largest value 0.272329 at p=0.13397 E=0.33333, known points 0.272329, upper bound on a grid 0.272329
+N=3 slope 0.4000:   40 starts, largest value 0.300000 at p=0.50000 E=0.50000, known points 0.300000, upper bound on a grid 0.300000
+N=4 slope 2.2000:   76 starts, largest value 0.061270 at p=0.08579 E=0.25000, known points 0.061270, upper bound on a grid 0.061269
+N=4 slope 1.4500:   67 starts, largest value 0.139070 at p=0.13397 E=0.33333, known points 0.139070, upper bound on a grid 0.145564
+N=4 slope 1.1800:   66 starts, largest value 0.181812 at p=0.18569 E=0.40093, known points 0.181307, upper bound on a grid 0.191655
+N=4 slope 0.8000:   56 starts, largest value 0.279796 at p=0.27526 E=0.50000, known points 0.279796, upper bound on a grid 0.279796
+N=4 slope 0.5000:   32 starts, largest value 0.362372 at p=0.27526 E=0.50000, known points 0.362372, upper bound on a grid 0.362372
+N=4 slope 0.2468:   24 starts, largest value 0.432505 at p=0.56999 E=0.57318, known points 0.432986, upper bound on a grid 0.434714
+N=4 slope 0.2012:   27 starts, largest value 0.465482 at p=1.00000 E=0.66667, known points 0.465482, upper bound on a grid 0.465482
+N=4 slope 0.1900:   28 starts, largest value 0.476666 at p=1.00000 E=0.66667, known points 0.476667, upper bound on a grid 0.476667

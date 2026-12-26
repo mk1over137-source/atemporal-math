@@ -1,0 +1,21 @@
+constants, pinching and the identity for Q_G: ok
+determinant of G size 2 x <= 1 = factors * P_1
+determinant of G size 3 x <= 1 = factors * P_3
+determinant of G size 2 x >= 1 = factors * P_2
+determinant of G size 3 x >= 1 = factors * P_4
+determinant of T size 3 x <= 1 = factors * P_5
+determinant of T size 4 x <= 1 = factors * P_7
+determinant of T size 3 x >= 1 = factors * P_6
+determinant of T size 4 x >= 1 = factors * P_8
+P_1: 24 terms, degrees (8,3), 36 coefficients >= 0, 2 of them zero
+P_2: 14 terms, degrees (10,5), 66 coefficients >= 0, 0 of them zero
+P_3: 58 terms, degrees (12,4), 65 coefficients >= 0, 2 of them zero
+P_4: 22 terms, degrees (12,5), 78 coefficients >= 0, 0 of them zero
+P_5: 88 terms, degrees (17,5), 108 coefficients >= 0, 3 of them zero
+P_6: 26 terms, degrees (13,6), 98 coefficients >= 0, 0 of them zero
+P_7: 160 terms, degrees (23,7), 192 coefficients >= 0, 2 of them zero
+P_8: 59 terms, degrees (15,6), 112 coefficients >= 0, 1 of them zero
+coefficients altogether: 755
+P_7(s,1) < 0 for N = 4
+P_7(s,1) < 0 for N = 3
+all checks passed

@@ -1,0 +1,23 @@
+2000 random families of 5 to 9 states in dimensions 1 to 4
+  largest error in (XDX)_ij = a_i a_j: 1.1e-05, in E_opt = Tr XDX - Tr D: 1.8e-07
+  smallest eigenvalues: T_i: -1.0e-15, G_i: -1.2e-14, C h (1 - XJX) h + G: -3.6e-15, B_i: -3.5e-15
+  smallest difference between the three upper bounds and E_opt: 9.2e-08, 2.8e-02, 3.0e-02
+2000 random block matrices X >= 0 with X_ii = 1 for N = 5 to 12, not from states
+  smallest eigenvalues: T_i: 1.9e-08, G_i: 2.4e-06, C h (1 - XJX) h + G: 6.2e-08, B_i: 7.3e-07
+three and four states, where the proof does not apply: smallest eigenvalue of T_i for the same J
+  N=3: 6.6e-09 for 4000 random block matrices
+  N=4: 2.3e-08 for 4000 random block matrices
+four families on the upper boundary: p, E_opt from the dual problem, the three upper bounds
+  N=3 simplex: 0.133974596 0.333333   0.333333333 0.333333333 0.377991532
+  N=3 complements: 0.133974596 0.333333   0.333333333 0.333333333 0.377991532
+  N=3 N - 1 equal: 0.500000000 0.500000   1.244016936 0.500000000 0.500000000
+  N=3 N equal: 1.000000000 0.666667   2.488033872 0.727670901 0.666666667
+  N=5 simplex: 0.063508327 0.200000   0.200000000 0.585450278 0.606350833
+  N=5 complements: 1.354502776 0.733333   4.265591118 0.733333333 0.735450278
+  N=5 N - 1 equal: 1.500000000 0.750000   4.723790008 0.750000000 0.750000000
+  N=5 N equal: 2.000000000 0.800000   6.298386677 0.807274861 0.800000000
+  N=12 simplex: 0.022774425 0.083333   0.083333333 0.830079523 0.833678400
+  N=12 complements: 4.952277442 0.908333   18.120755532 0.908333333 0.908367840
+  N=12 N - 1 equal: 5.000000000 0.909091   18.295375958 0.909090909 0.909090909
+  N=12 N equal: 5.500000000 0.916667   20.124913554 0.917028201 0.916666667
+  checked for N = 3 to 12

@@ -1,0 +1,8 @@
+N = 3  d = 2  starts 3147  largest ratio 2.77683  L_N = 2.78078
+N = 3  d = 3  starts 248  largest ratio 2.77681  L_N = 2.78078
+N = 4  d = 3  starts 2040  largest ratio 3.09228  L_N = 3.09717
+N = 4  d = 4  starts 169  largest ratio 3.09212  L_N = 3.09717
+N = 5  d = 4  starts 1028  largest ratio 3.27110  L_N = 3.27617
+N = 5  d = 5  starts 239  largest ratio 3.26826  L_N = 3.27617
+N = 6  d = 5  starts 570  largest ratio 3.38833  L_N = 3.39333
+N = 7  d = 6  starts 205  largest ratio 3.47184  L_N = 3.47667

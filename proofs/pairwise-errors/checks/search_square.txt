@@ -1,0 +1,8 @@
+N = 3  d = 2  starts 1746  largest ratio 2.48803387  C_N = 2.48803387
+N = 3  d = 4  starts 1844  largest ratio 2.48803388  C_N = 2.48803387
+N = 4  d = 3  starts 1070  largest ratio 2.91421356  C_N = 2.91421356
+N = 4  d = 5  starts 891  largest ratio 2.91421356  C_N = 2.91421356
+N = 5  d = 4  starts 706  largest ratio 3.14919334  C_N = 3.14919334
+N = 5  d = 6  starts 539  largest ratio 3.14919334  C_N = 3.14919334
+N = 6  d = 5  starts 446  largest ratio 3.29965983  C_N = 3.29965983
+N = 7  d = 6  starts 268  largest ratio 3.29965983  C_N = 3.40459422

@@ -7,7 +7,7 @@
 
 It also holds Atemporal Math, our atlas of the connections between theorems in Lean. Each arrow leads from a theorem to a result it uses. Hide the names and dates, and you can explore the structure of a proof on its own.
 
-Explore [twelve recent proofs](#explore-recent-proofs) or try the [ten-node example](#try-it-locally).
+Explore [thirteen recent proofs](#explore-recent-proofs) or try the [ten-node example](#try-it-locally).
 
 ## Predict which theorems a proof uses
 
@@ -35,6 +35,8 @@ python3 -m mathatlas trace 2
 The ten-node sample contains three zeta theorems that share a dependency. Compare the two views. Can you tell which node they share before seeing its name?
 
 ## Explore recent proofs
+
+[The sharp constant for reducing quantum state discrimination to pairs](https://hexagonmath.org/2612.08558v1) answers a question that Lee and Lami asked in 2026. One of $N$ known quantum states is given. Let $E$ be the least error in identifying it and $p$ the sum of the least errors for all pairs of states. Then $E\le C_Np$ with $C_N=(1+\sqrt{1-2/N})^2$, and no smaller constant is possible for any $N\ge2$. For three states the paper finds all pairs $(p,E)$. Lean 4.37.1 proves these statements and a bound for the pretty good measurement. The full characterization of equality in that bound is proved only in the paper. Read [the proof files](proofs/pairwise-errors/README.md), download [the archive from Zenodo](https://doi.org/10.5281/zenodo.25661201) or choose `pairwise-errors-lean-v1.0.0.zip` from the [GitHub release](https://github.com/mk1over137-source/atemporal-math/releases/tag/pairwise-errors-v1.0.0). Start with `lean/PairAll.lean`.
 
 [Local limits for the Casson invariant and knotting in spatial complete graphs](https://hexagonmath.org/2612.08551v1) takes $n$ points in space, joined in pairs by arcs that meet only at their ends, and a random closed tour through all of them. For large $n$ almost every tour is knotted, and no knot type has probability above $\exp(-c(\log n)^2)$. Any value of the second Conway coefficient has probability at most $C/n^2$, and this rate is exact for straight edges and for three models of random knots. More than half of the tours are knotted for $n\ge35312$. The main theorems are proved in the paper. Lean 4.37.1 proves parts of the argument, among them the rate $1/n^2$ for straight edges, where the formula of Polyak and Viro is the one assumption. Read [the proof files](proofs/knotted-tours/README.md), download [the archive from Zenodo](https://doi.org/10.5281/zenodo.25661223) or choose `knotted-tours-lean-v1.0.0.zip` from the [GitHub release](https://github.com/mk1over137-source/atemporal-math/releases/tag/knotted-tours-v1.0.0). Start with `spatial-lean/StraightConway.lean`.
 

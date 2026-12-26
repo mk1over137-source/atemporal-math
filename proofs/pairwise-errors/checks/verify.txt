@@ -1,0 +1,9 @@
+N = 3
+  block of size 9: positive definite, words of length at most 3
+  U has 62 words, sum over the pairs = 0 + 3 sqrt(3) + (-4 + 3 sqrt(3)) (X_1 + ... + X_3)
+  valid
+N = 4
+  block of size 18: positive definite, words of length at most 3
+  block of size 13: positive definite, words of length at most 3
+  U has 833 words, sum over the pairs = -12 + 16 sqrt(2) + (-9 + 8 sqrt(2)) (X_1 + ... + X_4)
+  valid
