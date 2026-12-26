@@ -1,0 +1,37 @@
+@CassonGauss.gauss : {n : ℕ} → (Fin n → Fin n → List EightTrials.Step) → Equiv.Perm (Fin n) → ℤ
+'CassonGauss.gauss' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.calculated : ∀ {n : ℕ} {p : Fin n → Fin n → List EightTrials.Step} {C : EightTrials.Cross (Fin n)},
+  (∀ {i : CassonGauss.Tuple n},
+      StrictMono i →
+        ∀ (e : Fin 4 → Fin n × Fin n),
+          EightTrials.tie p i e = C (e 2).1 (e 2).2 (e 0).1 (e 0).2 * C (e 1).1 (e 1).2 (e 3).1 (e 3).2) →
+    (fun ω => ↑(CassonGauss.gauss p ω)) = CassonGauss.tourSum C (EightTrials.tie p)
+'_private.AuditCassonGaussTour.0.CassonGauss.calculated' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.Estimates : {n : ℕ} → (Equiv.Perm (Fin n) → ℝ) → Prop
+'CassonGauss.Estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.Estimates.of_expansion : ∀ {n : ℕ},
+  0 < n →
+    ∀ {A : Equiv.Perm (Fin n) → ℝ} {C : EightTrials.Cross (Fin n)} {D : Fin n → Fin n → ZMod 2}
+      {W : Finset (Fin n) → Fin n → ZMod 2} {P : TriangleRank.Link (Fin n)},
+      LinkParity.Diagram D W P →
+        EightTrials.Signed C P → EightTrials.Reciprocal C → CassonGauss.Expansion C A → CassonGauss.Estimates A
+'CassonGauss.Estimates.of_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.straight_estimates : ∀ {n : ℕ},
+  0 < n →
+    ∀ (x : Fin n → PlaneNull.Point),
+      (Function.Injective fun i => (x i).ofLp 0) →
+        LinkParity.Projected x →
+          PlaneNull.GeneralPosition x → CassonGauss.Estimates fun ω => ↑(CassonGauss.gauss (EightTrials.straight x) ω)
+'CassonGauss.straight_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.spatial_estimates : ∀ {n : ℕ},
+  0 < n →
+    ∀ (v : Fin n → PlaneNull.Point) (g : Finset (Fin n) → List LinkParity.Side),
+      Function.Injective v →
+        (∀ (i j : Fin n), i ≠ j → LinkParity.Route (g {i, j}) (v i) (v j)) →
+          (∀ (i j k l : Fin n), [i, j, k, l].Nodup → ∀ e ∈ g {i, j}, ∀ f ∈ g {k, l}, Disjoint e.image f.image) →
+            ∃ F J p,
+              EightTrials.Realizes v g F J ∧
+                EightTrials.Travels (fun i => LinkParity.vertex (F.apply (v i))) (fun T => List.map F.render (g T)) J
+                    p ∧
+                  CassonGauss.Estimates fun ω => ↑(CassonGauss.gauss p ω)
+'CassonGauss.spatial_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]

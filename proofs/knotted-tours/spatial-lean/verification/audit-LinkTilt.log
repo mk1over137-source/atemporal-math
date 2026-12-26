@@ -1,0 +1,51 @@
+LinkParity.Closed : List LinkParity.Side → Prop
+'LinkParity.Closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Route.boundary : ∀ {A : List LinkParity.Side} {p q : PlaneNull.Point},
+  LinkParity.Route A p q → ∀ (Q : PlaneNull.Point → ZMod 2), (List.map (fun e => Q e.p + Q e.q) A).sum = Q p + Q q
+'LinkParity.Route.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Route.closed : ∀ {A : List LinkParity.Side} {p : PlaneNull.Point},
+  LinkParity.Route A p p → LinkParity.Closed A
+'LinkParity.Route.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.balanced : List LinkParity.Piece → Prop
+'_private.AuditLinkTilt.0.LinkParity.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Closed.render : ∀ {A : List LinkParity.Side},
+  LinkParity.Closed A →
+    ∀ {F : LinkParity.Frame} {S : Set PlaneNull.Point},
+      F.Good S → (∀ e ∈ A, e.On S) → LinkParity.balanced (List.map F.render A)
+'_private.AuditLinkTilt.0.LinkParity.Closed.render' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.hi : ℝ → List LinkParity.Piece → LinkParity.Vertex → ZMod 2
+'_private.AuditLinkTilt.0.LinkParity.hi' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.tilt_one : ∀ {fs : List LinkParity.Piece} (r : ℝ) (e : LinkParity.Piece),
+  LinkParity.balanced fs →
+    (∀ f ∈ fs, e.Regular f) →
+      (∀ f ∈ fs, (LinkParity.Piece.tilt r e).Regular (LinkParity.Piece.tilt r f)) →
+        (List.map e.cross fs).sum +
+            (List.map (fun f => (LinkParity.Piece.tilt r e).cross (LinkParity.Piece.tilt r f)) fs).sum =
+          LinkParity.hi r fs (e.atX e.l) + LinkParity.hi r fs (e.atX e.r)
+'_private.AuditLinkTilt.0.LinkParity.tilt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.tilt_sum : ∀ {es fs : List LinkParity.Piece} (r : ℝ),
+  LinkParity.balanced es →
+    LinkParity.balanced fs →
+      (∀ e ∈ es, ∀ f ∈ fs, e.Regular f) →
+        (∀ e ∈ es, ∀ f ∈ fs, (LinkParity.Piece.tilt r e).Regular (LinkParity.Piece.tilt r f)) →
+          LinkParity.crossings es fs +
+              LinkParity.crossings (List.map (LinkParity.Piece.tilt r) es) (List.map (LinkParity.Piece.tilt r) fs) =
+            0
+'_private.AuditLinkTilt.0.LinkParity.tilt_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Frame.raise : LinkParity.Frame → ℝ → LinkParity.Frame
+'LinkParity.Frame.raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Frame.raise_render : ∀ (F : LinkParity.Frame) (r : ℝ) (e : LinkParity.Side),
+  F.X e.p ≠ F.X e.q → (F.raise r).render e = LinkParity.Piece.tilt r (F.render e)
+'LinkParity.Frame.raise_render' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.raise_closed : ∀ {F : LinkParity.Frame} {S : Set PlaneNull.Point} (r : ℝ),
+  F.Good S →
+    (F.raise r).Good S →
+      ∀ {E G : List LinkParity.Side},
+        LinkParity.Closed E →
+          LinkParity.Closed G →
+            (∀ e ∈ E, e.On S) →
+              (∀ f ∈ G, f.On S) →
+                (∀ e ∈ E, ∀ f ∈ G, Disjoint e.image f.image) →
+                  LinkParity.crossings (List.map F.render E) (List.map F.render G) =
+                    LinkParity.crossings (List.map (F.raise r).render E) (List.map (F.raise r).render G)
+'LinkParity.raise_closed' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,78 @@
+StraightConway.PolyakViro : (Set PlaneNull.Point → ℤ) → Prop
+'StraightConway.PolyakViro' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightConway.PolyakViro.represented : ∀ {a2 : Set PlaneNull.Point → ℤ},
+  StraightConway.PolyakViro a2 → ∀ (n : ℕ) [inst : NeZero n], 3 ≤ n → StraightTour.Represented n a2
+'StraightConway.PolyakViro.represented' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightConway.PolyakViro.coherent : ∀ {a2 : Set PlaneNull.Point → ℤ},
+  StraightConway.PolyakViro a2 → ∀ (n : ℕ) [inst : NeZero n], 3 ≤ n → StraightTour.Coherent n
+'StraightConway.PolyakViro.coherent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightConway.share : {n : ℕ} → [NeZero n] → (Fin n → PlaneNull.Point) → (Set PlaneNull.Point → ℤ) → ℤ → ℝ
+'StraightConway.share' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightConway.share_eq : ∀ {n : ℕ} [inst : NeZero n] (x : Fin n → PlaneNull.Point) (a2 : Set PlaneNull.Point → ℤ)
+  (k : ℤ), StraightConway.share x a2 k = LatticeLimit.atom (StraightTour.cyclicLaw x a2) k
+'StraightConway.share_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+StraightConway.straight_headline : ∃ c C,
+  0 < c ∧
+    0 < C ∧
+      ∀ (a2 : Set PlaneNull.Point → ℤ),
+        StraightConway.PolyakViro a2 →
+          ∀ (n : ℕ) [inst : NeZero n],
+            3 ≤ n →
+              ∀ (x : Fin n → PlaneNull.Point),
+                StraightTour.Embedded x →
+                  (∀ (k : ℤ), StraightConway.share x a2 k ≤ C / ↑n ^ 2) ∧ ∃ k, c / ↑n ^ 2 ≤ StraightConway.share x a2 k
+'StraightConway.straight_headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+StraightConway.straight_types : ∃ C,
+  0 < C ∧
+    ∀ (n : ℕ) [inst : NeZero n],
+      3 ≤ n →
+        StraightTour.Coherent n →
+          ∀ (x : Fin n → PlaneNull.Point),
+            StraightTour.Embedded x →
+              (∀ (U : Set PlaneNull.Point),
+                  ↑{ω | StraightTour.Ambient (StraightTour.polygon x ↑ω) U}.card / ↑(n - 1).factorial ≤ C / ↑n ^ 2) ∧
+                ∃ T,
+                  ↑n ^ 2 / C ≤ ↑T.card ∧
+                    ∀ ω ∈ T,
+                      ∀ τ ∈ T, ω ≠ τ → ¬StraightTour.Ambient (StraightTour.polygon x ↑ω) (StraightTour.polygon x ↑τ)
+'StraightConway.straight_types' depends on axioms: [propext, Classical.choice, Quot.sound]
+StraightConway.straight_crossing : ∃ C,
+  0 < C ∧
+    ∀ (a2 : Set PlaneNull.Point → ℤ),
+      StraightConway.PolyakViro a2 →
+        ∀ (cr : Set PlaneNull.Point → ℕ),
+          (∀ (U : Set PlaneNull.Point), |↑(a2 U)| ≤ ↑(cr U) ^ 2) →
+            ∀ (n : ℕ) [inst : NeZero n],
+              3 ≤ n →
+                ∀ (x : Fin n → PlaneNull.Point),
+                  StraightTour.Embedded x →
+                    ∀ (s : ℝ),
+                      ↑{ω | ↑(cr (StraightTour.polygon x ↑ω)) ≤ s}.card / ↑(n - 1).factorial ≤ C * (1 + s ^ 2) / ↑n ^ 2
+'StraightConway.straight_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightConway.straight_finite : ∀ {a2 : Set PlaneNull.Point → ℤ},
+  StraightConway.PolyakViro a2 →
+    ∀ (n : ℕ) [inst : NeZero n],
+      3 ≤ n →
+        ∀ (x : Fin n → PlaneNull.Point),
+          StraightTour.Embedded x →
+            ∀ (k : ℤ),
+              FiniteAtoms.tail (n / 8) / 16 ≤ 1 - StraightConway.share x a2 k ∧
+                StraightConway.share x a2 k ^ 2 ≤ 1032696 / (5 * ↑n) ∧
+                  (16 ≤ n → 1 / 840 < 1 - StraightConway.share x a2 k)
+'StraightConway.straight_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+StraightConway.any_frame : ∃ E,
+  0 < E ∧
+    ∀ {n : ℕ},
+      0 < n →
+        ∀ (v : Fin n → PlaneNull.Point) (g : Finset (Fin n) → List LinkParity.Side),
+          Function.Injective v →
+            (∀ (i j : Fin n), i ≠ j → LinkParity.Route (g {i, j}) (v i) (v j)) →
+              (∀ (i j k l : Fin n), [i, j, k, l].Nodup → ∀ e ∈ g {i, j}, ∀ f ∈ g {k, l}, Disjoint e.image f.image) →
+                ∀ (F : LinkParity.Frame),
+                  F.Good (LinkOriented.corners v g) →
+                    ∀ (p : Fin n → Fin n → List EightTrials.Step),
+                      (∃ J,
+                          EightTrials.Travels (fun i => LinkParity.vertex (F.apply (v i)))
+                            (fun T => List.map F.render (g T)) J p) →
+                        SharpTour.PathBounds E p ∧ CassonGauss.Estimates fun ω => ↑(CassonGauss.gauss p ω)
+'StraightConway.any_frame' depends on axioms: [propext, Classical.choice, Quot.sound]

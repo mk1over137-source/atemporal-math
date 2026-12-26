@@ -1,0 +1,39 @@
+@TourObservable.directions_ne : ∀ {n : ℕ} {x : Fin n → PlaneNull.Point},
+  PlaneNull.GeneralPosition x → ∀ {i j k l : Fin n}, l ≠ i → l ≠ j → l ≠ k → ∀ (u : ℝ), x l ≠ u • (x j - x i) + x k
+'TourObservable.directions_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+TourObservable.avoid_single : ∀ (a b : ℝ), ∀ᶠ (c : ℝ) in nhdsWithin a {a}ᶜ, c ≠ b
+'_private.AuditCameraProjectedLine.0.TourObservable.avoid_single' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+TourObservable.shear_near : ∀ (t a b c d : ℝ), ∀ᶠ (s : ℝ) in nhdsWithin t {t}ᶜ, a + s * b = c + s * d → a = c ∧ b = d
+'_private.AuditCameraProjectedLine.0.TourObservable.shear_near' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@TourObservable.abscissas : {n : ℕ} → (Fin n → PlaneNull.Point) → ℝ → ℝ → Fin n → ℝ
+'TourObservable.abscissas' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.abscissas_near : ∀ {n : ℕ} {x : Fin n → PlaneNull.Point},
+  (Function.Injective fun i => (x i).ofLp 2) →
+    ∀ (a b₀ : ℝ), ∀ᶠ (b : ℝ) in nhdsWithin b₀ {b₀}ᶜ, Function.Injective (TourObservable.abscissas x a b)
+'TourObservable.abscissas_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.avoid_one : ∀ {n : ℕ} {x : Fin n → PlaneNull.Point},
+  PlaneNull.GeneralPosition x →
+    (Function.Injective fun i => (x i).ofLp 2) →
+      ∀ {a b : ℝ},
+        Function.Injective (TourObservable.abscissas x a b) →
+          ∀ (c₀ : ℝ) (i j k l : Fin n),
+            l ≠ i →
+              l ≠ j →
+                l ≠ k →
+                  ∀ᶠ (c : ℝ) in nhdsWithin c₀ {c₀}ᶜ,
+                    have y := TourObservable.view ![a, b, c] x;
+                    (y l).ofLp 1 ≠ PlaneNull.slope (y i, y j) * ((y l).ofLp 0 - (y k).ofLp 0) + (y k).ofLp 1
+'_private.AuditCameraProjectedLine.0.TourObservable.avoid_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@TourObservable.projected_near_last : ∀ {n : ℕ} {x : Fin n → PlaneNull.Point},
+  PlaneNull.GeneralPosition x →
+    (Function.Injective fun i => (x i).ofLp 2) →
+      ∀ {a b : ℝ},
+        Function.Injective (TourObservable.abscissas x a b) →
+          ∀ (c₀ : ℝ), ∀ᶠ (c : ℝ) in nhdsWithin c₀ {c₀}ᶜ, PlaneNull.Projected (TourObservable.view ![a, b, c] x)
+'TourObservable.projected_near_last' depends on axioms: [propext, Classical.choice, Quot.sound]

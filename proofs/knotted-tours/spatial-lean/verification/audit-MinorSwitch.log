@@ -1,0 +1,42 @@
+ExchangeMinor.turn : Fin 3 → Fin 4 → Fin 4
+'ExchangeMinor.turn' depends on axioms: [propext]
+ExchangeMinor.injective_turn : ∀ (i : Fin 3), Function.Injective (ExchangeMinor.turn i)
+'ExchangeMinor.injective_turn' depends on axioms: [propext]
+@ExchangeMinor.faceSum : {α : Type u_1} → {G : Type u_2} → [AddCommGroup G] → (α → α → G) → (Fin 4 → α) → G
+'ExchangeMinor.faceSum' depends on axioms: [propext]
+@ExchangeMinor.switch_sum : ∀ {α : Type u_1} {G : Type u_2} [inst : AddCommGroup G] (B : α → α → G),
+  (∀ (a b : α), B a b = -B b a) →
+    ∀ (x : Fin 4 → α), ∑ i, EightTrials.cycle B (x ∘ ExchangeMinor.turn i) = 4 • ExchangeMinor.faceSum B x
+'ExchangeMinor.switch_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.faceLink : {α : Type u_1} → EightTrials.Cross α → (Fin 4 → α) → (Fin 4 → α) → ℤ
+'ExchangeMinor.faceLink' depends on axioms: [propext, Quot.sound]
+@ExchangeMinor.swapLink : {α : Type u_1} → EightTrials.Cross α → (Fin 4 → α) → (Fin 4 → α) → ℤ
+'ExchangeMinor.swapLink' depends on axioms: [propext, Quot.sound]
+@ExchangeMinor.swap_sum : ∀ {α : Type u_1} [inst : DecidableEq α] {B : EightTrials.Cross α} {C : TriangleRank.Link α},
+  EightTrials.Signed B C →
+    ∀ (x y : Fin 4 → α),
+      ∑ i, ∑ j, ExchangeMinor.swapLink B (x ∘ ExchangeMinor.turn i) (y ∘ ExchangeMinor.turn j) =
+        16 * ExchangeMinor.faceLink B x y
+'ExchangeMinor.swap_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.row_mod : ∀ {α : Type u_1} [inst : DecidableEq α] {B : EightTrials.Cross α} {C : TriangleRank.Link α},
+  EightTrials.Signed B C →
+    ∀ (a b : α) (y : Fin 4 → α),
+      [a, b, y 0, y 1, y 2].Nodup → ↑(ExchangeMinor.faceSum (B a b) y) = LinkParity.row C {a, b} (y 0) (y 1) (y 2)
+'_private.AuditMinorSwitch.0.ExchangeMinor.row_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.face_mod : ∀ {α : Type u_1} [inst : DecidableEq α] {B : EightTrials.Cross α} {C : TriangleRank.Link α},
+  EightTrials.Signed B C →
+    ∀ (x y : Fin 4 → α),
+      [x 0, x 1, x 2, y 0, y 1, y 2].Nodup →
+        ↑(ExchangeMinor.faceLink B x y) = LinkParity.link C {x 0, x 1, x 2} {y 0, y 1, y 2}
+'ExchangeMinor.face_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.rotated : {α : Type u_1} → (Fin 4 → Fin 4 → α) → Fin 4 → Fin 3 → Fin 4 → α
+'ExchangeMinor.rotated' depends on axioms: [propext]
+@ExchangeMinor.coefficient : {α : Type u_1} →
+  EightTrials.Cross α → (Fin 4 → Fin 4 → α) → (Fin 4 → Fin 4 → α) → ExchangeMinor.Options → Fin 3 → ℤ
+'ExchangeMinor.coefficient' depends on axioms: [propext, Quot.sound]
+@ExchangeMinor.sum_coefficient : ∀ {α : Type u_1} [inst : DecidableEq α] {B : EightTrials.Cross α}
+  {C : TriangleRank.Link α},
+  EightTrials.Signed B C →
+    ∀ (x y : Fin 4 → Fin 4 → α),
+      ∑ s, ∑ t, ExchangeMinor.coefficient B x y s t = 512 * ExchangeMinor.entry (ExchangeMinor.faceLink B) x y
+'ExchangeMinor.sum_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]

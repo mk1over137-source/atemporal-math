@@ -1,0 +1,43 @@
+@ExchangeMinor.chooseOrder : {α : Type u_1} →
+  {r : ℕ} →
+    (Fin r → ExchangeMinor.Block α) → (Fin r → ExchangeMinor.Options) → (Fin r → Fin 3) → Fin r → ExchangeMinor.Block α
+'ExchangeMinor.chooseOrder' depends on axioms: [propext]
+@ExchangeMinor.retain : ∀ {α : Type u_1} {r : ℕ} {S : Finset α} {x : Fin r → ExchangeMinor.Block α},
+  ExchangeMinor.Distinct S x →
+    ∀ (s : Fin r → ExchangeMinor.Options) (t : Fin r → Fin 3),
+      ExchangeMinor.Distinct S (ExchangeMinor.chooseOrder x s t)
+'ExchangeMinor.retain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.agrees : ∀ {α : Type u_1} {r : ℕ} {S : Finset α} {x : Fin r → ExchangeMinor.Block α}
+  [inst : DecidableEq α] {B : EightTrials.Cross α} {C : TriangleRank.Link α} {A : Fin r → ExchangeMinor.Packet α},
+  EightTrials.Signed B C →
+    ExchangeMinor.Distinct S x →
+      (∀ (i : Fin r) (j : Fin 4), {x i j 0, x i j 1, x i j 2} = A i j) →
+        ∀ (i u : Fin r) (j v : Fin 4),
+          j ≠ v → ↑(ExchangeMinor.faceLink B (x i j) (x u v)) = LinkParity.link C (A i j) (A u v)
+'_private.AuditMinorBound.0.ExchangeMinor.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.lift_det : ∀ {α : Type u_1} {r : ℕ} {S : Finset α} {x : Fin r → ExchangeMinor.Block α}
+  [inst : DecidableEq α] {B : EightTrials.Cross α} {C : TriangleRank.Link α} {A : Fin r → ExchangeMinor.Packet α},
+  EightTrials.Signed B C →
+    ExchangeMinor.Distinct S x →
+      (∀ (i : Fin r) (j : Fin 4), {x i j 0, x i j 1, x i j 2} = A i j) →
+        ↑(ExchangeMinor.minor (ExchangeMinor.faceLink B) x).det = (ExchangeMinor.minor (LinkParity.link C) A).det
+'_private.AuditMinorBound.0.ExchangeMinor.lift_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.exchangeMatrix : {α : Type u_1} →
+  {r : ℕ} → EightTrials.Cross α → (Fin r → ExchangeMinor.Block α) → Matrix (Fin r) (Fin r) ℤ
+'ExchangeMinor.exchangeMatrix' depends on axioms: [propext, Quot.sound]
+@ExchangeMinor.lift_choices : ∀ {α : Type u_1} {r : ℕ} {S : Finset α} {x : Fin r → ExchangeMinor.Block α}
+  [inst : DecidableEq α] {B : EightTrials.Cross α} {C : TriangleRank.Link α} {A : Fin r → ExchangeMinor.Packet α},
+  EightTrials.Signed B C →
+    ExchangeMinor.Distinct S x →
+      (∀ (i : Fin r) (j : Fin 4), {x i j 0, x i j 1, x i j 2} = A i j) →
+        (ExchangeMinor.minor (LinkParity.link C) A).det ≠ 0 →
+          ∃ y, ExchangeMinor.Distinct S y ∧ ¬2 ^ (9 * r + 1) ∣ (ExchangeMinor.exchangeMatrix B y).det
+'ExchangeMinor.lift_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.odd_minor : ∀ {α : Type u_1} {S : Finset α} [inst : DecidableEq α] {B : EightTrials.Cross α}
+  {C : TriangleRank.Link α} {D : α → α → ZMod 2} {W : Finset α → α → ZMod 2},
+  LinkParity.Diagram D W C →
+    EightTrials.Signed B C →
+      ∀ (r : ℕ),
+        28 * r + 3 ≤ S.card →
+          ∃ y, ExchangeMinor.Distinct S y ∧ ¬2 ^ (9 * r + 1) ∣ (ExchangeMinor.exchangeMatrix B y).det
+'ExchangeMinor.odd_minor' depends on axioms: [propext, Classical.choice, Quot.sound]

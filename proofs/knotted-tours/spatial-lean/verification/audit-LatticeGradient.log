@@ -1,0 +1,24 @@
+LatticeLimit.Decay : ProbabilityMeasure ℤ → ℝ → ℝ → ℝ → ℝ → Prop
+'LatticeLimit.Decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.cost : ℝ → ℝ → ℝ → ℕ → ℝ
+'LatticeLimit.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.Decay.difference_bound : ∀ {μ : ProbabilityMeasure ℤ} {T a c C : ℝ},
+  LatticeLimit.Decay μ T a c C →
+    0 < T →
+      0 < a →
+        0 < c →
+          ∀ (j : ℕ) (k : ℤ),
+            ‖LatticeLimit.difference^[j] (LatticeLimit.mass μ) k‖ ≤ LatticeLimit.cost a c C j / T ^ (j + 1)
+'LatticeLimit.Decay.difference_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.atom : ProbabilityMeasure ℤ → ℤ → ℝ
+'LatticeLimit.atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.Decay.atom_bound : ∀ {μ : ProbabilityMeasure ℤ} {T a c C : ℝ},
+  LatticeLimit.Decay μ T a c C →
+    0 < T → 0 < a → 0 < c → ∀ (k : ℤ), LatticeLimit.atom μ k ≤ LatticeLimit.cost a c C 0 / T
+'LatticeLimit.Decay.atom_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.Decay.gradient : ∀ {μ : ProbabilityMeasure ℤ} {T a c C : ℝ},
+  LatticeLimit.Decay μ T a c C →
+    0 < T →
+      0 < a →
+        0 < c → ∀ (k : ℤ), |LatticeLimit.atom μ (k + 1) - LatticeLimit.atom μ k| ≤ LatticeLimit.cost a c C 1 / T ^ 2
+'LatticeLimit.Decay.gradient' depends on axioms: [propext, Classical.choice, Quot.sound]

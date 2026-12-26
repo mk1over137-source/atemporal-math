@@ -1,0 +1,27 @@
+@ExchangeMinor.select : ∀ {α : Type u_1} {X : Type u_2} {Y : Type u_3} {q : ℕ} {L : TriangleRank.Link α}
+  {A : Fin q → ExchangeMinor.Packet α} [Fintype Y] {a c : Finset α} (f : X → Finset α) (g : Y → Finset α),
+  (ExchangeMinor.minor L A).det ≠ 0 →
+    L a c = 1 →
+      q + 1 < (TriangleRank.table L f g).rank →
+        ∃ i j, (ExchangeMinor.minor L (ExchangeMinor.append A ![a, f i, c, g j])).det ≠ 0
+'_private.AuditMinorTriangle.0.ExchangeMinor.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.fresh : ∀ {α : Type u_1} {q : ℕ} {L : TriangleRank.Link α} {A : Fin q → ExchangeMinor.Packet α}
+  [inst : DecidableEq α] {S : Finset α},
+  TriangleRank.Tetra L →
+    TriangleRank.Tetra (flip L) →
+      TriangleRank.Parity L →
+        (ExchangeMinor.minor L A).det ≠ 0 →
+          12 * q + 27 ≤ S.card →
+            ∃ x, ExchangeMinor.Valid S x ∧ (ExchangeMinor.minor L (ExchangeMinor.append A x)).det ≠ 0
+'_private.AuditMinorTriangle.0.ExchangeMinor.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.packet_minor : ∀ {α : Type u_1} {L : TriangleRank.Link α} [inst : DecidableEq α] {S : Finset α},
+  TriangleRank.Tetra L →
+    TriangleRank.Tetra (flip L) →
+      TriangleRank.Parity L →
+        ∀ (r : ℕ), 24 * r + 3 ≤ S.card → ∃ A, ExchangeMinor.Packed S A ∧ (ExchangeMinor.minor L A).det ≠ 0
+'ExchangeMinor.packet_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.diagram_minor : ∀ {α : Type u_1} {L : TriangleRank.Link α} [inst : DecidableEq α] {S : Finset α}
+  {D : α → α → ZMod 2} {W : Finset α → α → ZMod 2},
+  LinkParity.Diagram D W L →
+    ∀ (r : ℕ), 24 * r + 3 ≤ S.card → ∃ A, ExchangeMinor.Packed S A ∧ (ExchangeMinor.minor (LinkParity.link L) A).det ≠ 0
+'ExchangeMinor.diagram_minor' depends on axioms: [propext, Classical.choice, Quot.sound]

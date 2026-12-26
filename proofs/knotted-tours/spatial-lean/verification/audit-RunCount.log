@@ -1,0 +1,13 @@
+@StraightTour.shift : {n : ℕ} → Fin n → Fin 3 → Fin n
+'StraightTour.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.Near.shift_exists : ∀ {n : ℕ} {x y : Fin n}, StraightTour.Near x y → ∃ u, StraightTour.shift x u = y
+'StraightTour.Near.shift_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+StraightTour.Route : Type
+'StraightTour.Route' does not depend on any axioms
+@StraightTour.decode : {n : ℕ} → (Fin 4 → Fin n) × StraightTour.Route → StraightTour.Visits → Fin n
+'StraightTour.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.code_exists : ∀ {n : ℕ},
+  0 < n → ∀ {p : StraightTour.Visits → Fin n}, (¬∃ i, StraightTour.Isolated p i) → ∃ z, StraightTour.decode z = p
+'StraightTour.code_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+StraightTour.count : ∃ C, 0 < C ∧ ∀ {n : ℕ}, 0 < n → ↑{p | ¬∃ i, StraightTour.Isolated p i}.card ≤ C * ↑n ^ 4
+'StraightTour.count' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,64 @@
+@DyadicPack.parameter_bound : ∀ {I : Type u_1} [inst : Fintype I] {N r M h : ℕ} {η θ X D δ α : ℝ} (K : ℕ),
+  0 < r →
+    0 < M →
+      0 < N →
+        0 ≤ η →
+          8 * ↑r * η < α / 2 →
+            0 < X →
+              0 < θ →
+                -Real.log θ ≤ 4 * X ^ 2 * (η * ↑N) →
+                  2 * D ^ r ≤ θ →
+                    16 * θ * (6 * ↑r) ^ r ≤ δ →
+                      0 < D →
+                        D ≤ 1 →
+                          4 * (2 * 2 ^ h + 1) * X ≤ D →
+                            2 * (1 + 64 * 2 ^ K * X ^ 2) * (20 * 2 ^ h) ≤ D ^ 2 * ↑M →
+                              ∀ {w : DyadicPack.Law I} {C : I → Fin N → ℤ},
+                                α ≤ (w.iid r).avg (DyadicPack.score C h) →
+                                  ↑(DyadicPack.grid (DyadicPack.exceptional w C M η δ) K).card ≤
+                                    2 * (2 * (2 * 2 ^ h + 1) / D) +
+                                      2 * (3 * (160 * 2 ^ h * X / (D ^ 2 * ↑M)) ^ 2) * (2 ^ K) ^ 2
+'DyadicPack.parameter_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicPack.overhead : ℕ → ℝ
+'DyadicPack.overhead' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.overhead_ge : ∀ {r : ℕ}, 0 < r → 1 ≤ DyadicPack.overhead r
+'DyadicPack.overhead_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.overhead_cost : ∀ {r : ℕ},
+  0 < r → ∀ {d : ℝ}, 0 < d → 16 * (2 * (d / DyadicPack.overhead r) ^ r) * (6 * ↑r) ^ r ≤ d ^ r
+'DyadicPack.overhead_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicPack.spread : ℕ → ℝ → ℝ
+'DyadicPack.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.spread_pos : ∀ {r : ℕ} {η : ℝ}, 0 < r → 0 < η → 0 < DyadicPack.spread r η
+'DyadicPack.spread_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.log_budget : ∀ {N r : ℕ} {η δ : ℝ},
+  0 < r →
+    0 < η →
+      0 < N →
+        ∀ {d : ℝ},
+          0 < d →
+            d ^ r = δ →
+              δ ≤ 1 →
+                -Real.log (2 * (d / DyadicPack.overhead r) ^ r) ≤
+                  4 * (DyadicPack.spread r η * √(Real.log (2 / δ) / ↑N)) ^ 2 * (η * ↑N)
+'DyadicPack.log_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicPack.Costs : ℝ → ℝ → ℕ → ℝ → Prop
+'DyadicPack.Costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicPack.costs_exist : ∀ (c e : ℝ) (h : ℕ), ∃ A, DyadicPack.Costs c e h A
+'DyadicPack.costs_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.Costs.enough_small : ∀ {h : ℕ} {c e A d x : ℝ},
+  0 < c → DyadicPack.Costs c e h A → 0 ≤ x → A * x ≤ d → 4 * (2 * 2 ^ h + 1) * (e * x) ≤ d / c
+'DyadicPack.Costs.enough_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.Costs.enough_large : ∀ {M h : ℕ} {c e A Q d x : ℝ},
+  0 < c →
+    DyadicPack.Costs c e h A →
+      0 ≤ Q → A * (1 + Q * x ^ 2) ≤ d ^ 2 * ↑M → 2 * (1 + 64 * Q * (e * x) ^ 2) * (20 * 2 ^ h) ≤ (d / c) ^ 2 * ↑M
+'DyadicPack.Costs.enough_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.Costs.conclusion : ∀ {M h : ℕ} {c e A d : ℝ},
+  0 < c →
+    DyadicPack.Costs c e h A →
+      0 < d →
+        0 < M →
+          ∀ (Q x : ℝ),
+            2 * (2 * (2 * 2 ^ h + 1) / (d / c)) + 2 * (3 * (160 * 2 ^ h * (e * x) / ((d / c) ^ 2 * ↑M)) ^ 2) * Q ^ 2 ≤
+              A * (d⁻¹ + (d ^ 4)⁻¹ * Q ^ 2 * x ^ 2 / ↑M ^ 2)
+'DyadicPack.Costs.conclusion' depends on axioms: [propext, Classical.choice, Quot.sound]

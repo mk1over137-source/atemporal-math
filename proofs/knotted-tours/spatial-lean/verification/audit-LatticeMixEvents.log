@@ -1,0 +1,28 @@
+@LatticeLimit.finiteLaw.atom_count : ∀ {Ω : Type u_1} [inst : Fintype Ω] [inst_1 : Nonempty Ω] (v : Ω → ℤ) (k : ℤ),
+  LatticeLimit.atom (LatticeLimit.finiteLaw v) k = ↑{i | v i = k}.card / ↑(Fintype.card Ω)
+'LatticeLimit.finiteLaw.atom_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.mixed.event : ∀ {Ω : Type u_1} {X : Type u_2} [inst : Fintype Ω] [inst_1 : Nonempty Ω]
+  [inst_2 : MeasurableSpace X] {μ : ProbabilityMeasure X} {D : X → Ω → ℤ},
+  (∀ (i : Ω), Measurable fun x => D x i) →
+    ∀ (s : Set ℤ),
+      Integrable (fun x => (↑(LatticeLimit.finiteLaw (D x))).real s) ↑μ ∧
+        (↑(LatticeLimit.mixed μ D)).real s = ∫ (x : X), (↑(LatticeLimit.finiteLaw (D x))).real s ∂↑μ
+'LatticeLimit.mixed.event' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.mixed.atom_le : ∀ {Ω : Type u_1} {X : Type u_2} [inst : Fintype Ω] [inst_1 : Nonempty Ω]
+  [inst_2 : MeasurableSpace X] {μ : ProbabilityMeasure X} {D : X → Ω → ℤ} {U T : ℝ} {k : ℤ},
+  (∀ (i : Ω), Measurable fun x => D x i) →
+    (∀ᵐ (x : X) ∂↑μ, T * LatticeLimit.atom (LatticeLimit.finiteLaw (D x)) k ≤ U) →
+      T * LatticeLimit.atom (LatticeLimit.mixed μ D) k ≤ U
+'LatticeLimit.mixed.atom_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.mixed.le_atom : ∀ {Ω : Type u_1} {X : Type u_2} [inst : Fintype Ω] [inst_1 : Nonempty Ω]
+  [inst_2 : MeasurableSpace X] {μ : ProbabilityMeasure X} {D : X → Ω → ℤ} {L T : ℝ} {k : ℤ},
+  (∀ (i : Ω), Measurable fun x => D x i) →
+    (∀ᵐ (x : X) ∂↑μ, L ≤ T * LatticeLimit.atom (LatticeLimit.finiteLaw (D x)) k) →
+      L ≤ T * LatticeLimit.atom (LatticeLimit.mixed μ D) k
+'LatticeLimit.mixed.le_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.mixed.smoothed : ∀ {Ω : Type u_1} {X : Type u_2} [inst : Fintype Ω] [inst_1 : Nonempty Ω]
+  [inst_2 : MeasurableSpace X] {μ : ProbabilityMeasure X} {D : X → Ω → ℤ} {n c C : ℝ},
+  (∀ (i : Ω), Measurable fun x => D x i) →
+    (∀ᵐ (x : X) ∂↑μ, LatticeLimit.Smoothed (LatticeLimit.finiteLaw (D x)) n c C) →
+      LatticeLimit.Smoothed (LatticeLimit.mixed μ D) n c C
+'LatticeLimit.mixed.smoothed' depends on axioms: [propext, Classical.choice, Quot.sound]

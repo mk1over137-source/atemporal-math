@@ -1,0 +1,69 @@
+@LinkOriented.Joint.time : ∀ {X : Type u_1} [inst : TopologicalSpace X] {H : X → Point ↪ Point},
+  LinkOriented.Joint H → ∀ (s : X), Continuous ⇑(H s)
+'LinkOriented.Joint.time' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.Joint.motion : ∀ {X : Type u_1} [inst : TopologicalSpace X] {H : X → Point ↪ Point} {ι : Type u_2},
+  LinkOriented.Joint H → ∀ (a : ι → Side), LinkOriented.Motion fun r => LinkOriented.chord (H r) ∘ a
+'LinkOriented.Joint.motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkOriented.fineAt : (Point ↪ Point) → (Point ↪ Point) → Set Point → ℝ → Side → Prop
+'_private.AuditLinkCurveAmbient.0.LinkOriented.fineAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.fine_half : ∀ {X : Type u_1} [inst : TopologicalSpace X] {H : X → Point ↪ Point} {s t : X} {A : Set Point}
+  {d : ℝ} {k : ℕ} {e : Side},
+  LinkOriented.Joint H →
+    LinkOriented.fineAt (H s) (H t) A (2 ^ (k + 1) * d) e →
+      ∀ (i : Bool), LinkOriented.fineAt (H s) (H t) A (2 ^ k * d) (LinkOriented.half e i)
+'_private.AuditLinkCurveAmbient.0.LinkOriented.fine_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.fine_on : ∀ {f g : Point ↪ Point} {A : Set Point} {d : ℝ} {e : Side},
+  LinkOriented.fineAt f g A d e → e.On A
+'_private.AuditLinkCurveAmbient.0.LinkOriented.fine_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.dyadic : ∀ {X : Type u_1} [inst : TopologicalSpace X] {H : X → Point ↪ Point} [SequentialSpace X]
+  [PreconnectedSpace X] {A B : Set Point} {d : ℝ},
+  LinkOriented.Joint H →
+    Disjoint A B →
+      (∀ (r : X) (u v : Side),
+          u.On A →
+            v.On B →
+              dist u.p u.q < d →
+                dist v.p v.q < d → Disjoint (LinkOriented.chord (H r) u).image (LinkOriented.chord (H r) v).image) →
+        ∀ (s t : X) (k : ℕ) {ι : Type u_2} {κ : Type u_3} [inst : Fintype ι] [inst_3 : Fintype κ] {a : ι → Side}
+          {b : κ → Side},
+          LinkOriented.Cycle (LinkOriented.chain a fun x => 1) →
+            LinkOriented.Cycle (LinkOriented.chain b fun x => 1) →
+              (∀ (i : ι), LinkOriented.fineAt (H s) (H t) A (2 ^ k * d) (a i)) →
+                (∀ (j : κ), LinkOriented.fineAt (H s) (H t) B (2 ^ k * d) (b j)) →
+                  (LinkOriented.linking (LinkOriented.chord (H s) ∘ a) (LinkOriented.chord (H s) ∘ b) (fun x => 1)
+                      fun x => 1) =
+                    LinkOriented.linking (LinkOriented.chord (H t) ∘ a) (LinkOriented.chord (H t) ∘ b) (fun x => 1)
+                      fun x => 1
+'_private.AuditLinkCurveAmbient.0.LinkOriented.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.curved_invariant : ∀ {X : Type u_1} [inst : PseudoMetricSpace X] [CompactSpace X] [PreconnectedSpace X]
+  {H : X → Point ↪ Point} {ι : Type u_2} {κ : Type u_3} [inst_3 : Fintype ι] [inst_4 : Fintype κ] {a : ι → Side}
+  {b : κ → Side},
+  LinkOriented.Joint H →
+    ∀ (s t : X),
+      LinkOriented.Cycle (LinkOriented.chain a fun x => 1) →
+        LinkOriented.Cycle (LinkOriented.chain b fun x => 1) →
+          (∀ (i : ι) (j : κ), Disjoint (a i).image (b j).image) →
+            (∀ (i : ι), LinkOriented.Straight (H s) (a i)) →
+              (∀ (j : κ), LinkOriented.Straight (H s) (b j)) →
+                (∀ (i : ι), LinkOriented.Straight (H t) (a i)) →
+                  (∀ (j : κ), LinkOriented.Straight (H t) (b j)) →
+                    (LinkOriented.linking (LinkOriented.chord (H s) ∘ a) (LinkOriented.chord (H s) ∘ b) (fun x => 1)
+                        fun x => 1) =
+                      LinkOriented.linking (LinkOriented.chord (H t) ∘ a) (LinkOriented.chord (H t) ∘ b) (fun x => 1)
+                        fun x => 1
+'LinkOriented.curved_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.id_link : ∀ {g : Point ↪ Point}, (∀ (p : Point), g p = p) → ∀ (u : Side), LinkOriented.chord g u = u
+'_private.AuditLinkCurveAmbient.0.LinkOriented.id_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.ambient_isotopy : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ] {a : ι → Side}
+  {b : κ → Side} (M : ↑unitInterval → Point ≃ₜ Point),
+  (Continuous fun z => (M z.1) z.2) →
+    (∀ (p : Point), (M 0) p = p) →
+      LinkOriented.Cycle (LinkOriented.chain a fun x => 1) →
+        LinkOriented.Cycle (LinkOriented.chain b fun x => 1) →
+          (∀ (i : ι) (j : κ), Disjoint (a i).image (b j).image) →
+            (∀ (i : ι), Set.MapsTo (⇑(M 1)) (a i).image (segment ℝ ((M 1) (a i).p) ((M 1) (a i).q))) →
+              (∀ (j : κ), Set.MapsTo (⇑(M 1)) (b j).image (segment ℝ ((M 1) (b j).p) ((M 1) (b j).q))) →
+                (LinkOriented.linking a b (fun x => 1) fun x => 1) =
+                  LinkOriented.linking (LinkOriented.chord (M 1).toEmbedding ∘ a)
+                    (LinkOriented.chord (M 1).toEmbedding ∘ b) (fun x => 1) fun x => 1
+'LinkOriented.ambient_isotopy' depends on axioms: [propext, Classical.choice, Quot.sound]

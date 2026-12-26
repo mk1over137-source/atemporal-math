@@ -1,0 +1,31 @@
+LinkOriented.Cuts : Side → List Side → Prop
+'LinkOriented.Cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.Cuts.split_image : ∀ {e : Side} {m : Point},
+  Sbtw ℝ e.p m e.q → e.image = segment ℝ e.p m ∪ segment ℝ m e.q
+'_private.AuditLinkCurveCut.0.LinkOriented.Cuts.split_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.Cuts.cover : ∀ {e : Side} {L : List Side},
+  LinkOriented.Cuts e L → ∀ (p : Point), p ∈ e.image ↔ ∃ u ∈ L, p ∈ u.image
+'LinkOriented.Cuts.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.Cuts.subset : ∀ {e : Side} {L : List Side},
+  LinkOriented.Cuts e L → ∀ {u : Side}, u ∈ L → u.image ⊆ e.image
+'LinkOriented.Cuts.subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.Cuts.interior : ∀ {e : Side} {L : List Side} {m : Point},
+  LinkOriented.Cuts e L → ∀ {u : Side}, u ∈ L → Sbtw ℝ u.p m u.q → Sbtw ℝ e.p m e.q
+'LinkOriented.Cuts.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkOriented.Cuts.avoids : ∀ (e : Side) (S : Finset Point),
+  ∃ L, LinkOriented.Cuts e L ∧ ∀ u ∈ L, ∀ p ∈ S, ¬Sbtw ℝ u.p p u.q
+'_private.AuditLinkCurveCut.0.LinkOriented.Cuts.avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.Cuts.strict_of_open : ∀ {m : Point} (e : Side), m ∈ openSegment ℝ e.p e.q → Sbtw ℝ e.p m e.q
+'_private.AuditLinkCurveCut.0.LinkOriented.Cuts.strict_of_open' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LinkOriented.Cuts.exists_straight : ∀ {e : Side} {κ : Type u_1} [Finite κ] {f : Point ↪ Point} {b : κ → Side}
+  {C : Set Point},
+  Continuous ⇑f →
+    C.Finite →
+      LinkOriented.CoversMeetings b C →
+        Set.MapsTo (⇑f) e.image (LinkOriented.traceSet b) →
+          ∃ L,
+            LinkOriented.Cuts e L ∧
+              ∀ u ∈ L, LinkOriented.Straight f u ∧ ∃ j, (LinkOriented.chord f u).image ⊆ (b j).image
+'LinkOriented.Cuts.exists_straight' depends on axioms: [propext, Classical.choice, Quot.sound]

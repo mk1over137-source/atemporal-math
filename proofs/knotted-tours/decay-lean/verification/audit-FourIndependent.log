@@ -1,0 +1,17 @@
+@FourWalk.independent_diagrams : ∀ {b₀ : ℝ},
+  0 < b₀ →
+    ∃ C d,
+      0 < C ∧
+        0 < d ∧
+          ∀ {Ω : Type} [inst : Fintype Ω] [Nonempty Ω] {g k m n : ℕ} {b t : ℝ},
+            0 < |b * t - ↑(round (b * t))| →
+              0 < n →
+                g = ⌊b₀ * (↑n ^ 2 * |b * t - ↑(round (b * t))|) ^ (1 / 6)⌋₊ →
+                  g ≤ 2 * k →
+                    m = FourWalk.width |b * t - ↑(round (b * t))| →
+                      ∀ (f : (Fin g → Ω) → FourWalk.Input k m → ℝ) (bad : Fin g → Ω → Bool),
+                        (∀ (i : Fin g), (𝔼 w, if bad i w = true then 1 else 0) ≤ 1 / 8) →
+                          (∀ (w : Fin g → Ω), 2 * #{i | bad i (w i) = true} < g → FourWalk.Expansion b (f w)) →
+                            ‖𝔼 ω, 𝔼 x, phase (t * f ω x)‖ ≤
+                              C * Real.exp (-d * (↑n ^ 2 * |b * t - ↑(round (b * t))|) ^ (1 / 6))
+'FourWalk.independent_diagrams' depends on axioms: [propext, Classical.choice, Quot.sound]

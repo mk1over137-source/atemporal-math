@@ -1,0 +1,50 @@
+DyadicPack.height : ℤ × ℤ → ℕ
+'DyadicPack.height' does not depend on any axioms
+DyadicPack.area : ℤ × ℤ → ℤ × ℤ → ℤ
+'DyadicPack.area' does not depend on any axioms
+DyadicPack.along : ℤ × ℤ → ℤ × ℤ → ℤ
+'DyadicPack.along' depends on axioms: [propext]
+@DyadicPack.height_le : ∀ {T : ℕ} {x : ℤ × ℤ}, DyadicPack.height x ≤ T ↔ |x.1| ≤ ↑T ∧ |x.2| ≤ ↑T
+'DyadicPack.height_le' depends on axioms: [propext]
+@DyadicPack.height_sub : ∀ {T : ℕ} {x y : ℤ × ℤ},
+  DyadicPack.height x ≤ T → DyadicPack.height y ≤ T → DyadicPack.height (x - y) ≤ 2 * T
+'DyadicPack.height_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.area_le : ∀ {T : ℕ} {v x : ℤ × ℤ},
+  DyadicPack.height x ≤ T → |DyadicPack.area v x| ≤ ↑(2 * DyadicPack.height v * T)
+'DyadicPack.area_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.along_le : ∀ {T : ℕ} {x : ℤ × ℤ} (v : ℤ × ℤ), DyadicPack.height x ≤ T → |DyadicPack.along v x| ≤ ↑T
+'DyadicPack.along_le' depends on axioms: [propext]
+@DyadicPack.collinear : ∀ {a b c d : ℤ}, |b| ≤ |a| → 0 < |a| → a * d = b * c → |d| ≤ |c|
+'_private.AuditDyadicPackLine.0.DyadicPack.collinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.project : ∀ {v x y : ℤ × ℤ},
+  0 < DyadicPack.height v →
+    DyadicPack.area v x = DyadicPack.area v y →
+      ↑(DyadicPack.height (x - y)) = |DyadicPack.along v x - DyadicPack.along v y|
+'DyadicPack.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.bin_close : ∀ {T b : ℕ} {a c : ℤ}, 0 < b → DyadicPack.bin b 0 T a = DyadicPack.bin b 0 T c → |a - c| < ↑b
+'DyadicPack.bin_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.line_count : ∀ {T q : ℕ} {v : ℤ × ℤ} {ι : Type u_1} {S : Finset ι} {w : ι → ℤ × ℤ},
+  0 < q →
+    0 < DyadicPack.height v →
+      (∀ i ∈ S, DyadicPack.height (w i) ≤ T) →
+        (∀ i ∈ S, ∀ j ∈ S, i ≠ j → DyadicPack.height v ≤ DyadicPack.height (w i - w j)) →
+          (∀ i ∈ S, ↑q ∣ DyadicPack.area v (w i)) →
+            S.card ≤ (4 * DyadicPack.height v * T / q + 1) * (2 * T / DyadicPack.height v + 1)
+'DyadicPack.line_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.close_pair : ∀ {ι : Type u_1} {S : Finset ι},
+  1 < S.card →
+    ∀ (w : ι → ℤ × ℤ),
+      ∃ i ∈ S, ∃ j ∈ S, i ≠ j ∧ ∀ a ∈ S, ∀ b ∈ S, a ≠ b → DyadicPack.height (w i - w j) ≤ DyadicPack.height (w a - w b)
+'_private.AuditDyadicPackLine.0.DyadicPack.close_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.parallel_count : ∀ {T q : ℕ} {ι : Type u_1} {S : Finset ι} {w : ι → ℤ × ℤ},
+  0 < q →
+    1 < S.card →
+      Set.InjOn w ↑S →
+        (∀ i ∈ S, DyadicPack.height (w i) ≤ T) →
+          (∀ i ∈ S, ∀ j ∈ S, ↑q ∣ DyadicPack.area (w i) (w j)) →
+            ∃ i ∈ S,
+              ∃ j ∈ S,
+                i ≠ j ∧
+                  have d := DyadicPack.height (w i - w j);
+                  0 < d ∧ d ≤ 2 * T ∧ S.card ≤ (4 * d * T / q + 1) * (2 * T / d + 1)
+'DyadicPack.parallel_count' depends on axioms: [propext, Classical.choice, Quot.sound]

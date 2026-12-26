@@ -1,0 +1,37 @@
+@DyadicPack.popular : ∀ {α : Type u_1} {β : Type u_2} [inst : DecidableEq β] (U : Finset α) (f : α → β),
+  U.Nonempty → ∃ z ∈ Finset.image f U, U.card ≤ (Finset.image f U).card * {x ∈ U | f x = z}.card
+'_private.AuditDyadicPackPair.0.DyadicPack.popular' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.combine : {r : ℕ} → (Fin r → ℤ) × (Fin r → ℤ) → Fin r → ℤ
+'DyadicPack.combine' does not depend on any axioms
+@DyadicPack.sum_size : ∀ {r M T k : ℕ} {p p' : ZMod (2 ^ k)} {A : Matrix (Fin r) (Fin r) ℤ} {U V : Finset (Fin r → ℤ)},
+  DyadicPack.Pool p A M T U →
+    DyadicPack.Pool p' A M T V → (Finset.image DyadicPack.combine (U ×ˢ V)).card ≤ (4 * M + 1) ^ r
+'DyadicPack.sum_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.one_difference : ∀ {r M T k : ℕ} {p : ZMod (2 ^ k)} {A : Matrix (Fin r) (Fin r) ℤ} {U : Finset (Fin r → ℤ)},
+  DyadicPack.Pool p A M T U →
+    ∀ {x x₀ : Fin r → ℤ},
+      x ∈ U → x₀ ∈ U → ∀ (i : Fin r), DyadicPack.Near p (2 * T) (DyadicPack.residue (2 ^ k) A (x - x₀) i)
+'_private.AuditDyadicPackPair.0.DyadicPack.one_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.fibre : ∀ {r M T k h : ℕ} {p p' : ZMod (2 ^ k)} {A : Matrix (Fin r) (Fin r) ℤ} {U V : Finset (Fin r → ℤ)},
+  ¬2 ^ (h + 1) ∣ A.det →
+    DyadicPack.Pool p A M T U →
+      DyadicPack.Pool p' A M T V →
+        ∀ {z : Fin r → ℤ},
+          z ∈ Finset.image DyadicPack.combine (U ×ˢ V) →
+            {x ∈ U ×ˢ V | DyadicPack.combine x = z}.card ≤
+              ((DyadicPack.joint p p' (2 * T)).card * (2 ^ h * (2 * (2 * M)) / 2 ^ k + 1)) ^ r
+'_private.AuditDyadicPackPair.0.DyadicPack.fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.pair_bound : ∀ {r M T k h : ℕ} {p p' : ZMod (2 ^ k)} {A : Matrix (Fin r) (Fin r) ℤ}
+  {U V : Finset (Fin r → ℤ)},
+  ¬2 ^ (h + 1) ∣ A.det →
+    DyadicPack.Pool p A M T U →
+      DyadicPack.Pool p' A M T V →
+        U.card * V.card ≤ ((4 * M + 1) * (DyadicPack.joint p p' (2 * T)).card * (2 ^ h * (2 * (2 * M)) / 2 ^ k + 1)) ^ r
+'DyadicPack.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.large_bound : ∀ {r M T k h : ℕ} {p p' : ZMod (2 ^ k)} {A : Matrix (Fin r) (Fin r) ℤ}
+  {U V : Finset (Fin r → ℤ)},
+  ¬2 ^ (h + 1) ∣ A.det →
+    DyadicPack.Pool p A M T U →
+      DyadicPack.Pool p' A M T V →
+        M < 2 ^ k → U.card * V.card ≤ ((4 * M + 1) * (DyadicPack.joint p p' (2 * T)).card * (4 * 2 ^ h)) ^ r
+'DyadicPack.large_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

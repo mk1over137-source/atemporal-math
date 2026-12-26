@@ -1,0 +1,13 @@
+✔ [5316/5336] Built JonesDyadic (1.6s)
+✔ [5318/5338] Built JonesOrder (2.1s)
+✔ [5324/5340] Built JonesWindows (1.9s)
+✔ [5328/5342] Built JonesPath (1.0s)
+✔ [5330/5342] Built JonesTrials (1.3s)
+✔ [5333/5347] Built JonesSurvive (965ms)
+✔ [5335/5347] Built JonesFejer (2.3s)
+✔ [5337/5347] Built JonesDecay (1.4s)
+✔ [5339/5347] Built JonesSampling (1.2s)
+✔ [5341/5347] Built JonesCost (1.9s)
+✔ [5343/5347] Built JonesBounds (1.4s)
+✔ [5345/5347] Built JonesSearch (1.3s)
+Build completed successfully (5347 jobs).

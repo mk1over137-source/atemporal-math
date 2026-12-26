@@ -1,0 +1,38 @@
+Trigap.first : ∀ (x : ℝ), 2 * Trigap.energy x = 1 - Real.cos (2 * Real.pi * x)
+'_private.AuditTrigapEnergy.0.Trigap.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+Trigap.second : ∀ (x : ℝ),
+  8 * Trigap.energy x ^ 2 = 3 - 4 * Real.cos (2 * Real.pi * x) + Real.cos (2 * Real.pi * (2 * x))
+'_private.AuditTrigapEnergy.0.Trigap.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.avg : {ι : Type u_1} → [Fintype ι] → [DecidableEq ι] → (ι → ℝ) → ℝ
+'Trigap.avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.avg_nonneg : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (t : ι → ℝ), 0 ≤ Trigap.avg t
+'Trigap.avg_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.avg_eq : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (t : ι → ℝ),
+  2 * Trigap.avg t = 1 - Trigap.product t
+'Trigap.avg_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.double_lin : ∀ {ι : Type u_1} [inst : Fintype ι] (t : ι → ℝ) (x : Trigap.Bits ι),
+  2 * Trigap.lin t x = Trigap.lin (fun i => 2 * t i) x
+'_private.AuditTrigapEnergy.0.Trigap.double_lin' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.energy_moment : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (t : ι → ℝ),
+  (Finset.univ.expect fun x => Trigap.energy (Trigap.lin t x) ^ 2) ≤ 4 * Trigap.avg t ^ 2
+'Trigap.energy_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.clip_estimate : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (t : ι → ℝ),
+  Trigap.avg t ≤ 2 * Finset.univ.expect fun x => min (Trigap.energy (Trigap.lin t x)) (2 * Trigap.avg t)
+'_private.AuditTrigapEnergy.0.Trigap.clip_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.clip_total : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {κ : Type u_2} [inst_2 : Fintype κ]
+  (t : κ → ι → ℝ) (x : Trigap.Bits ι),
+  ∑ j, min (Trigap.energy (Trigap.lin (t j) x)) (2 * Trigap.avg (t j)) ≤
+    (1 + 2 * ∑ j, Trigap.avg (t j)) * min 1 (∑ j, Trigap.energy (Trigap.lin (t j) x))
+'_private.AuditTrigapEnergy.0.Trigap.clip_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.avg_total : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {κ : Type u_2} [inst_2 : Fintype κ]
+  (t : κ → ι → ℝ),
+  min 1 (∑ j, Trigap.avg (t j)) ≤ 6 * Finset.univ.expect fun x => min 1 (∑ j, Trigap.energy (Trigap.lin (t j) x))
+'_private.AuditTrigapEnergy.0.Trigap.avg_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.truncate_total : ∀ {κ : Type u_1} [inst : Fintype κ] (f : κ → ℝ),
+  (∀ (j : κ), 0 ≤ f j) → min 1 (∑ j, f j) ≤ ∑ j, min 1 (f j)
+'_private.AuditTrigapEnergy.0.Trigap.truncate_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.collapse : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {κ : Type u_2} [inst_2 : Fintype κ]
+  (t : κ → ι → ℝ),
+  min 1 (∑ j, ∑ i, Trigap.energy (t j i)) ≤
+    24 * Finset.univ.expect fun x => min 1 (∑ j, Trigap.energy (Trigap.lin (t j) x))
+'Trigap.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]

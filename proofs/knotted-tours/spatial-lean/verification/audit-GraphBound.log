@@ -1,0 +1,21 @@
+StraightTour.Invariant : (Set Point → ℤ) → Prop
+'StraightTour.Invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+StraightTour.Represented : (n : ℕ) → [NeZero n] → (Set Point → ℤ) → Prop
+'StraightTour.Represented' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.cyclicLaw : {n : ℕ} → [NeZero n] → (Fin n → Point) → (Set Point → ℤ) → MeasureTheory.ProbabilityMeasure ℤ
+'StraightTour.cyclicLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.ambient_law : ∀ {n : ℕ} [inst : NeZero n] {F : Set Point → ℤ} {x y : Fin n → Point},
+  StraightTour.Transport x y →
+    Regular y → StraightTour.Invariant F → StraightTour.Represented n F → StraightTour.cyclicLaw x F = tourLaw arrows y
+'StraightTour.ambient_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+StraightTour.cyclic_headline : ∃ c C,
+  0 < c ∧
+    0 < C ∧
+      ∀ (n : ℕ) [inst : NeZero n],
+        3 ≤ n →
+          ∀ (x : Fin n → Point),
+            StraightTour.Embedded x →
+              ∀ (F : Set Point → ℤ),
+                StraightTour.Invariant F →
+                  StraightTour.Represented n F → StraightTour.Bounds c C n (StraightTour.cyclicLaw x F)
+'StraightTour.cyclic_headline' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,16 @@
+BlockSampling.choices : (N : ℕ) → ℕ → Finset (Finset (Fin N))
+'BlockSampling.choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+BlockSampling.choices_card : ∀ (N d : ℕ), (BlockSampling.choices N d).card = N.choose d
+'BlockSampling.choices_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BlockSampling.mem_choices : ∀ {N d : ℕ} {s : Finset (Fin N)}, s ∈ BlockSampling.choices N d ↔ s.card = d
+'BlockSampling.mem_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BlockSampling.incidence : ∀ {N d : ℕ} (i : Fin N),
+  (∑ t ∈ BlockSampling.choices N d, if i ∈ t then 1 else 0) = ↑(N.choose d) * ↑d / ↑N
+'_private.AuditSamplingOverlap.0.BlockSampling.incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BlockSampling.overlap_one : ∀ {N : ℕ} (s t : Finset (Fin N)),
+  (if Disjoint s t then 0 else 1) ≤ ∑ i ∈ s, if i ∈ t then 1 else 0
+'_private.AuditSamplingOverlap.0.BlockSampling.overlap_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BlockSampling.overlap : ∀ {N d : ℕ} {s : Finset (Fin N)},
+  s ∈ BlockSampling.choices N d →
+    (∑ t ∈ BlockSampling.choices N d, if Disjoint s t then 0 else 1) ≤ ↑(N.choose d) * (↑d ^ 2 / ↑N)
+'BlockSampling.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]

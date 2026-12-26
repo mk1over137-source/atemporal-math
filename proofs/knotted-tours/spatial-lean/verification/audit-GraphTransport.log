@@ -1,0 +1,24 @@
+@StraightTour.Transport : {n : ℕ} → (Fin n → Point) → (Fin n → Point) → Prop
+'StraightTour.Transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.Transport.trans : ∀ {n : ℕ} {x y z : Fin n → Point},
+  StraightTour.Transport x y → StraightTour.Transport y z → StraightTour.Transport x z
+'StraightTour.Transport.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.regular_transport : ∀ {n : ℕ} {x : Fin n → Point},
+  GeneralPosition x → ∃ z, StraightTour.Transport x z ∧ Regular z
+'StraightTour.regular_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.Hats : {n : ℕ} → (Fin n → Point) → (Fin n → Point → ℝ) → Prop
+'StraightTour.Hats' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.Hats.line : ∀ {n : ℕ} {x y : Fin n → Point} {g : Fin n → Point → ℝ} {F : Point → Point},
+  StraightTour.Hats x g →
+    (∀ (p : Point), F p = p + ∑ i, g i p • (y i - x i)) →
+      ∀ (j k : Fin n), j ≠ k → ∀ s ∈ Set.Icc 0 1, F (seg (x j) (x k) s) = seg (y j) (y k) s
+'StraightTour.Hats.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.Hats.vertices : ∀ {n : ℕ} {x y : Fin n → Point} {g : Fin n → Point → ℝ} {F : Point → Point},
+  StraightTour.Hats x g → 2 ≤ n → (∀ (p : Point), F p = p + ∑ i, g i p • (y i - x i)) → ∀ (i : Fin n), F (x i) = y i
+'StraightTour.Hats.vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.Hats.edges : ∀ {n : ℕ} {x y : Fin n → Point} {g : Fin n → Point → ℝ} {F : Point → Point},
+  StraightTour.Hats x g →
+    2 ≤ n →
+      (∀ (p : Point), F p = p + ∑ i, g i p • (y i - x i)) →
+        ∀ (i j : Fin n), F '' segment ℝ (x i) (x j) = segment ℝ (y i) (y j)
+'StraightTour.Hats.edges' depends on axioms: [propext, Classical.choice, Quot.sound]

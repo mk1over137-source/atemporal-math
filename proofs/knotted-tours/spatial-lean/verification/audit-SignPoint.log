@@ -1,0 +1,84 @@
+@SignWalsh.levels : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] (g : Finset ι → ℝ),
+  ∑ k ∈ range (Fintype.card ι), ∑ i with #i ≤ k, ∑ j with k < #j, SignWalsh.coeff g (i ∆ j) ^ 2 =
+    ∑ S, SignWalsh.crossings S * SignWalsh.coeff g S ^ 2
+'SignWalsh.levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.slices_bound : ∀ {ι : Type u_1} [inst : Fintype ι] (d : ℕ),
+  ∑ k ∈ range (Fintype.card ι), (↑(#{i | #i ≤ k}) - ↑(#{i | #i + d ≤ k})) ≤ ↑(Fintype.card (Finset ι)) * ↑d
+'SignWalsh.slices_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.spectral : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] {F : Finset ι → ℝ} {d : ℕ},
+  SignWalsh.Degree F d → ∀ (u : ℝ), ∑ S, √(↑(#S) / 2) * SignWalsh.coeff (SignWalsh.phase F u) S ^ 2 ≤ 2 * ↑d
+'SignWalsh.spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.char_sum_zero : ∀ {ι : Type u_1} [inst : DecidableEq ι] (B S : Finset ι),
+  ¬Disjoint B S → ∑ T ∈ B.powerset, SignWalsh.chi S T = 0
+'SignWalsh.char_sum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.block_char : ∀ {ι : Type u_1} [inst : DecidableEq ι] (B S : Finset ι),
+  ∑ T ∈ B.powerset, 2 * (1 - SignWalsh.chi S T) = 2 * 2 ^ #B * if Disjoint B S then 0 else 1
+'_private.AuditSignPoint.0.SignWalsh.block_char' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.energySum : {ι : Type u_1} → [DecidableEq ι] → [Fintype ι] → (Finset ι → ℝ) → Finset ι → ℝ
+'SignWalsh.energySum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.energy_formula : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] (f : Finset ι → ℝ)
+  (B : Finset ι),
+  SignWalsh.energySum f B =
+    ↑(Fintype.card (Finset ι)) * (2 * 2 ^ #B) * ∑ S, SignWalsh.coeff f S ^ 2 * if Disjoint B S then 0 else 1
+'SignWalsh.energy_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.block_coefficient : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] {F : Finset ι → ℝ} {d : ℕ},
+  SignWalsh.Degree F d →
+    ∀ {B : Finset ι},
+      #B = d →
+        ∀ (x : Finset ι),
+          ∑ T ∈ B.powerset, F (x ∆ T) * SignWalsh.chi B T = 2 ^ #B * (SignWalsh.coeff F B * SignWalsh.chi B x)
+'SignWalsh.block_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.sign_not_constant : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] {F : Finset ι → ℝ} {d : ℕ},
+  SignWalsh.Degree F d →
+    ∀ {B : Finset ι},
+      #B = d → 0 < d → SignWalsh.coeff F B ≠ 0 → ∀ (u : ℝ) (x : Finset ι), ∃ T ∈ B.powerset, F (x ∆ T) ≠ u
+'_private.AuditSignPoint.0.SignWalsh.sign_not_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.energy_lower : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] {F : Finset ι → ℝ} {d : ℕ},
+  SignWalsh.Degree F d →
+    ∀ {B : Finset ι},
+      #B = d →
+        0 < d →
+          SignWalsh.coeff F B ≠ 0 → ∀ (u : ℝ), 8 * FiniteAtoms.hits F u ≤ SignWalsh.energySum (SignWalsh.phase F u) B
+'_private.AuditSignPoint.0.SignWalsh.energy_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.block_meets : ∀ {ι : Type u_1} [inst : DecidableEq ι] {r : ℕ} (B : Fin r → Finset ι),
+  Pairwise (Disjoint on B) → ∀ (S : Finset ι), (∑ i, if Disjoint (B i) S then 0 else 1) ≤ √(2 * ↑r) * √(↑(#S) / 2)
+'SignWalsh.block_meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.total_energy : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] {F : Finset ι → ℝ} {d r : ℕ},
+  SignWalsh.Degree F d →
+    ∀ (u : ℝ) (B : Fin r → Finset ι),
+      Pairwise (Disjoint on B) →
+        (∀ (i : Fin r), #(B i) = d) →
+          ∑ i, SignWalsh.energySum (SignWalsh.phase F u) (B i) ≤
+            ↑(Fintype.card (Finset ι)) * (2 * 2 ^ d) * (√(2 * ↑r) * (2 * ↑d))
+'_private.AuditSignPoint.0.SignWalsh.total_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.sign_point : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] {F : Finset ι → ℝ} {d r : ℕ},
+  SignWalsh.Degree F d →
+    ∀ (u : ℝ),
+      1 ≤ d →
+        1 ≤ r →
+          ∀ (B : Fin r → Finset ι),
+            Pairwise (Disjoint on B) →
+              (∀ (i : Fin r), #(B i) = d) →
+                (∀ (i : Fin r), SignWalsh.coeff F (B i) ≠ 0) → FiniteAtoms.mass F u ≤ ↑d * 2 ^ (d - 1) * √(2 / ↑r)
+'SignWalsh.sign_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.Quartics : {ι : Type u_1} → [DecidableEq ι] → [Fintype ι] → (Finset ι → ℝ) → ℕ → Prop
+'SignWalsh.Quartics' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.quartic_mass : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] {F : Finset ι → ℝ} {L : ℕ},
+  SignWalsh.Quartics F L → ∀ (u : ℝ), FiniteAtoms.mass F u ^ 2 ≤ 4098 * FiniteAtoms.recip L
+'SignWalsh.quartic_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.sign_recip : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] {Ω : Type u_2} [inst_2 : Fintype Ω]
+  [Nonempty Ω] {m : ℕ} {p : ↑unitInterval} {Z : ℕ → Ω → ℕ},
+  FiniteAtoms.Trials Z m p →
+    ∀ {A : Ω → Finset ι → ℝ},
+      (∀ (ω : Ω), SignWalsh.Quartics (A ω) (Z m ω)) →
+        ∀ (u : ℝ), (↑m + 1) * ↑p * FiniteAtoms.mass (uncurry A) u ^ 2 ≤ 4098
+'SignWalsh.sign_recip' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.sign_atom_sq : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] {Ω : Type u_2}
+  [inst_2 : Fintype Ω] [Nonempty Ω] {n : ℕ},
+  0 < n →
+    ∀ {Z : ℕ → Ω → ℕ},
+      FiniteAtoms.Trials Z (n / 8) FiniteAtoms.rate →
+        ∀ {A : Ω → Finset ι → ℝ},
+          (∀ (ω : Ω), SignWalsh.Quartics (A ω) (Z (n / 8) ω)) →
+            ∀ (u : ℝ), FiniteAtoms.mass (uncurry A) u ^ 2 < 1032696 / (5 * ↑n)
+'SignWalsh.sign_atom_sq' depends on axioms: [propext, Classical.choice, Quot.sound]

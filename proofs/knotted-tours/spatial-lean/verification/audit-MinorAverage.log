@@ -1,0 +1,50 @@
+@ExchangeMinor.fixes : {α : Type u_1} → [Fintype α] → [DecidableEq α] → Finset α → Finset (Equiv.Perm α)
+'ExchangeMinor.fixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.fixed : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {s : Finset α} {π : Equiv.Perm α},
+  π ∈ ExchangeMinor.fixes s ↔ ∀ i ∉ s, π i = i
+'ExchangeMinor.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.fixes_nonempty : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (s : Finset α),
+  (ExchangeMinor.fixes s).Nonempty
+'ExchangeMinor.fixes_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.fixes_mul : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {s : Finset α}
+  {π δ : Equiv.Perm α}, π ∈ ExchangeMinor.fixes s → δ ∈ ExchangeMinor.fixes s → π * δ ∈ ExchangeMinor.fixes s
+'ExchangeMinor.fixes_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.fixes_inv : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {s : Finset α}
+  {π : Equiv.Perm α}, π ∈ ExchangeMinor.fixes s → π⁻¹ ∈ ExchangeMinor.fixes s
+'ExchangeMinor.fixes_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.mean : {α : Type u_1} → [Fintype α] → [DecidableEq α] → Finset α → (Equiv.Perm α → ℝ) → Equiv.Perm α → ℝ
+'ExchangeMinor.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.mean_invariant : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {s : Finset α}
+  {δ : Equiv.Perm α},
+  δ ∈ ExchangeMinor.fixes s →
+    ∀ (f : Equiv.Perm α → ℝ) (x : Equiv.Perm α), ExchangeMinor.mean s f (x * δ) = ExchangeMinor.mean s f x
+'ExchangeMinor.mean_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.iterated : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {s t : Finset α},
+  s ⊆ t →
+    ∀ (f : Equiv.Perm α → ℝ) (x : Equiv.Perm α),
+      ExchangeMinor.mean t (ExchangeMinor.mean s f) x = ExchangeMinor.mean t f x
+'ExchangeMinor.iterated' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.mean_empty : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (f : Equiv.Perm α → ℝ)
+  (x : Equiv.Perm α), ExchangeMinor.mean ∅ f x = f x
+'ExchangeMinor.mean_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.mean_univ : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (f : Equiv.Perm α → ℝ)
+  (x : Equiv.Perm α), ExchangeMinor.mean Finset.univ f x = Finset.univ.expect fun y => f y
+'ExchangeMinor.mean_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.reduce : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {s : Finset α} {π : Equiv.Perm α}
+  {a : α}, π ∈ ExchangeMinor.fixes (insert a s) → Equiv.swap a (π a) * π ∈ ExchangeMinor.fixes s
+'_private.AuditMinorAverage.0.ExchangeMinor.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.SwapBound : {α : Type u_1} → [DecidableEq α] → (Equiv.Perm α → ℝ) → ℝ → Prop
+'ExchangeMinor.SwapBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.difference : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {s : Finset α}
+  {π : Equiv.Perm α} {f : Equiv.Perm α → ℝ} {b : ℝ} {a : α},
+  ExchangeMinor.SwapBound f b →
+    ∀ (x : Equiv.Perm α),
+      π ∈ ExchangeMinor.fixes (insert a s) → |ExchangeMinor.mean s f (x * π) - ExchangeMinor.mean s f x| ≤ b
+'ExchangeMinor.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.mean_range : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {s : Finset α}
+  {π δ : Equiv.Perm α} {f : Equiv.Perm α → ℝ} {b : ℝ} {a : α},
+  ExchangeMinor.SwapBound f b →
+    ∀ (x : Equiv.Perm α),
+      π ∈ ExchangeMinor.fixes (insert a s) →
+        δ ∈ ExchangeMinor.fixes (insert a s) → |ExchangeMinor.mean s f (x * π) - ExchangeMinor.mean s f (x * δ)| ≤ b
+'ExchangeMinor.mean_range' depends on axioms: [propext, Classical.choice, Quot.sound]

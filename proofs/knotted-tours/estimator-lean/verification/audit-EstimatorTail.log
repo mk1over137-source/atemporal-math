@@ -1,0 +1,27 @@
+@DensityEstimate.integrable_decay : ∀ {c : ℝ},
+  0 < c → ∀ (C : ℝ), Integrable (fun s => C * rexp (-c * |s| ^ (1 / 6))) volume
+'_private.AuditEstimatorTail.0.DensityEstimate.integrable_decay' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DensityEstimate.tailCost : ℝ → ℝ → ℝ
+'DensityEstimate.tailCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.tail_bound : ∀ {C c B : ℝ},
+  0 < c →
+    0 ≤ C →
+      0 ≤ B →
+        ∀ {g : ℝ → ℂ},
+          (∀ (s : ℝ), ‖g s‖ ≤ C * rexp (-c * |s| ^ (1 / 6))) →
+            ‖∫ (s : ℝ) in (Icc (-B) B)ᶜ, g s‖ ≤ DensityEstimate.tailCost C c * rexp (-(c / 2) * B ^ (1 / 6))
+'_private.AuditEstimatorTail.0.DensityEstimate.tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DensityEstimate.inverse_wave : ∀ (ν : ProbabilityMeasure ℝ) (x : ℝ),
+  ↑(density ν x) = ∫ (s : ℝ), cyclicChar ν s * DensityEstimate.wave s (-x)
+'_private.AuditEstimatorTail.0.DensityEstimate.inverse_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.cutoff_error : ∀ {C c B : ℝ} {ν : ProbabilityMeasure ℝ},
+  0 < c →
+    0 ≤ C →
+      0 ≤ B →
+        (∀ (s : ℝ), ‖cyclicChar ν s‖ ≤ C * rexp (-c * |s| ^ (1 / 6))) →
+          ∀ (x : ℝ),
+            ‖DensityEstimate.cut B (cyclicChar ν) x - ↑(density ν x)‖ ≤
+              DensityEstimate.tailCost C c * rexp (-(c / 2) * B ^ (1 / 6))
+'DensityEstimate.cutoff_error' depends on axioms: [propext, Classical.choice, Quot.sound]

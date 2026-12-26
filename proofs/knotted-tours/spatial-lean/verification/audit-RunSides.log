@@ -1,0 +1,26 @@
+@StraightTour.next_inj : ∀ {n : ℕ}, Injective successor
+'_private.AuditRunSides.0.StraightTour.next_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+StraightTour.Marks : ℕ → Type
+'StraightTour.Marks' does not depend on any axioms
+@StraightTour.endpoints : {n : ℕ} → Fin n → Perm (Fin n)
+'StraightTour.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.side : {n : ℕ} → (Fin n → Point) → Fin n → Segment
+'StraightTour.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.side_reverse : ∀ {n : ℕ} (x : Fin n → Point) (i : Fin n),
+  StraightTour.side (x ∘ ⇑(StraightTour.endpoints i)) i = Prod.swap (StraightTour.side x i)
+'StraightTour.side_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.side_unchanged : ∀ {n : ℕ} (p : StraightTour.Marks n) (x : Fin n → Point) {i j : Bool × Fin 4},
+  StraightTour.Isolated p i →
+    i ≠ j → StraightTour.side (x ∘ ⇑(StraightTour.endpoints (p i))) (p j) = StraightTour.side x (p j)
+'StraightTour.side_unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.sides : {n : ℕ} → StraightTour.Marks n → (Fin n → Point) → Bool → Fin 4 → Segment
+'StraightTour.sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.sides_same : ∀ {n : ℕ} (p : StraightTour.Marks n) (x : Fin n → Point) {b : Bool} {i : Fin 4},
+  StraightTour.Isolated p (b, i) →
+    StraightTour.sides p (x ∘ ⇑(StraightTour.endpoints (p (b, i)))) b =
+      update (StraightTour.sides p x b) i (Prod.swap (StraightTour.sides p x b i))
+'StraightTour.sides_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.sides_other : ∀ {n : ℕ} (p : StraightTour.Marks n) (x : Fin n → Point) {a b : Bool} {i : Fin 4},
+  StraightTour.Isolated p (b, i) →
+    b ≠ a → StraightTour.sides p (x ∘ ⇑(StraightTour.endpoints (p (b, i)))) a = StraightTour.sides p x a
+'StraightTour.sides_other' depends on axioms: [propext, Classical.choice, Quot.sound]

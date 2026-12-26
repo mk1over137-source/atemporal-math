@@ -1,0 +1,28 @@
+@LinkOriented.traceSet : {ι : Type u_1} → (ι → Side) → Set Point
+'LinkOriented.traceSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.compact_traceSet : ∀ {ι : Type u_1} [Finite ι] (a : ι → Side), IsCompact (LinkOriented.traceSet a)
+'LinkOriented.compact_traceSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.Joint : {Y : Type u_1} → [TopologicalSpace Y] → (Y → Point ↪ Point) → Prop
+'LinkOriented.Joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.separation : ∀ {X : Type u_1} [inst : PseudoMetricSpace X] [CompactSpace X] {H : X → Point ↪ Point}
+  {A B : Set Point},
+  LinkOriented.Joint H →
+    IsCompact A → IsCompact B → Disjoint A B → ∃ d, 0 < d ∧ ∀ (t : X), ∀ p ∈ A, ∀ q ∈ B, d ≤ dist ((H t) p) ((H t) q)
+'_private.AuditLinkCurveMesh.0.LinkOriented.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.close_chord : ∀ {f : Point ↪ Point} {d : ℝ} (e : Side),
+  dist (f e.p) (f e.q) < d → ∀ {z : Point}, z ∈ (LinkOriented.chord f e).image → dist z (f e.p) < d
+'_private.AuditLinkCurveMesh.0.LinkOriented.close_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.uniform_mesh : ∀ {X : Type u_1} [inst : PseudoMetricSpace X] [CompactSpace X] {H : X → Point ↪ Point}
+  {A B : Set Point},
+  LinkOriented.Joint H →
+    IsCompact A →
+      IsCompact B →
+        Disjoint A B →
+          ∃ δ,
+            0 < δ ∧
+              ∀ (t : X) (u v : Side),
+                u.On A →
+                  v.On B →
+                    dist u.p u.q < δ →
+                      dist v.p v.q < δ → Disjoint (LinkOriented.chord (H t) u).image (LinkOriented.chord (H t) v).image
+'LinkOriented.uniform_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]

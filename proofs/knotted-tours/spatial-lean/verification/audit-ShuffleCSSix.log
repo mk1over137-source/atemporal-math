@@ -1,0 +1,32 @@
+ShuffleCS.Six : Type u_1 →
+  Type u_2 → Type u_3 → Type u_4 → Type u_5 → Type u_6 → Type (max u_1 (max (max (max u_6 u_5) u_4) u_3) u_2)
+'ShuffleCS.Six' does not depend on any axioms
+ShuffleCS.Copies : Type u_1 →
+  Type u_2 → Type u_3 → Type u_4 → Type u_5 → Type u_6 → Type (max u_1 (max (max (max u_6 u_5) u_4) u_3) u_2)
+'ShuffleCS.Copies' does not depend on any axioms
+@ShuffleCS.mixed : {A : Type u_1} →
+  {B : Type u_2} →
+    {C : Type u_3} →
+      {D : Type u_4} →
+        {S : Type u_5} → {T : Type u_6} → (ShuffleCS.Six A B C D S T → ℝ) → ShuffleCS.Copies A B C D S T → ℝ
+'ShuffleCS.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.six_laws : ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} {D : Type u_4} {S : Type u_5} {T : Type u_6}
+  [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : Fintype C] [inst_3 : Fintype D] [inst_4 : Fintype S]
+  [inst_5 : Fintype T] (a : ShuffleCS.Law A) (b : ShuffleCS.Law B) (c : ShuffleCS.Law C) (d : ShuffleCS.Law D)
+  (s : ShuffleCS.Law S) (u : ShuffleCS.Law T),
+  ShuffleCS.DifferenceBound 6
+    (ShuffleCS.joint a (ShuffleCS.joint b (ShuffleCS.joint c (ShuffleCS.joint d (ShuffleCS.joint s u)))))
+    (ShuffleCS.joint (ShuffleCS.joint a a)
+      (ShuffleCS.joint (ShuffleCS.joint b b)
+        (ShuffleCS.joint (ShuffleCS.joint c c)
+          (ShuffleCS.joint (ShuffleCS.joint d d) (ShuffleCS.joint (ShuffleCS.joint s s) (ShuffleCS.joint u u))))))
+    ShuffleCS.mixed
+'ShuffleCS.six_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.six : ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} {D : Type u_4} {S : Type u_5} {T : Type u_6}
+  [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : Fintype C] [inst_3 : Fintype D] [inst_4 : Fintype S]
+  [inst_5 : Fintype T] [Nonempty A] [Nonempty B] [Nonempty C] [Nonempty D] [Nonempty S] [Nonempty T] {Ω : Type u_7}
+  [inst_12 : Fintype Ω] [Nonempty Ω] (f : Ω → ShuffleCS.Six A B C D S T → ℝ) (t : ℝ),
+  ∃ r,
+    ‖Finset.univ.expect fun ω => Finset.univ.expect fun x => Trigap.phase (t * f ω x)‖ ^ 64 ≤ r ∧
+      (Finset.univ.expect fun ω => Finset.univ.expect fun p => Trigap.phase (t * ShuffleCS.mixed (f ω) p)) = ↑r
+'ShuffleCS.six' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,39 @@
+@LatticeLimit.vertexLaw.decay : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  {ν : ProbabilityMeasure PlaneNull.Point} {A : (ι → PlaneNull.Point) → ℤ} {T a c C : ℝ},
+  PlaneNull.PlanesNull ↑ν →
+    Measurable A →
+      (∀ (x : ι → PlaneNull.Point),
+          PlaneNull.GeneralPosition x → LatticeLimit.Decay (LatticeLimit.tourLaw A x) T a c C) →
+        LatticeLimit.Decay ((LatticeLimit.vertexLaw ι ν).map A) T a c C
+'LatticeLimit.vertexLaw.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.vertexLaw.high : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  {ν : ProbabilityMeasure PlaneNull.Point} {A : (ι → PlaneNull.Point) → ℤ} {T K : ℝ},
+  PlaneNull.PlanesNull ↑ν →
+    Measurable A →
+      (∀ (x : ι → PlaneNull.Point), PlaneNull.GeneralPosition x → LatticeLimit.High (LatticeLimit.tourLaw A x) T K) →
+        LatticeLimit.High ((LatticeLimit.vertexLaw ι ν).map A) T K
+'LatticeLimit.vertexLaw.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.vertexLaw.smoothed : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  {ν : ProbabilityMeasure PlaneNull.Point} {A : (ι → PlaneNull.Point) → ℤ} {c C n : ℝ},
+  PlaneNull.PlanesNull ↑ν →
+    Measurable A →
+      (∀ (x : ι → PlaneNull.Point),
+          PlaneNull.GeneralPosition x → LatticeLimit.Smoothed (LatticeLimit.tourLaw A x) n c C) →
+        LatticeLimit.Smoothed ((LatticeLimit.vertexLaw ι ν).map A) n c C
+'LatticeLimit.vertexLaw.smoothed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.vertexLaw.points : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  {ν : ProbabilityMeasure PlaneNull.Point} {A : (ι → PlaneNull.Point) → ℤ} {T c C : ℝ},
+  PlaneNull.PlanesNull ↑ν →
+    Measurable A →
+      ∀ {R : ℝ},
+        (∀ (x : ι → PlaneNull.Point),
+            PlaneNull.GeneralPosition x →
+              ∀ (k : ℤ), T * LatticeLimit.atom (LatticeLimit.tourLaw A x) k ≤ C * rexp (-c * √|↑k / T|)) →
+          (∀ (x : ι → PlaneNull.Point),
+              PlaneNull.GeneralPosition x →
+                ∀ (k : ℤ),
+                  |↑k / T| ≤ R → c * rexp (-C * √|↑k / T|) ≤ T * LatticeLimit.atom (LatticeLimit.tourLaw A x) k) →
+            (∀ (k : ℤ), T * LatticeLimit.atom ((LatticeLimit.vertexLaw ι ν).map A) k ≤ C * rexp (-c * √|↑k / T|)) ∧
+              ∀ (k : ℤ),
+                |↑k / T| ≤ R → c * rexp (-C * √|↑k / T|) ≤ T * LatticeLimit.atom ((LatticeLimit.vertexLaw ι ν).map A) k
+'LatticeLimit.vertexLaw.points' depends on axioms: [propext, Classical.choice, Quot.sound]

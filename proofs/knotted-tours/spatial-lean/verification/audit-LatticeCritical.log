@@ -1,0 +1,16 @@
+@LatticeLimit.LocalApprox.periodized : ∀ {T : ℕ → ℝ} {μ : ℕ → ProbabilityMeasure ℤ} {f : ℝ → ℝ},
+  LatticeLimit.LocalApprox T μ f →
+    Continuous f →
+      (∀ᶠ (n : ℕ) in atTop, 0 < T n) →
+        ∀ {a b : ℝ},
+          0 < a →
+            0 ≤ b →
+              (∀ᶠ (n : ℕ) in atTop, ∀ (k : ℤ), T n * LatticeLimit.atom (μ n) k ≤ b * rexp (-a * √|↑k / T n|)) →
+                ∀ {q u : ℕ → ℤ} {d x : ℝ},
+                  0 < d →
+                    Tendsto (fun n => ↑(q n) / T n) atTop (𝓝 d) →
+                      Tendsto (fun n => ↑(u n) / T n) atTop (𝓝 x) →
+                        (Summable fun j => f (x + ↑j * d)) ∧
+                          Tendsto (fun n => ↑(q n) * (↑(μ n)).real {k | u n ≡ k [ZMOD q n]}) atTop
+                            (𝓝 (d * ∑' (j : ℤ), f (x + ↑j * d)))
+'LatticeLimit.LocalApprox.periodized' depends on axioms: [propext, Classical.choice, Quot.sound]

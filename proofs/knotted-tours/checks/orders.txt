@@ -1,0 +1,9 @@
+Star 2 6
+Star 3 -24
+Star 4 96
+Star 5 -384
+Star 6 1536
+Star 7 -6144
+Star 8 24576
+Mixed assignments 2958
+Lower bounds on log margins, sparse, dense, width, trials: 9901/5 366 107/10 229433/15

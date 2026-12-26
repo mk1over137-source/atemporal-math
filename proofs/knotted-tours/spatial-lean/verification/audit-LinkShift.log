@@ -1,0 +1,44 @@
+LinkParity.Frame.shift : LinkParity.Frame → ℝ → LinkParity.Frame
+'LinkParity.Frame.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Frame.shift_x : ∀ (F : LinkParity.Frame) (t : ℝ) (p : PlaneNull.Point),
+  (F.shift t).X p = F.X p + t * (F.apply p).ofLp 1
+'LinkParity.Frame.shift_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Frame.good_shift : ∀ {F : LinkParity.Frame} {S : Set PlaneNull.Point},
+  F.Good S → ∀ (t : ℝ), Set.InjOn (F.shift t).X S → (F.shift t).Good S
+'LinkParity.Frame.good_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Frame.incident : ∀ {F : LinkParity.Frame} {S : Set PlaneNull.Point} {e : LinkParity.Side},
+  F.Good S →
+    e.On S →
+      ∀ {w : PlaneNull.Point},
+        w ∈ e.image →
+          F.X w ∈ Set.Icc (F.render e).l (F.render e).r ∧ LinkParity.vertex (F.apply w) = (F.render e).atX (F.X w)
+'_private.AuditLinkShift.0.LinkParity.Frame.incident' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Frame.interior : ∀ {i j : LinkParity.Piece},
+  i.Regular j → ∀ {t : ℝ}, t ∈ Set.Icc i.l i.r → t ∈ Set.Icc j.l j.r → (i.atX t).y = (j.atX t).y → i.l < t ∧ t < i.r
+'_private.AuditLinkShift.0.LinkParity.Frame.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Frame.over_iff : ∀ {F : LinkParity.Frame} {S : Set PlaneNull.Point} {e f : LinkParity.Side},
+  F.Good S →
+    e.On S →
+      f.On S →
+        Disjoint e.image f.image →
+          ((F.render e).Over (F.render f) ↔
+            ∃ p ∈ e.image, ∃ q ∈ f.image, F.X p = F.X q ∧ (F.apply p).ofLp 1 = (F.apply q).ofLp 1 ∧ q.ofLp 2 < p.ofLp 2)
+'_private.AuditLinkShift.0.LinkParity.Frame.over_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Frame.shift_piece : ∀ {F : LinkParity.Frame} {S : Set PlaneNull.Point} {e f : LinkParity.Side} (r : ℝ),
+  F.Good S →
+    (F.shift r).Good S →
+      e.On S →
+        f.On S →
+          Disjoint e.image f.image →
+            (F.render e).cross (F.render f) = ((F.shift r).render e).cross ((F.shift r).render f)
+'_private.AuditLinkShift.0.LinkParity.Frame.shift_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Frame.shift_list : ∀ {F : LinkParity.Frame} {S : Set PlaneNull.Point} (r : ℝ),
+  F.Good S →
+    (F.shift r).Good S →
+      ∀ {E G : List LinkParity.Side},
+        (∀ e ∈ E, e.On S) →
+          (∀ f ∈ G, f.On S) →
+            (∀ e ∈ E, ∀ f ∈ G, Disjoint e.image f.image) →
+              LinkParity.crossings (List.map F.render E) (List.map F.render G) =
+                LinkParity.crossings (List.map (F.shift r).render E) (List.map (F.shift r).render G)
+'LinkParity.Frame.shift_list' depends on axioms: [propext, Classical.choice, Quot.sound]

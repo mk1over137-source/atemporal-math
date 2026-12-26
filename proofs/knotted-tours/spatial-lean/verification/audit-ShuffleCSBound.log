@@ -1,0 +1,37 @@
+@ShuffleCS.except : ∀ {X : Type u_1} [inst : Fintype X] [Nonempty X] (p : Finset X) (F : X → ℝ) {B : ℝ},
+  0 ≤ B → (∀ (x : X), F x ≤ 1) → (∀ x ∉ p, F x ≤ B) → (Finset.univ.expect fun x => F x) ≤ ↑p.dens + B
+'_private.AuditShuffleCSBound.0.ShuffleCS.except' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.deficient : {Ω : Type u_1} →
+  {A : Type u_2} →
+    {B : Type u_3} →
+      {C : Type u_4} →
+        {I : Type u_5} →
+          [Fintype Ω] →
+            [Fintype A] → [Fintype B] → [Fintype C] → [Fintype I] → ℝ → ℝ → (Ω → I → A → B → C → ℝ) → Finset Ω
+'ShuffleCS.deficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+ShuffleCS.rate : ℝ → ℝ → ℝ
+'ShuffleCS.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.rate_pos : ∀ {η κ : ℝ}, 0 < η → 0 < κ → 0 < ShuffleCS.rate η κ
+'ShuffleCS.rate_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.shuffle_average : ∀ {Ω : Type u_1} {A : Type u_2} {B : Type u_3} {C : Type u_4} {I : Type u_5}
+  [inst : Fintype Ω] [Nonempty Ω] [inst_2 : Fintype A] [inst_3 : Fintype B] [inst_4 : Fintype C] [inst_5 : Fintype I]
+  [inst_6 : DecidableEq A] [inst_7 : DecidableEq B] [inst_8 : DecidableEq C] (t : Ω → I → A → B → C → ℝ) {η M κ : ℝ},
+  0 < M →
+    M ^ 2 ≤ ↑(Fintype.card (A × B × C)) →
+      ↑(ShuffleCS.deficient η M t).dens ≤ Real.exp (-κ * ↑(Fintype.card I)) →
+        (Finset.univ.expect fun ω => ∏ i, ShuffleCS.masked (t ω i)) ≤
+          2 * Real.exp (-ShuffleCS.rate η κ * ↑(Fintype.card I))
+'_private.AuditShuffleCSBound.0.ShuffleCS.shuffle_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.order_bound : ∀ {Ω : Type u_1} {A : Type u_2} {B : Type u_3} {C : Type u_4} {D : Type u_5} {I : Type u_6}
+  [inst : Fintype Ω] [Nonempty Ω] [inst_2 : Fintype A] [inst_3 : Fintype B] [inst_4 : Fintype C] [inst_5 : Fintype I]
+  [inst_6 : DecidableEq A] [inst_7 : DecidableEq B] [inst_8 : DecidableEq C] [inst_9 : Fintype D]
+  [inst_10 : DecidableEq D] [inst_11 : DecidableEq I] (f : Ω → ShuffleCS.Input A B C D I → ℝ) (r : ℝ)
+  (t : Ω → Trigap.Bits D → I → A → B → C → ℝ) (p : Finset (Trigap.Bits D)) {η M κ : ℝ},
+  0 < M →
+    M ^ 2 ≤ ↑(Fintype.card (A × B × C)) →
+      (∀ (ω : Ω) (x : ShuffleCS.Copies (I → A → Bool) (I → B → Bool) (I → C → Bool) (D → Bool) (I → Bool) (I → Bool)),
+          r * ShuffleCS.mixed (f ω) x = ShuffleCS.grouped (t ω) x) →
+        (∀ d ∉ p, ↑(ShuffleCS.deficient η M fun ω => t ω d).dens ≤ Real.exp (-κ * ↑(Fintype.card I))) →
+          ‖Finset.univ.expect fun ω => Finset.univ.expect fun x => Trigap.phase (r * f ω x)‖ ^ 64 ≤
+            ↑p.dens + 2 * Real.exp (-ShuffleCS.rate η κ * ↑(Fintype.card I))
+'ShuffleCS.order_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,39 @@
+@ExchangeMinor.conditional_exp : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {f : Equiv.Perm α → ℝ}
+  {b : ℝ},
+  ExchangeMinor.SwapBound f b →
+    ∀ (t : ℝ) (x : Equiv.Perm α) (s : Finset α),
+      ExchangeMinor.mean s (fun y => Real.exp (-(t * f y))) x ≤
+        Real.exp (↑s.card * (t * b) ^ 2 / 2 - t * ExchangeMinor.mean s f x)
+'ExchangeMinor.conditional_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.permutation_exp : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {f : Equiv.Perm α → ℝ}
+  {b : ℝ},
+  ExchangeMinor.SwapBound f b →
+    ∀ (t : ℝ),
+      (Finset.univ.expect fun x => Real.exp (-(t * f x))) ≤
+        Real.exp (↑(Fintype.card α) * (t * b) ^ 2 / 2 - t * Finset.univ.expect fun x => f x)
+'ExchangeMinor.permutation_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.tail_parameter : ∀ {b : ℝ} {n : ℕ} {g : Equiv.Perm (Fin n) → ℝ},
+  ExchangeMinor.SwapBound g b →
+    ∀ (a t : ℝ),
+      0 ≤ t →
+        BlockSampling.uniform {x | g x < a} ≤
+          Real.exp (↑n * (t * b) ^ 2 / 2 - t * ((Finset.univ.expect fun x => g x) - a))
+'ExchangeMinor.tail_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.permutation_lower_tail : ∀ {b : ℝ} {n : ℕ} {g : Equiv.Perm (Fin n) → ℝ},
+  ExchangeMinor.SwapBound g b →
+    0 < n →
+      0 < b →
+        ∀ {u : ℝ},
+          0 ≤ u →
+            BlockSampling.uniform {x | g x < (Finset.univ.expect fun y => g y) - u} ≤
+              Real.exp (-(u ^ 2 / (2 * ↑n * b ^ 2)))
+'ExchangeMinor.permutation_lower_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.exponential_bound : ∀ {n : ℕ} {g : Equiv.Perm (Fin n) → ℝ},
+  0 < n →
+    ∀ {A ρ : ℝ},
+      0 < A →
+        ExchangeMinor.SwapBound g (A / ↑n) →
+          0 < ρ →
+            (ρ ≤ Finset.univ.expect fun x => g x) →
+              BlockSampling.uniform {x | g x < ρ / 2} ≤ Real.exp (-(ρ ^ 2 / (8 * A ^ 2)) * ↑n)
+'ExchangeMinor.exponential_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

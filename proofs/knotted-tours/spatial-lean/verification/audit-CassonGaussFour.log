@@ -1,0 +1,36 @@
+@CassonGauss.read_path : ∀ {n : ℕ} {G : Type u_1} [inst : AddCommGroup G] (A : Fin n → Fin n → G)
+  (x : Finset (CassonGauss.Block n)) (ω : Equiv.Perm (Fin n)) (i : CassonGauss.Block n),
+  CassonGauss.path A (⇑ω ∘ CassonGauss.place i) (PassageAtoms.state x i) =
+    ∑ j,
+      have a := CassonGauss.edge ((CassonGauss.shuffle x) ω) (CassonGauss.place i j.castSucc);
+      A a.1 a.2
+'_private.AuditCassonGaussFour.0.CassonGauss.read_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.betweenEdges : {n : ℕ} →
+  EightTrials.Cross (Fin n) → Equiv.Perm (Fin n) → CassonGauss.Block n → CassonGauss.Block n → Fin 3 × Fin 3 → ℝ
+'CassonGauss.betweenEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.pair_sum : ∀ {n : ℕ} (C : EightTrials.Cross (Fin n)) (x : Finset (CassonGauss.Block n))
+  (ω : Equiv.Perm (Fin n)) (i k : CassonGauss.Block n),
+  CassonGauss.pair C ω i k (PassageAtoms.state x i) (PassageAtoms.state x k) =
+    ∑ j, CassonGauss.betweenEdges C ((CassonGauss.shuffle x) ω) i k j
+'_private.AuditCassonGaussFour.0.CassonGauss.pair_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+CassonGauss.Offsets : Type
+'_private.AuditCassonGaussFour.0.CassonGauss.Offsets' does not depend on any axioms
+CassonGauss.interleave : CassonGauss.Offsets ≃ CassonGauss.Tuple 3
+'_private.AuditCassonGaussFour.0.CassonGauss.interleave' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.sum_term : ∀ {n : ℕ} (C : EightTrials.Cross (Fin n)) (tie : CassonGauss.Tie n) (ω : Equiv.Perm (Fin n))
+  (x : Finset (CassonGauss.Block n)) (q : CassonGauss.Quad (CassonGauss.Block n)),
+  CassonGauss.term (q 0) (q 1) (q 2) (q 3) (CassonGauss.pair (EightTrials.transpose C) ω (q 0) (q 2))
+      (CassonGauss.pair C ω (q 1) (q 3)) (PassageAtoms.state x) =
+    ∑ s,
+      CassonGauss.score C tie (CassonGauss.pick q s)
+        (CassonGauss.edge ((CassonGauss.shuffle x) ω) ∘ CassonGauss.pick q s)
+'_private.AuditCassonGaussFour.0.CassonGauss.sum_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.four_sum : ∀ {n : ℕ} (C : EightTrials.Cross (Fin n)) (tie : CassonGauss.Tie n) (ω : Equiv.Perm (Fin n))
+  (x : Finset (CassonGauss.Block n)),
+  CassonGauss.ordered (CassonGauss.pair (EightTrials.transpose C) ω) (CassonGauss.pair C ω) (PassageAtoms.state x) =
+    ∑ p ∈ {p | Monotone p} with ¬(CassonGauss.visible p).card ≤ 3,
+      CassonGauss.score C tie p (CassonGauss.edge ((CassonGauss.shuffle x) ω) ∘ p)
+'CassonGauss.four_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.expansion : ∀ {n : ℕ} (C : EightTrials.Cross (Fin n)) (tie : CassonGauss.Tie n),
+  CassonGauss.Expansion C (CassonGauss.tourSum C tie)
+'CassonGauss.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]

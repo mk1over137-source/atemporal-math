@@ -1,0 +1,19 @@
+@ShuffleCS.experiment_bound : ∀ {I : Type u_1} {A : Type u_2} {D : Type u_3} {n : ℕ} [inst : Fintype I]
+  [inst_1 : LinearOrder I] [Nonempty I] [inst_3 : Fintype A] [DecidableEq A] [Nonempty A] [inst_6 : Fintype D]
+  [inst_7 : DecidableEq D] (e : Fin 3 × I × A ↪ Fin n) (F : ShuffleCS.Experiment n D → ℝ) (r : ℝ)
+  (l : Fin n → Fin n → ℝ) (m : Fin n → D → ℝ),
+  (∀ (i j : Fin n), l i j = l j i) →
+    ∀ {η M : ℝ},
+      0 < η →
+        0 < M →
+          M ^ 2 ≤ ↑(Fintype.card (A × A × A)) →
+            n ≤ 6 * Fintype.card I * Fintype.card A →
+              (∀ (ω : Equiv.Perm (Fin n) × ShuffleCS.Unused e)
+                  (p : ShuffleCS.Copies (I → A → Bool) (I → A → Bool) (I → A → Bool) (D → Bool) (I → Bool) (I → Bool))
+                  (s t : I → Bool),
+                  ShuffleCS.four (fun x => F (ShuffleCS.experiment e ω x)) p s t =
+                    ShuffleCS.fourthSum e ω.1 l m p s t) →
+                ‖Finset.univ.expect fun y => Trigap.phase (r * F y)‖ ^ 64 ≤
+                  ↑(ShuffleCS.exceptional η M (ShuffleCS.pairTensor l m r)).dens +
+                    2 * Real.exp (-ShuffleCS.rate η (η ^ 2 / (8 * 36 ^ 2)) * ↑(Fintype.card I))
+'ShuffleCS.experiment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

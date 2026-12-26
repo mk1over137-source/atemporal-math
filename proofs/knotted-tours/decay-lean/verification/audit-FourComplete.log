@@ -1,0 +1,72 @@
+@FourWalk.extend_decay : ∀ {p a C d : ℝ},
+  0 < p →
+    0 < a →
+      0 < C →
+        0 < d →
+          ∀ (N : ℕ) (u : ℝ → ℝ) (φ : ℕ → ℝ → ℂ),
+            (∀ (n : ℕ) (t : ℝ), ‖φ n t‖ ≤ 1) →
+              (∀ (n : ℕ) (t : ℝ),
+                  N ≤ n →
+                    0 < n →
+                      0 < |u t - ↑(round (u t))| →
+                        0 < ⌊a * (↑n ^ 2 * |u t - ↑(round (u t))|) ^ p⌋₊ →
+                          ‖φ n t‖ ≤ C * Real.exp (-d * (↑n ^ 2 * |u t - ↑(round (u t))|) ^ p)) →
+                ∃ A c,
+                  0 < A ∧ 0 < c ∧ ∀ (n : ℕ) (t : ℝ), ‖φ n t‖ ≤ A * Real.exp (-c * (↑n ^ 2 * |u t - ↑(round (u t))|) ^ p)
+'_private.AuditFourComplete.0.FourWalk.extend_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourWalk.TourWindows : ℝ → ℕ → ℝ → ℂ → Prop
+'FourWalk.TourWindows' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourWalk.all_tours : ∀ {c : ℝ},
+  0 < c →
+    ∀ (N : ℕ) (φ : ℕ → ℝ → ℂ),
+      (∀ (n : ℕ) (t : ℝ), ‖φ n t‖ ≤ 1) →
+        (∀ (n : ℕ) (t : ℝ),
+            N ≤ n →
+              0 < n →
+                0 < |t - ↑(round t)| →
+                  0 < ⌊(↑n ^ 2 * |t - ↑(round t)|) ^ (1 / 22)⌋₊ → FourWalk.TourWindows c n t (φ n t)) →
+          ∃ C d, 0 < C ∧ 0 < d ∧ ∀ (n : ℕ) (t : ℝ), ‖φ n t‖ ≤ C * Real.exp (-d * (↑n ^ 2 * |t - ↑(round t)|) ^ (1 / 22))
+'FourWalk.all_tours' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourWalk.all_independent : ∀ {b₀ : ℝ},
+  0 < b₀ →
+    ∀ (b : ℝ) (N : ℕ) (φ : ℕ → ℝ → ℂ),
+      (∀ (n : ℕ) (t : ℝ), ‖φ n t‖ ≤ 1) →
+        (∀ (n : ℕ) (t : ℝ),
+            N ≤ n →
+              0 < n →
+                0 < |b * t - ↑(round (b * t))| →
+                  0 < ⌊b₀ * (↑n ^ 2 * |b * t - ↑(round (b * t))|) ^ (1 / 6)⌋₊ → Adjacency.Windows b₀ b n t (φ n t)) →
+          ∃ C d,
+            0 < C ∧
+              0 < d ∧ ∀ (n : ℕ) (t : ℝ), ‖φ n t‖ ≤ C * Real.exp (-d * (↑n ^ 2 * |b * t - ↑(round (b * t))|) ^ (1 / 6))
+'FourWalk.all_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourWalk.all_grids : ∀ {b₀ : ℝ},
+  0 < b₀ →
+    ∀ (N : ℕ) (φ : ℕ → ℝ → ℂ),
+      (∀ (n : ℕ) (t : ℝ), ‖φ n t‖ ≤ 1) →
+        (∀ (n : ℕ) (t : ℝ),
+            N ≤ n →
+              0 < n →
+                0 < |t - ↑(round t)| →
+                  0 < ⌊b₀ * (↑n ^ 2 * |t - ↑(round t)|) ^ (1 / 6)⌋₊ → Adjacency.Windows b₀ 1 n t (φ n t)) →
+          ∃ C d, 0 < C ∧ 0 < d ∧ ∀ (n : ℕ) (t : ℝ), ‖φ n t‖ ≤ C * Real.exp (-d * (↑n ^ 2 * |t - ↑(round t)|) ^ (1 / 6))
+'FourWalk.all_grids' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourWalk.all_petals : ∀ {ρ b₀ : ℝ},
+  0 < ρ →
+    0 < b₀ →
+      ∀ (N : ℕ) (φ : ℕ → ℝ → ℂ),
+        (∀ (n : ℕ) (t : ℝ), ‖φ n t‖ ≤ 1) →
+          (∀ (n : ℕ) (t : ℝ),
+              N ≤ n →
+                0 < n →
+                  0 < |t - ↑(round t)| →
+                    0 < ⌊b₀ * (↑n ^ 2 * |t - ↑(round t)|) ^ (1 / 6)⌋₊ → Adjacency.RankExperiment ρ n t (φ n t)) →
+            (∀ (n : ℕ) (t : ℝ),
+                N ≤ n →
+                  0 < n →
+                    0 < |16 * t - ↑(round (16 * t))| →
+                      0 < ⌊b₀ * (↑n ^ 2 * |16 * t - ↑(round (16 * t))|) ^ (1 / 6)⌋₊ →
+                        Adjacency.Windows b₀ 16 n t (φ n t)) →
+              ∃ C d,
+                0 < C ∧ 0 < d ∧ ∀ (n : ℕ) (t : ℝ), ‖φ n t‖ ≤ C * Real.exp (-d * (↑n ^ 2 * |t - ↑(round t)|) ^ (1 / 6))
+'FourWalk.all_petals' depends on axioms: [propext, Classical.choice, Quot.sound]

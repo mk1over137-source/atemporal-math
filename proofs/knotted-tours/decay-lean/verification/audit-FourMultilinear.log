@@ -1,0 +1,6 @@
+@FourWalk.pure_term : ∀ {g m : ℕ} (L : Fin 4 → FourWalk.Bits g m → ℝ) (p : FourWalk.Both g m),
+  ShuffleCS.cube (fun x => ∏ j, L j (x j)) p = ∏ j, (L j (p j).1 - L j (p j).2)
+'FourWalk.pure_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourWalk.cube_sum : ∀ {g m : ℕ} {ι : Type} [inst : Fintype ι] (f : ι → FourWalk.Input g m → ℝ) (p : FourWalk.Both g m),
+  ShuffleCS.cube (fun x => ∑ i, f i x) p = ∑ i, ShuffleCS.cube (f i) p
+'FourWalk.cube_sum' depends on axioms: [propext, Classical.choice, Quot.sound]

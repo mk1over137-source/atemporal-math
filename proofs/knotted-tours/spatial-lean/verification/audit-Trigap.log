@@ -1,0 +1,64 @@
+@Trigap.mass : {A : Type u_1} →
+  {B : Type u_2} → {C : Type u_3} → [Fintype A] → [Fintype B] → [Fintype C] → (A → B → C → ℝ) → ℝ
+'Trigap.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.form : {A : Type u_1} →
+  {B : Type u_2} →
+    {C : Type u_3} →
+      [Fintype A] → [Fintype B] → [Fintype C] → (A → B → C → ℝ) → Trigap.Bits A → Trigap.Bits B → Trigap.Bits C → ℝ
+'Trigap.form' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.contract : {A : Type u_1} →
+  {B : Type u_2} → {C : Type u_3} → [Fintype A] → [Fintype B] → (A → B → C → ℝ) → Trigap.Bits A → Trigap.Bits B → C → ℝ
+'Trigap.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.sum_reverse : ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} [inst : Fintype A] [inst_1 : Fintype B]
+  [inst_2 : Fintype C] (f : A → B → C → ℝ), ∑ a, ∑ b, ∑ c, f a b c = ∑ c, ∑ b, ∑ a, f a b c
+'_private.AuditTrigap.0.Trigap.sum_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.form_eq : ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} [inst : Fintype A] [inst_1 : Fintype B]
+  [inst_2 : Fintype C] (t : A → B → C → ℝ) (x : Trigap.Bits A) (y : Trigap.Bits B) (z : Trigap.Bits C),
+  Trigap.form t x y z = Trigap.lin (Trigap.contract t x y) z
+'Trigap.form_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.conditioned : ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} [inst : Fintype A] [inst_1 : Fintype B]
+  [inst_2 : Fintype C] [inst_3 : DecidableEq C] (t : A → B → C → ℝ) (x : Trigap.Bits A) (y : Trigap.Bits B),
+  (Finset.univ.expect fun z => Trigap.phase (Trigap.form t x y z)) = ↑(Trigap.product (Trigap.contract t x y))
+'Trigap.conditioned' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.expectation : {A : Type u_1} →
+  {B : Type u_2} →
+    {C : Type u_3} →
+      [Fintype A] →
+        [Fintype B] → [Fintype C] → [DecidableEq A] → [DecidableEq B] → [DecidableEq C] → (A → B → C → ℝ) → ℂ
+'Trigap.expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.expectation_eq : ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} [inst : Fintype A] [inst_1 : Fintype B]
+  [inst_2 : Fintype C] [inst_3 : DecidableEq A] [inst_4 : DecidableEq B] [inst_5 : DecidableEq C] (t : A → B → C → ℝ),
+  Trigap.expectation t =
+    ↑(Finset.univ.expect fun x => Finset.univ.expect fun y => Trigap.product (Trigap.contract t x y))
+'Trigap.expectation_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.expectation_real : ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} [inst : Fintype A] [inst_1 : Fintype B]
+  [inst_2 : Fintype C] [inst_3 : DecidableEq A] [inst_4 : DecidableEq B] [inst_5 : DecidableEq C] (t : A → B → C → ℝ),
+  (Trigap.expectation t).im = 0
+'Trigap.expectation_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.expectation_nonneg : ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} [inst : Fintype A] [inst_1 : Fintype B]
+  [inst_2 : Fintype C] [inst_3 : DecidableEq A] [inst_4 : DecidableEq B] [inst_5 : DecidableEq C] (t : A → B → C → ℝ),
+  0 ≤ (Trigap.expectation t).re
+'Trigap.expectation_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.first_contraction : ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} [inst : Fintype A] [inst_1 : Fintype B]
+  [inst_2 : Fintype C] [inst_3 : DecidableEq A] (t : A → B → C → ℝ),
+  min 1 (4 * Trigap.mass t) ≤
+    24 * Finset.univ.expect fun x => min 1 (∑ c, ∑ b, Trigap.energy (Trigap.lin (fun a => t a b c) x))
+'_private.AuditTrigap.0.Trigap.first_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.second_contraction : ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} [inst : Fintype A] [inst_1 : Fintype B]
+  [inst_2 : Fintype C] [inst_3 : DecidableEq B] (t : A → B → C → ℝ) (x : Trigap.Bits A),
+  min 1 (∑ c, ∑ b, Trigap.energy (Trigap.lin (fun a => t a b c) x)) ≤
+    48 * (1 - Finset.univ.expect fun y => Trigap.product (Trigap.contract t x y))
+'_private.AuditTrigap.0.Trigap.second_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.trigap_explicit : ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} [inst : Fintype A] [inst_1 : Fintype B]
+  [inst_2 : Fintype C] [inst_3 : DecidableEq A] [inst_4 : DecidableEq B] [inst_5 : DecidableEq C] (t : A → B → C → ℝ),
+  (Trigap.expectation t).re ≤ 1 - min 1 (4 * Trigap.mass t) / 1152
+'Trigap.trigap_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.trigap : ∀ {γ : ℝ},
+  0 < γ →
+    ∃ ε,
+      0 < ε ∧
+        ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : Fintype C]
+          [inst_3 : DecidableEq A] [inst_4 : DecidableEq B] [inst_5 : DecidableEq C] (t : A → B → C → ℝ),
+          γ ≤ Trigap.mass t →
+            (Trigap.expectation t).im = 0 ∧ 0 ≤ (Trigap.expectation t).re ∧ (Trigap.expectation t).re ≤ 1 - ε
+'Trigap.trigap' depends on axioms: [propext, Classical.choice, Quot.sound]

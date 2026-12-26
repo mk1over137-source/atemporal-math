@@ -1,0 +1,42 @@
+DyadicPack.Law : (I : Type u_1) → [Fintype I] → Type u_1
+'DyadicPack.Law' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.Law.avg : {I : Type u_1} → [inst : Fintype I] → DyadicPack.Law I → (I → ℝ) → ℝ
+'DyadicPack.Law.avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.Law.iid : {I : Type u_1} → [inst : Fintype I] → DyadicPack.Law I → (r : ℕ) → DyadicPack.Law (Fin r → I)
+'DyadicPack.Law.iid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.Law.const : ∀ {I : Type u_1} [inst : Fintype I] (w : DyadicPack.Law I) (c : ℝ), (w.avg fun x => c) = c
+'DyadicPack.Law.const' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.Law.mono : ∀ {I : Type u_1} [inst : Fintype I] (w : DyadicPack.Law I) {f g : I → ℝ},
+  (∀ (x : I), f x ≤ g x) → w.avg f ≤ w.avg g
+'DyadicPack.Law.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.Law.marginal : ∀ {I : Type u_1} [inst : Fintype I] {r : ℕ} (w : DyadicPack.Law I) (i : Fin r) (f : I → ℝ),
+  ((w.iid r).avg fun s => f (s i)) = w.avg f
+'DyadicPack.Law.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicPack.Law.uniform : (N : ℕ) → 0 < N → DyadicPack.Law (Fin N)
+'DyadicPack.Law.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.Law.uniform_avg : ∀ {N : ℕ} (hN : 0 < N) (f : Fin N → ℝ),
+  (DyadicPack.Law.uniform N hN).avg f = Finset.univ.expect fun j => f j
+'DyadicPack.Law.uniform_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.Law.uniform_iid : ∀ {r N : ℕ} (hN : 0 < N) (f : (Fin r → Fin N) → ℝ),
+  ((DyadicPack.Law.uniform N hN).iid r).avg f = Finset.univ.expect fun j => f j
+'DyadicPack.Law.uniform_iid' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicPack.flag : Prop → ℝ
+'DyadicPack.flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicPack.flag_nonneg : ∀ (P : Prop), 0 ≤ DyadicPack.flag P
+'DyadicPack.flag_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicPack.flag_le : ∀ (P : Prop), DyadicPack.flag P ≤ 1
+'DyadicPack.flag_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.kept : {I : Type u_1} → {Ω : Type u_2} → {r : ℕ} → Finset Ω → (Ω → I → Prop) → (Fin r → I) → Finset Ω
+'DyadicPack.kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.kept_iff : ∀ {I : Type u_1} {Ω : Type u_2} {r : ℕ} {U : Finset Ω} {F : Ω → I → Prop} {s : Fin r → I}
+  {x : Ω}, x ∈ DyadicPack.kept U F s ↔ x ∈ U ∧ ∀ (i : Fin r), F x (s i)
+'DyadicPack.kept_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.misses : {I : Type u_1} → {Ω : Type u_2} → {r : ℕ} → Finset Ω → (Ω → I → Prop) → (Fin r → I) → ℝ
+'DyadicPack.misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.kept_size : ∀ {I : Type u_1} {Ω : Type u_2} {r : ℕ} (U : Finset Ω) (F : Ω → I → Prop) (s : Fin r → I),
+  ↑U.card ≤ ↑(DyadicPack.kept U F s).card + DyadicPack.misses U F s
+'DyadicPack.kept_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.misses_mean : ∀ {I : Type u_1} {Ω : Type u_2} {r : ℕ} [inst : Fintype I] (w : DyadicPack.Law I)
+  (U : Finset Ω) (F : Ω → I → Prop) {ε : ℝ},
+  (∀ x ∈ U, (w.avg fun i => DyadicPack.flag ¬F x i) ≤ ε) → (w.iid r).avg (DyadicPack.misses U F) ≤ ↑U.card * (↑r * ε)
+'DyadicPack.misses_mean' depends on axioms: [propext, Classical.choice, Quot.sound]

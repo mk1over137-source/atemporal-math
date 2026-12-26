@@ -1,0 +1,49 @@
+DensityEstimate.blockCost : ℝ → ℝ → ℝ
+'DensityEstimate.blockCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.scale : ∀ {B s : ℝ},
+  1 ≤ B →
+    s ∈ Icc (-B) B →
+      (2 * π * s) ^ 2 ≤ (2 * π) ^ 2 * B ^ 2 ∧ (2 * π * s) ^ 4 + (2 * π * s) ^ 2 ≤ ((2 * π) ^ 4 + (2 * π) ^ 2) * B ^ 4
+'_private.AuditEstimatorResult.0.DensityEstimate.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.approximation : ∀ {Ω : Type u_1} {m m₀ : MeasurableSpace Ω} {P : Measure Ω} [IsProbabilityMeasure P]
+  {X : Ω → ℝ} {ν : ProbabilityMeasure ℝ} {μ : Measure ℝ} {B K U L : ℝ},
+  m ≤ m₀ →
+    MemLp X 2 P →
+      ↑ν = Measure.map X P →
+        1 ≤ B →
+          0 ≤ K →
+            0 ≤ U →
+              ∫ (w : Ω), (X w - P[X | m] w) ^ 2 ∂P ≤ L →
+                (∀ s ∈ Icc (-B) B,
+                    DensityEstimate.Replacement K (2 * π * s) U (charFun (Measure.map P[X | m] P) (2 * π * s))
+                      (charFun μ (2 * π * s))) →
+                  ∀ s ∈ Icc (-B) B,
+                    ‖charFun μ (2 * π * s) - cyclicChar ν s‖ ≤
+                      (2 * π) ^ 2 / 2 * L * B ^ 2 + DensityEstimate.blockCost K U * B ^ 4
+'DensityEstimate.approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+DensityEstimate.risk : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℕ → ℝ
+'DensityEstimate.risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.gaussdensity : ∀ {Ω : Type u_1} {m m₀ : MeasurableSpace Ω} {P : Measure Ω} [IsProbabilityMeasure P]
+  {X : Ω → ℝ} {ν : ProbabilityMeasure ℝ} {μ : Measure ℝ} {B K U L c C : ℝ} [IsProbabilityMeasure μ] {N : ℕ},
+  0 < N →
+    1 ≤ B →
+      m ≤ m₀ →
+        MemLp X 2 P →
+          ↑ν = Measure.map X P →
+            0 ≤ K →
+              0 ≤ U →
+                0 < c →
+                  0 ≤ C →
+                    ∫ (w : Ω), (X w - P[X | m] w) ^ 2 ∂P ≤ L →
+                      (∀ s ∈ Icc (-B) B,
+                          DensityEstimate.Replacement K (2 * π * s) U (charFun (Measure.map P[X | m] P) (2 * π * s))
+                            (charFun μ (2 * π * s))) →
+                        (∀ (s : ℝ), ‖cyclicChar ν s‖ ≤ C * rexp (-c * |s| ^ (1 / 6))) →
+                          have R := DensityEstimate.risk C c K U L B N;
+                          have S := Measure.pi fun x => μ;
+                          have err := DensityEstimate.supError B fun x => ↑(density ν x);
+                          Integrable err S ∧
+                            ∫ (w : Fin N → ℝ), err w ∂S ≤ R ∧
+                              ∫ (w : Fin N → ℝ), |(DensityEstimate.estimate B w 0).re - density ν 0| ∂S ≤ R ∧
+                                ∫ (w : Fin N → ℝ), |DensityEstimate.samplePeak B w - ⨆ x, density ν x| ∂S ≤ R
+'DensityEstimate.gaussdensity' depends on axioms: [propext, Classical.choice, Quot.sound]

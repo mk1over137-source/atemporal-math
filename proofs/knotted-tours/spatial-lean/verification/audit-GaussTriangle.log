@@ -1,0 +1,61 @@
+GaussFormula.Track : Type u_1 → Type u_1
+'GaussFormula.Track' does not depend on any axioms
+@GaussFormula.exchanged : {α : Type u_1} → GaussFormula.Track α → GaussFormula.Track α
+'GaussFormula.exchanged' does not depend on any axioms
+@GaussFormula.upper : {α : Type u_1} → GaussFormula.Track α → GaussFormula.Track α → ℤ → GaussFormula.Arrow α
+'GaussFormula.upper' does not depend on any axioms
+@GaussFormula.long : {α : Type u_1} → GaussFormula.Track α → GaussFormula.Track α → ℤ → GaussFormula.Arrow α
+'GaussFormula.long' does not depend on any axioms
+@GaussFormula.lower : {α : Type u_1} → GaussFormula.Track α → GaussFormula.Track α → ℤ → GaussFormula.Arrow α
+'GaussFormula.lower' does not depend on any axioms
+@GaussFormula.Before : {α : Type u_1} → [LinearOrder α] → GaussFormula.Track α → GaussFormula.Track α → Prop
+'GaussFormula.Before' does not depend on any axioms
+@GaussFormula.Separate : {α : Type u_1} → [LinearOrder α] → GaussFormula.Track α → GaussFormula.Track α → Prop
+'GaussFormula.Separate' does not depend on any axioms
+@GaussFormula.adjusted : {α : Type u_1} → [LinearOrder α] → GaussFormula.Track α → ℤ → ℤ
+'GaussFormula.adjusted' does not depend on any axioms
+@GaussFormula.upper_first : ∀ {α : Type u_1} [inst : LinearOrder α] (p q r : GaussFormula.Track α) (s t u : ℤ),
+  GaussFormula.adjusted p t = GaussFormula.adjusted q u →
+    GaussFormula.Separate p q →
+      GaussFormula.Separate p r →
+        GaussFormula.term (GaussFormula.upper p q s) (GaussFormula.long p r t) +
+            GaussFormula.term (GaussFormula.upper p q s) (GaussFormula.lower q r u) =
+          GaussFormula.term (GaussFormula.upper (GaussFormula.exchanged p) (GaussFormula.exchanged q) s)
+              (GaussFormula.long (GaussFormula.exchanged p) (GaussFormula.exchanged r) t) +
+            GaussFormula.term (GaussFormula.upper (GaussFormula.exchanged p) (GaussFormula.exchanged q) s)
+              (GaussFormula.lower (GaussFormula.exchanged q) (GaussFormula.exchanged r) u)
+'_private.AuditGaussTriangle.0.GaussFormula.upper_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.upper_last : ∀ {α : Type u_1} [inst : LinearOrder α] (p q r : GaussFormula.Track α) (s t u : ℤ),
+  GaussFormula.adjusted p t = GaussFormula.adjusted q u →
+    GaussFormula.Separate p q →
+      GaussFormula.Separate p r →
+        GaussFormula.term (GaussFormula.long p r t) (GaussFormula.upper p q s) +
+            GaussFormula.term (GaussFormula.lower q r u) (GaussFormula.upper p q s) =
+          GaussFormula.term (GaussFormula.long (GaussFormula.exchanged p) (GaussFormula.exchanged r) t)
+              (GaussFormula.upper (GaussFormula.exchanged p) (GaussFormula.exchanged q) s) +
+            GaussFormula.term (GaussFormula.lower (GaussFormula.exchanged q) (GaussFormula.exchanged r) u)
+              (GaussFormula.upper (GaussFormula.exchanged p) (GaussFormula.exchanged q) s)
+'_private.AuditGaussTriangle.0.GaussFormula.upper_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.lower_pair : ∀ {α : Type u_1} [inst : LinearOrder α] (p q r : GaussFormula.Track α) (t u : ℤ),
+  GaussFormula.Separate p r →
+    GaussFormula.Separate q r → GaussFormula.joint (GaussFormula.long p r t) (GaussFormula.lower q r u) = 0
+'_private.AuditGaussTriangle.0.GaussFormula.lower_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.swap_clear : ∀ {α : Type u_1} [inst : LinearOrder α] {p : GaussFormula.Track α}
+  {d : List (GaussFormula.Arrow α)}, GaussFormula.Clear p.a p.b d → GaussFormula.Clear p.b p.a d
+'_private.AuditGaussTriangle.0.GaussFormula.swap_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.move_three : ∀ {α : Type u_1} [inst : LinearOrder α] (p q r : GaussFormula.Track α) (s t u : ℤ)
+  (d : List (GaussFormula.Arrow α)),
+  GaussFormula.adjusted p t = GaussFormula.adjusted q u →
+    GaussFormula.Separate p q →
+      GaussFormula.Separate p r →
+        GaussFormula.Separate q r →
+          GaussFormula.Clear p.a p.b d →
+            GaussFormula.Clear q.a q.b d →
+              GaussFormula.Clear r.a r.b d →
+                GaussFormula.value
+                    (GaussFormula.upper p q s :: GaussFormula.long p r t :: GaussFormula.lower q r u :: d) =
+                  GaussFormula.value
+                    (GaussFormula.upper (GaussFormula.exchanged p) (GaussFormula.exchanged q) s ::
+                      GaussFormula.long (GaussFormula.exchanged p) (GaussFormula.exchanged r) t ::
+                        GaussFormula.lower (GaussFormula.exchanged q) (GaussFormula.exchanged r) u :: d)
+'GaussFormula.move_three' depends on axioms: [propext, Classical.choice, Quot.sound]

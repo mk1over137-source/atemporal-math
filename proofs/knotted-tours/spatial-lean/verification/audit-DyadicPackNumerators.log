@@ -1,0 +1,23 @@
+@DyadicPack.recover : ∀ {q H x : ℕ} {a b y z k l : ℤ},
+  0 < x →
+    a * ↑x - y = ↑q * k → b * ↑x - z = ↑q * l → DyadicPack.bin x 0 H y = DyadicPack.bin x 0 H z → ↑k = ↑l → ↑a = ↑b
+'_private.AuditDyadicPackNumerators.0.DyadicPack.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.lift_small : ∀ {q H x : ℕ} [NeZero q] (u : ZMod q),
+  DyadicPack.Near u H ↑x → ∃ y k, |y| ≤ ↑H ∧ ↑u.val * ↑x - y = ↑q * k
+'_private.AuditDyadicPackNumerators.0.DyadicPack.lift_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.coefficient_count : ∀ {q H x : ℕ} [NeZero q],
+  0 < x → x ≤ H → ∀ (P : Finset (ZMod q)), (∀ u ∈ P, DyadicPack.Near u H ↑x) → P.card ≤ 3 * H
+'DyadicPack.coefficient_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.Short : {q : ℕ} → ZMod q → ZMod q → ℕ → Prop
+'DyadicPack.Short' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.normalize : ∀ {q H : ℕ} {p' : ZMod q} (p : (ZMod q)ˣ),
+  DyadicPack.Short (↑p) p' H → ∃ x ∈ Finset.Icc 1 H, DyadicPack.Near (p' * ↑p⁻¹) H ↑x
+'_private.AuditDyadicPackNumerators.0.DyadicPack.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.normalized_count : ∀ {q H : ℕ} [NeZero q] (P : Finset (ZMod q)),
+  (∀ u ∈ P, ∃ x ∈ Finset.Icc 1 H, DyadicPack.Near u H ↑x) → P.card ≤ 3 * H ^ 2
+'_private.AuditDyadicPackNumerators.0.DyadicPack.normalized_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DyadicPack.numerator_count : ∀ {q H : ℕ} [NeZero q] {p : ZMod q},
+  IsUnit p → ∀ (P : Finset (ZMod q)), (∀ p' ∈ P, DyadicPack.Short p p' H) → P.card ≤ 3 * H ^ 2
+'DyadicPack.numerator_count' depends on axioms: [propext, Classical.choice, Quot.sound]

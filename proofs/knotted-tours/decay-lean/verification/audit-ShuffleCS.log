@@ -1,0 +1,34 @@
+@ShuffleCS.independent : {ι : Type u_1} →
+  [Fintype ι] →
+    [DecidableEq ι] →
+      {X : ι → Type u_2} → [(i : ι) → Fintype (X i)] → ((i : ι) → ShuffleCS.Law (X i)) → ShuffleCS.Law ((i : ι) → X i)
+'ShuffleCS.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.cube : {n : ℕ} → {X : Fin n → Type u_1} → (((i : Fin n) → X i) → ℝ) → ((i : Fin n) → X i × X i) → ℝ
+'ShuffleCS.cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.mean_cons : ∀ {n : ℕ} {X : Fin (n + 1) → Type u_1} [inst : (i : Fin (n + 1)) → Fintype (X i)]
+  (P : (i : Fin (n + 1)) → ShuffleCS.Law (X i)) (f : ((i : Fin (n + 1)) → X i) → ℂ),
+  ShuffleCS.mean (ShuffleCS.independent P) f =
+    ShuffleCS.mean (ShuffleCS.joint (P 0) (ShuffleCS.independent fun i => P i.succ)) fun x => f (Fin.cons x.1 x.2)
+'_private.AuditShuffleCS.0.ShuffleCS.mean_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.mean_one : ∀ {X : Fin 1 → Type u_1} [inst : (i : Fin 1) → Fintype (X i)]
+  (P : (i : Fin 1) → ShuffleCS.Law (X i)) (f : ((i : Fin 1) → X i) → ℂ),
+  ShuffleCS.mean (ShuffleCS.independent P) f = ShuffleCS.mean (P 0) fun a => f (Fin.cons a fun i => i.elim0)
+'_private.AuditShuffleCS.0.ShuffleCS.mean_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.difference : ∀ {n : ℕ} {X : Fin n → Type u_1} [inst : (i : Fin n) → Fintype (X i)],
+  0 < n →
+    ∀ (P : (i : Fin n) → ShuffleCS.Law (X i)),
+      ShuffleCS.DifferenceBound n (ShuffleCS.independent P) (ShuffleCS.independent fun i => ShuffleCS.joint (P i) (P i))
+        ShuffleCS.cube
+'ShuffleCS.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.independent_uniform : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (X : ι → Type u_2)
+  [inst_2 : (i : ι) → Fintype (X i)] [inst_3 : ∀ (i : ι), Nonempty (X i)],
+  (ShuffleCS.independent fun i => ShuffleCS.uniform (X i)) = ShuffleCS.uniform ((i : ι) → X i)
+'ShuffleCS.independent_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.decouple : ∀ {n : ℕ} {X : Fin n → Type u_1} [inst : (i : Fin n) → Fintype (X i)]
+  [∀ (i : Fin n), Nonempty (X i)] {Ω : Type u_2} [inst_2 : Fintype Ω] [Nonempty Ω],
+  0 < n →
+    ∀ (f : Ω → ((i : Fin n) → X i) → ℝ) (t : ℝ),
+      ∃ r,
+        ‖Finset.univ.expect fun ω => Finset.univ.expect fun x => Trigap.phase (t * f ω x)‖ ^ 2 ^ n ≤ r ∧
+          (Finset.univ.expect fun ω => Finset.univ.expect fun p => Trigap.phase (t * ShuffleCS.cube (f ω) p)) = ↑r
+'ShuffleCS.decouple' depends on axioms: [propext, Classical.choice, Quot.sound]

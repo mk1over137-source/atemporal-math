@@ -1,0 +1,28 @@
+ShuffleCS.listPerm : Bool → Bool → Equiv.Perm (Fin 3)
+'ShuffleCS.listPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+ShuffleCS.listPerm_val : ∀ (s t : Bool) (r : Fin 3), ↑((ShuffleCS.listPerm s t) r) = ShuffleCS.listRank s t r
+'ShuffleCS.listPerm_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.listsPerm : {I : Type u_1} → {A : Type u_2} → (I → Bool) → (I → Bool) → Equiv.Perm (Fin 3 × I × A)
+'ShuffleCS.listsPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.slotPerm : {I : Type u_1} →
+  {A : Type u_2} → {n : ℕ} → (Fin 3 × I × A ↪ Fin n) → (I → Bool) → (I → Bool) → Equiv.Perm (Fin n)
+'ShuffleCS.slotPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.slotPerm_apply : ∀ {I : Type u_1} {A : Type u_2} {n : ℕ} (e : Fin 3 × I × A ↪ Fin n) (s t : I → Bool)
+  (r : Fin 3) (i : I) (a : A), (ShuffleCS.slotPerm e s t) (e (r, i, a)) = e ((ShuffleCS.listPerm (s i) (t i)) r, i, a)
+'ShuffleCS.slotPerm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.slotPerm_outside : ∀ {I : Type u_1} {A : Type u_2} {n : ℕ} (e : Fin 3 × I × A ↪ Fin n) (s t : I → Bool)
+  {x : Fin n}, x ∉ Set.range ⇑e → (ShuffleCS.slotPerm e s t) x = x
+'ShuffleCS.slotPerm_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.arrange : {I : Type u_1} →
+  {A : Type u_2} → {n : ℕ} → (Fin 3 × I × A ↪ Fin n) → (I → Bool) → (I → Bool) → Equiv.Perm (Fin n) → Equiv.Perm (Fin n)
+'ShuffleCS.arrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.arrange_slot : ∀ {I : Type u_1} {A : Type u_2} {n : ℕ} (e : Fin 3 × I × A ↪ Fin n) (s t : I → Bool)
+  (π : Equiv.Perm (Fin n)) (x : Fin n), (ShuffleCS.arrange e s t π) ((ShuffleCS.slotPerm e s t) x) = π x
+'ShuffleCS.arrange_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.arrange_outside : ∀ {I : Type u_1} {A : Type u_2} {n : ℕ} (e : Fin 3 × I × A ↪ Fin n) (s t : I → Bool)
+  (π : Equiv.Perm (Fin n)) {x : Fin n}, x ∉ Set.range ⇑e → (ShuffleCS.arrange e s t π) x = π x
+'ShuffleCS.arrange_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.arrange_expect : ∀ {I : Type u_1} {A : Type u_2} {n : ℕ} (e : Fin 3 × I × A ↪ Fin n) (s t : I → Bool)
+  (F : Equiv.Perm (Fin n) → ℂ),
+  (Finset.univ.expect fun π => F (ShuffleCS.arrange e s t π)) = Finset.univ.expect fun π => F π
+'ShuffleCS.arrange_expect' depends on axioms: [propext, Classical.choice, Quot.sound]

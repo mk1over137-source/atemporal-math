@@ -1,0 +1,28 @@
+StraightTour.Bounds : ℝ → ℝ → ℕ → ProbabilityMeasure ℤ → Prop
+'StraightTour.Bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+StraightTour.headline : ∃ c C,
+  0 < c ∧
+    0 < C ∧
+      ∀ (n : ℕ),
+        0 < n →
+          (∀ (x : Fin n → Point), GeneralPosition x → Projected x → StraightTour.Bounds c C n (tourLaw arrows x)) ∧
+            ∀ (ν : ProbabilityMeasure Point), PlanesNull ↑ν → StraightTour.Bounds c C n (law n ν)
+'StraightTour.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+StraightTour.coefficients : ∃ c C,
+  0 < c ∧
+    0 < C ∧
+      ∀ (n : ℕ),
+        0 < n →
+          ∀ (x : Fin n → Point),
+            GeneralPosition x →
+              Projected x →
+                ∀ {S : List (GaussFormula.Arrow (GaussFormula.TourTime n)) → Prop}
+                  {K : List (GaussFormula.Arrow (GaussFormula.TourTime n)) → Polynomial ℤ}
+                  {L :
+                    GaussFormula.Arrow (GaussFormula.TourTime n) →
+                      List (GaussFormula.Arrow (GaussFormula.TourTime n)) → Polynomial ℤ},
+                  GaussFormula.Conway S K L →
+                    (∀ (ω : Equiv.Perm (Fin n)), S (GaussFormula.diagram (EightTrials.straight x) ω)) →
+                      StraightTour.Bounds c C n
+                        (finiteLaw fun ω => (K (GaussFormula.diagram (EightTrials.straight x) ω)).coeff 2)
+'StraightTour.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]

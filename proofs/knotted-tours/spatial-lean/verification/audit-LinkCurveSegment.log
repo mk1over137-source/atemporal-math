@@ -1,0 +1,28 @@
+LinkOriented.chord : (Point ↪ Point) → Side → Side
+'LinkOriented.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkOriented.Straight : (Point ↪ Point) → Side → Prop
+'LinkOriented.Straight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.radial_inj : ∀ {p q : Point}, p ≠ q → Set.InjOn (dist p) (segment ℝ p q)
+'_private.AuditLinkCurveSegment.0.LinkOriented.radial_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.radial_hit : ∀ {p q u v : Point} {g : Point → Point},
+  Continuous g → dist p u ≤ dist p (g v) → g q = p → ∃ x ∈ segment ℝ q v, dist p (g x) = dist p u
+'_private.AuditLinkCurveSegment.0.LinkOriented.radial_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.Straight.image : ∀ {f : Point ↪ Point} {e : Side},
+  LinkOriented.Straight f e → Continuous ⇑f → ⇑f '' e.image = (LinkOriented.chord f e).image
+'LinkOriented.Straight.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.straight_left : ∀ {p q m : Point} {f : Point ↪ Point},
+  p ≠ q →
+    Continuous ⇑f →
+      Set.MapsTo (⇑f) (segment ℝ p q) (segment ℝ (f p) (f q)) →
+        m ∈ segment ℝ p q → Set.MapsTo (⇑f) (segment ℝ p m) (segment ℝ (f p) (f m))
+'_private.AuditLinkCurveSegment.0.LinkOriented.straight_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkOriented.half : Side → Bool → Side
+'LinkOriented.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.Straight.half_image : ∀ {f : Point ↪ Point} {e : Side},
+  LinkOriented.Straight f e → Continuous ⇑f → ∀ (b : Bool), LinkOriented.Straight f (LinkOriented.half e b)
+'LinkOriented.Straight.half_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkOriented.half_subset : ∀ (e : Side) (b : Bool), (LinkOriented.half e b).image ⊆ e.image
+'LinkOriented.half_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkOriented.half_length : ∀ (e : Side) (b : Bool),
+  dist (LinkOriented.half e b).p (LinkOriented.half e b).q = dist e.p e.q / 2
+'LinkOriented.half_length' depends on axioms: [propext, Classical.choice, Quot.sound]

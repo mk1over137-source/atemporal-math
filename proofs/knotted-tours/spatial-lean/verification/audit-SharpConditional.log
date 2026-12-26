@@ -1,0 +1,16 @@
+@SharpTour.all_levels : ∀ {n K : ℕ} {B D : ℝ},
+  1 ≤ B →
+    2 ^ K ≤ 2 * ↑n ^ 2 →
+      ∀ (f : ℕ → ℝ),
+        (∀ (L : ℕ), 0 < L → B * ↑L ^ 7 ≤ ↑n → ↑(#({a ∈ range (2 ^ K) | D / ↑L ^ 16 < f a})) ≤ B * ↑L ^ 5) →
+          ∀ (L : ℕ), 0 < L → ↑(#({a ∈ range (2 ^ K) | D / ↑L ^ 16 < f a})) ≤ 2 * B ^ 2 * ↑L ^ 14
+'SharpTour.all_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SharpTour.conditional : ∀ {n K : ℕ},
+  0 < n →
+    n ^ 2 ≤ 2 ^ K →
+      ∀ (C : Cross (Fin n)) (ω : Perm (Fin n)) (tie : Tie n),
+        (∀ (v : Perm (Fin n)), ∃ z, tourSum C tie v = ↑z) →
+          ∀ (u : ℝ) {cost : ℝ},
+            ∑ a ∈ range (2 ^ K), SharpTour.height C ω tie K a ≤ cost →
+              (𝔼 y, if scoreTour ⋯ ω C tie y = u then 1 else 0) ≤ cost / ↑n ^ 2
+'SharpTour.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]

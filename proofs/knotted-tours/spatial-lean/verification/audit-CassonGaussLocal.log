@@ -1,0 +1,25 @@
+@CassonGauss.successor : {n : ℕ} → Fin n → Fin n
+'CassonGauss.successor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.edge : {n : ℕ} → Equiv.Perm (Fin n) → Fin n → Fin n × Fin n
+'CassonGauss.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.next_place : ∀ {n : ℕ} (i : CassonGauss.Block n) (j : Fin 3),
+  CassonGauss.successor (CassonGauss.place i j.castSucc) = CassonGauss.place i j.succ
+'CassonGauss.next_place' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.local_edge : ∀ {n : ℕ} (ω : Equiv.Perm (Fin n)) (p : CassonGauss.Tuple n) (a : Fin 4)
+  (x y : Finset (CassonGauss.Block n)),
+  (∀ i ∈ CassonGauss.visible p, PassageAtoms.state x i = PassageAtoms.state y i) →
+    CassonGauss.edge ((CassonGauss.shuffle x) ω) (p a) = CassonGauss.edge ((CassonGauss.shuffle y) ω) (p a)
+'_private.AuditCassonGaussLocal.0.CassonGauss.local_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+CassonGauss.Tie : ℕ → Type
+'CassonGauss.Tie' does not depend on any axioms
+@CassonGauss.score : {n : ℕ} →
+  EightTrials.Cross (Fin n) → CassonGauss.Tie n → CassonGauss.Tuple n → (Fin 4 → Fin n × Fin n) → ℝ
+'CassonGauss.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.tourSum : {n : ℕ} → EightTrials.Cross (Fin n) → CassonGauss.Tie n → Equiv.Perm (Fin n) → ℝ
+'CassonGauss.tourSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.remainder : {n : ℕ} → EightTrials.Cross (Fin n) → CassonGauss.Tie n → Equiv.Perm (Fin n) → ℝ
+'CassonGauss.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.short_remainder : ∀ {n : ℕ} (C : EightTrials.Cross (Fin n)) (tie : CassonGauss.Tie n)
+  (ω : Equiv.Perm (Fin n)),
+  ∃ R, CassonGauss.Short R ∧ (fun x => CassonGauss.remainder C tie ((CassonGauss.shuffle x) ω)) = R ∘ PassageAtoms.state
+'CassonGauss.short_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,16 @@
+@ShuffleCS.local_entries : ∀ {n N L k : ℕ} (h : L * 3 * k ≤ n) (s t : Fin L → Bool) (π : Perm (Fin n)) {B : ℕ}
+  (u : Fin (n + N) ↪o Fin B) (X Y : ShuffleCS.PairData B) {R : Exchange.Cube (Fin B)},
+  Short R →
+    ∀ (x : Fin (n + N) → Bool),
+      have e := ShuffleCS.slots h;
+      have ρ := ShuffleCS.arrange e s t π;
+      ShuffleCS.Entries
+        (fun a b c d =>
+          (R +
+              ordered (fun i j => X ((ShuffleCS.spread u ρ) i) ((ShuffleCS.spread u ρ) j)) fun i j =>
+                Y ((ShuffleCS.spread u ρ) i) ((ShuffleCS.spread u ρ) j))
+            (ShuffleCS.pad u (ShuffleCS.assemble (ShuffleCS.roleSlot e s t) x a b c d)))
+        fun a b c d =>
+        ShuffleCS.opposite (ShuffleCS.across (ShuffleCS.active u X)) (ShuffleCS.finalPair (ShuffleCS.active u Y)) s t
+          a.1 b.1 c.1 (π (e (0, a))) (π (e (1, b))) (π (e (2, c))) d
+'ShuffleCS.local_entries' depends on axioms: [propext, Classical.choice, Quot.sound]

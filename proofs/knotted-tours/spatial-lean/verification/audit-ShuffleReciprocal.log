@@ -1,0 +1,19 @@
+@ShuffleCS.arrowLabels : {n b : ℕ} → b = 2 * (n / 8) → Equiv.Perm (Fin n) → {i j : Fin b} → i ≠ j → Fin 8 ↪ Fin n
+'ShuffleCS.arrowLabels' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.arrows_exchange : ∀ {n b : ℕ} (hb : b = 2 * (n / 8)) (ω : Equiv.Perm (Fin n)) (C : EightTrials.Cross (Fin n))
+  {i j : Fin b} (h : i ≠ j),
+  CassonGauss.mixed (ShuffleCS.arrows hb C ω i j) = ↑(EightTrials.exchange C (ShuffleCS.arrowLabels hb ω h))
+'ShuffleCS.arrows_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.arrows_transpose : ∀ {n b : ℕ} (hb : b = 2 * (n / 8)) (ω : Equiv.Perm (Fin n))
+  (C : EightTrials.Cross (Fin n)) (i j : Fin b) (a d : Bool),
+  ShuffleCS.arrows hb (EightTrials.transpose C) ω i j a d = ShuffleCS.arrows hb C ω j i d a
+'ShuffleCS.arrows_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.arrows_mixed_transpose : ∀ {n b : ℕ} (hb : b = 2 * (n / 8)) (ω : Equiv.Perm (Fin n))
+  (C : EightTrials.Cross (Fin n)) (i j : Fin b),
+  CassonGauss.mixed (ShuffleCS.arrows hb (EightTrials.transpose C) ω i j) =
+    CassonGauss.mixed (ShuffleCS.arrows hb C ω j i)
+'ShuffleCS.arrows_mixed_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.arrows_symm : ∀ {n b : ℕ} (hb : b = 2 * (n / 8)) (ω : Equiv.Perm (Fin n)) {C : EightTrials.Cross (Fin n)},
+  EightTrials.Reciprocal C →
+    ∀ (i j : Fin b), CassonGauss.mixed (ShuffleCS.arrows hb C ω i j) = CassonGauss.mixed (ShuffleCS.arrows hb C ω j i)
+'ShuffleCS.arrows_symm' depends on axioms: [propext, Classical.choice, Quot.sound]

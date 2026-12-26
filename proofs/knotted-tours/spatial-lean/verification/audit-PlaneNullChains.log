@@ -1,0 +1,78 @@
+PlaneNull.Weight : Type
+'PlaneNull.Weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlaneNull.Skew : PlaneNull.Weight → Prop
+'PlaneNull.Skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.close : {α : Type u_1} → α × α → α → Fin 3 → α × α
+'_private.AuditPlaneNullChains.0.PlaneNull.close' depends on axioms: [propext]
+PlaneNull.pairSum : PlaneNull.Weight →
+  (Fin 3 → PlaneNull.Point × PlaneNull.Point) → (Fin 3 → PlaneNull.Point × PlaneNull.Point) → ℤ
+'PlaneNull.pairSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlaneNull.integrand : PlaneNull.Weight →
+  PlaneNull.Point × PlaneNull.Point → PlaneNull.Point × PlaneNull.Point → PlaneNull.Point × PlaneNull.Point → ℝ
+'PlaneNull.integrand' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlaneNull.cancel_vertex : ∀ (W : PlaneNull.Point × PlaneNull.Point → ℤ),
+  (∀ (e : PlaneNull.Point × PlaneNull.Point), W e.swap = -W e) →
+    ∀ (e : PlaneNull.Point × PlaneNull.Point) (p z : PlaneNull.Point),
+      ∑ j, ∑ k, W (PlaneNull.close (PlaneNull.close e p j) z k) = ∑ j, W (PlaneNull.close e p j)
+'_private.AuditPlaneNullChains.0.PlaneNull.cancel_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.close_right : ∀ {w : PlaneNull.Weight},
+  PlaneNull.Skew w →
+    ∀ (u : Fin 3 → PlaneNull.Point × PlaneNull.Point) (e : PlaneNull.Point × PlaneNull.Point) (p z : PlaneNull.Point),
+      ∑ k, PlaneNull.pairSum w u (PlaneNull.close (PlaneNull.close e p k) z) =
+        PlaneNull.pairSum w u (PlaneNull.close e p)
+'_private.AuditPlaneNullChains.0.PlaneNull.close_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.close_left : ∀ {w : PlaneNull.Weight},
+  PlaneNull.Skew w →
+    ∀ (v : Fin 3 → PlaneNull.Point × PlaneNull.Point) (e : PlaneNull.Point × PlaneNull.Point) (p z : PlaneNull.Point),
+      ∑ j, PlaneNull.pairSum w (PlaneNull.close (PlaneNull.close e p j) z) v =
+        PlaneNull.pairSum w (PlaneNull.close e p) v
+'_private.AuditPlaneNullChains.0.PlaneNull.close_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.nine : ∀ {w : PlaneNull.Weight},
+  PlaneNull.Skew w →
+    ∀ (e f : PlaneNull.Point × PlaneNull.Point) (p q : PlaneNull.Point) (z : PlaneNull.Point × PlaneNull.Point),
+      ∑ j, ∑ k, PlaneNull.integrand w (PlaneNull.close e p j) (PlaneNull.close f q k) z =
+        ↑(PlaneNull.pairSum w (PlaneNull.close e p) (PlaneNull.close f q))
+'_private.AuditPlaneNullChains.0.PlaneNull.nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.HasDiagram : {α : Type u_1} → [DecidableEq α] → PlaneNull.Weight → (α → PlaneNull.Point) → Prop
+'PlaneNull.HasDiagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.sides_exist : ∀ {α : Type u_1} [inst : DecidableEq α] [Nonempty α] (T : Finset α),
+  ∃ u, T.card = 3 → ∃ a b c, [a, b, c].Nodup ∧ T = {a, b, c} ∧ u = PlaneNull.close (a, b) c
+'_private.AuditPlaneNullChains.0.PlaneNull.sides_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.sides : {α : Type u_1} → [DecidableEq α] → [Nonempty α] → Finset α → Fin 3 → α × α
+'_private.AuditPlaneNullChains.0.PlaneNull.sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.side_ends : ∀ {α : Type u_1} [inst : DecidableEq α] [inst_1 : Nonempty α],
+  InfiniteRank.Endpoints PlaneNull.sides
+'_private.AuditPlaneNullChains.0.PlaneNull.side_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.mapped : {α : Type u_1} →
+  [DecidableEq α] → [Nonempty α] → (α → PlaneNull.Point) → Finset α → Fin 3 → PlaneNull.Point × PlaneNull.Point
+'_private.AuditPlaneNullChains.0.PlaneNull.mapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.mapped_cycle : ∀ {α : Type u_1} [inst : DecidableEq α] [inst_1 : Nonempty α] (x : α → PlaneNull.Point)
+  {T : Finset α}, T.card = 3 → ∃ e p, PlaneNull.mapped x T = PlaneNull.close e p
+'_private.AuditPlaneNullChains.0.PlaneNull.mapped_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.triangle_sum : ∀ {α : Type u_1} [inst : DecidableEq α] [inst_1 : Nonempty α] (F : Finset α → ZMod 2)
+  {T : Finset α}, T.card = 3 → ∑ i ∈ T, F (T.erase i) = ∑ j, F {(PlaneNull.sides T j).1, (PlaneNull.sides T j).2}
+'_private.AuditPlaneNullChains.0.PlaneNull.triangle_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.pair_mod : ∀ {α : Type u_1} [inst : DecidableEq α] [inst_1 : Nonempty α] {x : α → PlaneNull.Point}
+  {w : PlaneNull.Weight} {C : TriangleRank.Link α},
+  (∀ (a b c d : α), [a, b, c, d].Nodup → C {a, b} {c, d} = ↑(w (x a, x b) (x c, x d))) →
+    ∀ {T U : Finset α},
+      T.card = 3 →
+        U.card = 3 →
+          Disjoint T U → LinkParity.link C T U = ↑(PlaneNull.pairSum w (PlaneNull.mapped x T) (PlaneNull.mapped x U))
+'_private.AuditPlaneNullChains.0.PlaneNull.pair_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.HasDiagram.chainSample : ∀ {m : ℕ},
+  0 < m →
+    ∀ (μ : MeasureTheory.Measure PlaneNull.Point) {x : Fin m → PlaneNull.Point} {w : PlaneNull.Weight},
+      PlaneNull.HasDiagram w x → PlaneNull.Skew w → KernelRank.ChainSample μ (PlaneNull.integrand w) x
+'PlaneNull.HasDiagram.chainSample' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.measurable_close : ∀ {X : Type u_1} [inst : MeasurableSpace X] {e : X → PlaneNull.Point × PlaneNull.Point}
+  {z : X → PlaneNull.Point},
+  Measurable e → Measurable z → ∀ (j : Fin 3), Measurable fun p => PlaneNull.close (e p) (z p) j
+'_private.AuditPlaneNullChains.0.PlaneNull.measurable_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.measurable_integrand : ∀ {w : PlaneNull.Weight},
+  (Measurable fun p => ↑(w p.1 p.2)) → Measurable fun p => PlaneNull.integrand w p.1.1 p.1.2 p.2
+'PlaneNull.measurable_integrand' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.integrand_bound : ∀ {w : PlaneNull.Weight},
+  (∀ (e f : PlaneNull.Point × PlaneNull.Point), ‖↑(w e f)‖ ≤ 1) →
+    ∀ (e f z : PlaneNull.Point × PlaneNull.Point), ‖PlaneNull.integrand w e f z‖ ≤ 9
+'PlaneNull.integrand_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

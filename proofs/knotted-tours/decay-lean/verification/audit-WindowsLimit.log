@@ -1,0 +1,25 @@
+Adjacency.WindowsLimit : ℝ → ℝ → ℕ → ℝ → ℂ → Prop
+'Adjacency.WindowsLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Adjacency.limit_estimate : ∀ {b₀ : ℝ},
+  0 < b₀ →
+    ∃ C d,
+      0 < C ∧
+        0 < d ∧
+          ∀ {n : ℕ} {b t : ℝ} {z : ℂ},
+            0 < n →
+              0 < |b * t - ↑(round (b * t))| →
+                Adjacency.WindowsLimit b₀ b n t z →
+                  ‖z‖ ≤ C * Real.exp (-d * (↑n ^ 2 * |b * t - ↑(round (b * t))|) ^ (1 / 6))
+'Adjacency.limit_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Adjacency.petal_limit : ∀ {ρ b₀ : ℝ},
+  0 < ρ →
+    0 < b₀ →
+      ∃ A a,
+        0 < A ∧
+          0 < a ∧
+            ∀ {n : ℕ} {t : ℝ} {z : ℂ},
+              0 < n →
+                Adjacency.RankExperiment ρ n t z →
+                  (0 < |16 * t - ↑(round (16 * t))| → Adjacency.WindowsLimit b₀ 16 n t z) →
+                    ‖z‖ ≤ A * Real.exp (-a * (↑n ^ 2 * |t - ↑(round t)|) ^ (1 / 6))
+'Adjacency.petal_limit' depends on axioms: [propext, Classical.choice, Quot.sound]

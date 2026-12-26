@@ -1,0 +1,71 @@
+@SignWalsh.card_toggle : ∀ {ι : Type u_1} [inst : DecidableEq ι] (S T : Finset ι), #(S ∆ T) + 2 * #(S ∩ T) = #S + #T
+'SignWalsh.card_toggle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.chi : {ι : Type u_1} → [DecidableEq ι] → Finset ι → Finset ι → ℝ
+'SignWalsh.chi' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.chi_comm : ∀ {ι : Type u_1} [inst : DecidableEq ι] (S x : Finset ι), SignWalsh.chi S x = SignWalsh.chi x S
+'SignWalsh.chi_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.chi_mul : ∀ {ι : Type u_1} [inst : DecidableEq ι] (S T x : Finset ι),
+  SignWalsh.chi (S ∆ T) x = SignWalsh.chi S x * SignWalsh.chi T x
+'SignWalsh.chi_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.chi_shift : ∀ {ι : Type u_1} [inst : DecidableEq ι] (S x y : Finset ι),
+  SignWalsh.chi S (x ∆ y) = SignWalsh.chi S x * SignWalsh.chi S y
+'SignWalsh.chi_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.chi_single : ∀ {ι : Type u_1} [inst : DecidableEq ι] (S : Finset ι) (i : ι),
+  SignWalsh.chi S {i} = if i ∈ S then -1 else 1
+'SignWalsh.chi_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.chi_sq : ∀ {ι : Type u_1} [inst : DecidableEq ι] (S x : Finset ι), SignWalsh.chi S x ^ 2 = 1
+'SignWalsh.chi_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.sum_shift : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] (S : Finset ι) (f : Finset ι → ℝ),
+  ∑ x, f (x ∆ S) = ∑ x, f x
+'SignWalsh.sum_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.chi_sum : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] (S : Finset ι),
+  ∑ x, SignWalsh.chi S x = if S = ∅ then ↑(Fintype.card (Finset ι)) else 0
+'SignWalsh.chi_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.chi_orth : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] (S T : Finset ι),
+  ∑ x, SignWalsh.chi S x * SignWalsh.chi T x = if S = T then ↑(Fintype.card (Finset ι)) else 0
+'SignWalsh.chi_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.coeff : {ι : Type u_1} → [DecidableEq ι] → [Fintype ι] → (Finset ι → ℝ) → Finset ι → ℝ
+'SignWalsh.coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.inversion : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] (f : Finset ι → ℝ) (x : Finset ι),
+  ∑ S, SignWalsh.coeff f S * SignWalsh.chi S x = f x
+'SignWalsh.inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.plancherel : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] (f g : Finset ι → ℝ),
+  ∑ x, f x * g x = ↑(Fintype.card (Finset ι)) * ∑ S, SignWalsh.coeff f S * SignWalsh.coeff g S
+'SignWalsh.plancherel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.parseval : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] (f : Finset ι → ℝ),
+  ∑ x, f x ^ 2 = ↑(Fintype.card (Finset ι)) * ∑ S, SignWalsh.coeff f S ^ 2
+'SignWalsh.parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.coeff_delta : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] (f : Finset ι → ℝ)
+  (T S : Finset ι), SignWalsh.coeff (fun x => f x - f (x ∆ T)) S = SignWalsh.coeff f S * (1 - SignWalsh.chi S T)
+'SignWalsh.coeff_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.energy : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] (f : Finset ι → ℝ) (T : Finset ι),
+  ∑ x, (f x - f (x ∆ T)) ^ 2 = ↑(Fintype.card (Finset ι)) * ∑ S, SignWalsh.coeff f S ^ 2 * (2 * (1 - SignWalsh.chi S T))
+'SignWalsh.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.walk : {ι : Type u_1} → [DecidableEq ι] → Finset ι → Finset ι → ℝ
+'SignWalsh.walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.walk_eq : ∀ {ι : Type u_1} [inst : DecidableEq ι] (S x : Finset ι), SignWalsh.walk S x = ↑(#(x ∆ S)) - ↑(#x)
+'SignWalsh.walk_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.walk_sq : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] (S : Finset ι),
+  ∑ x, SignWalsh.walk S x ^ 2 = ↑(Fintype.card (Finset ι)) * ↑(#S)
+'SignWalsh.walk_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.even_coeff : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] (f : Finset ι → ℝ),
+  (∀ (x : Finset ι), f (x ∆ univ) = f x) → ∀ (i : ι), SignWalsh.coeff f {i} = 0
+'_private.AuditSignWalsh.0.SignWalsh.even_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.energy_bound : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] (f : Finset ι → ℝ),
+  (∀ (x : Finset ι), f (x ∆ univ) = f x) →
+    8 * ∑ x, f x ^ 2 ≤ 8 * ↑(Fintype.card (Finset ι)) * SignWalsh.coeff f ∅ ^ 2 + ∑ i, ∑ x, (f x - f (x ∆ {i})) ^ 2
+'_private.AuditSignWalsh.0.SignWalsh.energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.walk_even : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] (S x : Finset ι),
+  |SignWalsh.walk S (x ∆ univ)| = |SignWalsh.walk S x|
+'_private.AuditSignWalsh.0.SignWalsh.walk_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.walk_gradient : ∀ {ι : Type u_1} [inst : DecidableEq ι] (S x : Finset ι) (i : ι),
+  (|SignWalsh.walk S x| - |SignWalsh.walk S (x ∆ {i})|) ^ 2 ≤ if i ∈ S then 4 else 0
+'_private.AuditSignWalsh.0.SignWalsh.walk_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.walk_abs : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] (S : Finset ι),
+  ↑(Fintype.card (Finset ι)) * √(↑(#S) / 2) ≤ ∑ x, |SignWalsh.walk S x|
+'SignWalsh.walk_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.crossings : {ι : Type u_1} → [DecidableEq ι] → [Fintype ι] → Finset ι → ℝ
+'SignWalsh.crossings' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.crossings_lower : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] (S : Finset ι),
+  ↑(Fintype.card (Finset ι)) * √(↑(#S) / 2) ≤ 2 * SignWalsh.crossings S
+'SignWalsh.crossings_lower' depends on axioms: [propext, Classical.choice, Quot.sound]

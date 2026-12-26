@@ -1,0 +1,41 @@
+@ShuffleCS.Unused : {I : Type u_1} → {A : Type u_2} → {n : ℕ} → (Fin 3 × I × A ↪ Fin n) → Type
+'ShuffleCS.Unused' does not depend on any axioms
+ShuffleCS.Arrays : Type u_1 → Type u_2 → Type (max u_1 u_2)
+'ShuffleCS.Arrays' does not depend on any axioms
+@ShuffleCS.arrays : {I : Type u_1} → {A : Type u_2} → (Fin 3 × I × A → Bool) ≃ ShuffleCS.Arrays I A
+'ShuffleCS.arrays' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.unpack : {I : Type u_1} →
+  {A : Type u_2} → {n : ℕ} → (e : Fin 3 × I × A ↪ Fin n) → (Fin n → Bool) ≃ ShuffleCS.Unused e × ShuffleCS.Arrays I A
+'ShuffleCS.unpack' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.unpack_apply : ∀ {I : Type u_1} {A : Type u_2} {n : ℕ} (e : Fin 3 × I × A ↪ Fin n) (x : Fin n → Bool),
+  (ShuffleCS.unpack e) x =
+    (fun z => x ↑z, fun i a => x (e (0, i, a)), fun i a => x (e (1, i, a)), fun i a => x (e (2, i, a)))
+'ShuffleCS.unpack_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+ShuffleCS.Experiment : ℕ → Type u_1 → Type u_1
+'ShuffleCS.Experiment' does not depend on any axioms
+@ShuffleCS.experiment : {I : Type u_1} →
+  {A : Type u_2} →
+    {D : Type u_3} →
+      {n : ℕ} →
+        (e : Fin 3 × I × A ↪ Fin n) →
+          Equiv.Perm (Fin n) × ShuffleCS.Unused e → ShuffleCS.Input A A A D I → ShuffleCS.Experiment n D
+'ShuffleCS.experiment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.experiment_bits : ∀ {I : Type u_1} {A : Type u_2} {D : Type u_3} {n : ℕ} (e : Fin 3 × I × A ↪ Fin n)
+  (ω : Equiv.Perm (Fin n) × ShuffleCS.Unused e) (x : ShuffleCS.Input A A A D I),
+  (ShuffleCS.unpack e) ((ShuffleCS.experiment e ω x).2.1 ∘ ⇑(ShuffleCS.slotPerm e x.2.2.2.2.1 x.2.2.2.2.2)) =
+    (ω.2, x.1, x.2.1, x.2.2.1)
+'ShuffleCS.experiment_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.reassemble : {I : Type u_1} →
+  {A : Type u_2} →
+    {D : Type u_3} →
+      {n : ℕ} →
+        (e : Fin 3 × I × A ↪ Fin n) →
+          (Equiv.Perm (Fin n) × ShuffleCS.Unused e) × ShuffleCS.Input A A A D I ≃
+            ShuffleCS.Experiment n D × (I → Bool) × (I → Bool)
+'ShuffleCS.reassemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.experiment_expect : ∀ {I : Type u_1} {A : Type u_2} {D : Type u_3} {n : ℕ} (e : Fin 3 × I × A ↪ Fin n)
+  [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype A] [inst_3 : DecidableEq A] [inst_4 : Fintype D]
+  [inst_5 : DecidableEq D] (F : ShuffleCS.Experiment n D → ℂ),
+  (Finset.univ.expect fun ω => Finset.univ.expect fun x => F (ShuffleCS.experiment e ω x)) =
+    Finset.univ.expect fun y => F y
+'ShuffleCS.experiment_expect' depends on axioms: [propext, Classical.choice, Quot.sound]

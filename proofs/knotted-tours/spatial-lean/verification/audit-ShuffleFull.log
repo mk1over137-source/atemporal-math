@@ -1,0 +1,31 @@
+@ShuffleCS.Opposites : {I : Type u_1} →
+  {A : Type u_2} →
+    {D : Type u_3} →
+      [LinearOrder I] →
+        [DecidableEq A] →
+          [DecidableEq D] →
+            {n : ℕ} →
+              (Fin 3 × I × A ↪ Fin n) →
+                Perm (Fin n) → (Fin n → Fin n → ℝ) → (Fin n → D → ℝ) → (ShuffleCS.Input A A A D I → ℝ) → Prop
+'ShuffleCS.Opposites' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.fourth_evaluation : ∀ {I : Type u_1} {A : Type u_2} {D : Type u_3} [inst : LinearOrder I]
+  [inst_1 : Fintype I] [inst_2 : Fintype A] [inst_3 : Fintype D] [inst_4 : DecidableEq A] [inst_5 : DecidableEq D]
+  {n : ℕ} (e : Fin 3 × I × A ↪ Fin n) (π : Perm (Fin n)) (l : Fin n → Fin n → ℝ) (m : Fin n → D → ℝ)
+  (f : ShuffleCS.Input A A A D I → ℝ) (p : ShuffleCS.Sample A A A D I),
+  ShuffleCS.Opposites e π l m f → ∀ (s t : I → Bool), ShuffleCS.four f p s t = ShuffleCS.fourthSum e π l m p s t
+'ShuffleCS.fourth_evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.from_entries : ∀ {I : Type u_1} {A : Type u_2} {D : Type u_3} [inst : LinearOrder I] [inst_1 : Fintype I]
+  [inst_2 : Fintype A] [inst_3 : Fintype D] [inst_4 : DecidableEq A] [inst_5 : DecidableEq D] {n : ℕ}
+  (e : Fin 3 × I × A ↪ Fin n) (l : Fin n → Fin n → ℝ) (m : Fin n → D → ℝ) [Nonempty I] [Nonempty A] {Z : Type u_4}
+  [inst_8 : Fintype Z] [Nonempty Z],
+  (∀ (i j : Fin n), l i j = l j i) →
+    ∀ (f : Perm (Fin n) × Z → ShuffleCS.Input A A A D I → ℝ) (r : ℝ) {η M : ℝ},
+      0 < η →
+        0 < M →
+          M ^ 2 ≤ ↑(Fintype.card (A × A × A)) →
+            n ≤ 6 * Fintype.card I * Fintype.card A →
+              (∀ (ω : Perm (Fin n) × Z), ShuffleCS.Opposites e ω.1 l m (f ω)) →
+                ‖𝔼 ω, 𝔼 x, phase (r * f ω x)‖ ^ 64 ≤
+                  ↑(ShuffleCS.exceptional η M (ShuffleCS.pairTensor l m r)).dens +
+                    2 * Real.exp (-ShuffleCS.rate η (η ^ 2 / (8 * 36 ^ 2)) * ↑(Fintype.card I))
+'ShuffleCS.from_entries' depends on axioms: [propext, Classical.choice, Quot.sound]

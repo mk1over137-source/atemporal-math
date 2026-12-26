@@ -1,0 +1,41 @@
+@ExchangeMinor.restrict : {α : Type u_1} → {β : Type u_2} → TriangleRank.Link α → (β ↪ α) → TriangleRank.Link β
+'ExchangeMinor.restrict' depends on axioms: [propext, Quot.sound]
+@ExchangeMinor.restrict_tetra : ∀ {α : Type u_1} {β : Type u_2} [inst : DecidableEq α] [inst_1 : DecidableEq β]
+  {L : TriangleRank.Link α} (f : β ↪ α), TriangleRank.Tetra L → TriangleRank.Tetra (ExchangeMinor.restrict L f)
+'ExchangeMinor.restrict_tetra' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.restrict_parity : ∀ {α : Type u_1} {β : Type u_2} [inst : DecidableEq α] [inst_1 : DecidableEq β]
+  {L : TriangleRank.Link α} (f : β ↪ α), TriangleRank.Parity L → TriangleRank.Parity (ExchangeMinor.restrict L f)
+'ExchangeMinor.restrict_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.linked_six : ∀ {F : TriangleRank.Link (Fin 6)},
+  TriangleRank.Parity F → ∃ a b, a.card = 3 ∧ b.card = 3 ∧ Disjoint a b ∧ F a b = 1
+'_private.AuditMinorSplit.0.ExchangeMinor.linked_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.lands_in : ∀ {α : Type u_1} {β : Type u_2} (S : Finset α) (f : β ↪ α),
+  (∀ (i : β), f i ∈ S) → ∀ (t : Finset β), Finset.map f t ⊆ S
+'ExchangeMinor.lands_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.linked : ∀ {α : Type u_1} [inst : DecidableEq α] {L : TriangleRank.Link α},
+  TriangleRank.Parity L →
+    ∀ (S : Finset α), 6 ≤ S.card → ∃ a b, a.card = 3 ∧ b.card = 3 ∧ a ⊆ S ∧ b ⊆ S ∧ Disjoint a b ∧ L a b = 1
+'ExchangeMinor.linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.included : {α : Type u_1} → {S : Finset α} → {U : Finset ↥S} → TriangleRank.Triangle U → Finset α
+'ExchangeMinor.included' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.included_card : ∀ {α : Type u_1} {S : Finset α} {U : Finset ↥S} (x : TriangleRank.Triangle U),
+  (ExchangeMinor.included x).card = 3
+'ExchangeMinor.included_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.included_mem : ∀ {α : Type u_1} {S : Finset α} {U : Finset ↥S} (x : TriangleRank.Triangle U),
+  ExchangeMinor.included x ⊆ S
+'ExchangeMinor.included_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.included_disjoint : ∀ {α : Type u_1} {S : Finset α} {U V : Finset ↥S},
+  Disjoint U V →
+    ∀ (x : TriangleRank.Triangle U) (y : TriangleRank.Triangle V),
+      Disjoint (ExchangeMinor.included x) (ExchangeMinor.included y)
+'ExchangeMinor.included_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.split_rank : ∀ {α : Type u_1} [inst : DecidableEq α] {L : TriangleRank.Link α},
+  TriangleRank.Tetra L →
+    TriangleRank.Tetra (flip L) →
+      TriangleRank.Parity L →
+        ∀ (S : Finset α) (q : ℕ),
+          12 * q + 9 ≤ S.card →
+            ∃ U V,
+              Disjoint U V ∧
+                q < (TriangleRank.table L (fun x => ExchangeMinor.included x) fun y => ExchangeMinor.included y).rank
+'ExchangeMinor.split_rank' depends on axioms: [propext, Classical.choice, Quot.sound]

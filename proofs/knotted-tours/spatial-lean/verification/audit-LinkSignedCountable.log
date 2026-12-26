@@ -1,0 +1,12 @@
+@LinkOriented.separate : ∀ {ι : Type u_1} [Countable ι] (x y : ι → ℝ × ℝ),
+  ∃ t, ∀ (i : ι), (x i).1 + t * (x i).2 = (y i).1 + t * (y i).2 → x i = y i
+'_private.AuditLinkSignedCountable.0.LinkOriented.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.horizontal : ∀ {S : Set Point}, S.Countable → ∃ a b, Set.InjOn { a := a, b := b, c := 0 }.X S
+'_private.AuditLinkSignedCountable.0.LinkOriented.horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkOriented.level : Frame → Point → Point → Point → Point
+'_private.AuditLinkSignedCountable.0.LinkOriented.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.level_eq : ∀ {F : Frame} {p q r w : Point},
+  F.X p ≠ F.X q → w ∈ segment ℝ p q → F.X w = F.X r → w = LinkOriented.level F p q r
+'_private.AuditLinkSignedCountable.0.LinkOriented.level_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.countable_frame : ∀ {S : Set Point}, S.Countable → ∃ F, F.Good S
+'LinkOriented.countable_frame' depends on axioms: [propext, Classical.choice, Quot.sound]

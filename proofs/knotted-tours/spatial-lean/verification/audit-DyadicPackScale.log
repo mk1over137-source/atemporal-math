@@ -1,0 +1,43 @@
+DyadicPack.cast_div : ∀ (a b : ℕ), ↑(a / b) * ↑b ≤ ↑a
+'_private.AuditDyadicPackScale.0.DyadicPack.cast_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.small_root : ∀ {r h k M T W : ℕ} {D : ℝ},
+  0 < r →
+    0 < M →
+      2 ^ k ≤ M →
+        (D * ↑M) ^ r ≤ ↑W →
+          W ≤ ((2 * T + 1) * (2 ^ h * (2 * M) / 2 ^ k + 1)) ^ r → D * 2 ^ k ≤ (2 * ↑T + 1) * (2 * 2 ^ h + 1)
+'_private.AuditDyadicPackScale.0.DyadicPack.small_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.small_denominator : ∀ {r h k M T W : ℕ} {P : Finset (ZMod (2 ^ k))} {D X : ℝ},
+  0 < r →
+    0 < D →
+      2 ^ k ≤ M →
+        (D * ↑M) ^ r ≤ ↑W →
+          ↑T ≤ 2 ^ k * X →
+            4 * (2 * 2 ^ h + 1) * X ≤ D →
+              (∀ p ∈ P, IsUnit p) → DyadicPack.Common P r h M T W → P.Nonempty → 2 ^ k ≤ 2 * (2 * 2 ^ h + 1) / D
+'DyadicPack.small_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.large_root : ∀ {r h M W : ℕ} {D : ℝ},
+  0 < r →
+    0 < D →
+      0 < M → (D * ↑M) ^ r ≤ ↑W → ∀ {L : ℕ}, W ^ 2 ≤ ((4 * M + 1) * L * (4 * 2 ^ h)) ^ r → D ^ 2 * ↑M ≤ 20 * 2 ^ h * ↑L
+'_private.AuditDyadicPackScale.0.DyadicPack.large_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.absorb_area : ∀ {h k M T : ℕ} {D X : ℝ} {L : ℕ},
+  ↑T ≤ 2 ^ k * X →
+    2 * (1 + 64 * 2 ^ k * X ^ 2) * (20 * 2 ^ h) ≤ D ^ 2 * ↑M →
+      D ^ 2 * ↑M ≤ 20 * 2 ^ h * ↑L → 2 * (2 ^ k + 16 * (2 * T) ^ 2) ≤ L * 2 ^ k
+'_private.AuditDyadicPackScale.0.DyadicPack.absorb_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.short_radius : ∀ {h k M T : ℕ} {D X : ℝ} {L : ℕ},
+  0 < D →
+    0 < M → ↑T ≤ 2 ^ k * X → D ^ 2 * ↑M ≤ 20 * 2 ^ h * ↑L → ↑(4 * (2 * T) / L) ≤ 160 * 2 ^ h * X / (D ^ 2 * ↑M) * 2 ^ k
+'_private.AuditDyadicPackScale.0.DyadicPack.short_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.large_denominator : ∀ {r h k M T W : ℕ} {P : Finset (ZMod (2 ^ k))} {D X : ℝ},
+  0 < r →
+    0 < D →
+      0 < M →
+        M < 2 ^ k →
+          (D * ↑M) ^ r ≤ ↑W →
+            ↑T ≤ 2 ^ k * X →
+              2 * (1 + 64 * 2 ^ k * X ^ 2) * (20 * 2 ^ h) ≤ D ^ 2 * ↑M →
+                (∀ p ∈ P, IsUnit p) →
+                  DyadicPack.Common P r h M T W → ↑P.card ≤ 3 * (160 * 2 ^ h * X / (D ^ 2 * ↑M)) ^ 2 * (2 ^ k) ^ 2
+'DyadicPack.large_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]

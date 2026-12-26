@@ -1,0 +1,14 @@
+@ShuffleCS.links : {n : ℕ} → Cross (Fin n) → Perm (Fin n) → Fin (3 * (n / 16)) → Fin (3 * (n / 16)) → ℝ
+'ShuffleCS.links' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.linksV : {n : ℕ} → Cross (Fin n) → Perm (Fin n) → Fin (3 * (n / 16)) → Fin (n / 16) → ℝ
+'ShuffleCS.linksV' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.arrows_to_swap : ∀ {n : ℕ} (C : Cross (Fin n)) (ω : Perm (Fin n)) (i j : CassonGauss.Block n),
+  mixed (ShuffleCS.arrows ⋯ C ω i j) = ↑(swapLink C (⇑ω ∘ place i) (⇑ω ∘ place j))
+'ShuffleCS.arrows_to_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.active_links : ∀ {n : ℕ} (C : Cross (Fin n)) (ω : Perm (Fin n)),
+  Reciprocal C →
+    ShuffleCS.across (ShuffleCS.active (ShuffleCS.front ⋯) (ShuffleCS.arrows ⋯ (transpose C) ω)) = ShuffleCS.links C ω
+'ShuffleCS.active_links' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.active_final : ∀ {n : ℕ} (C : Cross (Fin n)) (ω : Perm (Fin n)),
+  ShuffleCS.finalPair (ShuffleCS.active (ShuffleCS.front ⋯) (ShuffleCS.arrows ⋯ C ω)) = ShuffleCS.linksV C ω
+'ShuffleCS.active_final' depends on axioms: [propext, Classical.choice, Quot.sound]

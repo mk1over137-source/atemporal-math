@@ -1,0 +1,44 @@
+@ShuffleCS.earlier_ab : ∀ {I : Type u_1} [inst : LinearOrder I] (s t : I → Bool) (i j : I),
+  ShuffleCS.earlier s t i j 0 1 ↔ i < j ∨ i = j ∧ s i = false
+'ShuffleCS.earlier_ab' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.earlier_ac : ∀ {I : Type u_1} [inst : LinearOrder I] (s t : I → Bool) (i k : I),
+  ShuffleCS.earlier s t i k 0 2 ↔ i < k ∨ i = k ∧ t i = false
+'ShuffleCS.earlier_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.earlier_bc : ∀ {I : Type u_1} [inst : LinearOrder I] (s t : I → Bool) (j k : I),
+  ShuffleCS.earlier s t j k 1 2 ↔ j < k ∨ j = k ∧ t j = false
+'ShuffleCS.earlier_bc' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.opposite_ab : ∀ {I : Type u_1} {D : Type u_2} [inst : LinearOrder I] {n : ℕ} (l : Fin n → Fin n → ℝ)
+  (m : Fin n → D → ℝ) (s s' t : I → Bool) {i j : I},
+  i ≠ j →
+    ∀ (k : I) (a b c : Fin n) (d : D),
+      ShuffleCS.opposite l m s t i j k a b c d = ShuffleCS.opposite l m s' t i j k a b c d
+'ShuffleCS.opposite_ab' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.opposite_c : ∀ {I : Type u_1} {D : Type u_2} [inst : LinearOrder I] {n : ℕ} (l : Fin n → Fin n → ℝ)
+  (m : Fin n → D → ℝ) (s t t' : I → Bool) {i k : I},
+  i ≠ k →
+    ∀ (a b c : Fin n) (d : D), ShuffleCS.opposite l m s t i i k a b c d = ShuffleCS.opposite l m s t' i i k a b c d
+'ShuffleCS.opposite_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.opposite_same : ∀ {I : Type u_1} {D : Type u_2} [inst : LinearOrder I] {n : ℕ} (l : Fin n → Fin n → ℝ)
+  (m : Fin n → D → ℝ),
+  (∀ (i j : Fin n), l i j = l j i) →
+    ∀ (s t : I → Bool) (i : I) (a b c : Fin n) (d : D),
+      ShuffleCS.opposite l m s t i i i a b c d = ShuffleCS.entry (l a c * m b d) (l b c * m a d) (s i) (t i)
+'ShuffleCS.opposite_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.opposite_difference : ∀ {I : Type u_1} {D : Type u_2} [inst : LinearOrder I] {n : ℕ} (l : Fin n → Fin n → ℝ)
+  (m : Fin n → D → ℝ),
+  (∀ (i j : Fin n), l i j = l j i) →
+    ∀ (s t : (I → Bool) × (I → Bool)) (i j k : I) (a b c : Fin n) (d : D),
+      ShuffleCS.opposite l m s.1 t.1 i j k a b c d - ShuffleCS.opposite l m s.2 t.1 i j k a b c d -
+          (ShuffleCS.opposite l m s.1 t.2 i j k a b c d - ShuffleCS.opposite l m s.2 t.2 i j k a b c d) =
+        if j = i then
+          if k = i then ShuffleCS.change s i * ShuffleCS.change t i * (2 * (l a c * m b d - l b c * m a d)) else 0
+        else 0
+'ShuffleCS.opposite_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.mixed_pairs : ∀ {I : Type u_1} {A : Type u_2} {D : Type u_3} [inst : LinearOrder I] {n : ℕ}
+  [inst_1 : Fintype I] [inst_2 : Fintype A] [inst_3 : Fintype D] (e : Fin 3 × I × A ↪ Fin n) (π : Equiv.Perm (Fin n))
+  (l : Fin n → Fin n → ℝ) (m : Fin n → D → ℝ),
+  (∀ (i j : Fin n), l i j = l j i) →
+    ∀ (f : ShuffleCS.Input A A A D I → ℝ) (p : ShuffleCS.Sample A A A D I) (r : ℝ),
+      (∀ (s t : I → Bool), ShuffleCS.four f p s t = ShuffleCS.fourthSum e π l m p s t) →
+        r * ShuffleCS.mixed f p = ShuffleCS.grouped (fun d => ShuffleCS.table (ShuffleCS.pairTensor l m r d) e π) p
+'ShuffleCS.mixed_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]

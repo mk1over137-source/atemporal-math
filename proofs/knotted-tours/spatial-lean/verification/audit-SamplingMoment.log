@@ -1,0 +1,71 @@
+@BlockSampling.successes : {N : ℕ} → {Ω : Type u_1} → ℕ → (Finset (Fin N) → Set Ω) → Ω → ℝ
+'BlockSampling.successes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BlockSampling.successes_eq : ∀ {N d : ℕ} {Ω : Type u_1} (E : Finset (Fin N) → Set Ω) (ω : Ω),
+  BlockSampling.successes d E ω = ↑{s ∈ BlockSampling.choices N d | ω ∈ E s}.card
+'BlockSampling.successes_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BlockSampling.centered : {Ω : Type u_1} → [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → Set Ω → Ω → ℝ
+'_private.AuditSamplingMoment.0.BlockSampling.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BlockSampling.centered_mul : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {s t : Set Ω},
+  (fun ω => BlockSampling.centered μ s ω * BlockSampling.centered μ t ω) = fun ω =>
+    (s ∩ t).indicator 1 ω - s.indicator 1 ω * μ.real t - t.indicator 1 ω * μ.real s + μ.real s * μ.real t
+'_private.AuditSamplingMoment.0.BlockSampling.centered_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BlockSampling.centered_moment : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {s t : Set Ω},
+  MeasurableSet s →
+    MeasurableSet t →
+      MeasureTheory.Integrable (fun ω => BlockSampling.centered μ s ω * BlockSampling.centered μ t ω) μ ∧
+        ∫ (ω : Ω), BlockSampling.centered μ s ω * BlockSampling.centered μ t ω ∂μ = μ.real (s ∩ t) - μ.real s * μ.real t
+'_private.AuditSamplingMoment.0.BlockSampling.centered_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@BlockSampling.variance_sum : ∀ {N d : ℕ} {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {E : Finset (Fin N) → Set Ω},
+  (∀ i ∈ BlockSampling.choices N d, MeasurableSet (E i)) →
+    MeasureTheory.Integrable (fun ω => (∑ i ∈ BlockSampling.choices N d, BlockSampling.centered μ (E i) ω) ^ 2) μ ∧
+      ∫ (ω : Ω), (∑ i ∈ BlockSampling.choices N d, BlockSampling.centered μ (E i) ω) ^ 2 ∂μ =
+        ∑ i ∈ BlockSampling.choices N d,
+          ∑ j ∈ BlockSampling.choices N d, (μ.real (E i ∩ E j) - μ.real (E i) * μ.real (E j))
+'_private.AuditSamplingMoment.0.BlockSampling.variance_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BlockSampling.weighted_bound : ∀ {N d : ℕ} {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {E : Finset (Fin N) → Set Ω} {ρ : ℝ},
+  (∀ s ∈ BlockSampling.choices N d, MeasurableSet (E s)) →
+    0 ≤ ρ →
+      (∀ s ∈ BlockSampling.choices N d, ρ ≤ μ.real (E s)) →
+        μ.real {ω | BlockSampling.successes d E ω < ρ / 2 * ↑(N.choose d)} * (ρ / 2 * ↑(N.choose d)) ^ 2 ≤
+          ∑ i ∈ BlockSampling.choices N d,
+            ∑ j ∈ BlockSampling.choices N d, (μ.real (E i ∩ E j) - μ.real (E i) * μ.real (E j))
+'_private.AuditSamplingMoment.0.BlockSampling.weighted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BlockSampling.covariance_sum : ∀ {N d : ℕ} {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {E : Finset (Fin N) → Set Ω} {δ : ℝ},
+  0 ≤ δ →
+    (∀ i ∈ BlockSampling.choices N d,
+        ∀ j ∈ BlockSampling.choices N d, Disjoint i j → μ.real (E i ∩ E j) - μ.real (E i) * μ.real (E j) ≤ δ) →
+      ∑ i ∈ BlockSampling.choices N d,
+          ∑ j ∈ BlockSampling.choices N d, (μ.real (E i ∩ E j) - μ.real (E i) * μ.real (E j)) ≤
+        ↑(N.choose d) ^ 2 * (δ + ↑d ^ 2 / ↑N)
+'_private.AuditSamplingMoment.0.BlockSampling.covariance_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BlockSampling.sampling_bound : ∀ {N d : ℕ} {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {E : Finset (Fin N) → Set Ω} {ρ δ : ℝ},
+  (∀ s ∈ BlockSampling.choices N d, MeasurableSet (E s)) →
+    0 < ρ →
+      (∀ s ∈ BlockSampling.choices N d, ρ ≤ μ.real (E s)) →
+        0 ≤ δ →
+          (∀ i ∈ BlockSampling.choices N d,
+              ∀ j ∈ BlockSampling.choices N d, Disjoint i j → μ.real (E i ∩ E j) - μ.real (E i) * μ.real (E j) ≤ δ) →
+            μ.real {ω | BlockSampling.successes d E ω < ρ / 2 * ↑(N.choose d)} ≤ 4 * (δ + ↑d ^ 2 / ↑N) / ρ ^ 2
+'BlockSampling.sampling_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BlockSampling.independent_sampling : ∀ {N d : ℕ} {Ω : Type u_1} [inst : MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {β : Fin N → Type u_2}
+  [inst_2 : (i : Fin N) → MeasurableSpace (β i)] {X : (i : Fin N) → Ω → β i},
+  ProbabilityTheory.iIndepFun X μ →
+    (∀ (i : Fin N), Measurable (X i)) →
+      ∀ (A : (s : Finset (Fin N)) → Set ((i : ↥s) → β ↑i)),
+        (∀ s ∈ BlockSampling.choices N d, MeasurableSet (A s)) →
+          ∀ {ρ : ℝ},
+            0 < ρ →
+              (∀ s ∈ BlockSampling.choices N d, ρ ≤ μ.real {ω | (fun i => X (↑i) ω) ∈ A s}) →
+                μ.real
+                    {ω |
+                      BlockSampling.successes d (fun s => {u | (fun i => X (↑i) u) ∈ A s}) ω < ρ / 2 * ↑(N.choose d)} ≤
+                  4 * (↑d ^ 2 / ↑N) / ρ ^ 2
+'BlockSampling.independent_sampling' depends on axioms: [propext, Classical.choice, Quot.sound]

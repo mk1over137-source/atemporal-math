@@ -1,0 +1,29 @@
+CassonGauss.Tuple : ℕ → Type
+'CassonGauss.Tuple' does not depend on any axioms
+@CassonGauss.active : {n : ℕ} → Fin n → Prop
+'CassonGauss.active' does not depend on any axioms
+@CassonGauss.visible : {n : ℕ} → CassonGauss.Tuple n → Finset (CassonGauss.Block n)
+'CassonGauss.visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.mem_visible : ∀ {n : ℕ} (p : CassonGauss.Tuple n) (i : CassonGauss.Block n),
+  i ∈ CassonGauss.visible p ↔ ∃ a, CassonGauss.active (p a) ∧ ↑(p a) / 4 = ↑i
+'CassonGauss.mem_visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.names : ∀ {n : ℕ} (p : CassonGauss.Tuple n),
+  Finset.image Fin.val (CassonGauss.visible p) = Finset.image (fun a => ↑(p a) / 4) {a | CassonGauss.active (p a)}
+'_private.AuditCassonGaussSupport.0.CassonGauss.names' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.all_active : ∀ {n : ℕ} {p : CassonGauss.Tuple n},
+  ¬(CassonGauss.visible p).card ≤ 3 → (∀ (a : Fin 4), CassonGauss.active (p a)) ∧ Function.Injective fun a => ↑(p a) / 4
+'_private.AuditCassonGaussSupport.0.CassonGauss.all_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.pick : {n : ℕ} → CassonGauss.Quad (CassonGauss.Block n) → CassonGauss.Tuple 3 → CassonGauss.Tuple n
+'CassonGauss.pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.strict_pick : ∀ {n : ℕ} (q : CassonGauss.Quad (CassonGauss.Block n)) (s : CassonGauss.Tuple 3),
+  StrictMono (CassonGauss.pick q s)
+'CassonGauss.strict_pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.four_pick : ∀ {n : ℕ} (q : CassonGauss.Quad (CassonGauss.Block n)) (s : CassonGauss.Tuple 3),
+  ¬(CassonGauss.visible (CassonGauss.pick q s)).card ≤ 3
+'CassonGauss.four_pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.pick_inj : ∀ {n : ℕ} {q r : CassonGauss.Quad (CassonGauss.Block n)} {s t : CassonGauss.Tuple 3},
+  CassonGauss.pick q s = CassonGauss.pick r t → q = r ∧ s = t
+'CassonGauss.pick_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.exists_pick : ∀ {n : ℕ} (p : CassonGauss.Tuple n),
+  Monotone p → ¬(CassonGauss.visible p).card ≤ 3 → ∃ q s, CassonGauss.pick q s = p
+'CassonGauss.exists_pick' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,20 @@
+@StraightTour.random_law : ∀ {n : ℕ} {ν : ProbabilityMeasure Point} {S : List (Arrow (TourTime n)) → Prop}
+  {K : List (Arrow (TourTime n)) → Polynomial ℤ} {L : Arrow (TourTime n) → List (Arrow (TourTime n)) → Polynomial ℤ},
+  PlanesNull ↑ν →
+    Conway S K L →
+      (∀ (x : Fin n → Point), Regular x → S (diagram (straight x) 1)) →
+        ((vertexLaw (Fin n) ν).map fun x => (K (diagram (straight x) 1)).coeff 2) = law n ν
+'StraightTour.random_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+StraightTour.random_coefficients : ∃ c C,
+  0 < c ∧
+    0 < C ∧
+      ∀ (n : ℕ),
+        0 < n →
+          ∀ (ν : ProbabilityMeasure Point),
+            PlanesNull ↑ν →
+              ∀ {S : List (Arrow (TourTime n)) → Prop} {K : List (Arrow (TourTime n)) → Polynomial ℤ}
+                {L : Arrow (TourTime n) → List (Arrow (TourTime n)) → Polynomial ℤ},
+                Conway S K L →
+                  (∀ (x : Fin n → Point), Regular x → S (diagram (straight x) 1)) →
+                    StraightTour.Bounds c C n ((vertexLaw (Fin n) ν).map fun x => (K (diagram (straight x) 1)).coeff 2)
+'StraightTour.random_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]

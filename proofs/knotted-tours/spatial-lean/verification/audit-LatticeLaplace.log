@@ -1,0 +1,18 @@
+LatticeLimit.laplaceTerm : ℂ → ℕ → ℝ → ℂ
+'LatticeLimit.laplaceTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.magnitude : ∀ {z : ℂ} (k : ℕ) {x : ℝ},
+  0 ≤ x → ‖LatticeLimit.laplaceTerm z k x‖ = x ^ ↑k * Real.exp (- -z.re * x)
+'_private.AuditLatticeLaplace.0.LatticeLimit.magnitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.integrable_laplace : ∀ {z : ℂ},
+  z.re < 0 → ∀ (k : ℕ), MeasureTheory.IntegrableOn (LatticeLimit.laplaceTerm z k) (Set.Ioi 0) MeasureTheory.volume
+'LatticeLimit.integrable_laplace' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.vanishes : ∀ {z : ℂ},
+  z.re < 0 → ∀ (k : ℕ), Filter.Tendsto (LatticeLimit.laplaceTerm z k) Filter.atTop (nhds 0)
+'_private.AuditLatticeLaplace.0.LatticeLimit.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.derivative : ∀ (z : ℂ) (k : ℕ) (x : ℝ),
+  HasDerivAt (LatticeLimit.laplaceTerm z (k + 1))
+    (↑(k + 1) * LatticeLimit.laplaceTerm z k x + z * LatticeLimit.laplaceTerm z (k + 1) x) x
+'_private.AuditLatticeLaplace.0.LatticeLimit.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.laplace_integral : ∀ {z : ℂ},
+  z.re < 0 → ∀ (k : ℕ), ∫ (x : ℝ) in Set.Ioi 0, LatticeLimit.laplaceTerm z k x = ↑k.factorial / (-z) ^ (k + 1)
+'LatticeLimit.laplace_integral' depends on axioms: [propext, Classical.choice, Quot.sound]

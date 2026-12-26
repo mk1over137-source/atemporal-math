@@ -1,0 +1,26 @@
+@TourObservable.Clear : {n : ℕ} → (Fin n → Point) → Prop
+'TourObservable.Clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.Clear.relabel : ∀ {n : ℕ} {x : Fin n → Point},
+  TourObservable.Clear x → ∀ (ω : Equiv.Perm (Fin n)), TourObservable.Clear (x ∘ ⇑ω)
+'TourObservable.Clear.relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.relabel_iff : ∀ {n : ℕ} (x : Fin n → Point) (ω : Equiv.Perm (Fin n)),
+  TourObservable.Clear (x ∘ ⇑ω) ↔ TourObservable.Clear x
+'TourObservable.relabel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.coord_at : ∀ {n : ℕ} (x : Fin n → Point) (i : Fin n) (j : Fin 3), ContinuousAt (fun y => (y i).ofLp j) x
+'_private.AuditObservableView.0.TourObservable.coord_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.slope_at : ∀ {n : ℕ} {x : Fin n → Point},
+  Projected x → ∀ (i j : Fin n), ContinuousAt (fun y => PlaneNull.slope (y i, y j)) x
+'_private.AuditObservableView.0.TourObservable.slope_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.cut_at : ∀ {n : ℕ} {x : Fin n → Point},
+  Projected x →
+    ∀ {i j k l : Fin n}, [i, j, k, l].Nodup → ContinuousAt (fun y => TourObservable.cut (y i, y j) (y k, y l)) x
+'_private.AuditObservableView.0.TourObservable.cut_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.distinct_near : ∀ {n : ℕ} {x : Fin n → Point} {f g : (Fin n → Point) → ℝ},
+  ContinuousAt f x → ContinuousAt g x → f x ≠ g x → ∀ᶠ (y : Fin n → Point) in 𝓝 x, f y ≠ g y
+'_private.AuditObservableView.0.TourObservable.distinct_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.projected_near : ∀ {n : ℕ} {x : Fin n → Point}, Projected x → ∀ᶠ (y : Fin n → Point) in 𝓝 x, Projected y
+'_private.AuditObservableView.0.TourObservable.projected_near' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@TourObservable.clear_open : ∀ {n : ℕ}, IsOpen {x | TourObservable.Clear x}
+'TourObservable.clear_open' depends on axioms: [propext, Classical.choice, Quot.sound]

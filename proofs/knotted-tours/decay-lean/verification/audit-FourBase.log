@@ -1,0 +1,14 @@
+FourWalk.Pair : Type
+'FourWalk.Pair' does not depend on any axioms
+FourWalk.Sample : ℕ → Type
+'FourWalk.Sample' does not depend on any axioms
+FourWalk.delta : FourWalk.Pair → ℝ
+'FourWalk.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourWalk.walk : {m : ℕ} → FourWalk.Sample m → ℝ
+'FourWalk.walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourWalk.Quad : ℕ → Type
+'FourWalk.Quad' does not depend on any axioms
+@FourWalk.product : {m : ℕ} → FourWalk.Quad m → ℝ
+'FourWalk.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourWalk.T : ℕ → ℝ → ℝ
+'FourWalk.T' depends on axioms: [propext, Classical.choice, Quot.sound]

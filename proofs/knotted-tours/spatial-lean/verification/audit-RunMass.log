@@ -1,0 +1,23 @@
+StraightTour.Second : ℝ → Prop
+'StraightTour.Second' depends on axioms: [propext, Classical.choice, Quot.sound]
+StraightTour.window : ℝ → ℕ → Finset ℤ
+'StraightTour.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.window_mem : ∀ {n : ℕ} {R : ℝ} (i : ℤ), i ∈ StraightTour.window R n ↔ |↑i| ≤ R * ↑n ^ 2
+'_private.AuditRunMass.0.StraightTour.window_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.window_card : ∀ {n : ℕ} {R : ℝ}, 0 ≤ R → 0 < n → ↑(StraightTour.window R n).card ≤ (2 * R + 1) * ↑n ^ 2
+'_private.AuditRunMass.0.StraightTour.window_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.window_atom : ∀ {n : ℕ} {R : ℝ} {μ : ProbabilityMeasure ℤ},
+  0 ≤ R →
+    0 < n →
+      1 / 2 ≤ (↑μ).real ↑(StraightTour.window R n) →
+        ∃ k ∈ StraightTour.window R n, 1 / (2 * (2 * R + 1)) / ↑n ^ 2 ≤ atom μ k
+'StraightTour.window_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.window_largest : ∀ {n : ℕ} {R : ℝ} {μ : ProbabilityMeasure ℤ},
+  0 ≤ R → 0 < n → 1 / 2 ≤ (↑μ).real ↑(StraightTour.window R n) → 1 / (2 * (2 * R + 1)) / ↑n ^ 2 ≤ largest μ
+'StraightTour.window_largest' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.moment_window : ∀ {n : ℕ} {R : ℝ} {μ : ProbabilityMeasure ℤ},
+  0 < R →
+    0 < n →
+      Integrable (fun k => ↑k ^ 2) ↑μ →
+        ∫ (k : ℤ), ↑k ^ 2 ∂↑μ ≤ (R * ↑n ^ 2) ^ 2 / 2 → 1 / 2 ≤ (↑μ).real ↑(StraightTour.window R n)
+'StraightTour.moment_window' depends on axioms: [propext, Classical.choice, Quot.sound]

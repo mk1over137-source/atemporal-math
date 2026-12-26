@@ -1,0 +1,41 @@
+DensityEstimate.timeAlpha : Bool → ℕ → ℝ
+'_private.AuditTimeVariance.0.DensityEstimate.timeAlpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+DensityEstimate.fullVariance : Bool → ℝ → ℝ → ℝ
+'DensityEstimate.fullVariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+DensityEstimate.timeVariance : Bool → ℕ → ℝ → ℝ → ℝ
+'DensityEstimate.timeVariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.projection_variance : ∀ {Ω : Type u_1} {m : MeasurableSpace Ω} [m₀ : MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {X : Ω → ℝ},
+  m ≤ m₀ →
+    MeasureTheory.MemLp X 2 μ →
+      ∫ (ω : Ω), (X ω - μ[X | m] ω) ^ 2 ∂μ = ProbabilityTheory.variance X μ - ProbabilityTheory.variance μ[X | m] μ
+'DensityEstimate.projection_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.projection_time_error : ∀ {Ω : Type u_1} {m : MeasurableSpace Ω} [m₀ : MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {X : Ω → ℝ},
+  m ≤ m₀ →
+    MeasureTheory.MemLp X 2 μ →
+      ∀ {grid : Bool} {M : ℕ} {T U t u : ℝ},
+        ProbabilityTheory.variance X μ = DensityEstimate.fullVariance grid T U →
+          ProbabilityTheory.variance μ[X | m] μ = DensityEstimate.timeVariance grid M t u →
+            ∫ (ω : Ω), (X ω - μ[X | m] ω) ^ 2 ∂μ =
+              DensityEstimate.fullVariance grid T U - DensityEstimate.timeVariance grid M t u
+'DensityEstimate.projection_time_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+DensityEstimate.choose_four_lower : ∀ (M : ℕ), ↑M ^ 4 ≤ 24 * ↑(M.choose 4) + 6 * ↑M ^ 3
+'_private.AuditTimeVariance.0.DensityEstimate.choose_four_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DensityEstimate.time_lower : ∀ (grid : Bool) (M : ℕ) (T : ℝ) {U : ℝ},
+  0 ≤ U →
+    DensityEstimate.timeAlpha grid M * U + (↑M ^ 4)⁻¹ * (↑(M.choose 4) * T ^ 2) ≤
+      DensityEstimate.timeVariance grid M T U
+'_private.AuditTimeVariance.0.DensityEstimate.time_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+DensityEstimate.alpha_gap : ∀ (grid : Bool) {M : ℕ},
+  0 < M → (if grid = true then 1 / 8 else 1 / 24) - DensityEstimate.timeAlpha grid M ≤ 1 / ↑M
+'_private.AuditTimeVariance.0.DensityEstimate.alpha_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.quartic_gap : ∀ {M : ℕ}, 0 < M → 1 / 24 - (↑M ^ 4)⁻¹ * ↑(M.choose 4) ≤ 2 / ↑M
+'_private.AuditTimeVariance.0.DensityEstimate.quartic_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+DensityEstimate.timeVariance_gap : ∀ (grid : Bool) {M : ℕ},
+  0 < M →
+    ∀ (T : ℝ) {U : ℝ},
+      0 ≤ U → DensityEstimate.fullVariance grid T U - DensityEstimate.timeVariance grid M T U ≤ (2 * T ^ 2 + U) / ↑M
+'DensityEstimate.timeVariance_gap' depends on axioms: [propext, Classical.choice, Quot.sound]

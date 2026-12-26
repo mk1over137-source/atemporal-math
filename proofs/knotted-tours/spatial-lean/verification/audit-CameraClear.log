@@ -1,0 +1,11 @@
+@TourObservable.separate_of_all : ∀ {n : ℕ} {x : Fin n → Point},
+  Projected x →
+    (∀ (z : Fin 6 ↪ Fin n), TourObservable.tripleTest (x (z 0)) (x (z 1)) (x (z 2)) (x (z 3)) (x (z 4)) (x (z 5)) ≠ 0) →
+      TourObservable.Separate x
+'_private.AuditCameraClear.0.TourObservable.separate_of_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.viewable_depth : ∀ {n : ℕ} {x : Fin n → Point},
+  GeneralPosition x → (Function.Injective fun i => (x i).ofLp 2) → TourObservable.Viewable x
+'TourObservable.viewable_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.clear_exists : ∀ {n : ℕ} {x : Fin n → Point},
+  GeneralPosition x → ∃ a b t, TourObservable.Regular (TourObservable.view t (⇑(TourObservable.depth a b) ∘ x))
+'TourObservable.clear_exists' depends on axioms: [propext, Classical.choice, Quot.sound]

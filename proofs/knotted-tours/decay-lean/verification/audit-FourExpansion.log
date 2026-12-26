@@ -1,0 +1,8 @@
+@FourWalk.Expansion : {g m : ℕ} → ℝ → (FourWalk.Input g m → ℝ) → Prop
+'FourWalk.Expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourWalk.change_sum : ∀ {g m : ℕ} {ι : Type} [inst : Fintype ι] (f : ι → FourWalk.Input g m → ℝ)
+  (p : FourWalk.Both g m), FourWalk.change (fun x => ∑ i, f i x) p = ∑ i, FourWalk.change (f i) p
+'_private.AuditFourExpansion.0.FourWalk.change_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourWalk.Expansion.blocks : ∀ {g m : ℕ} {b : ℝ} {f : FourWalk.Input g m → ℝ},
+  FourWalk.Expansion b f → FourWalk.Blocks b f
+'FourWalk.Expansion.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]

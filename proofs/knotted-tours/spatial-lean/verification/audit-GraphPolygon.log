@@ -1,0 +1,22 @@
+@StraightTour.polygon : {n : ℕ} → [NeZero n] → (Fin n → PlaneNull.Point) → Equiv.Perm (Fin n) → Set PlaneNull.Point
+'StraightTour.polygon' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.polygon_rotate : ∀ {n : ℕ} [inst : NeZero n] (x : Fin n → PlaneNull.Point) (ω : Equiv.Perm (Fin n))
+  (k : Fin n), StraightTour.polygon x (Equiv.trans (Equiv.addRight k) ω) = StraightTour.polygon x ω
+'StraightTour.polygon_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+StraightTour.Ambient : Set PlaneNull.Point → Set PlaneNull.Point → Prop
+'StraightTour.Ambient' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.Transport.polygon_ambient : ∀ {n : ℕ} [inst : NeZero n] {x y : Fin n → PlaneNull.Point},
+  StraightTour.Transport x y →
+    ∀ (ω : Equiv.Perm (Fin n)), StraightTour.Ambient (StraightTour.polygon x ω) (StraightTour.polygon y ω)
+'StraightTour.Transport.polygon_ambient' depends on axioms: [propext, Classical.choice, Quot.sound]
+StraightTour.Ambient.refl : ∀ (U : Set PlaneNull.Point), StraightTour.Ambient U U
+'StraightTour.Ambient.refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.Ambient.symm : ∀ {U V : Set PlaneNull.Point}, StraightTour.Ambient U V → StraightTour.Ambient V U
+'StraightTour.Ambient.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.Ambient.trans : ∀ {U V W : Set PlaneNull.Point},
+  StraightTour.Ambient U V → StraightTour.Ambient V W → StraightTour.Ambient U W
+'StraightTour.Ambient.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+StraightTour.Ambient.equivalence : Equivalence StraightTour.Ambient
+'StraightTour.Ambient.equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+StraightTour.ambientSetoid : Setoid (Set PlaneNull.Point)
+'StraightTour.ambientSetoid' depends on axioms: [propext, Classical.choice, Quot.sound]

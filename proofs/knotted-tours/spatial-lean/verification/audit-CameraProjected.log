@@ -1,0 +1,19 @@
+@TourObservable.projected_obstruction : ∀ {n : ℕ} {x : Fin n → PlaneNull.Point} (i j : Fin n),
+  i ≠ j →
+    (x i).ofLp 1 = (x j).ofLp 1 →
+      (x i).ofLp 2 = (x j).ofLp 2 → ∀ (t : TourObservable.Parameters), ¬PlaneNull.Projected (TourObservable.view t x)
+'TourObservable.projected_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.projected_dense : ∀ {n : ℕ} {x : Fin n → PlaneNull.Point},
+  PlaneNull.GeneralPosition x →
+    (Function.Injective fun i => (x i).ofLp 2) → Dense {t | PlaneNull.Projected (TourObservable.view t x)}
+'TourObservable.projected_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.coord_cont : ∀ {n : ℕ} (x : Fin n → PlaneNull.Point) (i : Fin n) (j : Fin 3),
+  Continuous fun t => (TourObservable.view t x i).ofLp j
+'_private.AuditCameraProjected.0.TourObservable.coord_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.slope_cont : ∀ {n : ℕ} {x : Fin n → PlaneNull.Point} {t : TourObservable.Parameters},
+  PlaneNull.Projected (TourObservable.view t x) →
+    ∀ (i j : Fin n), ContinuousAt (fun s => PlaneNull.slope (TourObservable.view s x i, TourObservable.view s x j)) t
+'_private.AuditCameraProjected.0.TourObservable.slope_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.projected_open : ∀ {n : ℕ} (x : Fin n → PlaneNull.Point),
+  IsOpen {t | PlaneNull.Projected (TourObservable.view t x)}
+'TourObservable.projected_open' depends on axioms: [propext, Classical.choice, Quot.sound]

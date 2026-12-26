@@ -1,0 +1,21 @@
+SharpTour.Filtered : ℕ → ℝ → ℝ → Prop
+'SharpTour.Filtered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SharpTour.uniformize : ∀ {r : ℕ},
+  0 < r → (∀ (α : ℝ), 0 < α → ∃ E, 0 < E ∧ SharpTour.Filtered r α E) → ∃ E, 0 < E ∧ SharpTour.Upper E
+'_private.AuditSharpUpper.0.SharpTour.uniformize' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharpTour.upper : ∃ E, 0 < E ∧ SharpTour.Upper E
+'SharpTour.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharpTour.spatial : ∃ E,
+  0 < E ∧
+    ∀ {n : ℕ},
+      0 < n →
+        ∀ (v : Fin n → PlaneNull.Point) (g : Finset (Fin n) → List LinkParity.Side),
+          Function.Injective v →
+            (∀ (i j : Fin n), i ≠ j → LinkParity.Route (g {i, j}) (v i) (v j)) →
+              (∀ (i j k l : Fin n), [i, j, k, l].Nodup → ∀ e ∈ g {i, j}, ∀ f ∈ g {k, l}, Disjoint e.image f.image) →
+                ∃ F J p,
+                  EightTrials.Realizes v g F J ∧
+                    EightTrials.Travels (fun i => LinkParity.vertex (F.apply (v i))) (fun T => List.map F.render (g T))
+                        J p ∧
+                      SharpTour.PathBounds E p
+'SharpTour.spatial' depends on axioms: [propext, Classical.choice, Quot.sound]

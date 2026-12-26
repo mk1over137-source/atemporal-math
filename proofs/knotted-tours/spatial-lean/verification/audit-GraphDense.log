@@ -1,0 +1,4 @@
+StraightTour.planesNull_volume : PlanesNull volume
+'StraightTour.planesNull_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+StraightTour.general_dense : ∀ (n : ℕ), Dense {x | GeneralPosition x}
+'StraightTour.general_dense' depends on axioms: [propext, Classical.choice, Quot.sound]

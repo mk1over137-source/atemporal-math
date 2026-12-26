@@ -1,0 +1,2 @@
+@StraightTour.Isolated : {n : ℕ} → (Bool × Fin 4 → Fin n) → Bool × Fin 4 → Prop
+'StraightTour.Isolated' depends on axioms: [propext, Classical.choice, Quot.sound]

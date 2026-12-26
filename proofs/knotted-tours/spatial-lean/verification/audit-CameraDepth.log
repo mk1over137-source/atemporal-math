@@ -1,0 +1,15 @@
+TourObservable.depth : ℝ → ℝ → Point →ₗ[ℝ] Point
+'TourObservable.depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+TourObservable.depth_inverse : ∀ (a b : ℝ),
+  Function.LeftInverse ⇑(TourObservable.depth (-a) (-b)) ⇑(TourObservable.depth a b)
+'TourObservable.depth_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.depth_general : ∀ {n : ℕ} {x : Fin n → Point},
+  GeneralPosition x → ∀ (a b : ℝ), GeneralPosition (⇑(TourObservable.depth a b) ∘ x)
+'TourObservable.depth_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+TourObservable.cycleAxis : Point → Point
+'_private.AuditCameraDepth.0.TourObservable.cycleAxis' depends on axioms: [propext, Classical.choice, Quot.sound]
+TourObservable.cycleAxis_inj : Function.Injective TourObservable.cycleAxis
+'_private.AuditCameraDepth.0.TourObservable.cycleAxis_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.separate_depth : ∀ {n : ℕ} {x : Fin n → Point},
+  GeneralPosition x → ∃ a b, Function.Injective fun i => ((TourObservable.depth a b) (x i)).ofLp 2
+'TourObservable.separate_depth' depends on axioms: [propext, Classical.choice, Quot.sound]

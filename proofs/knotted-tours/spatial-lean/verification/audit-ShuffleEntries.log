@@ -1,0 +1,33 @@
+@ShuffleCS.slice : {A : Type u_1} →
+  {B : Type u_2} →
+    {C : Type u_3} →
+      {D : Type u_4} →
+        {S : Type u_5} →
+          {T : Type u_6} →
+            (ShuffleCS.Six (A → Bool) (B → Bool) (C → Bool) (D → Bool) S T → ℝ) →
+              S → T → (A → Bool) → (B → Bool) → (C → Bool) → (D → Bool) → ℝ
+'ShuffleCS.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.Entries : {A : Type u_1} →
+  {B : Type u_2} →
+    {C : Type u_3} →
+      {D : Type u_4} →
+        [DecidableEq A] →
+          [DecidableEq B] →
+            [DecidableEq C] →
+              [DecidableEq D] → ((A → Bool) → (B → Bool) → (C → Bool) → (D → Bool) → ℝ) → (A → B → C → D → ℝ) → Prop
+'ShuffleCS.Entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.four_entries : ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} {D : Type u_4} {S : Type u_5} {T : Type u_6}
+  [inst : DecidableEq A] [inst_1 : DecidableEq B] [inst_2 : DecidableEq C] [inst_3 : DecidableEq D] [inst_4 : Fintype A]
+  [inst_5 : Fintype B] [inst_6 : Fintype C] [inst_7 : Fintype D]
+  (f : ShuffleCS.Six (A → Bool) (B → Bool) (C → Bool) (D → Bool) S T → ℝ)
+  (p : ShuffleCS.Copies (A → Bool) (B → Bool) (C → Bool) (D → Bool) S T) (s : S) (t : T) (K : A → B → C → D → ℝ),
+  ShuffleCS.Entries (ShuffleCS.slice f s t) K →
+    ShuffleCS.four f p s t =
+      ∑ i,
+        ∑ j,
+          ∑ k,
+            ∑ l,
+              ShuffleCS.change p.1 i * ShuffleCS.change p.2.1 j * ShuffleCS.change p.2.2.1 k *
+                  ShuffleCS.change p.2.2.2.1 l *
+                K i j k l
+'ShuffleCS.four_entries' depends on axioms: [propext, Classical.choice, Quot.sound]

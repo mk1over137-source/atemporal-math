@@ -1,0 +1,24 @@
+TourObservable.along : Point → TourObservable.Parameters
+'TourObservable.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+TourObservable.onPoint : TourObservable.Parameters → Point → Point
+'TourObservable.onPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.area_along : ∀ {d : Point},
+  d.ofLp 2 ≠ 0 →
+    ∀ (a b c : Point),
+      TourObservable.sideArea (TourObservable.onPoint (TourObservable.along d) a)
+          (TourObservable.onPoint (TourObservable.along d) b) (TourObservable.onPoint (TourObservable.along d) c) =
+        TourObservable.det3 (b - a) (c - a) d / d.ofLp 2
+'_private.AuditCameraWitness.0.TourObservable.area_along' depends on axioms: [propext, Classical.choice, Quot.sound]
+TourObservable.repeat_det : ∀ (a b : Point), TourObservable.det3 a b b = 0
+'_private.AuditCameraWitness.0.TourObservable.repeat_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+TourObservable.difference_det : ∀ (a b c d : Point),
+  TourObservable.det3 (b - a) (c - a) (c - d) = -TourObservable.det3 (b - a) (c - a) (d - a)
+'_private.AuditCameraWitness.0.TourObservable.difference_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.triple_nonzero : ∀ {a b c d e f : Point},
+  (a - c).ofLp 2 ≠ 0 →
+    TourObservable.det3 (d - c) (b - c) (a - c) ≠ 0 →
+      TourObservable.det3 (f - e) (a - e) (c - e) ≠ 0 →
+        ∃ t,
+          have z := TourObservable.onPoint t;
+          TourObservable.tripleTest (z a) (z b) (z c) (z d) (z e) (z f) ≠ 0
+'TourObservable.triple_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]

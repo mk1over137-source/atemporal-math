@@ -1,0 +1,12 @@
+@FourWalk.all_tours_large : ∀ {c : ℝ},
+  0 < c →
+    ∀ (Z : ℝ),
+      ∃ C d,
+        0 < C ∧
+          0 < d ∧
+            ∀ (φ : ℕ → ℝ → ℂ),
+              (∀ (n : ℕ) (t : ℝ), ‖φ n t‖ ≤ 1) →
+                (∀ (n : ℕ) (t : ℝ),
+                    0 < n → 0 < |t - ↑(round t)| → Z ≤ ↑n ^ 2 * |t - ↑(round t)| → FourWalk.TourWindows c n t (φ n t)) →
+                  ∀ (n : ℕ) (t : ℝ), ‖φ n t‖ ≤ C * Real.exp (-d * (↑n ^ 2 * |t - ↑(round t)|) ^ (1 / 22))
+'FourWalk.all_tours_large' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,26 @@
+SharpTour.grid_bound : ∀ (m : ℕ),
+  m = 1024 →
+    ∀ (α : ℝ),
+      0 < α →
+        ∃ E,
+          0 < E ∧
+            ∀ {n K : ℕ},
+              2 ^ K ≤ 2 * ↑n ^ 2 →
+                ∀ {C : Cross (Fin n)},
+                  Reciprocal C →
+                    ∀ (ω : Perm (Fin n)),
+                      α ≤ frequency C 102400 ω → ∀ (tie : Tie n), ∑ a ∈ range (2 ^ K), SharpTour.height C ω tie K a ≤ E
+'SharpTour.grid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharpTour.good : ∀ (α : ℝ),
+  0 < α →
+    ∃ E,
+      0 < E ∧
+        ∀ {n : ℕ},
+          0 < n →
+            ∀ {C : Cross (Fin n)},
+              Reciprocal C →
+                ∀ (tie : Tie n),
+                  (∀ (v : Perm (Fin n)), ∃ z, tourSum C tie v = ↑z) →
+                    ∀ (u : ℝ) (ω : Perm (Fin n)),
+                      α ≤ frequency C 102400 ω → SharpTour.conditionalMass C tie u ω ≤ E / ↑n ^ 2
+'SharpTour.good' depends on axioms: [propext, Classical.choice, Quot.sound]

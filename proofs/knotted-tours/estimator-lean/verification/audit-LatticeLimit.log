@@ -1,0 +1,152 @@
+@LatticeLimit.uniform_fourier : ∀ {F : ℕ → ℝ → ℂ} {f : ℝ → ℂ} {b : ℝ → ℝ},
+  (∀ (n : ℕ), AEStronglyMeasurable (F n) volume) →
+    Integrable b volume →
+      (∀ (n : ℕ), ∀ᵐ (s : ℝ), ‖F n s‖ ≤ b s) →
+        (∀ᵐ (s : ℝ), Tendsto (fun n => F n s) atTop (𝓝 (f s))) → TendstoUniformly (fun n => 𝓕 (F n)) (𝓕 f) atTop
+'LatticeLimit.uniform_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.series : ℝ → (ℤ → ℂ) → ℝ → ℂ
+'LatticeLimit.series' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.window : ℝ → (ℤ → ℂ) → ℝ → ℂ
+'LatticeLimit.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.inversion : ∀ {T : ℝ},
+  0 ≤ T → ∀ {p : ℤ → ℂ}, (Summable fun x => ‖p x‖) → ∀ (k : ℤ), 𝓕 (LatticeLimit.window T p) (↑k / T) = ↑T * p k
+'LatticeLimit.inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.difference : (ℤ → ℂ) → ℤ → ℂ
+'LatticeLimit.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.symbol : ℝ → ℝ → ℂ
+'LatticeLimit.symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.norm_symbol_le : ∀ (T s : ℝ), ‖LatticeLimit.symbol T s‖ ≤ 2 * π * ‖s‖
+'LatticeLimit.norm_symbol_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.tendsto_symbol : ∀ {T : ℕ → ℝ},
+  Tendsto T atTop atTop → ∀ (s : ℝ), Tendsto (fun n => LatticeLimit.symbol (T n) s) atTop (𝓝 (-2 * ↑π * Complex.I * ↑s))
+'LatticeLimit.tendsto_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.integrable_window_pow : ∀ (T : ℝ) (p : ℤ → ℂ) (j : ℕ),
+  Integrable (fun s => LatticeLimit.symbol T s ^ j * LatticeLimit.window T p s) volume
+'LatticeLimit.integrable_window_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.shift : ∀ {g : ℝ → ℂ},
+  Integrable g volume →
+    ∀ (T : ℝ) (k : ℤ), 𝓕 (fun s => LatticeLimit.symbol T s * g s) (↑k / T) = ↑T * (𝓕 g (↑(k + 1) / T) - 𝓕 g (↑k / T))
+'LatticeLimit.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.inversion_difference : ∀ {T : ℝ},
+  0 ≤ T →
+    ∀ {p : ℤ → ℂ},
+      (Summable fun x => ‖p x‖) →
+        ∀ (j : ℕ) (k : ℤ),
+          𝓕 (fun s => LatticeLimit.symbol T s ^ j * LatticeLimit.window T p s) (↑k / T) =
+            ↑T ^ (j + 1) * LatticeLimit.difference^[j] p k
+'LatticeLimit.inversion_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.integrable_envelope : ∀ {a c : ℝ},
+  0 < a → 0 < c → ∀ (C : ℝ) (j : ℕ), Integrable (fun s => ‖s‖ ^ j * (C * rexp (-c * ‖s‖ ^ a))) volume
+'LatticeLimit.integrable_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.tendsto_window : ∀ {T : ℕ → ℝ},
+  Tendsto T atTop atTop →
+    ∀ {p : ℕ → ℤ → ℂ} {φ : ℝ → ℂ},
+      (∀ᵐ (s : ℝ), Tendsto (fun n => LatticeLimit.series (T n) (p n) s) atTop (𝓝 (φ s))) →
+        ∀ᵐ (s : ℝ), Tendsto (fun n => LatticeLimit.window (T n) (p n) s) atTop (𝓝 (φ s))
+'LatticeLimit.tendsto_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.integrable_limit_weights : ∀ {F : ℕ → ℝ → ℂ} {φ : ℝ → ℂ} {b : ℝ → ℝ},
+  (∀ (n : ℕ), AEStronglyMeasurable (F n) volume) →
+    (∀ (n : ℕ), ∀ᵐ (s : ℝ), ‖F n s‖ ≤ b s) →
+      (∀ᵐ (s : ℝ), Tendsto (fun n => F n s) atTop (𝓝 (φ s))) →
+        ∀ (j : ℕ), Integrable (fun s => ‖s‖ ^ j * b s) volume → Integrable (fun s => s ^ j • φ s) volume
+'LatticeLimit.integrable_limit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.uniform_weighted : ∀ {T : ℕ → ℝ},
+  Tendsto T atTop atTop →
+    ∀ {p : ℕ → ℤ → ℂ} {φ : ℝ → ℂ} {b : ℝ → ℝ},
+      (∀ (n : ℕ), ∀ᵐ (s : ℝ), ‖LatticeLimit.window (T n) (p n) s‖ ≤ b s) →
+        (∀ᵐ (s : ℝ), Tendsto (fun n => LatticeLimit.window (T n) (p n) s) atTop (𝓝 (φ s))) →
+          ∀ (j : ℕ),
+            Integrable (fun s => ‖s‖ ^ j * b s) volume →
+              TendstoUniformly (fun n => 𝓕 fun s => LatticeLimit.symbol (T n) s ^ j * LatticeLimit.window (T n) (p n) s)
+                (𝓕 fun s => (-2 * ↑π * Complex.I * ↑s) ^ j • φ s) atTop
+'LatticeLimit.uniform_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.uniform_lattice : ∀ {T : ℕ → ℝ},
+  Tendsto T atTop atTop →
+    ∀ {p : ℕ → ℤ → ℂ},
+      (∀ (n : ℕ), Summable fun x => ‖p n x‖) →
+        ∀ {φ : ℝ → ℂ} {a c C : ℝ},
+          0 < a →
+            0 < c →
+              (∀ (n : ℕ), ∀ᵐ (s : ℝ), ‖LatticeLimit.window (T n) (p n) s‖ ≤ C * rexp (-c * ‖s‖ ^ a)) →
+                (∀ᵐ (s : ℝ), Tendsto (fun n => LatticeLimit.series (T n) (p n) s) atTop (𝓝 (φ s))) →
+                  ContDiff ℝ ∞ (𝓕 φ) ∧
+                    ∀ (j : ℕ) (ε : ℝ),
+                      0 < ε →
+                        ∀ᶠ (n : ℕ) in atTop,
+                          ∀ (k : ℤ),
+                            ‖↑(T n) ^ (j + 1) * LatticeLimit.difference^[j] (p n) k -
+                                  iteratedDeriv j (𝓕 φ) (↑k / T n)‖ <
+                              ε
+'LatticeLimit.uniform_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.quadratic_lattice : ∀ {p : ℕ → ℤ → ℂ},
+  (∀ (n : ℕ), Summable fun x => ‖p n x‖) →
+    ∀ {φ : ℝ → ℂ} {a c C : ℝ},
+      0 < a →
+        0 < c →
+          (∀ (n : ℕ), ∀ᵐ (s : ℝ), ‖LatticeLimit.window (↑n ^ 2) (p n) s‖ ≤ C * rexp (-c * ‖s‖ ^ a)) →
+            (∀ᵐ (s : ℝ), Tendsto (fun n => LatticeLimit.series (↑n ^ 2) (p n) s) atTop (𝓝 (φ s))) →
+              ContDiff ℝ ∞ (𝓕 φ) ∧
+                ∀ (j : ℕ) (ε : ℝ),
+                  0 < ε →
+                    ∀ᶠ (n : ℕ) in atTop,
+                      ∀ (k : ℤ),
+                        ‖↑n ^ (2 + 2 * j) * LatticeLimit.difference^[j] (p n) k - iteratedDeriv j (𝓕 φ) (↑k / ↑n ^ 2)‖ <
+                          ε
+'LatticeLimit.quadratic_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.mass : ProbabilityMeasure ℤ → ℤ → ℂ
+'LatticeLimit.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.scaled : ProbabilityMeasure ℤ → ℝ → ProbabilityMeasure ℝ
+'LatticeLimit.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.summable_mass : ∀ (μ : ProbabilityMeasure ℤ), Summable fun x => ‖LatticeLimit.mass μ x‖
+'LatticeLimit.summable_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.series_eq_charFun : ∀ (μ : ProbabilityMeasure ℤ) (T s : ℝ),
+  LatticeLimit.series T (LatticeLimit.mass μ) s = charFun (↑(LatticeLimit.scaled μ T)) (2 * π * s)
+'LatticeLimit.series_eq_charFun' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.norm_window_mass_le : ∀ (μ : ProbabilityMeasure ℤ) {T a c C : ℝ},
+  (∀ (s : ℝ), |s| ≤ T / 2 → ‖charFun (↑(LatticeLimit.scaled μ T)) (2 * π * s)‖ ≤ C * rexp (-c * ‖s‖ ^ a)) →
+    0 ≤ T → ∀ (s : ℝ), ‖LatticeLimit.window T (LatticeLimit.mass μ) s‖ ≤ C * rexp (-c * ‖s‖ ^ a)
+'LatticeLimit.norm_window_mass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.tendsto_series_of_weak : ∀ {μ : ℕ → ProbabilityMeasure ℤ} {ν : ProbabilityMeasure ℝ} {T : ℕ → ℝ},
+  Tendsto (fun n => LatticeLimit.scaled (μ n) (T n)) atTop (𝓝 ν) →
+    ∀ (s : ℝ),
+      Tendsto (fun n => LatticeLimit.series (T n) (LatticeLimit.mass (μ n)) s) atTop (𝓝 (charFun (↑ν) (2 * π * s)))
+'LatticeLimit.tendsto_series_of_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.cyclicChar : ProbabilityMeasure ℝ → ℝ → ℂ
+'LatticeLimit.cyclicChar' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.weak_quadratic_lattice : ∀ (μ : ℕ → ProbabilityMeasure ℤ) (ν : ProbabilityMeasure ℝ),
+  Tendsto (fun n => LatticeLimit.scaled (μ n) (↑n ^ 2)) atTop (𝓝 ν) →
+    ∀ {a c C : ℝ},
+      0 < a →
+        0 < c →
+          (∀ (n : ℕ) (s : ℝ),
+              |s| ≤ ↑n ^ 2 / 2 →
+                ‖charFun (↑(LatticeLimit.scaled (μ n) (↑n ^ 2))) (2 * π * s)‖ ≤ C * rexp (-c * ‖s‖ ^ a)) →
+            ContDiff ℝ ∞ (𝓕 (LatticeLimit.cyclicChar ν)) ∧
+              ∀ (j : ℕ) (ε : ℝ),
+                0 < ε →
+                  ∀ᶠ (n : ℕ) in atTop,
+                    ∀ (k : ℤ),
+                      ‖↑n ^ (2 + 2 * j) * LatticeLimit.difference^[j] (LatticeLimit.mass (μ n)) k -
+                            iteratedDeriv j (𝓕 (LatticeLimit.cyclicChar ν)) (↑k / ↑n ^ 2)‖ <
+                        ε
+'LatticeLimit.weak_quadratic_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.weak_lattice : ∀ {T : ℕ → ℝ},
+  Tendsto T atTop atTop →
+    ∀ (μ : ℕ → ProbabilityMeasure ℤ) (ν : ProbabilityMeasure ℝ),
+      Tendsto (fun n => LatticeLimit.scaled (μ n) (T n)) atTop (𝓝 ν) →
+        ∀ {a c C : ℝ},
+          0 < a →
+            0 < c →
+              (∀ᶠ (n : ℕ) in atTop,
+                  ∀ (s : ℝ),
+                    |s| ≤ T n / 2 →
+                      ‖charFun (↑(LatticeLimit.scaled (μ n) (T n))) (2 * π * s)‖ ≤ C * rexp (-c * ‖s‖ ^ a)) →
+                ContDiff ℝ ∞ (𝓕 (LatticeLimit.cyclicChar ν)) ∧
+                  ∀ (j : ℕ) (ε : ℝ),
+                    0 < ε →
+                      ∀ᶠ (n : ℕ) in atTop,
+                        ∀ (k : ℤ),
+                          ‖↑(T n) ^ (j + 1) * LatticeLimit.difference^[j] (LatticeLimit.mass (μ n)) k -
+                                iteratedDeriv j (𝓕 (LatticeLimit.cyclicChar ν)) (↑k / T n)‖ <
+                            ε
+'LatticeLimit.weak_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]

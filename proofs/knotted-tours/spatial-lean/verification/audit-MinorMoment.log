@@ -1,0 +1,12 @@
+@ExchangeMinor.exp_average : ∀ {ι : Type u_1} {s : Finset ι},
+  s.Nonempty → ∀ (f : ι → ℝ), Real.exp (s.expect fun i => f i) ≤ s.expect fun i => Real.exp (f i)
+'_private.AuditMinorMoment.0.ExchangeMinor.exp_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.double_exp : ∀ {ι : Type u_1} (s : Finset ι) (f : ι → ℝ),
+  (s.expect fun i => s.expect fun j => Real.exp (f j - f i)) = s.expect fun i => s.expect fun j => Real.cosh (f j - f i)
+'_private.AuditMinorMoment.0.ExchangeMinor.double_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.finite_moment : ∀ {ι : Type u_1} {s : Finset ι},
+  s.Nonempty →
+    ∀ (f : ι → ℝ) {b : ℝ},
+      (∀ i ∈ s, ∀ j ∈ s, |f i - f j| ≤ b) →
+        ∀ (t : ℝ), (s.expect fun i => Real.exp (-(t * f i))) ≤ Real.exp ((t * b) ^ 2 / 2 - t * s.expect fun i => f i)
+'ExchangeMinor.finite_moment' depends on axioms: [propext, Classical.choice, Quot.sound]

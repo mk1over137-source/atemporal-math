@@ -1,0 +1,34 @@
+@SharpTour.path_statistic : ∀ {n : ℕ} {v : Fin n → LinkParity.Vertex} {g : Finset (Fin n) → List LinkParity.Piece}
+  {J : Fin n → Fin n → EightTrials.Eval} {p : Fin n → Fin n → List EightTrials.Step},
+  EightTrials.Travels v g J p →
+    ∀ (ω : Equiv.Perm (Fin n)),
+      CassonGauss.tourSum (EightTrials.pathCross J) (EightTrials.tie p) ω = ↑(CassonGauss.gauss p ω)
+'SharpTour.path_statistic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SharpTour.path_upper : ∀ {n : ℕ} {E : ℝ},
+  SharpTour.Upper E →
+    0 < n →
+      ∀ {v : Fin n → LinkParity.Vertex} {g : Finset (Fin n) → List LinkParity.Piece}
+        {J : Fin n → Fin n → EightTrials.Eval} {p : Fin n → Fin n → List EightTrials.Step},
+        EightTrials.Travels v g J p →
+          EightTrials.Reciprocal (EightTrials.pathCross J) →
+            ExchangeMinor.Witnesses (EightTrials.pathCross J) →
+              ∀ (u : ℝ), FiniteAtoms.mass (fun ω => ↑(CassonGauss.gauss p ω)) u ≤ E / ↑n ^ 2
+'SharpTour.path_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SharpTour.PathBounds : {n : ℕ} → ℝ → (Fin n → Fin n → List EightTrials.Step) → Prop
+'SharpTour.PathBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SharpTour.path_bounds : ∀ {n : ℕ} {E : ℝ} {p : Fin n → Fin n → List EightTrials.Step},
+  (∀ (u : ℝ), FiniteAtoms.mass (fun ω => ↑(CassonGauss.gauss p ω)) u ≤ E / ↑n ^ 2) → SharpTour.PathBounds E p
+'SharpTour.path_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SharpTour.spatial_upper : ∀ {n : ℕ} {E : ℝ},
+  SharpTour.Upper E →
+    0 < n →
+      ∀ (v : Fin n → PlaneNull.Point) (g : Finset (Fin n) → List LinkParity.Side),
+        Function.Injective v →
+          (∀ (i j : Fin n), i ≠ j → LinkParity.Route (g {i, j}) (v i) (v j)) →
+            (∀ (i j k l : Fin n), [i, j, k, l].Nodup → ∀ e ∈ g {i, j}, ∀ f ∈ g {k, l}, Disjoint e.image f.image) →
+              ∃ F J p,
+                EightTrials.Realizes v g F J ∧
+                  EightTrials.Travels (fun i => LinkParity.vertex (F.apply (v i))) (fun T => List.map F.render (g T)) J
+                      p ∧
+                    SharpTour.PathBounds E p
+'SharpTour.spatial_upper' depends on axioms: [propext, Classical.choice, Quot.sound]

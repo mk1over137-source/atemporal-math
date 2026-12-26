@@ -1,0 +1,17 @@
+SignWalsh.re : ℝ → ℝ → ℝ
+'SignWalsh.re' depends on axioms: [propext, Classical.choice, Quot.sound]
+SignWalsh.im : ℝ → ℝ → ℝ
+'SignWalsh.im' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.phase_sq : ∀ {s : ℝ}, 0 < s → ∀ (x : ℝ), SignWalsh.re s x ^ 2 + SignWalsh.im s x ^ 2 = 1
+'SignWalsh.phase_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.chord_sq : ∀ {s : ℝ},
+  0 < s →
+    ∀ (x y : ℝ),
+      (SignWalsh.re s x - SignWalsh.re s y) ^ 2 + (SignWalsh.im s x - SignWalsh.im s y) ^ 2 =
+        4 * s ^ 2 * (x - y) ^ 2 / ((x ^ 2 + s ^ 2) * (y ^ 2 + s ^ 2))
+'SignWalsh.chord_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.phase_gap : ∀ {s x y : ℝ},
+  0 < s →
+    |x| ≤ s →
+      s ≤ |x - y| → 2 / 5 ≤ (SignWalsh.re s x - SignWalsh.re s y) ^ 2 + (SignWalsh.im s x - SignWalsh.im s y) ^ 2
+'SignWalsh.phase_gap' depends on axioms: [propext, Classical.choice, Quot.sound]

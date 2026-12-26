@@ -1,0 +1,33 @@
+LatticeLimit.LocalApprox : (ℕ → ℝ) → (ℕ → MeasureTheory.ProbabilityMeasure ℤ) → (ℝ → ℝ) → Prop
+'LatticeLimit.LocalApprox' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.local_approx : ∀ {T : ℕ → ℝ} {μ : ℕ → MeasureTheory.ProbabilityMeasure ℤ}
+  {ν : MeasureTheory.ProbabilityMeasure ℝ},
+  Filter.Tendsto T Filter.atTop Filter.atTop →
+    Filter.Tendsto (fun n => LatticeLimit.scaled (μ n) (T n)) Filter.atTop (nhds ν) →
+      ∀ {a c C : ℝ},
+        0 < a →
+          0 < c →
+            (∀ᶠ (n : ℕ) in Filter.atTop, LatticeLimit.Decay (μ n) (T n) a c C) →
+              LatticeLimit.LocalApprox T μ (LatticeLimit.density ν)
+'LatticeLimit.local_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.grid_limit : ∀ {T : ℕ → ℝ},
+  Filter.Tendsto T Filter.atTop Filter.atTop →
+    ∀ (x : ℝ), Filter.Tendsto (fun n => ↑⌊x * T n⌋ / T n) Filter.atTop (nhds x)
+'LatticeLimit.grid_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.LocalApprox.along : ∀ {T : ℕ → ℝ} {μ : ℕ → MeasureTheory.ProbabilityMeasure ℤ} {f : ℝ → ℝ},
+  LatticeLimit.LocalApprox T μ f →
+    ∀ (k : ℕ → ℤ) {x : ℝ},
+      Filter.Tendsto (fun n => ↑(k n) / T n) Filter.atTop (nhds x) →
+        ContinuousAt f x → Filter.Tendsto (fun n => T n * LatticeLimit.atom (μ n) (k n)) Filter.atTop (nhds (f x))
+'LatticeLimit.LocalApprox.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.Window : (ℕ → ℝ) → (ℕ → ℝ) → (ℕ → MeasureTheory.ProbabilityMeasure ℤ) → ℝ → ℝ → Prop
+'LatticeLimit.Window' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.LocalApprox.envelope : ∀ {T : ℕ → ℝ} {μ : ℕ → MeasureTheory.ProbabilityMeasure ℤ} {f : ℝ → ℝ},
+  LatticeLimit.LocalApprox T μ f →
+    Continuous f →
+      Filter.Tendsto T Filter.atTop Filter.atTop →
+        ∀ {R : ℕ → ℝ},
+          Filter.Tendsto R Filter.atTop Filter.atTop →
+            ∀ {c C : ℝ},
+              LatticeLimit.Window T R μ c C → ∀ (x : ℝ), c * Real.exp (-C * √|x|) ≤ f x ∧ f x ≤ C * Real.exp (-c * √|x|)
+'LatticeLimit.LocalApprox.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]

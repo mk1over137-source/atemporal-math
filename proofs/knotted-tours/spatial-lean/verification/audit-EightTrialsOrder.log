@@ -1,0 +1,88 @@
+EightTrials.Step : Type
+'EightTrials.Step' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.backwards : EightTrials.Step → EightTrials.Step
+'EightTrials.backwards' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.backtrack : List EightTrials.Step → List EightTrials.Step
+'EightTrials.backtrack' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.backtrack_backtrack : ∀ (p : List EightTrials.Step), EightTrials.backtrack (EightTrials.backtrack p) = p
+'EightTrials.backtrack_backtrack' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.stepSign : EightTrials.Step → ℤ
+'EightTrials.stepSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.chainSum : List EightTrials.Step → (Piece → ℤ) → ℤ
+'EightTrials.chainSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.backtrack_sum : ∀ (p : List EightTrials.Step) (f : Piece → ℤ),
+  EightTrials.chainSum (EightTrials.backtrack p) f = -EightTrials.chainSum p f
+'EightTrials.backtrack_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.Walks : List Piece → Vertex → Vertex → List EightTrials.Step → Prop
+'EightTrials.Walks' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.explicit_walk : ∀ {es : List Piece} {a b : Vertex} {T : EightTrials.Eval},
+  EightTrials.Orients es a b T → ∃ p, EightTrials.Walks es a b p ∧ ∀ (f : Piece → ℤ), EightTrials.chainSum p f = T f
+'EightTrials.explicit_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.Travels : {n : ℕ} →
+  (Fin n → Vertex) →
+    (Finset (Fin n) → List Piece) → (Fin n → Fin n → EightTrials.Eval) → (Fin n → Fin n → List EightTrials.Step) → Prop
+'EightTrials.Travels' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.travels_exists : ∀ {n : ℕ} {v : Fin n → Vertex} {g : Finset (Fin n) → List Piece}
+  {J : Fin n → Fin n → EightTrials.Eval}, EightTrials.Network v g J → ∃ p, EightTrials.Travels v g J p
+'EightTrials.travels_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.Time : Type
+'EightTrials.Time' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.visit : EightTrials.Step × ℕ → ℝ → EightTrials.Time
+'EightTrials.visit' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.visit_lt : ∀ (e f : EightTrials.Step × ℕ) (x y : ℝ),
+  EightTrials.visit e x < EightTrials.visit f y ↔
+    e.2 < f.2 ∨ e.2 = f.2 ∧ (if e.1.right = true then x else -x) < if f.1.right = true then y else -y
+'EightTrials.visit_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.visit_same : ∀ (e : EightTrials.Step × ℕ) (x y : ℝ),
+  EightTrials.visit e x < EightTrials.visit e y ↔ if e.1.right = true then x < y else y < x
+'EightTrials.visit_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.Hit : Type
+'EightTrials.Hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.meet : EightTrials.Step × ℕ → EightTrials.Step × ℕ → List EightTrials.Hit
+'EightTrials.meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.hits : List EightTrials.Step → List EightTrials.Step → List EightTrials.Hit
+'EightTrials.hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.meet_weight : ∀ (e f : EightTrials.Step × ℕ),
+  (List.map EightTrials.Hit.weight (EightTrials.meet e f)).sum =
+    EightTrials.stepSign e.1 * (EightTrials.stepSign f.1 * EightTrials.signedOver e.1.piece f.1.piece)
+'EightTrials.meet_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.weight_flatMap : ∀ {α : Type} (p : List α) (f : α → List EightTrials.Hit),
+  (List.map EightTrials.Hit.weight (List.flatMap f p)).sum =
+    (List.map (fun e => (List.map EightTrials.Hit.weight (f e)).sum) p).sum
+'_private.AuditEightTrialsOrder.0.EightTrials.weight_flatMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.sum_indexed : ∀ (p : List EightTrials.Step) (f : EightTrials.Step → ℤ),
+  (List.map (fun u => f u.1) p.zipIdx).sum = (List.map f p).sum
+'_private.AuditEightTrialsOrder.0.EightTrials.sum_indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.sum_inside : ∀ (e : EightTrials.Step × ℕ) (q : List EightTrials.Step),
+  (List.map EightTrials.Hit.weight (List.flatMap (EightTrials.meet e) q.zipIdx)).sum =
+    EightTrials.stepSign e.1 * EightTrials.chainSum q (EightTrials.signedOver e.1.piece)
+'_private.AuditEightTrialsOrder.0.EightTrials.sum_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.hits_weight : ∀ (p q : List EightTrials.Step),
+  (List.map EightTrials.Hit.weight (EightTrials.hits p q)).sum =
+    EightTrials.chainSum p fun e => EightTrials.chainSum q (EightTrials.signedOver e)
+'EightTrials.hits_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.path_weight : ∀ {n : ℕ} {v : Fin n → Vertex} {g : Finset (Fin n) → List Piece}
+  {J : Fin n → Fin n → EightTrials.Eval} {p : Fin n → Fin n → List EightTrials.Step},
+  EightTrials.Travels v g J p →
+    ∀ (a b c d : Fin n),
+      (List.map EightTrials.Hit.weight (EightTrials.hits (p a b) (p c d))).sum = EightTrials.pathCross J a b c d
+'EightTrials.path_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.meet_at : ∀ (e f : EightTrials.Step × ℕ),
+  e.1.piece.Regular f.1.piece →
+    ∀ x ∈ e.1.piece.overlap f.1.piece,
+      (e.1.piece.atX x).y = (f.1.piece.atX x).y →
+        (f.1.piece.atX x).z < (e.1.piece.atX x).z →
+          EightTrials.meet e f =
+            [{ over := EightTrials.visit e x, under := EightTrials.visit f x,
+                weight :=
+                  EightTrials.stepSign e.1 * (EightTrials.stepSign f.1 * EightTrials.signedOver e.1.piece f.1.piece) }]
+'EightTrials.meet_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.hits_sound : ∀ {p q : List EightTrials.Step} {u : EightTrials.Hit},
+  u ∈ EightTrials.hits p q →
+    ∃ e ∈ p.zipIdx,
+      ∃ f ∈ q.zipIdx,
+        ∃ x ∈ e.1.piece.overlap f.1.piece,
+          (e.1.piece.atX x).y = (f.1.piece.atX x).y ∧
+            (f.1.piece.atX x).z < (e.1.piece.atX x).z ∧
+              u.over = EightTrials.visit e x ∧ u.under = EightTrials.visit f x ∧ |u.weight| = 1
+'EightTrials.hits_sound' depends on axioms: [propext, Classical.choice, Quot.sound]

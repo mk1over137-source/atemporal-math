@@ -1,0 +1,34 @@
+GaussFormula.TourTime : ℕ → Type
+'GaussFormula.TourTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.locate : {n : ℕ} → Fin n → Fin n → Hit → GaussFormula.Arrow (GaussFormula.TourTime n)
+'GaussFormula.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.encounters : {n : ℕ} → (Fin n → Fin n → List Step) → Perm (Fin n) → Fin n → Fin n → List Hit
+'GaussFormula.encounters' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.diagram : {n : ℕ} →
+  (Fin n → Fin n → List Step) → Perm (Fin n) → List (GaussFormula.Arrow (GaussFormula.TourTime n))
+'GaussFormula.diagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.sum_diagram : ∀ {n : ℕ} (p : Fin n → Fin n → List Step) (ω : Perm (Fin n))
+  (f : GaussFormula.Arrow (GaussFormula.TourTime n) → ℤ),
+  (List.map f (GaussFormula.diagram p ω)).sum =
+    ∑ a, ∑ b, (List.map (fun x => f (GaussFormula.locate a b x)) (GaussFormula.encounters p ω a b)).sum
+'_private.AuditGaussBridge.0.GaussFormula.sum_diagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.sum_inside_hits : ∀ {n : ℕ} (l : List Hit) (f : Hit → Fin n → ℤ),
+  (List.map (fun x => ∑ i, f x i) l).sum = ∑ i, (List.map (fun x => f x i) l).sum
+'_private.AuditGaussBridge.0.GaussFormula.sum_inside_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.visits : {n : ℕ} → Fin n → Fin n → Fin n → Fin n → Tuple n
+'GaussFormula.visits' depends on axioms: [propext]
+GaussFormula.indices : (n : ℕ) → Fin n × Fin n × Fin n × Fin n ≃ Tuple n
+'_private.AuditGaussBridge.0.GaussFormula.indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.visit_pair : ∀ {n : ℕ} (a b c d : Fin n) (x y : Hit),
+  GaussFormula.term (GaussFormula.locate a b x) (GaussFormula.locate c d y) = hitPair (GaussFormula.visits a b c d) x y
+'GaussFormula.visit_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.value_diagram : ∀ {n : ℕ} (p : Fin n → Fin n → List Step) (ω : Perm (Fin n)),
+  GaussFormula.value (GaussFormula.diagram p ω) = gauss p ω
+'GaussFormula.value_diagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.tour_coeff : ∀ {n : ℕ} {S : List (GaussFormula.Arrow (GaussFormula.TourTime n)) → Prop}
+  {K : List (GaussFormula.Arrow (GaussFormula.TourTime n)) → ℤ[X]}
+  {L : GaussFormula.Arrow (GaussFormula.TourTime n) → List (GaussFormula.Arrow (GaussFormula.TourTime n)) → ℤ[X]},
+  GaussFormula.Conway S K L →
+    ∀ (p : Fin n → Fin n → List Step) (ω : Perm (Fin n)),
+      S (GaussFormula.diagram p ω) → (K (GaussFormula.diagram p ω)).coeff 2 = gauss p ω
+'GaussFormula.tour_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]

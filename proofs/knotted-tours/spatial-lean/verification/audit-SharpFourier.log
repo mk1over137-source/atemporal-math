@@ -1,0 +1,23 @@
+@SharpTour.residue_sum : ∀ {Q : ℕ},
+  0 < Q →
+    ∀ (z u : ℤ),
+      ∑ a ∈ Finset.range Q, Trigap.phase (↑a / ↑Q * -↑u) * Trigap.phase (↑a / ↑Q * ↑z) =
+        ↑Q * ↑(if z ≡ u [ZMOD ↑Q] then 1 else 0)
+'_private.AuditSharpFourier.0.SharpTour.residue_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SharpTour.residue_identity : ∀ {Q : ℕ} {Ω : Type u_1} [inst : Fintype Ω] (f : Ω → ℤ) (u : ℤ),
+  0 < Q →
+    (∑ a ∈ Finset.range Q, Trigap.phase (↑a / ↑Q * -↑u) * Finset.univ.expect fun x => Trigap.phase (↑a / ↑Q * ↑(f x))) =
+      ↑Q * ↑(Finset.univ.expect fun x => if f x ≡ u [ZMOD ↑Q] then 1 else 0)
+'SharpTour.residue_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SharpTour.residue_grid : ∀ {Q : ℕ} {Ω : Type u_1} [inst : Fintype Ω] (f : Ω → ℤ) (u : ℤ),
+  0 < Q →
+    (Finset.univ.expect fun x => if f x ≡ u [ZMOD ↑Q] then 1 else 0) ≤
+      (∑ a ∈ Finset.range Q, ‖Finset.univ.expect fun x => Trigap.phase (↑a / ↑Q * ↑(f x))‖) / ↑Q
+'SharpTour.residue_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SharpTour.atom_grid : ∀ {Ω : Type u_1} [inst : Fintype Ω] [Nonempty Ω] (f : Ω → ℝ),
+  (∀ (x : Ω), ∃ z, f x = ↑z) →
+    ∀ (u : ℝ) {Q : ℕ},
+      0 < Q →
+        (Finset.univ.expect fun x => if f x = u then 1 else 0) ≤
+          (∑ a ∈ Finset.range Q, ‖Finset.univ.expect fun x => Trigap.phase (↑a / ↑Q * f x)‖) / ↑Q
+'SharpTour.atom_grid' depends on axioms: [propext, Classical.choice, Quot.sound]

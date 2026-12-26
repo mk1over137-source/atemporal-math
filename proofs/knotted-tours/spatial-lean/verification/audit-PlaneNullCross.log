@@ -1,0 +1,78 @@
+PlaneNull.Edge : Type
+'_private.AuditPlaneNullCross.0.PlaneNull.Edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlaneNull.depthSlope : PlaneNull.Edge → ℝ
+'_private.AuditPlaneNullCross.0.PlaneNull.depthSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlaneNull.offset : PlaneNull.Edge → ℝ
+'_private.AuditPlaneNullCross.0.PlaneNull.offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlaneNull.cut : PlaneNull.Edge → PlaneNull.Edge → ℝ
+'_private.AuditPlaneNullCross.0.PlaneNull.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlaneNull.depth : PlaneNull.Edge → ℝ → ℝ
+'_private.AuditPlaneNullCross.0.PlaneNull.depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlaneNull.left : PlaneNull.Edge → (fun x => ℝ) 0
+'_private.AuditPlaneNullCross.0.PlaneNull.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlaneNull.right : PlaneNull.Edge → (fun x => ℝ) 0
+'_private.AuditPlaneNullCross.0.PlaneNull.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlaneNull.over : PlaneNull.Edge → PlaneNull.Edge → Prop
+'_private.AuditPlaneNullCross.0.PlaneNull.over' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlaneNull.sign : ℝ → ℝ → ℤ
+'_private.AuditPlaneNullCross.0.PlaneNull.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlaneNull.good : PlaneNull.Edge → PlaneNull.Edge → Prop
+'_private.AuditPlaneNullCross.0.PlaneNull.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlaneNull.signed : PlaneNull.Point × PlaneNull.Point → PlaneNull.Point × PlaneNull.Point → ℤ
+'PlaneNull.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.over_piece : ∀ {e f : PlaneNull.Edge} (he : e.1.ofLp 0 ≠ e.2.ofLp 0) (hf : f.1.ofLp 0 ≠ f.2.ofLp 0),
+  PlaneNull.slope e ≠ PlaneNull.slope f → (PlaneNull.over e f ↔ (LinkParity.piece e he).Over (LinkParity.piece f hf))
+'_private.AuditPlaneNullCross.0.PlaneNull.over_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.sign_rev : ∀ {a b : ℝ}, a ≠ b → PlaneNull.sign b a = -PlaneNull.sign a b
+'_private.AuditPlaneNullCross.0.PlaneNull.sign_rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlaneNull.slope_swap : ∀ (e : PlaneNull.Edge), PlaneNull.slope (Prod.swap e) = PlaneNull.slope e
+'_private.AuditPlaneNullCross.0.PlaneNull.slope_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlaneNull.swap_piece : ∀ (e : PlaneNull.Edge) (he : e.1.ofLp 0 ≠ e.2.ofLp 0),
+  LinkParity.piece (Prod.swap e) ⋯ = LinkParity.piece e he
+'_private.AuditPlaneNullCross.0.PlaneNull.swap_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.signed_good : ∀ {e f : PlaneNull.Edge} (he : e.1.ofLp 0 ≠ e.2.ofLp 0) (hf : f.1.ofLp 0 ≠ f.2.ofLp 0),
+  PlaneNull.slope e ≠ PlaneNull.slope f →
+    PlaneNull.signed e f =
+      PlaneNull.sign (e.1.ofLp 0) (e.2.ofLp 0) * PlaneNull.sign (f.1.ofLp 0) (f.2.ofLp 0) *
+          PlaneNull.sign (PlaneNull.slope e) (PlaneNull.slope f) *
+        if (LinkParity.piece e he).Over (LinkParity.piece f hf) then 1 else 0
+'_private.AuditPlaneNullCross.0.PlaneNull.signed_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.signed_zero : ∀ {e f : PlaneNull.Edge}, ¬PlaneNull.good e f → PlaneNull.signed e f = 0
+'_private.AuditPlaneNullCross.0.PlaneNull.signed_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlaneNull.signed_skew : PlaneNull.Skew PlaneNull.signed
+'PlaneNull.signed_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlaneNull.signed_bound : ∀ (e f : PlaneNull.Point × PlaneNull.Point), ‖↑(PlaneNull.signed e f)‖ ≤ 1
+'PlaneNull.signed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.signed_mod : ∀ {e f : PlaneNull.Edge} (he : e.1.ofLp 0 ≠ e.2.ofLp 0) (hf : f.1.ofLp 0 ≠ f.2.ofLp 0),
+  PlaneNull.slope e ≠ PlaneNull.slope f →
+    ↑(PlaneNull.signed e f) = (LinkParity.piece e he).cross (LinkParity.piece f hf)
+'_private.AuditPlaneNullCross.0.PlaneNull.signed_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.projected_diagram : ∀ {m : ℕ} {x : Fin m → PlaneNull.Point},
+  PlaneNull.Projected x → PlaneNull.GeneralPosition x → PlaneNull.HasDiagram PlaneNull.signed x
+'PlaneNull.projected_diagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlaneNull.slope_measurable : Measurable PlaneNull.slope
+'_private.AuditPlaneNullCross.0.PlaneNull.slope_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlaneNull.measurable_good : MeasurableSet {p | PlaneNull.good p.1 p.2}
+'_private.AuditPlaneNullCross.0.PlaneNull.measurable_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlaneNull.cut_measurable : Measurable (Function.uncurry PlaneNull.cut)
+'_private.AuditPlaneNullCross.0.PlaneNull.cut_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlaneNull.depth_measurable : Measurable (Function.uncurry PlaneNull.depth)
+'_private.AuditPlaneNullCross.0.PlaneNull.depth_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlaneNull.over_measurable : MeasurableSet {p | PlaneNull.over p.1 p.2}
+'_private.AuditPlaneNullCross.0.PlaneNull.over_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlaneNull.signed_measurable : Measurable fun p => ↑(PlaneNull.signed p.1 p.2)
+'PlaneNull.signed_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.PlanesNull.ae_signed : ∀ {μ : MeasureTheory.Measure PlaneNull.Point} [MeasureTheory.IsProbabilityMeasure μ],
+  PlaneNull.PlanesNull μ →
+    ∀ (m : ℕ),
+      0 < m →
+        ∀ᵐ (x : Fin m → PlaneNull.Point) ∂MeasureTheory.Measure.pi fun x => μ,
+          KernelRank.ChainSample μ (PlaneNull.integrand PlaneNull.signed) x
+'PlaneNull.PlanesNull.ae_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlaneNull.signedOperator : (μ : MeasureTheory.Measure PlaneNull.Point) →
+  [MeasureTheory.IsProbabilityMeasure μ] → ↥(MeasureTheory.Lp ℝ 2 (μ.prod μ)) →L[ℝ] ↥(MeasureTheory.Lp ℝ 2 (μ.prod μ))
+'PlaneNull.signedOperator' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.PlanesNull.signed_infinite_rank : ∀ {μ : MeasureTheory.Measure PlaneNull.Point}
+  [inst : MeasureTheory.IsProbabilityMeasure μ],
+  PlaneNull.PlanesNull μ → ¬FiniteDimensional ℝ ↥(↑(PlaneNull.signedOperator μ)).range
+'PlaneNull.PlanesNull.signed_infinite_rank' depends on axioms: [propext, Classical.choice, Quot.sound]

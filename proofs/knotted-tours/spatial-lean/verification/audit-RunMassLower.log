@@ -1,0 +1,31 @@
+@StraightTour.square_integrable : ∀ {Ω : Type u_1} [inst : Fintype Ω] [inst_1 : Nonempty Ω] (v : Ω → ℤ),
+  Integrable (fun k => ↑k ^ 2) ↑(finiteLaw v)
+'_private.AuditRunMassLower.0.StraightTour.square_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.Second.tour_window : ∀ {n : ℕ} {B : ℝ},
+  StraightTour.Second B →
+    0 < B → 0 < n → ∀ (x : Fin n → Point), 1 / 2 ≤ (↑(tourLaw arrows x)).real ↑(StraightTour.window (√(2 * B)) n)
+'StraightTour.Second.tour_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.Second.exchangeable_window : ∀ {n : ℕ} {B : ℝ},
+  StraightTour.Second B →
+    0 < B →
+      0 < n →
+        ∀ {μ : ProbabilityMeasure (Fin n → Point)},
+          Exchangeable μ → 1 / 2 ≤ (↑(μ.map arrows)).real ↑(StraightTour.window (√(2 * B)) n)
+'StraightTour.Second.exchangeable_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.Second.exchangeable_lower : ∀ {n : ℕ} {B : ℝ},
+  StraightTour.Second B →
+    0 < B →
+      0 < n →
+        ∀ {μ : ProbabilityMeasure (Fin n → Point)},
+          Exchangeable μ → 1 / (2 * (2 * √(2 * B) + 1)) / ↑n ^ 2 ≤ largest (μ.map arrows)
+'StraightTour.Second.exchangeable_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.lower : ∀ {B : ℝ},
+  0 < B →
+    StraightTour.Second B →
+      ∃ c,
+        0 < c ∧
+          ∀ (n : ℕ),
+            0 < n →
+              (∀ (x : Fin n → Point), c / ↑n ^ 2 ≤ largest (tourLaw arrows x)) ∧
+                ∀ (ν : ProbabilityMeasure Point), c / ↑n ^ 2 ≤ largest (law n ν)
+'StraightTour.lower' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,42 @@
+@TourObservable.contribution : {n : ℕ} → Tuple n → (Fin 4 → TourObservable.Segment) → ℤ
+'TourObservable.contribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.arrows : {n : ℕ} → (Fin n → Point) → ℤ
+'TourObservable.arrows' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.slope_meas : ∀ {X : Type u_1} [inst : MeasurableSpace X] {e : X → TourObservable.Segment},
+  Measurable e → Measurable fun x => PlaneNull.slope (e x)
+'_private.AuditObservableValue.0.TourObservable.slope_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.intercept_meas : ∀ {X : Type u_1} [inst : MeasurableSpace X] {e : X → TourObservable.Segment},
+  Measurable e → Measurable fun x => TourObservable.intercept (e x)
+'_private.AuditObservableValue.0.TourObservable.intercept_meas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@TourObservable.cut_meas : ∀ {X : Type u_1} [inst : MeasurableSpace X] {e f : X → TourObservable.Segment},
+  Measurable e → Measurable f → Measurable fun x => TourObservable.cut (e x) (f x)
+'TourObservable.cut_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.stamp_meas : ∀ {X : Type u_1} [inst : MeasurableSpace X] {e : X → TourObservable.Segment},
+  Measurable e → ∀ {t : X → ℝ}, Measurable t → Measurable fun x => TourObservable.stamp (e x) (t x)
+'_private.AuditObservableValue.0.TourObservable.stamp_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.signed_meas : ∀ {X : Type u_1} [inst : MeasurableSpace X] {e f : X → TourObservable.Segment},
+  Measurable e → Measurable f → Measurable fun x => signed (e x) (f x)
+'_private.AuditObservableValue.0.TourObservable.signed_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.lex_meas : ∀ {n : ℕ} {X : Type u_1} [inst : MeasurableSpace X] (i j : Fin n) {t u : X → ℝ},
+  Measurable t → Measurable u → MeasurableSet {x | toLex (i, toLex (0, t x)) < toLex (j, toLex (0, u x))}
+'_private.AuditObservableValue.0.TourObservable.lex_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.contribution_meas : ∀ {n : ℕ} {X : Type u_1} [inst : MeasurableSpace X] (i : Tuple n)
+  {q : X → Fin 4 → TourObservable.Segment},
+  (∀ (j : Fin 4), Measurable fun x => q x j) → Measurable fun x => TourObservable.contribution i (q x)
+'TourObservable.contribution_meas' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.measurable_arrows : ∀ {n : ℕ}, Measurable TourObservable.arrows
+'TourObservable.measurable_arrows' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.tie_value : ∀ {n : ℕ} {x : Fin n → Point},
+  Projected x →
+    ∀ (i : Tuple n) (e : Fin 4 → Fin n × Fin n),
+      tie (straight x) i e = TourObservable.contribution i fun k => (x (e k).1, x (e k).2)
+'_private.AuditObservableValue.0.TourObservable.tie_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.reorder : ∀ {n : ℕ} {x : Fin n → Point},
+  Projected x → ∀ (ω : Perm (Fin n)), TourObservable.arrows (x ∘ ⇑ω) = gauss (straight x) ω
+'TourObservable.reorder' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.diagram_value : ∀ {n : ℕ} {x : Fin n → Point},
+  Projected x →
+    ∀ (ω : Perm (Fin n)), GaussFormula.value (GaussFormula.diagram (straight x) ω) = TourObservable.arrows (x ∘ ⇑ω)
+'TourObservable.diagram_value' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,64 @@
+LinkParity.Side : Type
+'LinkParity.Side' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Side.image : LinkParity.Side → Set PlaneNull.Point
+'LinkParity.Side.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Side.On : LinkParity.Side → Set PlaneNull.Point → Prop
+'LinkParity.Side.On' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Frame.render : LinkParity.Frame → LinkParity.Side → LinkParity.Piece
+'LinkParity.Frame.render' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Frame.displayed : ∀ {F : LinkParity.Frame} {S : Set PlaneNull.Point} {e : LinkParity.Side} (h : F.Good S)
+  (he : e.On S), F.render e = LinkParity.piece (F.apply e.p, F.apply e.q) ⋯
+'LinkParity.Frame.displayed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Frame.internal : ∀ {a b t : ℝ}, a ≠ b → min a b ≤ t → t ≤ max a b → (t - a) / (b - a) ∈ Set.Icc 0 1
+'_private.AuditLinkParityDraw.0.LinkParity.Frame.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Frame.recover : ∀ {F : LinkParity.Frame} {S : Set PlaneNull.Point} {e : LinkParity.Side},
+  F.Good S →
+    e.On S →
+      ∀ (t : ℝ),
+        (F.render e).l ≤ t → t ≤ (F.render e).r → ∃ w ∈ e.image, LinkParity.vertex (F.apply w) = (F.render e).atX t
+'LinkParity.Frame.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Frame.clear : ∀ {F : LinkParity.Frame} {S : Set PlaneNull.Point} {e f : LinkParity.Side},
+  F.Good S →
+    e.On S →
+      f.On S →
+        Disjoint e.image f.image →
+          ∀ {t : ℝ}, t = (F.render e).l ∨ t = (F.render e).r → (F.render e).Clear (F.render f) t
+'_private.AuditLinkParityDraw.0.LinkParity.Frame.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Frame.regular_pair : ∀ {F : LinkParity.Frame} {S : Set PlaneNull.Point} {e f : LinkParity.Side},
+  F.Good S → e.On S → f.On S → Disjoint e.image f.image → (F.render e).Regular (F.render f)
+'LinkParity.Frame.regular_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Route : List LinkParity.Side → PlaneNull.Point → PlaneNull.Point → Prop
+'LinkParity.Route' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.prepend : ∀ {e : LinkParity.Side} {F : LinkParity.Frame} {S : Set PlaneNull.Point},
+  F.Good S →
+    e.On S →
+      ∀ {g : List LinkParity.Piece} {v : LinkParity.Vertex},
+        LinkParity.Joins g (LinkParity.vertex (F.apply e.q)) v →
+          LinkParity.Joins (F.render e :: g) (LinkParity.vertex (F.apply e.p)) v
+'_private.AuditLinkParityDraw.0.LinkParity.prepend' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Route.project : ∀ {es : List LinkParity.Side} {p q : PlaneNull.Point} {F : LinkParity.Frame}
+  {S : Set PlaneNull.Point},
+  F.Good S →
+    LinkParity.Route es p q →
+      (∀ e ∈ es, e.On S) →
+        LinkParity.Joins (List.map F.render es) (LinkParity.vertex (F.apply p)) (LinkParity.vertex (F.apply q))
+'LinkParity.Route.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.corners : ∀ {α : Type u_1} [Fintype α] (v : α → PlaneNull.Point) (g : Finset α → List LinkParity.Side),
+  ∃ S, S.Finite ∧ (∀ (i : α), v i ∈ S) ∧ ∀ (T : Finset α), ∀ e ∈ g T, e.On S
+'_private.AuditLinkParityDraw.0.LinkParity.corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.spatialLink : {α : Type u_1} →
+  [DecidableEq α] → LinkParity.Frame → (Finset α → List LinkParity.Side) → TriangleRank.Link α
+'LinkParity.spatialLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.spatial_rank_bound : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (v : α → PlaneNull.Point)
+  (g : Finset α → List LinkParity.Side),
+  Function.Injective v →
+    (∀ (i j : α), i ≠ j → LinkParity.Route (g {i, j}) (v i) (v j)) →
+      (∀ (i j k l : α), [i, j, k, l].Nodup → ∀ e ∈ g {i, j}, ∀ f ∈ g {k, l}, Disjoint e.image f.image) →
+        ∃ F,
+          (∀ (T : Finset α), ∀ e ∈ g T, F.X e.p ≠ F.X e.q) ∧
+            (∀ (i j k l : α), [i, j, k, l].Nodup → ∀ e ∈ g {i, j}, ∀ f ∈ g {k, l}, (F.render e).Regular (F.render f)) ∧
+              TriangleRank.Tetra (LinkParity.spatialLink F g) ∧
+                TriangleRank.Tetra (flip (LinkParity.spatialLink F g)) ∧
+                  TriangleRank.Parity (LinkParity.spatialLink F g) ∧
+                    Fintype.card α ≤ 12 * TriangleRank.linkRank (LinkParity.spatialLink F g) + 8
+'LinkParity.spatial_rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

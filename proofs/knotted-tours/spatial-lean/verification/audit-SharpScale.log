@@ -1,0 +1,45 @@
+SharpTour.scales_aux : ∀ (A : ℝ),
+  0 < A →
+    ∀ m ≤ 1024,
+      ∃ B,
+        1 ≤ B ∧
+          ∀ {n L K : ℕ},
+            0 < L →
+              B * ↑L ^ 7 ≤ ↑n →
+                2 ^ K ≤ 2 * ↑n ^ 2 →
+                  have N := n / 16;
+                  have M := ((N / L) ^ 3).sqrt;
+                  have δ := 1 / ↑L ^ m;
+                  L ≤ N ∧
+                    2 ≤ M ∧
+                      0 < δ ∧
+                        δ ≤ 1 ∧
+                          A * √(Real.log (2 / δ) / ↑N) ≤ δ ^ (1 / ↑102400) ∧
+                            A * (1 + 2 ^ K * Real.log (2 / δ) / ↑N) ≤ δ ^ (2 / ↑102400) * ↑M ∧
+                              A *
+                                  (δ ^ (-1 / ↑102400) +
+                                    δ ^ (-4 / ↑102400) * (2 ^ K) ^ 2 * Real.log (2 / δ) / (↑N * ↑M ^ 2)) ≤
+                                B * ↑L ^ 5
+'SharpTour.scales_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharpTour.scales : ∀ (A : ℝ),
+  0 < A →
+    ∃ B,
+      1 ≤ B ∧
+        ∀ {n L K : ℕ},
+          0 < L →
+            B * ↑L ^ 7 ≤ ↑n →
+              2 ^ K ≤ 2 * ↑n ^ 2 →
+                have N := n / 16;
+                have M := ((N / L) ^ 3).sqrt;
+                have δ := 1 / ↑L ^ 1024;
+                L ≤ N ∧
+                  2 ≤ M ∧
+                    0 < δ ∧
+                      δ ≤ 1 ∧
+                        A * √(Real.log (2 / δ) / ↑N) ≤ δ ^ (1 / ↑102400) ∧
+                          A * (1 + 2 ^ K * Real.log (2 / δ) / ↑N) ≤ δ ^ (2 / ↑102400) * ↑M ∧
+                            A *
+                                (δ ^ (-1 / ↑102400) +
+                                  δ ^ (-4 / ↑102400) * (2 ^ K) ^ 2 * Real.log (2 / δ) / (↑N * ↑M ^ 2)) ≤
+                              B * ↑L ^ 5
+'SharpTour.scales' depends on axioms: [propext, Classical.choice, Quot.sound]

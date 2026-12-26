@@ -1,0 +1,143 @@
+TriangleRank.Link : Type u_1 → Type u_1
+'TriangleRank.Link' depends on axioms: [propext, Quot.sound]
+@TriangleRank.table : {α : Type u_1} →
+  {ι : Type u_2} → {κ : Type u_3} → TriangleRank.Link α → (ι → Finset α) → (κ → Finset α) → Matrix ι κ (ZMod 2)
+'TriangleRank.table' depends on axioms: [propext, Quot.sound]
+@TriangleRank.Triangle : {α : Type u_1} → Finset α → Type u_1
+'TriangleRank.Triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleRank.linkRank : {α : Type u_1} → [DecidableEq α] → [Fintype α] → TriangleRank.Link α → ℕ
+'TriangleRank.linkRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleRank.minor : {α : Type u_1} → TriangleRank.Link α → ℕ → Prop
+'_private.AuditTriangleRank.0.TriangleRank.minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleRank.table_le : ∀ {α : Type u_1} [inst : DecidableEq α] [inst_1 : Fintype α] (L : TriangleRank.Link α)
+  {U V : Finset α}, Disjoint U V → (TriangleRank.table L (fun t => ↑t) fun u => ↑u).rank ≤ TriangleRank.linkRank L
+'_private.AuditTriangleRank.0.TriangleRank.table_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleRank.minor_le_rank : ∀ {α : Type u_1} {L : TriangleRank.Link α} {q : ℕ} [inst : DecidableEq α]
+  [inst_1 : Fintype α], TriangleRank.minor L q → q ≤ TriangleRank.linkRank L
+'_private.AuditTriangleRank.0.TriangleRank.minor_le_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleRank.maximal_minor : ∀ {α : Type u_1} [DecidableEq α] [Fintype α] (L : TriangleRank.Link α),
+  ∃ q, TriangleRank.minor L q ∧ ¬TriangleRank.minor L (q + 1)
+'_private.AuditTriangleRank.0.TriangleRank.maximal_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleRank.extend : ∀ {α : Type u_1} {L : TriangleRank.Link α} {q : ℕ} {A B : Fin q → Finset α} {T U : Finset α},
+  (∀ (i : Fin q), (A i).card = 3) →
+    (∀ (i : Fin q), (B i).card = 3) →
+      (∀ (i j : Fin q), Disjoint (A i) (B j)) →
+        T.card = 3 →
+          U.card = 3 →
+            (∀ (j : Fin q), Disjoint T (B j)) →
+              (∀ (i : Fin q), Disjoint (A i) U) →
+                Disjoint T U →
+                  (Matrix.fromBlocks (TriangleRank.table L A B) (TriangleRank.table L A fun x => U)
+                          (TriangleRank.table L (fun x => T) B) (TriangleRank.table L (fun x => T) fun x => U)).det ≠
+                      0 →
+                    TriangleRank.minor L (q + 1)
+'_private.AuditTriangleRank.0.TriangleRank.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleRank.approx : {α : Type u_1} →
+  {q : ℕ} → TriangleRank.Link α → (Fin q → Finset α) → (Fin q → Finset α) → Finset α → Finset α → ZMod 2
+'_private.AuditTriangleRank.0.TriangleRank.approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleRank.schur : ∀ {α : Type u_1} {L : TriangleRank.Link α} {q : ℕ} {A B : Fin q → Finset α},
+  (∀ (i : Fin q), (A i).card = 3) →
+    (∀ (i : Fin q), (B i).card = 3) →
+      (∀ (i j : Fin q), Disjoint (A i) (B j)) →
+        (TriangleRank.table L A B).det ≠ 0 →
+          ¬TriangleRank.minor L (q + 1) →
+            ∀ {T U : Finset α},
+              T.card = 3 →
+                U.card = 3 →
+                  (∀ (j : Fin q), Disjoint T (B j)) →
+                    (∀ (i : Fin q), Disjoint (A i) U) → Disjoint T U → L T U = TriangleRank.approx L A B T U
+'_private.AuditTriangleRank.0.TriangleRank.schur' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleRank.Completes : {α : Type u_1} →
+  {q : ℕ} → TriangleRank.Link α → (Fin q → Finset α) → (Fin q → Finset α) → Finset α → Prop
+'_private.AuditTriangleRank.0.TriangleRank.Completes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleRank.complete_remaining : ∀ {α : Type u_1} {L : TriangleRank.Link α} {q : ℕ} {A B : Fin q → Finset α}
+  [DecidableEq α] [inst : Fintype α],
+  (∀ (i : Fin q), (A i).card = 3) →
+    (∀ (i : Fin q), (B i).card = 3) →
+      (∀ (i j : Fin q), Disjoint (A i) (B j)) →
+        (TriangleRank.table L A B).det ≠ 0 →
+          ¬TriangleRank.minor L (q + 1) → ∃ S, Fintype.card α ≤ S.card + 6 * q ∧ TriangleRank.Completes L A B S
+'_private.AuditTriangleRank.0.TriangleRank.complete_remaining' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@TriangleRank.rank_add : ∀ {X : Type u_1} [Fintype X] (M N : Matrix X X (ZMod 2)), (M + N).rank ≤ M.rank + N.rank
+'_private.AuditTriangleRank.0.TriangleRank.rank_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleRank.rank_pair : ∀ {q : ℕ} {X : Type u_1} [Fintype X] {M : Matrix X X (ZMod 2)},
+  M.rank ≤ q → (M + M.transpose).rank ≤ 2 * q
+'_private.AuditTriangleRank.0.TriangleRank.rank_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleRank.rank_approx : ∀ {α : Type u_1} {q : ℕ} {X : Type u_2} [Fintype X] (L : TriangleRank.Link α)
+  (A B : Fin q → Finset α) (f g : X → Finset α), (TriangleRank.table (TriangleRank.approx L A B) f g).rank ≤ q
+'_private.AuditTriangleRank.0.TriangleRank.rank_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleRank.bound_indices : ∀ {q : ℕ} {X : Type u_1} [inst : Fintype X] (M N P : Matrix X X (ZMod 2))
+  (u : X → ZMod 2),
+  M.rank ≤ q →
+    N.rank ≤ q →
+      P.rank ≤ q →
+        (∀ (x y : X), x ≠ y → M x y + M y x + (N x y + N y x) + (P x y + P y x) + (u x + u y) = 1) →
+          Fintype.card X ≤ 6 * q + 3
+'_private.AuditTriangleRank.0.TriangleRank.bound_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleRank.Tetra : {α : Type u_1} → [DecidableEq α] → TriangleRank.Link α → Prop
+'TriangleRank.Tetra' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleRank.Parity : {α : Type u_1} → [DecidableEq α] → TriangleRank.Link α → Prop
+'TriangleRank.Parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleRank.offset : {α : Type u_1} → [DecidableEq α] → TriangleRank.Link α → α → α → α → α → α → α → ZMod 2
+'_private.AuditTriangleRank.0.TriangleRank.offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleRank.offset_pair : ∀ {α : Type u_1} {L : TriangleRank.Link α} [inst : DecidableEq α],
+  TriangleRank.Tetra L →
+    TriangleRank.Tetra (flip L) →
+      ∀ {a b c d p x y : α},
+        [a, b, c, d, p, x, y].Nodup →
+          TriangleRank.offset L a b c d p x + TriangleRank.offset L a b c d p y =
+            L {a, x, y} {b, c, d} + L {b, x, y} {a, c, d} + L {c, x, y} {a, b, d} + L {d, x, y} {a, b, c}
+'_private.AuditTriangleRank.0.TriangleRank.offset_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleRank.off_diag : ∀ {α : Type u_1} {L : TriangleRank.Link α} {q : ℕ} {A B : Fin q → Finset α}
+  [inst : DecidableEq α] {S : Finset α},
+  TriangleRank.Completes L A B S →
+    ∀ {a b c d x y : α},
+      a ∈ S →
+        b ∈ S →
+          c ∈ S →
+            d ∈ S →
+              x ∈ S →
+                y ∈ S → [a, b, c, d, x, y].Nodup → TriangleRank.approx L A B {a, b, x} {c, d, y} = L {a, b, x} {c, d, y}
+'_private.AuditTriangleRank.0.TriangleRank.off_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleRank.total : ∀ {α : Type u_1} {L : TriangleRank.Link α} {q : ℕ} {A B : Fin q → Finset α} [inst : DecidableEq α]
+  {S : Finset α},
+  TriangleRank.Tetra L →
+    TriangleRank.Tetra (flip L) →
+      TriangleRank.Parity L →
+        TriangleRank.Completes L A B S →
+          ∀ {a b c d p x y : α},
+            a ∈ S →
+              b ∈ S →
+                c ∈ S →
+                  d ∈ S →
+                    x ∈ S →
+                      y ∈ S →
+                        [a, b, c, d, p, x, y].Nodup →
+                          TriangleRank.approx L A B {a, b, x} {c, d, y} +
+                                    TriangleRank.approx L A B {a, b, y} {c, d, x} +
+                                  (TriangleRank.approx L A B {a, c, x} {b, d, y} +
+                                    TriangleRank.approx L A B {a, c, y} {b, d, x}) +
+                                (TriangleRank.approx L A B {a, d, x} {b, c, y} +
+                                  TriangleRank.approx L A B {a, d, y} {b, c, x}) +
+                              (TriangleRank.offset L a b c d p x + TriangleRank.offset L a b c d p y) =
+                            1
+'_private.AuditTriangleRank.0.TriangleRank.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleRank.remove_vertex : ∀ {α : Type u_1} [inst : DecidableEq α] {S : Finset α},
+  0 < S.card → ∃ a X, a ∉ X ∧ S.card = X.card + 1 ∧ S = insert a X
+'_private.AuditTriangleRank.0.TriangleRank.remove_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleRank.reserve : ∀ {α : Type u_1} [DecidableEq α] {S : Finset α},
+  5 ≤ S.card →
+    ∃ a b c d p X,
+      S.card = X.card + 5 ∧ a ∈ S ∧ b ∈ S ∧ c ∈ S ∧ d ∈ S ∧ X ⊆ S ∧ ∀ (x y : ↥X), x ≠ y → [a, b, c, d, p, ↑x, ↑y].Nodup
+'_private.AuditTriangleRank.0.TriangleRank.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleRank.remaining_bound : ∀ {α : Type u_1} {L : TriangleRank.Link α} {q : ℕ} {A B : Fin q → Finset α}
+  [inst : DecidableEq α] {S : Finset α},
+  TriangleRank.Tetra L →
+    TriangleRank.Tetra (flip L) → TriangleRank.Parity L → TriangleRank.Completes L A B S → S.card ≤ 6 * q + 8
+'_private.AuditTriangleRank.0.TriangleRank.remaining_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleRank.rank_bound : ∀ {α : Type u_1} [inst : DecidableEq α] [inst_1 : Fintype α] (L : TriangleRank.Link α),
+  TriangleRank.Tetra L →
+    TriangleRank.Tetra (flip L) → TriangleRank.Parity L → Fintype.card α ≤ 12 * TriangleRank.linkRank L + 8
+'TriangleRank.rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

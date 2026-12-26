@@ -1,0 +1,98 @@
+EightTrials.mask : EightTrials.Split → ℕ
+'_private.AuditEightTrialsNeighbors.0.EightTrials.mask' depends on axioms: [propext]
+EightTrials.pop : ℕ → ℕ → ℕ
+'_private.AuditEightTrialsNeighbors.0.EightTrials.pop' depends on axioms: [propext, Classical.choice]
+EightTrials.pop_correct : ∀ (i j : EightTrials.Split),
+  EightTrials.pop (EightTrials.mask i &&& EightTrials.mask j) 35 = if i = j then 17 else 8
+'_private.AuditEightTrialsNeighbors.0.EightTrials.pop_correct' depends on axioms: [propext, Classical.choice]
+EightTrials.pop_sum : ∀ (x n : ℕ), EightTrials.pop x n = ∑ i, (x.testBit ↑i).toNat
+'_private.AuditEightTrialsNeighbors.0.EightTrials.pop_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.neighbors : EightTrials.Split → Finset EightTrials.Split
+'EightTrials.neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.common_neighbors : EightTrials.Common EightTrials.neighbors
+'EightTrials.common_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.Cell : Type
+'EightTrials.Cell' does not depend on any axioms
+EightTrials.arrangement : EightTrials.Split → ℕ
+'_private.AuditEightTrialsNeighbors.0.EightTrials.arrangement' depends on axioms: [propext]
+EightTrials.arrangementLabel : EightTrials.Split → Fin 8 → Fin 8
+'EightTrials.arrangementLabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.arrangement_injective : ∀ (s : EightTrials.Split), Function.Injective (EightTrials.arrangementLabel s)
+'EightTrials.arrangement_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.otherTable : EightTrials.Split → ℕ
+'_private.AuditEightTrialsNeighbors.0.EightTrials.otherTable' depends on axioms: [propext]
+EightTrials.unpackCell : ℕ → EightTrials.Cell
+'_private.AuditEightTrialsNeighbors.0.EightTrials.unpackCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.other : EightTrials.Cell → EightTrials.Cell
+'EightTrials.other' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.other_ne : ∀ (c : EightTrials.Cell), (EightTrials.other c).1 ≠ c.1
+'EightTrials.other_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.other_mem : ∀ (c : EightTrials.Cell), (EightTrials.other c).1 ∈ EightTrials.neighbors c.1
+'EightTrials.other_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.self_mem : ∀ (s : EightTrials.Split), s ∈ EightTrials.neighbors s
+'EightTrials.self_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.other_distinct : ∀ (s : EightTrials.Split), Function.Injective fun p => (EightTrials.other (s, p)).1
+'EightTrials.other_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.Triple : Type
+'EightTrials.Triple' does not depend on any axioms
+EightTrials.omitIndex : Fin 4 → Fin 3 → Fin 4
+'_private.AuditEightTrialsNeighbors.0.EightTrials.omitIndex' depends on axioms: [propext]
+EightTrials.side : EightTrials.Split → Bool → Fin 4 → Fin 8
+'EightTrials.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.spare : EightTrials.Cell → Fin 8 × Fin 8
+'EightTrials.spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.face : EightTrials.Split → Bool → Fin 4 → EightTrials.Triple
+'EightTrials.face' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.triangles : EightTrials.Cell → EightTrials.Triple × EightTrials.Triple
+'EightTrials.triangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.samePair : EightTrials.Triple × EightTrials.Triple → EightTrials.Triple × EightTrials.Triple → Prop
+'EightTrials.samePair' does not depend on any axioms
+EightTrials.samePairDec : (p q : EightTrials.Triple × EightTrials.Triple) → Decidable (EightTrials.samePair p q)
+'_private.AuditEightTrialsNeighbors.0.EightTrials.samePairDec' does not depend on any axioms
+EightTrials.other_faces : ∀ (c : EightTrials.Cell),
+  EightTrials.samePair (EightTrials.triangles c) (EightTrials.triangles (EightTrials.other c))
+'EightTrials.other_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.other_spare : ∀ (c : EightTrials.Cell),
+  EightTrials.spare (EightTrials.other c) = EightTrials.spare c ∨
+    EightTrials.spare (EightTrials.other c) = (EightTrials.spare c).swap
+'EightTrials.other_spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.orderedLabels : Fin 28 → ℕ
+'_private.AuditEightTrialsNeighbors.0.EightTrials.orderedLabels' depends on axioms: [propext]
+EightTrials.sixOrder : Fin 28 → Fin 8 → Fin 8
+'EightTrials.sixOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.six_distinct : ∀ (t : Fin 28),
+  [EightTrials.sixOrder t 2, EightTrials.sixOrder t 3, EightTrials.sixOrder t 4, EightTrials.sixOrder t 5,
+      EightTrials.sixOrder t 6, EightTrials.sixOrder t 7].Nodup
+'EightTrials.six_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.partitions : Fin 28 → Fin 10 → EightTrials.Triple × EightTrials.Triple
+'EightTrials.partitions' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.assignment : Fin 28 → ℕ
+'_private.AuditEightTrialsNeighbors.0.EightTrials.assignment' depends on axioms: [propext]
+EightTrials.locate : Fin 28 → Fin 10 → EightTrials.Cell
+'EightTrials.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.locate_faces : ∀ (t : Fin 28) (i : Fin 10),
+  EightTrials.samePair (EightTrials.triangles (EightTrials.locate t i)) (EightTrials.partitions t i)
+'EightTrials.locate_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.missing : Fin 28 → Fin 8 × Fin 8
+'_private.AuditEightTrialsNeighbors.0.EightTrials.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.spare_locate : ∀ (t : Fin 28) (i : Fin 10),
+  EightTrials.spare (EightTrials.locate t i) = EightTrials.missing t ∨
+    EightTrials.spare (EightTrials.locate t i) = (EightTrials.missing t).swap
+'_private.AuditEightTrialsNeighbors.0.EightTrials.spare_locate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EightTrials.spare_distinct : ∀ (t u : Fin 28),
+  EightTrials.missing t = EightTrials.missing u ∨ EightTrials.missing t = (EightTrials.missing u).swap → t = u
+'_private.AuditEightTrialsNeighbors.0.EightTrials.spare_distinct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EightTrials.witness : (Fin 28 → Fin 10) → Fin 28 × Bool → EightTrials.Cell
+'EightTrials.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.spare_witness : ∀ (f : Fin 28 → Fin 10) (z : Fin 28 × Bool),
+  EightTrials.spare (EightTrials.witness f z) = EightTrials.missing z.1 ∨
+    EightTrials.spare (EightTrials.witness f z) = (EightTrials.missing z.1).swap
+'_private.AuditEightTrialsNeighbors.0.EightTrials.spare_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EightTrials.witness_injective : ∀ (f : Fin 28 → Fin 10), Function.Injective (EightTrials.witness f)
+'EightTrials.witness_injective' depends on axioms: [propext, Classical.choice, Quot.sound]

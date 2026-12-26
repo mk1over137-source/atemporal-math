@@ -1,0 +1,14 @@
+@ExchangeMinor.border : {X : Type u_1} →
+  {Y : Type u_2} →
+    {q : ℕ} →
+      Matrix (Fin q) (Fin q) (ZMod 2) →
+        Matrix (Fin q) Y (ZMod 2) →
+          Matrix X (Fin q) (ZMod 2) → Matrix X Y (ZMod 2) → X → Y → Matrix (Fin q ⊕ Fin 1) (Fin q ⊕ Fin 1) (ZMod 2)
+'ExchangeMinor.border' depends on axioms: [Quot.sound]
+@ExchangeMinor.extend : ∀ {X : Type u_1} {Y : Type u_2} [Fintype Y] {q : ℕ} (M : Matrix (Fin q) (Fin q) (ZMod 2))
+  (B : Matrix (Fin q) Y (ZMod 2)) (C : Matrix X (Fin q) (ZMod 2)) (D : Matrix X Y (ZMod 2)),
+  M.det ≠ 0 → q < D.rank → ∃ i j, (ExchangeMinor.border M B C D i j).det ≠ 0
+'ExchangeMinor.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.rank_corrected : ∀ {X : Type u_1} {Y : Type u_2} [Fintype Y] {q : ℕ} (A : Matrix X Y (ZMod 2))
+  (f : X → ZMod 2) (g : Y → ZMod 2), q + 1 < A.rank → q < (A - Matrix.vecMulVec f g).rank
+'ExchangeMinor.rank_corrected' depends on axioms: [propext, Classical.choice, Quot.sound]

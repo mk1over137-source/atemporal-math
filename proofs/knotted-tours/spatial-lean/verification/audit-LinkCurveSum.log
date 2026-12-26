@@ -1,0 +1,47 @@
+@LinkOriented.Straight.disjoint : ∀ {f : Point ↪ Point} {u v : Side},
+  LinkOriented.Straight f u →
+    LinkOriented.Straight f v →
+      Continuous ⇑f → Disjoint u.image v.image → Disjoint (LinkOriented.chord f u).image (LinkOriented.chord f v).image
+'LinkOriented.Straight.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.whole_side : ∀ {f : Point ↪ Point} {S : Set Point} {u : Side},
+  (∀ (b : Bool), (LinkOriented.chord f (LinkOriented.half u b)).On S) → (LinkOriented.chord f u).On S
+'_private.AuditLinkCurveSum.0.LinkOriented.whole_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.pair_halves : ∀ {f : Point ↪ Point} {S : Set Point} {F : Frame} {u v : Side},
+  F.Good S →
+    Continuous ⇑f →
+      LinkOriented.Straight f u →
+        LinkOriented.Straight f v →
+          (∀ (b : Bool), (LinkOriented.chord f (LinkOriented.half u b)).On S) →
+            (∀ (b : Bool), (LinkOriented.chord f (LinkOriented.half v b)).On S) →
+              Disjoint u.image v.image →
+                LinkOriented.weight F (LinkOriented.chord f u) (LinkOriented.chord f v) =
+                  ∑ i,
+                    ∑ j,
+                      LinkOriented.weight F (LinkOriented.chord f (LinkOriented.half u i))
+                        (LinkOriented.chord f (LinkOriented.half v j))
+'_private.AuditLinkCurveSum.0.LinkOriented.pair_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.bisect : {ι : Type u_1} → (ι → Side) → ι × Bool → Side
+'LinkOriented.bisect' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.cycle_bisect : ∀ {ι : Type u_1} [inst : Fintype ι] {a : ι → Side},
+  LinkOriented.Cycle (LinkOriented.chain a fun x => 1) →
+    LinkOriented.Cycle (LinkOriented.chain (LinkOriented.bisect a) fun x => 1)
+'LinkOriented.cycle_bisect' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.cycle_chord : ∀ {ι : Type u_1} [inst : Fintype ι] {a : ι → Side} (f : Point ↪ Point),
+  LinkOriented.Cycle (LinkOriented.chain a fun x => 1) →
+    LinkOriented.Cycle (LinkOriented.chain (LinkOriented.chord f ∘ a) fun x => 1)
+'LinkOriented.cycle_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.sum_bisect : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ]
+  {g : ι × Bool → κ × Bool → ℤ}, ∑ i, ∑ j, g i j = ∑ i, ∑ j, ∑ u, ∑ v, g (i, u) (j, v)
+'_private.AuditLinkCurveSum.0.LinkOriented.sum_bisect' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.linking_bisect : ∀ {f : Point ↪ Point} {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι]
+  [inst_1 : Fintype κ] {a : ι → Side} {b : κ → Side},
+  Continuous ⇑f →
+    LinkOriented.Cycle (LinkOriented.chain a fun x => 1) →
+      LinkOriented.Cycle (LinkOriented.chain b fun x => 1) →
+        (∀ (i : ι), LinkOriented.Straight f (a i)) →
+          (∀ (j : κ), LinkOriented.Straight f (b j)) →
+            (∀ (i : ι) (j : κ), Disjoint (a i).image (b j).image) →
+              (LinkOriented.linking (LinkOriented.chord f ∘ a) (LinkOriented.chord f ∘ b) (fun x => 1) fun x => 1) =
+                LinkOriented.linking (LinkOriented.chord f ∘ LinkOriented.bisect a)
+                  (LinkOriented.chord f ∘ LinkOriented.bisect b) (fun x => 1) fun x => 1
+'LinkOriented.linking_bisect' depends on axioms: [propext, Classical.choice, Quot.sound]

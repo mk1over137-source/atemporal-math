@@ -1,0 +1,41 @@
+@DensityEstimate.density_rate : ∀ {Ω : Type u_1} {m m₀ : MeasurableSpace Ω} {P : Measure Ω} [IsProbabilityMeasure P]
+  {X : Ω → ℝ} {ν : ProbabilityMeasure ℝ} {μ : Measure ℝ} [IsProbabilityMeasure μ] {grid : Bool} {M N : ℕ}
+  {T U H B K c C : ℝ},
+  0 < M →
+    0 < N →
+      1 ≤ B →
+        m ≤ m₀ →
+          MemLp X 2 P →
+            ↑ν = Measure.map X P →
+              0 ≤ U →
+                0 ≤ K →
+                  0 ≤ H →
+                    0 < c →
+                      0 ≤ C →
+                        Var[X; P] = DensityEstimate.fullVariance grid T U →
+                          Var[P[X | m]; P] = DensityEstimate.timeVariance grid M T U →
+                            (∀ s ∈ Icc (-B) B,
+                                DensityEstimate.Replacement K (2 * π * s) H
+                                  (charFun (Measure.map P[X | m] P) (2 * π * s)) (charFun μ (2 * π * s))) →
+                              (∀ (s : ℝ), ‖cyclicChar ν s‖ ≤ C * rexp (-c * |s| ^ (1 / 6))) →
+                                have R :=
+                                  DensityEstimate.rateConstant C c K (2 * T ^ 2 + U) *
+                                    (B ^ 3 / ↑M + B ^ 5 * H + B / √↑N + rexp (-(c / 2) * B ^ (1 / 6)));
+                                have S := Measure.pi fun x => μ;
+                                have err := DensityEstimate.supError B fun x => ↑(density ν x);
+                                Integrable err S ∧
+                                  ∫ (w : Fin N → ℝ), err w ∂S ≤ R ∧
+                                    ∫ (w : Fin N → ℝ), |(DensityEstimate.estimate B w 0).re - density ν 0| ∂S ≤ R ∧
+                                      ∫ (w : Fin N → ℝ), |DensityEstimate.samplePeak B w - ⨆ x, density ν x| ∂S ≤ R
+'DensityEstimate.density_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+DensityEstimate.bin_variance : ∀ (grid : Bool) {M : ℕ},
+  0 < M →
+    ∀ (t u : ℝ),
+      have ε := if grid = true then 1 else -1;
+      DensityEstimate.timeVariance grid M t u =
+        DensityEstimate.binAlpha M ε * u +
+          (↑M ^ 4)⁻¹ *
+            (↑(M.choose 4) * t ^ 2 + 3 * ↑(M.choose 3) * ((t ^ 2 + u) / 4) + ↑(M.choose 2) * ((t ^ 2 + u) / 8) +
+                2 * ↑(M.choose 2) * ((1 + ε) * (t ^ 2 + 2 * u) / 36) +
+              ↑M * ((1 + ε) ^ 2 * (t ^ 2 + 2 * u) / 288))
+'DensityEstimate.bin_variance' depends on axioms: [propext, Classical.choice, Quot.sound]

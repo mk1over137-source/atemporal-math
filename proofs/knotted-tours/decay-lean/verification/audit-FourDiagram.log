@@ -1,0 +1,21 @@
+@FourWalk.diagram_losses : ∀ {g k : ℕ},
+  g ≤ 2 * k → Real.exp (-↑k / 4294967296) + (11 / 16) ^ g ≤ 2 * Real.exp (-(1 / 8589934592) * ↑g)
+'_private.AuditFourDiagram.0.FourWalk.diagram_losses' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourWalk.diagram_decay : ∀ {b₀ : ℝ},
+  0 < b₀ →
+    ∃ C d,
+      0 < C ∧
+        0 < d ∧
+          ∀ {Ω : Type} [inst : Fintype Ω] [Nonempty Ω] {g k m n : ℕ} {b t : ℝ},
+            0 < |b * t - ↑(round (b * t))| →
+              0 < n →
+                g = ⌊b₀ * (↑n ^ 2 * |b * t - ↑(round (b * t))|) ^ (1 / 6)⌋₊ →
+                  g ≤ 2 * k →
+                    m = FourWalk.width |b * t - ↑(round (b * t))| →
+                      ∀ (f : Ω → FourWalk.Input k m → ℝ) (bad : Ω → ℝ),
+                        (∀ (ω : Ω), 0 ≤ bad ω) →
+                          (∀ (ω : Ω), FourWalk.Expansion b (f ω) ∨ 1 ≤ bad ω) →
+                            𝔼 ω, bad ω ≤ (11 / 16) ^ g →
+                              ‖𝔼 ω, 𝔼 x, phase (t * f ω x)‖ ≤
+                                C * Real.exp (-d * (↑n ^ 2 * |b * t - ↑(round (b * t))|) ^ (1 / 6))
+'FourWalk.diagram_decay' depends on axioms: [propext, Classical.choice, Quot.sound]

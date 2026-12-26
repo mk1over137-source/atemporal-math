@@ -1,0 +1,15 @@
+TourObservable.side_poly : ∀ (a b c : Point),
+  TourObservable.PolynomialView fun t =>
+    TourObservable.sideArea (TourObservable.onPoint t a) (TourObservable.onPoint t b) (TourObservable.onPoint t c)
+'_private.AuditCameraTriple.0.TourObservable.side_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.goodTriple : {n : ℕ} →
+  (Fin n → Point) → Fin n → Fin n → Fin n → Fin n → Fin n → Fin n → Set TourObservable.Parameters
+'TourObservable.goodTriple' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.triple_open : ∀ {n : ℕ} {x : Fin n → Point} {i j k l p q : Fin n},
+  IsOpen (TourObservable.goodTriple x i j k l p q)
+'TourObservable.triple_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.triple_dense : ∀ {n : ℕ} {x : Fin n → Point} {i j k l p q : Fin n},
+  GeneralPosition x →
+    (Function.Injective fun i => (x i).ofLp 2) →
+      [i, j, k, l, p, q].Nodup → Dense (TourObservable.goodTriple x i j k l p q)
+'TourObservable.triple_dense' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,44 @@
+@ExchangeMinor.uniform_value : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : Fintype β]
+  [inst_2 : DecidableEq β] [Nonempty α] (f : α → β),
+  (∀ (π : Equiv.Perm β), ∃ e, ∀ (i : α), f (e i) = π (f i)) →
+    ∀ (a : β), (Finset.univ.expect fun i => if f i = a then 1 else 0) = 1 / ↑(Fintype.card β)
+'ExchangeMinor.uniform_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.one_position : ∀ {α : Type u_1} {N n : ℕ} [inst : Fintype α] [Nonempty α] (f : α → Fin N),
+  (∀ (π : Equiv.Perm (Fin N)), ∃ e, ∀ (i : α), f (e i) = π (f i)) →
+    ∀ {p : Fin N → Fin n},
+      Function.Injective p → ∀ (a : Fin n), (Finset.univ.expect fun i => if p (f i) = a then 1 else 0) ≤ 1 / ↑N
+'ExchangeMinor.one_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.row_equiv : ∀ {N r : ℕ} (i : Fin r) (j : Fin 3) (π : Equiv.Perm (Fin (3 * N))),
+  ∃ e, ∀ (s : ExchangeMinor.Sample N r), ((e s).1 i) j = π ((s.1 i) j)
+'_private.AuditMinorFrequency.0.ExchangeMinor.row_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.column_equiv : ∀ {N r : ℕ} (i : Fin r) (π : Equiv.Perm (Fin N)),
+  ∃ e, ∀ (s : ExchangeMinor.Sample N r), (e s).2 i = π (s.2 i)
+'_private.AuditMinorFrequency.0.ExchangeMinor.column_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.touch : {r : ℕ} → (n : ℕ) → Fin n → ExchangeMinor.Index r → ExchangeMinor.Sample (n / 16) r → ℝ
+'ExchangeMinor.touch' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.touch_mean : ∀ {r n : ℕ},
+  2 * r ≤ n / 16 →
+    ∀ (a : Fin n) (z : ExchangeMinor.Index r), (Finset.univ.expect fun s => ExchangeMinor.touch n a z s) ≤ 1 / ↑(n / 16)
+'ExchangeMinor.touch_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.touch_nonneg : ∀ {r : ℕ} (n : ℕ) (a : Fin n) (z : ExchangeMinor.Index r)
+  (s : ExchangeMinor.Sample (n / 16) r), 0 ≤ ExchangeMinor.touch n a z s
+'_private.AuditMinorFrequency.0.ExchangeMinor.touch_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.changed : ∀ {r : ℕ} (n : ℕ) (s : ExchangeMinor.Sample (n / 16) r) (a b : Fin n) (f g : Fin n → Fin n),
+  (∀ (i : Fin n), i ≠ a → i ≠ b → f i = g i) →
+    ∀ (B : EightTrials.Cross (Fin n)),
+      |ExchangeMinor.accept B (f ∘ ExchangeMinor.position n s) -
+            ExchangeMinor.accept B (g ∘ ExchangeMinor.position n s)| ≤
+        ∑ z, (ExchangeMinor.touch n a z s + ExchangeMinor.touch n b z s)
+'_private.AuditMinorFrequency.0.ExchangeMinor.changed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.frequency_difference : ∀ {r n : ℕ},
+  2 * r ≤ n / 16 →
+    ∀ (a b : Fin n) (x y : Equiv.Perm (Fin n)),
+      (∀ (i : Fin n), i ≠ a → i ≠ b → x i = y i) →
+        ∀ (B : EightTrials.Cross (Fin n)),
+          |ExchangeMinor.frequency B r x - ExchangeMinor.frequency B r y| ≤ 32 * ↑r / ↑(n / 16)
+'ExchangeMinor.frequency_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.frequency_swap : ∀ {r n : ℕ},
+  16 ≤ n →
+    2 * r ≤ n / 16 →
+      ∀ (B : EightTrials.Cross (Fin n)), ExchangeMinor.SwapBound (ExchangeMinor.frequency B r) (1024 * ↑r / ↑n)
+'ExchangeMinor.frequency_swap' depends on axioms: [propext, Classical.choice, Quot.sound]

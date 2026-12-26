@@ -1,0 +1,69 @@
+LatticeLimit.quad : ℕ → ℝ
+'LatticeLimit.quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.quad_top : Tendsto LatticeLimit.quad atTop atTop
+'LatticeLimit.quad_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.eventually_radius : ∀ {C : ℝ}, 0 < C → Tendsto (fun n => (Real.log ↑n / (40 * C)) ^ 2) atTop atTop
+'LatticeLimit.eventually_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.quadratic_gradient : ∀ {μ : ℕ → ProbabilityMeasure ℤ} {a b B : ℝ},
+  0 < a →
+    0 < b →
+      (∀ (n : ℕ), 0 < n → LatticeLimit.Decay (μ n) (LatticeLimit.quad n) a b B) →
+        ∃ L, 0 < L ∧ ∀ (n : ℕ), LatticeLimit.Gradient (μ n) (LatticeLimit.quad n) L
+'LatticeLimit.quadratic_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.quadratic_law : ∀ {μ : ℕ → ProbabilityMeasure ℤ} {ν : ProbabilityMeasure ℝ} {a b B K c₀ C₀ : ℝ},
+  Tendsto (fun n => LatticeLimit.scaled (μ n) (LatticeLimit.quad n)) atTop (𝓝 ν) →
+    0 < a →
+      0 < b →
+        0 < K →
+          0 < c₀ →
+            0 < C₀ →
+              (∀ (n : ℕ), 0 < n → LatticeLimit.Decay (μ n) (LatticeLimit.quad n) a b B) →
+                (∀ (n : ℕ), LatticeLimit.High (μ n) (LatticeLimit.quad n) K) →
+                  (∀ᶠ (n : ℕ) in atTop, LatticeLimit.Smoothed (μ n) (↑n) c₀ C₀) →
+                    ∃ c C,
+                      0 < c ∧
+                        0 < C ∧
+                          (∀ (n : ℕ) (k : ℤ),
+                              LatticeLimit.quad n * LatticeLimit.atom (μ n) k ≤
+                                C * rexp (-c * √|↑k / LatticeLimit.quad n|)) ∧
+                            LatticeLimit.Window LatticeLimit.quad (fun n => (Real.log ↑n / (40 * C₀)) ^ 2) μ c C ∧
+                              (∀ (q u : ℕ → ℤ) (d x : ℝ),
+                                  0 < d →
+                                    Tendsto (fun n => ↑(q n) / LatticeLimit.quad n) atTop (𝓝 d) →
+                                      Tendsto (fun n => ↑(u n) / LatticeLimit.quad n) atTop (𝓝 x) →
+                                        (Summable fun j => LatticeLimit.density ν (x + ↑j * d)) ∧
+                                          Tendsto (fun n => ↑(q n) * (↑(μ n)).real {k | u n ≡ k [ZMOD q n]}) atTop
+                                            (𝓝 (d * ∑' (j : ℤ), LatticeLimit.density ν (x + ↑j * d)))) ∧
+                                ContDiff ℝ ∞ (LatticeLimit.density ν) ∧
+                                  (∀ (x : ℝ), 0 < LatticeLimit.density ν x) ∧
+                                    ∫ (x : ℝ), LatticeLimit.density ν x = 1 ∧
+                                      (↑ν = volume.withDensity fun x => ENNReal.ofReal (LatticeLimit.density ν x)) ∧
+                                        (∀ (x : ℝ),
+                                            c * rexp (-C * √|x|) ≤ LatticeLimit.density ν x ∧
+                                              LatticeLimit.density ν x ≤ C * rexp (-c * √|x|)) ∧
+                                          (∀ (j : ℕ) (ε : ℝ),
+                                              0 < ε →
+                                                ∀ᶠ (n : ℕ) in atTop,
+                                                  ∀ (k : ℤ),
+                                                    ‖↑(LatticeLimit.quad n) ^ (j + 1) *
+                                                            LatticeLimit.difference^[j] (LatticeLimit.mass (μ n)) k -
+                                                          iteratedDeriv j (fun x => ↑(LatticeLimit.density ν x))
+                                                            (↑k / LatticeLimit.quad n)‖ <
+                                                      ε) ∧
+                                            (∃ x,
+                                                (∀ (y : ℝ), LatticeLimit.density ν y ≤ LatticeLimit.density ν x) ∧
+                                                  Tendsto (fun n => LatticeLimit.quad n * LatticeLimit.largest (μ n))
+                                                    atTop (𝓝 (LatticeLimit.density ν x))) ∧
+                                              (∀ (k : ℕ → ℤ) (x : ℝ),
+                                                  Tendsto (fun n => ↑(k n) / LatticeLimit.quad n) atTop (𝓝 x) →
+                                                    Tendsto
+                                                      (fun n => LatticeLimit.quad n * LatticeLimit.atom (μ n) (k n))
+                                                      atTop (𝓝 (LatticeLimit.density ν x))) ∧
+                                                (∀ (k : ℕ),
+                                                    Tendsto
+                                                      (fun n =>
+                                                        ∫ (x : ℝ),
+                                                          x ^ k ∂↑(LatticeLimit.scaled (μ n) (LatticeLimit.quad n)))
+                                                      atTop (𝓝 (∫ (x : ℝ), x ^ k ∂↑ν))) ∧
+                                                  LatticeLimit.Indeterminate ν
+'LatticeLimit.quadratic_law' depends on axioms: [propext, Classical.choice, Quot.sound]

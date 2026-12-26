@@ -1,0 +1,57 @@
+ShuffleCS.Input : Type u_1 →
+  Type u_2 → Type u_3 → Type u_4 → Type u_5 → Type (max (max u_1 u_5) (max (max u_5 u_4) u_3 u_5) u_2 u_5)
+'ShuffleCS.Input' does not depend on any axioms
+ShuffleCS.Sample : Type u_1 →
+  Type u_2 → Type u_3 → Type u_4 → Type u_5 → Type (max (max u_1 u_5) (max (max u_5 u_4) u_3 u_5) u_2 u_5)
+'ShuffleCS.Sample' does not depend on any axioms
+@ShuffleCS.pairs : {D : Type u_1} → (D → Bool) × (D → Bool) → Trigap.Bits D
+'ShuffleCS.pairs' does not depend on any axioms
+@ShuffleCS.row : {A : Type u_1} → {I : Type u_2} → (I → A → Bool) × (I → A → Bool) → I → Trigap.Bits A
+'ShuffleCS.row' does not depend on any axioms
+@ShuffleCS.split_mean : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y] (f : X × Y → ℂ),
+  (Finset.univ.expect fun p => f p) = Finset.univ.expect fun x => Finset.univ.expect fun y => f (x, y)
+'_private.AuditShuffleCSRows.0.ShuffleCS.split_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.mean_prod : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] {E : Type u_2} [inst_2 : Fintype E]
+  (f : I → E → ℂ), (Finset.univ.expect fun x => ∏ i, f i (x i)) = ∏ i, Finset.univ.expect fun a => f i a
+'_private.AuditShuffleCSRows.0.ShuffleCS.mean_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+ShuffleCS.GroupSample : Type u_1 → Type u_2 → Type u_3 → Type (max u_1 u_3 u_2)
+'ShuffleCS.GroupSample' does not depend on any axioms
+@ShuffleCS.gather : {A : Type u_1} →
+  {B : Type u_2} →
+    {C : Type u_3} →
+      {D : Type u_4} → {I : Type u_5} → ShuffleCS.Sample A B C D I ≃ Trigap.Bits D × (I → ShuffleCS.GroupSample A B C)
+'ShuffleCS.gather' does not depend on any axioms
+@ShuffleCS.term : {A : Type u_1} →
+  {B : Type u_2} →
+    {C : Type u_3} → [Fintype A] → [Fintype B] → [Fintype C] → (A → B → C → ℝ) → ShuffleCS.GroupSample A B C → ℝ
+'ShuffleCS.term' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.mean_term : ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} [inst : Fintype A] [inst_1 : Fintype B]
+  [inst_2 : Fintype C] [inst_3 : DecidableEq A] [inst_4 : DecidableEq B] [inst_5 : DecidableEq C] (t : A → B → C → ℝ),
+  (Finset.univ.expect fun g => Trigap.phase (ShuffleCS.term t g)) = ↑(ShuffleCS.masked t)
+'_private.AuditShuffleCSRows.0.ShuffleCS.mean_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.grouped : {A : Type u_1} →
+  {B : Type u_2} →
+    {C : Type u_3} →
+      {D : Type u_4} →
+        {I : Type u_5} →
+          [Fintype A] →
+            [Fintype B] →
+              [Fintype C] → [Fintype I] → (Trigap.Bits D → I → A → B → C → ℝ) → ShuffleCS.Sample A B C D I → ℝ
+'ShuffleCS.grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.grouped_mean : ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} {D : Type u_4} {I : Type u_5}
+  [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : Fintype C] [inst_3 : Fintype D] [inst_4 : Fintype I]
+  [inst_5 : DecidableEq A] [inst_6 : DecidableEq B] [inst_7 : DecidableEq C] [inst_8 : DecidableEq D]
+  [inst_9 : DecidableEq I] (t : Trigap.Bits D → I → A → B → C → ℝ),
+  (Finset.univ.expect fun p => Trigap.phase (ShuffleCS.grouped t p)) =
+    ↑(Finset.univ.expect fun d => ∏ i, ShuffleCS.masked (t d i))
+'ShuffleCS.grouped_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.grouped_bound : ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} {D : Type u_4} {I : Type u_5}
+  [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : Fintype C] [inst_3 : Fintype D] [inst_4 : Fintype I]
+  [inst_5 : DecidableEq A] [inst_6 : DecidableEq B] [inst_7 : DecidableEq C] [inst_8 : DecidableEq D]
+  [inst_9 : DecidableEq I] {Ω : Type u_6} [inst_10 : Fintype Ω] [Nonempty Ω] (f : Ω → ShuffleCS.Input A B C D I → ℝ)
+  (r : ℝ) (t : Ω → Trigap.Bits D → I → A → B → C → ℝ),
+  (∀ (ω : Ω) (p : ShuffleCS.Copies (I → A → Bool) (I → B → Bool) (I → C → Bool) (D → Bool) (I → Bool) (I → Bool)),
+      r * ShuffleCS.mixed (f ω) p = ShuffleCS.grouped (t ω) p) →
+    ‖Finset.univ.expect fun ω => Finset.univ.expect fun x => Trigap.phase (r * f ω x)‖ ^ 64 ≤
+      Finset.univ.expect fun ω => Finset.univ.expect fun d => ∏ i, ShuffleCS.masked (t ω d i)
+'ShuffleCS.grouped_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,43 @@
+LinkOriented.Carries : List Side → Point → Point → LinkOriented.Chain → Prop
+'LinkOriented.Carries' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.carries_of_route : ∀ {es : List Side} {p q : Point}, Route es p q → ∃ T, LinkOriented.Carries es p q T
+'LinkOriented.carries_of_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.Carries.support : ∀ {es : List Side} {p q : Point} {T : LinkOriented.Chain},
+  LinkOriented.Carries es p q T → LinkOriented.Supported T {e | e ∈ es}
+'LinkOriented.Carries.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.Carries.boundary : ∀ {es : List Side} {p q : Point} {T : LinkOriented.Chain},
+  LinkOriented.Carries es p q T → ∀ (P : Point → ℤ), (T fun e => P e.p - P e.q) = P p - P q
+'LinkOriented.Carries.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.Carries.closed : ∀ {es : List Side} {p : Point} {T : LinkOriented.Chain},
+  LinkOriented.Carries es p p T → LinkOriented.Cycle T
+'LinkOriented.Carries.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.prepend : ∀ {T : LinkOriented.Chain} {F : Frame} {S : Set Point} {e : Side} {xs : List Piece}
+  {b : Vertex},
+  F.Good S →
+    e.On S →
+      Orients xs (vertex (F.apply e.q)) b (LinkOriented.project F T) →
+        Orients (F.render e :: xs) (vertex (F.apply e.p)) b
+          (LinkOriented.project F (Pi.evalAddMonoidHom (fun a => ℤ) e + T))
+'_private.AuditLinkSignedRoute.0.LinkOriented.prepend' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.Carries.projects : ∀ {es : List Side} {p q : Point} {T : LinkOriented.Chain} {F : Frame} {S : Set Point},
+  LinkOriented.Carries es p q T →
+    F.Good S →
+      (∀ e ∈ es, e.On S) →
+        Orients (List.map F.render es) (vertex (F.apply p)) (vertex (F.apply q)) (LinkOriented.project F T)
+'LinkOriented.Carries.projects' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.Drawing : {n : ℕ} →
+  (Fin n → Point) → (Finset (Fin n) → List Side) → (Fin n → Fin n → LinkOriented.Chain) → Prop
+'LinkOriented.Drawing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.drawing_exists : ∀ {n : ℕ} {v : Fin n → Point} {g : Finset (Fin n) → List Side},
+  (∀ (i j : Fin n), i ≠ j → Route (g {i, j}) (v i) (v j)) → ∃ J, LinkOriented.Drawing v g J
+'LinkOriented.drawing_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.projectDrawing : {n : ℕ} → Frame → (Fin n → Fin n → LinkOriented.Chain) → Fin n → Fin n → Eval
+'LinkOriented.projectDrawing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.Drawing.realizes : ∀ {F : Frame} {S : Set Point} {n : ℕ} {v : Fin n → Point}
+  {g : Finset (Fin n) → List Side} {J : Fin n → Fin n → LinkOriented.Chain},
+  LinkOriented.Drawing v g J →
+    F.Good S →
+      (∀ (t : Finset (Fin n)), ∀ e ∈ g t, e.On S) →
+        (∀ (i j k l : Fin n), [i, j, k, l].Nodup → ∀ e ∈ g {i, j}, ∀ f ∈ g {k, l}, Disjoint e.image f.image) →
+          Realizes v g F (LinkOriented.projectDrawing F J)
+'LinkOriented.Drawing.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]

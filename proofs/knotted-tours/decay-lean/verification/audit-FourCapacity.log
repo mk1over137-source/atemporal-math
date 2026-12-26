@@ -1,0 +1,6 @@
+@FourWalk.capacity : ∀ {n g r : ℕ} {u : ℝ},
+  0 < n → 0 < u → u ≤ 1 / 2 → ↑g ^ (2 * r) ≤ ↑n ^ 2 * u → ↑(FourWalk.width u) * ↑g ^ r ≤ ↑n
+'FourWalk.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourWalk.tail_cost : ∀ {n g r : ℕ} {c : ℝ},
+  0 < g → 0 < c → g ^ (r + 1) ≤ n → 4 * ↑g * Real.exp (-c * ↑n / ↑g ^ r) ≤ 4 * ↑g * Real.exp (-c * ↑g)
+'FourWalk.tail_cost' depends on axioms: [propext, Classical.choice, Quot.sound]

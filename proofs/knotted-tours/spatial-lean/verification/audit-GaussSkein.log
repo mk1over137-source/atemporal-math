@@ -1,0 +1,71 @@
+GaussFormula.Arrow : Type u_1 → Type u_1
+'GaussFormula.Arrow' does not depend on any axioms
+@GaussFormula.switched : {α : Type u_1} → GaussFormula.Arrow α → GaussFormula.Arrow α
+'GaussFormula.switched' does not depend on any axioms
+@GaussFormula.switched_twice : ∀ {α : Type u_1} (x : GaussFormula.Arrow α),
+  GaussFormula.switched (GaussFormula.switched x) = x
+'GaussFormula.switched_twice' depends on axioms: [propext]
+@GaussFormula.term : {α : Type u_1} → [LinearOrder α] → GaussFormula.Arrow α → GaussFormula.Arrow α → ℤ
+'GaussFormula.term' does not depend on any axioms
+@GaussFormula.value : {α : Type u_1} → [LinearOrder α] → List (GaussFormula.Arrow α) → ℤ
+'GaussFormula.value' depends on axioms: [propext]
+@GaussFormula.joint : {α : Type u_1} → [LinearOrder α] → GaussFormula.Arrow α → GaussFormula.Arrow α → ℤ
+'GaussFormula.joint' does not depend on any axioms
+@GaussFormula.value_perm : ∀ {α : Type u_1} [inst : LinearOrder α] {d e : List (GaussFormula.Arrow α)},
+  d.Perm e → GaussFormula.value d = GaussFormula.value e
+'GaussFormula.value_perm' depends on axioms: [propext, Quot.sound]
+@GaussFormula.value_cons : ∀ {α : Type u_1} [inst : LinearOrder α] (x : GaussFormula.Arrow α)
+  (d : List (GaussFormula.Arrow α)),
+  GaussFormula.value (x :: d) = GaussFormula.value d + (List.map (GaussFormula.joint x) d).sum
+'GaussFormula.value_cons' depends on axioms: [propext, Quot.sound]
+@GaussFormula.Descending : {α : Type u_1} → [LinearOrder α] → List (GaussFormula.Arrow α) → Prop
+'GaussFormula.Descending' does not depend on any axioms
+@GaussFormula.value_descending : ∀ {α : Type u_1} [inst : LinearOrder α] {d : List (GaussFormula.Arrow α)},
+  GaussFormula.Descending d → GaussFormula.value d = 0
+'GaussFormula.value_descending' depends on axioms: [propext, Quot.sound]
+@GaussFormula.straddles : {α : Type u_1} → [LinearOrder α] → GaussFormula.Arrow α → GaussFormula.Arrow α → Prop
+'GaussFormula.straddles' does not depend on any axioms
+@GaussFormula.linkTerm : {α : Type u_1} → [LinearOrder α] → GaussFormula.Arrow α → GaussFormula.Arrow α → ℤ
+'GaussFormula.linkTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.smoothing : {α : Type u_1} → [LinearOrder α] → GaussFormula.Arrow α → List (GaussFormula.Arrow α) → ℤ
+'GaussFormula.smoothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.component_swap : ∀ {α : Type u_1} [inst : LinearOrder α] {x y : GaussFormula.Arrow α},
+  GaussFormula.straddles x y → ¬GaussFormula.straddles x (GaussFormula.switched y)
+'GaussFormula.component_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.positive_order : ∀ {α : Type u_1} [inst : LinearOrder α] {x : GaussFormula.Arrow α},
+  x.under ≤ x.over →
+    ∀ (y : GaussFormula.Arrow α),
+      GaussFormula.joint x y = GaussFormula.joint (GaussFormula.switched x) y + x.sign * GaussFormula.linkTerm x y
+'_private.AuditGaussSkein.0.GaussFormula.positive_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.difference : ∀ {α : Type u_1} [inst : LinearOrder α] (x y : GaussFormula.Arrow α),
+  GaussFormula.joint x y = GaussFormula.joint (GaussFormula.switched x) y + x.sign * GaussFormula.linkTerm x y
+'GaussFormula.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.switch_cons : ∀ {α : Type u_1} [inst : LinearOrder α] (x : GaussFormula.Arrow α)
+  (d : List (GaussFormula.Arrow α)),
+  GaussFormula.value (x :: d) - GaussFormula.value (GaussFormula.switched x :: d) = x.sign * GaussFormula.smoothing x d
+'GaussFormula.switch_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.switch_skein : ∀ {α : Type u_1} [inst : LinearOrder α] (a b : List (GaussFormula.Arrow α))
+  (x : GaussFormula.Arrow α),
+  GaussFormula.value (a ++ x :: b) - GaussFormula.value (a ++ GaussFormula.switched x :: b) =
+    x.sign * GaussFormula.smoothing x (a ++ b)
+'GaussFormula.switch_skein' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.switch_induction : ∀ {α : Type u_1} {S P : List (GaussFormula.Arrow α) → Prop}
+  {good : GaussFormula.Arrow α → Prop},
+  (∀ (x : GaussFormula.Arrow α), ¬good x → good (GaussFormula.switched x)) →
+    (∀ (a b : List (GaussFormula.Arrow α)) (x : GaussFormula.Arrow α),
+        S (a ++ x :: b) → ¬good x → S (a ++ GaussFormula.switched x :: b)) →
+      (∀ (d : List (GaussFormula.Arrow α)), S d → (∀ x ∈ d, good x) → P d) →
+        (∀ (a b : List (GaussFormula.Arrow α)) (x : GaussFormula.Arrow α),
+            S (a ++ x :: b) → ¬good x → P (a ++ GaussFormula.switched x :: b) → P (a ++ x :: b)) →
+          ∀ {d : List (GaussFormula.Arrow α)}, S d → P d
+'GaussFormula.switch_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.determined : ∀ {α : Type u_1} [inst : LinearOrder α] {S : List (GaussFormula.Arrow α) → Prop}
+  (f : List (GaussFormula.Arrow α) → ℤ),
+  (∀ (a b : List (GaussFormula.Arrow α)) (x : GaussFormula.Arrow α),
+      S (a ++ x :: b) → S (a ++ GaussFormula.switched x :: b)) →
+    (∀ (d : List (GaussFormula.Arrow α)), S d → GaussFormula.Descending d → f d = 0) →
+      (∀ (a b : List (GaussFormula.Arrow α)) (x : GaussFormula.Arrow α),
+          S (a ++ x :: b) →
+            f (a ++ x :: b) - f (a ++ GaussFormula.switched x :: b) = x.sign * GaussFormula.smoothing x (a ++ b)) →
+        ∀ {d : List (GaussFormula.Arrow α)}, S d → f d = GaussFormula.value d
+'GaussFormula.determined' depends on axioms: [propext, Classical.choice, Quot.sound]

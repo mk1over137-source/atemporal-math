@@ -1,0 +1,12 @@
+@ShuffleCS.score_swap : ∀ {I : Type u_1} {A : Type u_2} {n : ℕ} (M : ℝ) (t : Fin n → Fin n → Fin n → ℝ)
+  (e : Fin 3 × I × A ↪ Fin n) (s : I × A × A × A) (x y : Perm (Fin n)) (a b : Fin n),
+  |ShuffleCS.score M t (⇑(x * swap a b * y) ∘ ⇑(ShuffleCS.triple e s)) -
+        ShuffleCS.score M t (⇑(x * y) ∘ ⇑(ShuffleCS.triple e s))| ≤
+    ∑ j,
+      ((if (ShuffleCS.triple e s) j = (Equiv.symm y) a then 1 else 0) +
+        if (ShuffleCS.triple e s) j = (Equiv.symm y) b then 1 else 0)
+'_private.AuditShuffleMarkSwap.0.ShuffleCS.score_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.fraction_swap : ∀ {I : Type u_1} {A : Type u_2} [inst : Fintype I] [inst_1 : Fintype A] [Nonempty I]
+  [Nonempty A] {n : ℕ} (M : ℝ) (t : Fin n → Fin n → Fin n → ℝ) (e : Fin 3 × I × A ↪ Fin n),
+  n ≤ 6 * Fintype.card I * Fintype.card A → ExchangeMinor.SwapBound (ShuffleCS.fraction M t e) (36 / ↑n)
+'ShuffleCS.fraction_swap' depends on axioms: [propext, Classical.choice, Quot.sound]

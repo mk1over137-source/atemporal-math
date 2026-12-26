@@ -1,0 +1,12 @@
+Adjacency.bit : Bool → ℝ
+'Adjacency.bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Adjacency.bilinear : {r : ℕ} → (Fin r → Fin r → ℝ) → Adjacency.Swaps r → Adjacency.Swaps r → ℝ
+'Adjacency.bilinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Adjacency.Expansion : {r : ℕ} → (Adjacency.Input r → ℝ) → (Fin r → Fin r → ℝ) → Prop
+'Adjacency.Expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Adjacency.linear_sub : ∀ {r : ℕ} (a : Fin r → Fin r → ℝ) (x y : Adjacency.Swaps r) (j : Fin r),
+  ∑ i, a i j * diff (x i, y i) = ∑ i, a i j * Adjacency.bit (x i) - ∑ i, a i j * Adjacency.bit (y i)
+'_private.AuditAdjacentExpansion.0.Adjacency.linear_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Adjacency.Expansion.mixed : ∀ {r : ℕ} {f : Adjacency.Input r → ℝ} {a : Fin r → Fin r → ℝ},
+  Adjacency.Expansion f a → Adjacency.Mixed f a
+'Adjacency.Expansion.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]

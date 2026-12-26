@@ -1,0 +1,9 @@
+FourWalk.width : ℝ → ℕ
+'FourWalk.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourWalk.width_pos : ∀ (u : ℝ), 0 < FourWalk.width u
+'FourWalk.width_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourWalk.width_unit : ∀ {u : ℝ}, 1 / 256 ≤ u → FourWalk.width u = 1
+'FourWalk.width_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourWalk.width_bounds : ∀ {u : ℝ},
+  0 < u → u ≤ 1 / 256 → 1 / 1024 ≤ u * ↑(FourWalk.width u) ^ 2 ∧ u * ↑(FourWalk.width u) ^ 2 ≤ 1 / 256
+'FourWalk.width_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

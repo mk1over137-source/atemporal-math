@@ -1,0 +1,8 @@
+@StraightTour.isolated_zero : ∀ {n : ℕ} (p : StraightTour.Marks n) (x : Fin n → Point),
+  (∃ i, StraightTour.Isolated p i) → StraightTour.termMean x p = 0
+'StraightTour.isolated_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.term_le : ∀ {n : ℕ} (p : StraightTour.Marks n) (y : Fin n → Point), StraightTour.term8 p y ≤ 1
+'StraightTour.term_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.second_le : ∀ {n : ℕ} (x : Fin n → Point),
+  𝔼 ω, ↑(arrows (x ∘ ⇑ω)) ^ 2 ≤ ↑(#{s | ¬∃ i, StraightTour.Isolated s i})
+'StraightTour.second_le' depends on axioms: [propext, Classical.choice, Quot.sound]

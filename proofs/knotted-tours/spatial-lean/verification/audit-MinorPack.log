@@ -1,0 +1,38 @@
+ExchangeMinor.Packet : Type u_1 → Type u_1
+'ExchangeMinor.Packet' depends on axioms: [propext, Quot.sound]
+@ExchangeMinor.entry : {R : Type u_1} → [Ring R] → {V : Type u_2} → (V → V → R) → (Fin 4 → V) → (Fin 4 → V) → R
+'ExchangeMinor.entry' depends on axioms: [propext]
+@ExchangeMinor.minor : {q : ℕ} →
+  {R : Type u_1} → [Ring R] → {V : Type u_2} → (V → V → R) → (Fin q → Fin 4 → V) → Matrix (Fin q) (Fin q) R
+'ExchangeMinor.minor' depends on axioms: [propext, Quot.sound]
+@ExchangeMinor.append : {q : ℕ} → {V : Type u_1} → (Fin q → V) → V → Fin (q + 1) → V
+'ExchangeMinor.append' depends on axioms: [propext, Quot.sound]
+@ExchangeMinor.support : {α : Type u_1} → [DecidableEq α] → ExchangeMinor.Packet α → Finset α
+'ExchangeMinor.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.Valid : {α : Type u_1} → [DecidableEq α] → Finset α → ExchangeMinor.Packet α → Prop
+'ExchangeMinor.Valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.Packed : {α : Type u_1} → {q : ℕ} → [DecidableEq α] → Finset α → (Fin q → ExchangeMinor.Packet α) → Prop
+'ExchangeMinor.Packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.part_support : ∀ {α : Type u_1} [inst : DecidableEq α] (x : ExchangeMinor.Packet α) (i : Fin 4),
+  x i ⊆ ExchangeMinor.support x
+'ExchangeMinor.part_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.size_bound : ∀ {α : Type u_1} {q : ℕ} [inst : DecidableEq α] {S : Finset α}
+  {A : Fin q → ExchangeMinor.Packet α},
+  ExchangeMinor.Packed S A → (Finset.univ.biUnion fun i => ExchangeMinor.support (A i)).card ≤ 12 * q
+'ExchangeMinor.size_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.packed_append : ∀ {α : Type u_1} {q : ℕ} [inst : DecidableEq α] {S : Finset α}
+  {A : Fin q → ExchangeMinor.Packet α} {x : ExchangeMinor.Packet α},
+  ExchangeMinor.Packed S A →
+    ExchangeMinor.Valid S x →
+      (∀ (i : Fin q), Disjoint (ExchangeMinor.support (A i)) (ExchangeMinor.support x)) →
+        ExchangeMinor.Packed S (ExchangeMinor.append A x)
+'ExchangeMinor.packed_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.together : ∀ {α : Type u_1} [inst : DecidableEq α] {S T a b c d : Finset α},
+  a.card = 3 →
+    b.card = 3 →
+      c.card = 3 →
+        d.card = 3 →
+          a ∪ c ⊆ S →
+            T ⊆ S →
+              Disjoint (a ∪ c) T → Disjoint a c → Disjoint b d → b ⊆ T → d ⊆ T → ExchangeMinor.Valid S ![a, b, c, d]
+'ExchangeMinor.together' depends on axioms: [propext, Classical.choice, Quot.sound]

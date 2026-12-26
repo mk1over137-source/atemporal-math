@@ -1,0 +1,23 @@
+@ShuffleCS.extra : ∀ {I : Type u_1} {A : Type u_2} [inst : Fintype I] [inst_1 : Fintype A] {n : ℕ} {Z : Type u_3}
+  [inst_2 : Fintype Z] [Nonempty Z] (η M : ℝ) (t : Fin n → Fin n → Fin n → ℝ) (e : Fin 3 × I × A ↪ Fin n),
+  ↑(ShuffleCS.deficient η M fun x => ShuffleCS.table t e x.1).dens =
+    ↑(ShuffleCS.deficient η M (ShuffleCS.table t e)).dens
+'_private.AuditShuffleOrder.0.ShuffleCS.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.exceptional : {n : ℕ} →
+  {D : Type u_1} → [Fintype D] → [DecidableEq D] → ℝ → ℝ → (Bits D → Fin n → Fin n → Fin n → ℝ) → Finset (Bits D)
+'ShuffleCS.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.shuffle : ∀ {I : Type u_1} {A : Type u_2} [inst : Fintype I] [inst_1 : Fintype A] [Nonempty I] [Nonempty A]
+  {n : ℕ} {Z : Type u_3} {D : Type u_4} [inst_4 : Fintype Z] [Nonempty Z] [inst_6 : Fintype D] [inst_7 : DecidableEq D]
+  [inst_8 : DecidableEq I] [inst_9 : DecidableEq A] (e : Fin 3 × I × A ↪ Fin n)
+  (f : Perm (Fin n) × Z → ShuffleCS.Input A A A D I → ℝ) (r : ℝ) (t : Bits D → Fin n → Fin n → Fin n → ℝ) {η M : ℝ},
+  0 < η →
+    0 < M →
+      M ^ 2 ≤ ↑(Fintype.card (A × A × A)) →
+        n ≤ 6 * Fintype.card I * Fintype.card A →
+          (∀ (ω : Perm (Fin n) × Z)
+              (x : ShuffleCS.Copies (I → A → Bool) (I → A → Bool) (I → A → Bool) (D → Bool) (I → Bool) (I → Bool)),
+              r * ShuffleCS.mixed (f ω) x = ShuffleCS.grouped (fun d => ShuffleCS.table (t d) e ω.1) x) →
+            ‖𝔼 ω, 𝔼 x, phase (r * f ω x)‖ ^ 64 ≤
+              ↑(ShuffleCS.exceptional η M t).dens +
+                2 * Real.exp (-ShuffleCS.rate η (η ^ 2 / (8 * 36 ^ 2)) * ↑(Fintype.card I))
+'ShuffleCS.shuffle' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,7 @@
+FourWalk.T_bound : ∀ (m : ℕ) (u : ℝ),
+  FourWalk.T m u ≤ 1 - (2 * Real.pi * u * ↑m ^ 2) ^ 2 / 128 + (2 * Real.pi * u * ↑m ^ 2) ^ 4 / 8
+'FourWalk.T_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourWalk.numeric_gap : ∀ {a : ℝ}, 1 / 1024 ≤ a → a ≤ 1 / 32 → 1 - a ^ 2 / 128 + a ^ 4 / 8 ≤ 1 - 1 / 268435456
+'_private.AuditFourGap.0.FourWalk.numeric_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourWalk.T_gap : ∀ {u : ℝ}, 0 < u → u ≤ 1 / 2 → FourWalk.T (FourWalk.width u) u ≤ 1 - 1 / 268435456
+'FourWalk.T_gap' depends on axioms: [propext, Classical.choice, Quot.sound]

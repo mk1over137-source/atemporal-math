@@ -1,0 +1,23 @@
+LatticeLimit.wave : ℝ → ℝ → ℝ
+'LatticeLimit.wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.wave_bound : ∀ (a x : ℝ), |LatticeLimit.wave a x| ≤ Real.exp (-a * √|x|)
+'LatticeLimit.wave_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.wave_integrable : ∀ {a : ℝ},
+  0 < a → ∀ (k : ℕ), MeasureTheory.Integrable (fun x => x ^ k * LatticeLimit.wave a x) MeasureTheory.volume
+'LatticeLimit.wave_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.rate : ℝ → ℂ
+'_private.AuditLatticeWave.0.LatticeLimit.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.rate_even : ∀ (a : ℝ) (j : ℕ), ((-LatticeLimit.rate a) ^ (4 * j + 2)).re = 0
+'_private.AuditLatticeWave.0.LatticeLimit.rate_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.half_moment : ∀ {a : ℝ},
+  0 < a →
+    ∀ (k : ℕ),
+      ∫ (x : ℝ) in Set.Ioi 0, x ^ k * LatticeLimit.wave a x =
+        2 * (∫ (x : ℝ) in Set.Ioi 0, LatticeLimit.laplaceTerm (LatticeLimit.rate a) (2 * k + 1) x).re
+'_private.AuditLatticeWave.0.LatticeLimit.half_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.reflect : ∀ (a : ℝ) (k : ℕ),
+  ∫ (x : ℝ) in Set.Iio 0, x ^ k * LatticeLimit.wave a x =
+    (-1) ^ k * ∫ (x : ℝ) in Set.Ioi 0, x ^ k * LatticeLimit.wave a x
+'_private.AuditLatticeWave.0.LatticeLimit.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.wave_zero : ∀ {a : ℝ}, 0 < a → ∀ (k : ℕ), ∫ (x : ℝ), x ^ k * LatticeLimit.wave a x = 0
+'LatticeLimit.wave_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

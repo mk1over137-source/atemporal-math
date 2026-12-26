@@ -1,0 +1,68 @@
+LinkParity.Piece.depth : LinkParity.Piece → LinkParity.Piece → ℝ → ℝ
+'LinkParity.Piece.depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Piece.clipped : ∀ {e f : LinkParity.Piece} {u v : ℝ},
+  e.Regular f →
+    u ≤ v →
+      (e.atX u).y ≠ (f.atX u).y →
+        (e.atX v).y ≠ (f.atX v).y →
+          (∀ (t : ℝ), u < t ∧ t < v ↔ t ∈ e.overlap f ∧ 0 < e.depth f t) → e.cross f = e.above f u + e.above f v
+'_private.AuditLinkClip.0.LinkParity.Piece.clipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Piece.compare : ∀ (e f : LinkParity.Piece) {x y : ℝ},
+  x ≤ y → (f.n ≤ e.n → e.depth f x ≤ e.depth f y) ∧ (e.n ≤ f.n → e.depth f y ≤ e.depth f x)
+'_private.AuditLinkClip.0.LinkParity.Piece.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Piece.positive_span : ∀ (e f : LinkParity.Piece) {l r : ℝ},
+  l < r →
+    0 < e.depth f l ∨ 0 < e.depth f r →
+      ∃ u v,
+        u ≤ v ∧
+          u ∈ Set.Icc l r ∧
+            v ∈ Set.Icc l r ∧
+              (if 0 < e.depth f l then u = l else e.depth f u = 0) ∧
+                (if 0 < e.depth f r then v = r else e.depth f v = 0) ∧
+                  ∀ (t : ℝ), u < t ∧ t < v ↔ (l < t ∧ t < r) ∧ 0 < e.depth f t
+'_private.AuditLinkClip.0.LinkParity.Piece.positive_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Piece.tilt : ℝ → LinkParity.Piece → LinkParity.Piece
+'LinkParity.Piece.tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Piece.tilted : ℝ → LinkParity.Vertex → LinkParity.Vertex
+'LinkParity.Piece.tilted' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Piece.tilt_atX : ∀ (d : ℝ) (e : LinkParity.Piece) (t : ℝ),
+  (LinkParity.Piece.tilt d e).atX t = LinkParity.Piece.tilted d (e.atX t)
+'LinkParity.Piece.tilt_atX' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Piece.shift_end : ∀ {e f : LinkParity.Piece},
+  e.Regular f →
+    max e.l f.l < min e.r f.r →
+      ∀ {t x : ℝ},
+        t ∈ Set.Icc (max e.l f.l) (min e.r f.r) →
+          x = max e.l f.l ∨ x = min e.r f.r →
+            (if 0 < e.depth f x then t = x else e.depth f t = 0) → (e.atX t).y ≠ (f.atX t).y
+'_private.AuditLinkClip.0.LinkParity.Piece.shift_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Piece.low_count : ∀ (e f : LinkParity.Piece),
+  ¬0 < e.depth f (max e.l f.l) → ¬0 < e.depth f (min e.r f.r) → e.cross f = 0
+'_private.AuditLinkClip.0.LinkParity.Piece.low_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Piece.delta : ℝ → LinkParity.Piece → LinkParity.Piece → ℝ → ZMod 2
+'LinkParity.Piece.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Piece.end_delta : ∀ (d : ℝ) (e f : LinkParity.Piece) (t x : ℝ),
+  (if 0 < e.depth f x then t = x else e.depth f t = 0) →
+    e.above f t + (LinkParity.Piece.tilt d e).above (LinkParity.Piece.tilt d f) t = LinkParity.Piece.delta d e f x
+'_private.AuditLinkClip.0.LinkParity.Piece.end_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Piece.shear_overlap : ∀ {e f : LinkParity.Piece} (d : ℝ),
+  e.Regular f →
+    (LinkParity.Piece.tilt d e).Regular (LinkParity.Piece.tilt d f) →
+      max e.l f.l < min e.r f.r →
+        e.cross f + (LinkParity.Piece.tilt d e).cross (LinkParity.Piece.tilt d f) =
+          LinkParity.Piece.delta d e f (max e.l f.l) + LinkParity.Piece.delta d e f (min e.r f.r)
+'_private.AuditLinkClip.0.LinkParity.Piece.shear_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Piece.bitPair : ℝ → LinkParity.Vertex → LinkParity.Vertex → ZMod 2
+'_private.AuditLinkClip.0.LinkParity.Piece.bitPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Piece.upper : ℝ → LinkParity.Piece → LinkParity.Vertex → ZMod 2
+'LinkParity.Piece.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Piece.lower : ℝ → LinkParity.Piece → LinkParity.Vertex → ZMod 2
+'LinkParity.Piece.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Piece.tilt_rule : ∀ {e f : LinkParity.Piece} (d : ℝ),
+  e.Regular f →
+    (LinkParity.Piece.tilt d e).Regular (LinkParity.Piece.tilt d f) →
+      e.cross f + (LinkParity.Piece.tilt d e).cross (LinkParity.Piece.tilt d f) =
+        LinkParity.Piece.upper d f (e.atX e.l) + LinkParity.Piece.upper d f (e.atX e.r) +
+            LinkParity.Piece.lower d e (f.atX f.l) +
+          LinkParity.Piece.lower d e (f.atX f.r)
+'LinkParity.Piece.tilt_rule' depends on axioms: [propext, Classical.choice, Quot.sound]

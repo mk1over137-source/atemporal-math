@@ -1,0 +1,43 @@
+PlaneNull.slope : PlaneNull.Point × PlaneNull.Point → (fun x => ℝ) 1
+'PlaneNull.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.avoids : {n : ℕ} → PlaneNull.Point → (Fin n → PlaneNull.Point) → Prop
+'_private.AuditPlaneNullProjection.0.PlaneNull.avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlaneNull.coord_measurable : ∀ (i : Fin 3), Measurable fun x => x.ofLp i
+'PlaneNull.coord_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlaneNull.measurable_avoids : ∀ (n : ℕ), MeasurableSet {z | PlaneNull.avoids z.1 z.2}
+'_private.AuditPlaneNullProjection.0.PlaneNull.measurable_avoids' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@PlaneNull.avoid_x : ∀ {μ : MeasureTheory.Measure PlaneNull.Point},
+  PlaneNull.PlanesNull μ → ∀ (p : PlaneNull.Point), ∀ᵐ (q : PlaneNull.Point) ∂μ, q.ofLp 0 ≠ p.ofLp 0
+'_private.AuditPlaneNullProjection.0.PlaneNull.avoid_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.avoid_line : ∀ {μ : MeasureTheory.Measure PlaneNull.Point},
+  PlaneNull.PlanesNull μ →
+    ∀ (p : PlaneNull.Point) (m : ℝ), ∀ᵐ (q : PlaneNull.Point) ∂μ, q.ofLp 1 ≠ m * (q.ofLp 0 - p.ofLp 0) + p.ofLp 1
+'_private.AuditPlaneNullProjection.0.PlaneNull.avoid_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.avoids_all : ∀ {μ : MeasureTheory.Measure PlaneNull.Point} [MeasureTheory.SigmaFinite μ],
+  PlaneNull.PlanesNull μ →
+    ∀ (n : ℕ),
+      ∀ᵐ (z : PlaneNull.Point × (Fin n → PlaneNull.Point)) ∂μ.prod (MeasureTheory.Measure.pi fun x => μ),
+        PlaneNull.avoids z.1 z.2
+'_private.AuditPlaneNullProjection.0.PlaneNull.avoids_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.Projected : {m : ℕ} → (Fin m → PlaneNull.Point) → Prop
+'PlaneNull.Projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.Projected.noncollinear : ∀ {m : ℕ} {x : Fin m → PlaneNull.Point},
+  PlaneNull.Projected x →
+    ∀ (i j k : Fin m),
+      [i, j, k].Nodup →
+        (x k).ofLp 1 ≠
+          ((x j).ofLp 1 - (x i).ofLp 1) / ((x j).ofLp 0 - (x i).ofLp 0) * ((x k).ofLp 0 - (x i).ofLp 0) + (x i).ofLp 1
+'PlaneNull.Projected.noncollinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.Projected.nonparallel : ∀ {m : ℕ} {x : Fin m → PlaneNull.Point},
+  PlaneNull.Projected x →
+    ∀ (i j k l : Fin m), [i, j, k, l].Nodup → PlaneNull.slope (x i, x j) ≠ PlaneNull.slope (x k, x l)
+'PlaneNull.Projected.nonparallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.project_succ : ∀ {n : ℕ} (x : Fin (n + 1) → PlaneNull.Point),
+  (∀ (i : Fin (n + 1)), PlaneNull.avoids (x i) (x ∘ i.succAbove)) → PlaneNull.Projected x
+'_private.AuditPlaneNullProjection.0.PlaneNull.project_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.PlanesNull.ae_projected : ∀ {μ : MeasureTheory.Measure PlaneNull.Point} [MeasureTheory.SigmaFinite μ],
+  PlaneNull.PlanesNull μ →
+    ∀ (m : ℕ), ∀ᵐ (x : Fin m → PlaneNull.Point) ∂MeasureTheory.Measure.pi fun x => μ, PlaneNull.Projected x
+'PlaneNull.PlanesNull.ae_projected' depends on axioms: [propext, Classical.choice, Quot.sound]

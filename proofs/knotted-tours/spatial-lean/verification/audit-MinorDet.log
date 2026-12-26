@@ -1,0 +1,27 @@
+@ExchangeMinor.det_columns : ∀ {Y : Type u_1} [inst : Fintype Y] {q : ℕ} (M : Fin q → Fin q → Y → ℤ),
+  (Matrix.of fun i j => ∑ y, M i j y).det = ∑ f, (Matrix.of fun i j => M i j (f j)).det
+'_private.AuditMinorDet.0.ExchangeMinor.det_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.det_rows : ∀ {X : Type u_1} [inst : Fintype X] {q : ℕ} (M : Fin q → Fin q → X → ℤ),
+  (Matrix.of fun i j => ∑ x, M i j x).det = ∑ f, (Matrix.of fun i j => M i j (f i)).det
+'_private.AuditMinorDet.0.ExchangeMinor.det_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.det_both : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y] {q : ℕ}
+  (M : Fin q → Fin q → X → Y → ℤ),
+  (Matrix.of fun i j => ∑ x, ∑ y, M i j x y).det = ∑ f, ∑ g, (Matrix.of fun i j => M i j (f i) (g j)).det
+'ExchangeMinor.det_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.low_valuation : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype X] [inst_1 : Fintype Y] {q : ℕ}
+  (M : Fin q → Fin q → X → Y → ℤ) (H : Matrix (Fin q) (Fin q) ℤ),
+  ↑H.det ≠ 0 →
+    (∀ (i j : Fin q), ∑ x, ∑ y, M i j x y = 512 * H i j) →
+      ∃ f g, ¬2 ^ (9 * q + 1) ∣ (Matrix.of fun i j => M i j (f i) (g j)).det
+'ExchangeMinor.low_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangeMinor.Options : Type
+'ExchangeMinor.Options' does not depend on any axioms
+@ExchangeMinor.selected : {V : Type u_1} → (Fin 4 → Fin 3 → V) → ExchangeMinor.Options → Fin 3 → Fin 4 → V
+'ExchangeMinor.selected' depends on axioms: [propext]
+ExchangeMinor.separate : ∀ (F G : Fin 3 → Fin 3 → ℤ),
+  ∑ a, ∑ b, ∑ c, ∑ d, F a c * G b d = (∑ a, ∑ c, F a c) * ∑ b, ∑ d, G b d
+'_private.AuditMinorDet.0.ExchangeMinor.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.sum_entry : ∀ {V : Type u_1} (L : V → V → ℤ) (x y : Fin 4 → Fin 3 → V),
+  ∑ s, ∑ t, 2 * ExchangeMinor.entry L (ExchangeMinor.selected x s 0) (ExchangeMinor.selected y (0, 0, 0) t) =
+    2 * ExchangeMinor.entry (fun u v => ∑ a, ∑ b, L (u a) (v b)) x y
+'ExchangeMinor.sum_entry' depends on axioms: [propext, Classical.choice, Quot.sound]

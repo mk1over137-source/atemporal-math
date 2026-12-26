@@ -1,0 +1,15 @@
+FourWalk.weight : Bool → ℝ
+'_private.AuditFourFailure.0.FourWalk.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourWalk.weight_nonneg : ∀ (b : Bool), 0 ≤ FourWalk.weight b
+'_private.AuditFourFailure.0.FourWalk.weight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourWalk.dominate : ∀ {g : ℕ} (b : Fin g → Bool),
+  (if g ≤ 2 * {i | b i = true}.card then 1 else 0) ≤ ∏ i, FourWalk.weight (b i)
+'_private.AuditFourFailure.0.FourWalk.dominate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourWalk.weight_mean : ∀ {Ω : Type} [inst : Fintype Ω] [Nonempty Ω] (b : Ω → Bool),
+  (Finset.univ.expect fun w => if b w = true then 1 else 0) ≤ 1 / 8 →
+    (Finset.univ.expect fun w => FourWalk.weight (b w)) ≤ 11 / 16
+'_private.AuditFourFailure.0.FourWalk.weight_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourWalk.failures : ∀ {g : ℕ} {Ω : Type} [inst : Fintype Ω] [Nonempty Ω] (bad : Fin g → Ω → Bool),
+  (∀ (i : Fin g), (Finset.univ.expect fun w => if bad i w = true then 1 else 0) ≤ 1 / 8) →
+    (Finset.univ.expect fun w => if g ≤ 2 * {i | bad i (w i) = true}.card then 1 else 0) ≤ (11 / 16) ^ g
+'FourWalk.failures' depends on axioms: [propext, Classical.choice, Quot.sound]

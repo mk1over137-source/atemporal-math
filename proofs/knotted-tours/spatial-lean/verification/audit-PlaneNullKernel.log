@@ -1,0 +1,41 @@
+PlaneNull.six : PlaneNull.Point × PlaneNull.Point →
+  PlaneNull.Point × PlaneNull.Point → PlaneNull.Point × PlaneNull.Point → (Fin 2 ⊕ Fin 2) ⊕ Fin 2 → PlaneNull.Point
+'PlaneNull.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlaneNull.triangleLink : PlaneNull.Point × PlaneNull.Point →
+  PlaneNull.Point × PlaneNull.Point → PlaneNull.Point × PlaneNull.Point → ℝ
+'PlaneNull.triangleLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.measurable_position : ∀ {ι : Type u_1} [Finite ι], MeasurableSet {x | PlaneNull.GeneralPosition x}
+'_private.AuditPlaneNullKernel.0.PlaneNull.measurable_position' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PlaneNull.iid_six : ∀ (μ : MeasureTheory.Measure PlaneNull.Point) [MeasureTheory.IsProbabilityMeasure μ],
+  MeasureTheory.MeasurePreserving (fun p => PlaneNull.six p.1.1 p.1.2 p.2)
+    (((μ.prod μ).prod (μ.prod μ)).prod (μ.prod μ)) (MeasureTheory.Measure.pi fun x => μ)
+'_private.AuditPlaneNullKernel.0.PlaneNull.iid_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlaneNull.measurable_triangleLink : Measurable fun p => PlaneNull.triangleLink p.1.1 p.1.2 p.2
+'PlaneNull.measurable_triangleLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlaneNull.triangleLink_bound : ∀ (e f z : PlaneNull.Point × PlaneNull.Point), ‖PlaneNull.triangleLink e f z‖ ≤ 9
+'PlaneNull.triangleLink_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.PlanesNull.ae_triangleLink : ∀ {μ : MeasureTheory.Measure PlaneNull.Point}
+  [MeasureTheory.IsProbabilityMeasure μ],
+  PlaneNull.PlanesNull μ →
+    ∀ᵐ (p :
+      ((PlaneNull.Point × PlaneNull.Point) × PlaneNull.Point × PlaneNull.Point) ×
+        PlaneNull.Point × PlaneNull.Point) ∂((μ.prod μ).prod (μ.prod μ)).prod (μ.prod μ),
+      PlaneNull.triangleLink p.1.1 p.1.2 p.2 = PlaneNull.integrand PlaneNull.signed p.1.1 p.1.2 p.2
+'PlaneNull.PlanesNull.ae_triangleLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlaneNull.linkOperator : (μ : MeasureTheory.Measure PlaneNull.Point) →
+  [MeasureTheory.IsProbabilityMeasure μ] → ↥(MeasureTheory.Lp ℝ 2 (μ.prod μ)) →L[ℝ] ↥(MeasureTheory.Lp ℝ 2 (μ.prod μ))
+'PlaneNull.linkOperator' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlaneNull.linkOperator_acts : ∀ (μ : MeasureTheory.Measure PlaneNull.Point)
+  [inst : MeasureTheory.IsProbabilityMeasure μ],
+  KernelRank.Acts (InfiniteRank.average μ PlaneNull.triangleLink) (PlaneNull.linkOperator μ)
+'PlaneNull.linkOperator_acts' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.PlanesNull.operator_eq : ∀ {μ : MeasureTheory.Measure PlaneNull.Point}
+  [inst : MeasureTheory.IsProbabilityMeasure μ],
+  PlaneNull.PlanesNull μ → PlaneNull.linkOperator μ = PlaneNull.signedOperator μ
+'PlaneNull.PlanesNull.operator_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.PlanesNull.infinite_rank : ∀ {μ : MeasureTheory.Measure PlaneNull.Point}
+  [inst : MeasureTheory.IsProbabilityMeasure μ],
+  PlaneNull.PlanesNull μ → ¬FiniteDimensional ℝ ↥(↑(PlaneNull.linkOperator μ)).range
+'PlaneNull.PlanesNull.infinite_rank' depends on axioms: [propext, Classical.choice, Quot.sound]

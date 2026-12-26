@@ -1,0 +1,18 @@
+@DyadicPack.retention : ∀ {I : Type u_1} {Ω : Type u_2} [inst : Fintype I] {r : ℕ} {ε : ℝ} (w : DyadicPack.Law I)
+  {U : Finset Ω} {F : Ω → I → Prop},
+  0 ≤ ε →
+    (∀ x ∈ U, (w.avg fun i => DyadicPack.flag ¬F x i) ≤ ε) →
+      ((w.iid r).avg fun s => DyadicPack.flag (2 * (DyadicPack.kept U F s).card < U.card)) ≤ 2 * ↑r * ε
+'DyadicPack.retention' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.select : ∀ {I : Type u_1} {Ω : Type u_2} [inst : Fintype I] {r : ℕ} {ε α : ℝ} (w : DyadicPack.Law I)
+  (G : (Fin r → I) → ℝ),
+  (∀ (s : Fin r → I), G s ≤ 1) →
+    α ≤ (w.iid r).avg G →
+      0 ≤ ε →
+        8 * ↑r * ε < α →
+          ∀ (U V : Finset Ω) (F F' : Ω → I → Prop),
+            (∀ x ∈ U, (w.avg fun i => DyadicPack.flag ¬F x i) ≤ ε) →
+              (∀ x ∈ V, (w.avg fun i => DyadicPack.flag ¬F' x i) ≤ ε) →
+                ∃ s,
+                  α / 2 ≤ G s ∧ U.card ≤ 2 * (DyadicPack.kept U F s).card ∧ V.card ≤ 2 * (DyadicPack.kept V F' s).card
+'DyadicPack.select' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,25 @@
+ShuffleCS.listRank : Bool → Bool → Fin 3 → ℕ
+'ShuffleCS.listRank' depends on axioms: [propext]
+@ShuffleCS.earlier : {I : Type u_1} → [LinearOrder I] → (I → Bool) → (I → Bool) → I → I → Fin 3 → Fin 3 → Prop
+'ShuffleCS.earlier' depends on axioms: [propext]
+@ShuffleCS.opposite : {I : Type u_1} →
+  {D : Type u_2} →
+    [LinearOrder I] →
+      {n : ℕ} →
+        (Fin n → Fin n → ℝ) → (Fin n → D → ℝ) → (I → Bool) → (I → Bool) → I → I → I → Fin n → Fin n → Fin n → D → ℝ
+'ShuffleCS.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.pairTensor : {D : Type u_1} →
+  {n : ℕ} → [Fintype D] → (Fin n → Fin n → ℝ) → (Fin n → D → ℝ) → ℝ → Trigap.Bits D → Fin n → Fin n → Fin n → ℝ
+'ShuffleCS.pairTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.fourthSum : {I : Type u_1} →
+  {A : Type u_2} →
+    {D : Type u_3} →
+      [LinearOrder I] →
+        {n : ℕ} →
+          [Fintype I] →
+            [Fintype A] →
+              [Fintype D] →
+                (Fin 3 × I × A ↪ Fin n) →
+                  Equiv.Perm (Fin n) →
+                    (Fin n → Fin n → ℝ) → (Fin n → D → ℝ) → ShuffleCS.Sample A A A D I → (I → Bool) → (I → Bool) → ℝ
+'ShuffleCS.fourthSum' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,24 @@
+@ShuffleCS.slots : {L k n : ℕ} → L * 3 * k ≤ n → Fin 3 × Fin L × Fin k ↪ Fin n
+'ShuffleCS.slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.slots_val : ∀ {L k n : ℕ} (h : L * 3 * k ≤ n) (r : Fin 3) (i : Fin L) (a : Fin k),
+  ↑((ShuffleCS.slots h) (r, i, a)) = ↑a + k * (↑r + 3 * ↑i)
+'ShuffleCS.slots_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.slots_mem : ∀ {L k n : ℕ} (h : L * 3 * k ≤ n) (x : Fin n),
+  x ∈ Set.range ⇑(ShuffleCS.slots h) ↔ ↑x < L * 3 * k
+'ShuffleCS.slots_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.flat_lt : ∀ {k m : ℕ} (a b : Fin k) {i j : Fin m}, i < j → ↑a + k * ↑i < ↑b + k * ↑j
+'_private.AuditShufflePairSlots.0.ShuffleCS.flat_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.slots_lt : ∀ {L k n : ℕ} (h : L * 3 * k ≤ n) (r u : Fin 3) (i j : Fin L) (a b : Fin k),
+  i < j ∨ i = j ∧ r < u → (ShuffleCS.slots h) (r, i, a) < (ShuffleCS.slots h) (u, j, b)
+'ShuffleCS.slots_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.slots_lt_iff : ∀ {L k n : ℕ} (h : L * 3 * k ≤ n) {r u : Fin 3},
+  r ≠ u →
+    ∀ (i j : Fin L) (a b : Fin k), (ShuffleCS.slots h) (r, i, a) < (ShuffleCS.slots h) (u, j, b) ↔ i < j ∨ i = j ∧ r < u
+'ShuffleCS.slots_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.slot_lt_iff : ∀ {L k n : ℕ} (h : L * 3 * k ≤ n) (s t : Fin L → Bool) {r u : Fin 3},
+  r ≠ u →
+    ∀ (i j : Fin L) (a b : Fin k),
+      (ShuffleCS.slotPerm (ShuffleCS.slots h) s t) ((ShuffleCS.slots h) (r, i, a)) <
+          (ShuffleCS.slotPerm (ShuffleCS.slots h) s t) ((ShuffleCS.slots h) (u, j, b)) ↔
+        ShuffleCS.earlier s t i j r u
+'ShuffleCS.slot_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

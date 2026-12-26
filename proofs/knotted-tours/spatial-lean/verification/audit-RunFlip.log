@@ -1,0 +1,23 @@
+StraightTour.abs_signed : ∀ (e f : TourObservable.Segment), |PlaneNull.signed e f| ≤ 1
+'_private.AuditRunFlip.0.StraightTour.abs_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.contribution_bound : ∀ {n : ℕ} (i : CassonGauss.Tuple n) (q : Fin 4 → TourObservable.Segment),
+  |TourObservable.contribution i q| ≤ 1
+'StraightTour.contribution_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.width : ∀ {e f : TourObservable.Segment},
+  PlaneNull.signed e f ≠ 0 → e.1.ofLp 0 ≠ e.2.ofLp 0 ∧ f.1.ofLp 0 ≠ f.2.ofLp 0
+'_private.AuditRunFlip.0.StraightTour.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.same_line : ∀ {e : TourObservable.Segment},
+  e.1.ofLp 0 ≠ e.2.ofLp 0 →
+    TourObservable.intercept (Prod.swap e) = TourObservable.intercept e ∧
+      PlaneNull.slope (Prod.swap e) = PlaneNull.slope e
+'_private.AuditRunFlip.0.StraightTour.same_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.cut_first : ∀ {a b : TourObservable.Segment},
+  PlaneNull.signed a b ≠ 0 → TourObservable.cut (Prod.swap a) b = TourObservable.cut a b
+'_private.AuditRunFlip.0.StraightTour.cut_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.cut_second : ∀ {a b : TourObservable.Segment},
+  PlaneNull.signed a b ≠ 0 → TourObservable.cut a (Prod.swap b) = TourObservable.cut a b
+'_private.AuditRunFlip.0.StraightTour.cut_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.contribution_neg : ∀ {n : ℕ} (i : CassonGauss.Tuple n) (q : Fin 4 → TourObservable.Segment) (r : Fin 4),
+  (∀ (j : Fin 4), r ≠ j → i r ≠ i j) →
+    TourObservable.contribution i (Function.update q r (Prod.swap (q r))) = -TourObservable.contribution i q
+'StraightTour.contribution_neg' depends on axioms: [propext, Classical.choice, Quot.sound]

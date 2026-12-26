@@ -1,0 +1,45 @@
+Exchange.Cube : Type u_1 → Type u_1
+'Exchange.Cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.delta : {ι : Type u_1} → [DecidableEq ι] → ι → Exchange.Cube ι →ₗ[ℝ] Exchange.Cube ι
+'Exchange.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.diff : {ι : Type u_1} → [DecidableEq ι] → List ι → Exchange.Cube ι →ₗ[ℝ] Exchange.Cube ι
+'Exchange.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.commute : ∀ {ι : Type u_1} [inst : DecidableEq ι] {i j : ι},
+  i ≠ j → ∀ (f : Exchange.Cube ι), (Exchange.delta j) ((Exchange.delta i) f) = (Exchange.delta i) ((Exchange.delta j) f)
+'Exchange.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.extract : ∀ {ι : Type u_1} [inst : DecidableEq ι] (l : List ι),
+  ∀ j ∈ l, ∀ (f : Exchange.Cube ι), (Exchange.diff l) f = (Exchange.diff (l.erase j)) ((Exchange.delta j) f)
+'Exchange.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.matchings : {ι : Type u_1} → [DecidableEq ι] → ℕ → List ι → Finset (List (ι × ι))
+'Exchange.matchings' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.total : {ι : Type u_1} → [DecidableEq ι] → (ι → ι → ℝ) → (List (ι × ι) → ℝ) → ℕ → List ι → ℝ
+'Exchange.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.expand : ∀ {ι : Type u_1} [inst : DecidableEq ι] (L : ι → ι → ℝ) (W : List (ι × ι) → ℝ) (a : ℕ) (i : ι)
+  (l : List ι),
+  Exchange.total L W (a + 1) (i :: l) =
+    ∑ j ∈ l.toFinset, L i j * Exchange.total L (fun P => W ((i, j) :: P)) a (l.erase j)
+'Exchange.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.excess : ∀ {ι : Type u_1} [inst : DecidableEq ι] (L : ι → ι → ℝ) (W : List (ι × ι) → ℝ) {a : ℕ} {l : List ι},
+  2 * a < l.length → Exchange.total L W a l = 0
+'Exchange.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.gate : {ι : Type u_1} → ι → Bool → Exchange.Cube ι → Exchange.Cube ι
+'Exchange.gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.gate_delta : ∀ {ι : Type u_1} [inst : DecidableEq ι] (j : ι) (b : Bool) (f : Exchange.Cube ι),
+  (Exchange.delta j) (Exchange.gate j b f) = fun x => f (Function.update x j b)
+'_private.AuditExchange.0.Exchange.gate_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.Sweep : {ι : Type u_1} →
+  [DecidableEq ι] → (ι → ι → ℝ) → ℕ → List ι → (List (ι × ι) → ℝ) → Exchange.Cube ι → Prop
+'Exchange.Sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.exchange : ∀ {ι : Type u_1} [inst : DecidableEq ι] (L : ι → ι → ℝ) (W : List (ι × ι) → ℝ) {a : ℕ} {l : List ι}
+  {f : Exchange.Cube ι},
+  Exchange.Sweep L a l W f → 2 * a ≤ l.length → ∀ (x : ι → Bool), (Exchange.diff l) f x = Exchange.total L W a l
+'Exchange.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.vanish : ∀ {ι : Type u_1} [inst : DecidableEq ι] (L : ι → ι → ℝ) (W : List (ι × ι) → ℝ) {a : ℕ} {l : List ι}
+  {f : Exchange.Cube ι}, Exchange.Sweep L a l W f → 2 * a < l.length → (Exchange.diff l) f = 0
+'Exchange.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exchange.telescope : ∀ {ι : Type u_1} [inst : DecidableEq ι] (i : ι) (f : Exchange.Cube ι) (n : ℕ)
+  (path inc : ℕ → Exchange.Cube ι),
+  (∀ (x : ι → Bool), path 0 x = f (Function.update x i false)) →
+    (∀ (x : ι → Bool), path n x = f (Function.update x i true)) →
+      (∀ k < n, path (k + 1) - path k = inc k) → (Exchange.delta i) f = ∑ k ∈ range n, inc k
+'Exchange.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]

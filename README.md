@@ -7,7 +7,7 @@ What would mathematics look like if we forgot the order of discovery?
 
 Atemporal Math maps the connections between theorems in Lean. Each arrow leads from a theorem to a result it uses. Hide the names and dates, and you can explore the structure of a proof on its own.
 
-Explore [eleven recent proofs](#explore-recent-proofs) or try the [ten-node example](#try-it-locally).
+Explore [twelve recent proofs](#explore-recent-proofs) or try the [ten-node example](#try-it-locally).
 
 ## Predict which theorems a proof uses
 
@@ -35,6 +35,8 @@ python3 -m mathatlas trace 2
 The ten-node sample contains three zeta theorems that share a dependency. Compare the two views. Can you tell which node they share before seeing its name?
 
 ## Explore recent proofs
+
+[Local limits for the Casson invariant and knotting in spatial complete graphs](https://hexagonmath.org/2612.08551v1) takes $n$ points in space, joined in pairs by arcs that meet only at their ends, and a random closed tour through all of them. For large $n$ almost every tour is knotted, and no knot type has probability above $\exp(-c(\log n)^2)$. Any value of the second Conway coefficient has probability at most $C/n^2$, and this rate is exact for straight edges and for three models of random knots. More than half of the tours are knotted for $n\ge35312$. The main theorems are proved in the paper. Lean 4.37.1 proves parts of the argument, among them the rate $1/n^2$ for straight edges, where the formula of Polyak and Viro is the one assumption. Read [the proof files](proofs/knotted-tours/README.md), download [the archive from Zenodo](https://doi.org/10.5281/zenodo.25661223) or choose `knotted-tours-lean-v1.0.0.zip` from the [GitHub release](https://github.com/mk1over137-source/atemporal-math/releases/tag/knotted-tours-v1.0.0). Start with `spatial-lean/StraightConway.lean`.
 
 [The number of cancellable petal permutations](https://hexagonmath.org/2612.08439v1) answers a question that Even-Zohar, Hass, Linial and Nowik asked in 2018. A petal diagram describes a knot by a permutation of $2n+1$ heights. Some of these permutations shrink to a single petal by repeatedly deleting two neighbours at neighbouring heights, which shows that the knot is trivial. Their number is $27^n n!\,e^{-cn^{1/3}+O(\log n)}$, where $c\approx4.0147$ comes from the largest zero of the Airy function. Lean 4.37.1 proves an exact recurrence, explicit bounds for every $n$ and the constant $c$ as a limit. The error term $O(\log n)$ is proved in the paper. Read [the proof files](proofs/petal-count/README.md), download [the archive from Zenodo](https://doi.org/10.5281/zenodo.25658572) or choose `petal-count-lean-v1.0.0.zip` from the [GitHub release](https://github.com/mk1over137-source/atemporal-math/releases/tag/petal-count-v1.0.0). Start with `lean/PetalRecurrence.lean` for the recurrence and `lean/StretchAiry.lean` for the constant.
 
@@ -107,8 +109,8 @@ This is a research sample. Discovery dates are absent from the predictor, but ma
 
 ## Contact
 
-- **Research and collaboration** — [research@atemporalmath.org](mailto:research@atemporalmath.org)
-- **General inquiries** — [contact@atemporalmath.org](mailto:contact@atemporalmath.org)
+- **Research and collaboration** — [research@atemporalresearch.org](mailto:research@atemporalresearch.org)
+- **General inquiries** — [contact@atemporalresearch.org](mailto:contact@atemporalresearch.org)
 
 ## License and attribution
 

@@ -1,0 +1,104 @@
+@PolygonMotion.seg : {E : Type u_1} → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → E → E → ℝ → E
+'PolygonMotion.seg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PolygonMotion.away : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (x a b : E),
+  (∀ s ∈ Icc 0 1, x ≠ PolygonMotion.seg a b s) → ∃ c, 0 < c ∧ ∀ s ∈ Icc 0 1, c ≤ dist x (PolygonMotion.seg a b s)
+'_private.AuditPolygonMotion.0.PolygonMotion.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PolygonMotion.scale : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (a x y : E)
+  {s t c : ℝ},
+  s ∈ Icc 0 1 →
+    s ≤ t →
+      (∀ u ∈ Icc 0 1, c ≤ dist x (PolygonMotion.seg a y u)) →
+        c * t ≤ dist (PolygonMotion.seg a x t) (PolygonMotion.seg a y s)
+'_private.AuditPolygonMotion.0.PolygonMotion.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PolygonMotion.Unfolded : {E : Type u_1} → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → E → E → E → Prop
+'PolygonMotion.Unfolded' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PolygonMotion.angular : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {a x y : E},
+  PolygonMotion.Unfolded a x y →
+    ∃ K, 0 < K ∧ ∀ s ∈ Icc 0 1, ∀ t ∈ Icc 0 1, max s t ≤ K * dist (PolygonMotion.seg a x s) (PolygonMotion.seg a y t)
+'_private.AuditPolygonMotion.0.PolygonMotion.angular' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PolygonMotion.along : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (a x : E),
+  x ≠ a → ∀ (s t : ℝ), dist s t ≤ ‖x - a‖⁻¹ * dist (PolygonMotion.seg a x s) (PolygonMotion.seg a x t)
+'_private.AuditPolygonMotion.0.PolygonMotion.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PolygonMotion.Clear : {E : Type u_1} → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → E → E → Set E → Prop
+'PolygonMotion.Clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PolygonMotion.clear_adjacent : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {v x y : E},
+  PolygonMotion.Unfolded x v y → PolygonMotion.Clear v x (PolygonMotion.seg x y '' Icc 0 1)
+'PolygonMotion.clear_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PolygonMotion.clear_compact : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {v x : E}
+  {A : Set E}, IsCompact A → (∀ s ∈ Icc 0 1, PolygonMotion.seg v x s ∉ A) → PolygonMotion.Clear v x A
+'PolygonMotion.clear_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PolygonMotion.clear_union : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {ι : Type u_2}
+  [Finite ι] {v x : E} {S : ι → Set E}, (∀ (i : ι), PolygonMotion.Clear v x (S i)) → PolygonMotion.Clear v x (⋃ i, S i)
+'PolygonMotion.clear_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PolygonMotion.rays : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {ι : Type u_2}
+  [Finite ι] {v : E} {p : ι → E},
+  (∀ (i : ι), p i ≠ v) →
+    (∀ (i j : ι), i ≠ j → PolygonMotion.Unfolded v (p i) (p j)) →
+      ∃ K,
+        ∀ (i j : ι),
+          ∀ s ∈ Icc 0 1,
+            ∀ t ∈ Icc 0 1, dist (1 - s) (1 - t) ≤ K * dist (PolygonMotion.seg v (p i) s) (PolygonMotion.seg v (p j) t)
+'_private.AuditPolygonMotion.0.PolygonMotion.rays' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PolygonMotion.Weight : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → {ι : Type u_2} → E → (ι → E) → Set E → E → ℝ → Prop
+'PolygonMotion.Weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PolygonMotion.controlled : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {ι : Type u_2}
+  [Finite ι] {v : E} {p : ι → E} {A : Set E},
+  (∀ (i : ι), p i ≠ v) →
+    (∀ (i j : ι), i ≠ j → PolygonMotion.Unfolded v (p i) (p j)) →
+      (∀ (i : ι), PolygonMotion.Clear v (p i) A) →
+        ∃ K,
+          ∀ (x y : E) (a b : ℝ),
+            PolygonMotion.Weight v p A x a → PolygonMotion.Weight v p A y b → dist a b ≤ ↑K * dist x y
+'_private.AuditPolygonMotion.0.PolygonMotion.controlled' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PolygonMotion.field : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {ι : Type u_2}
+  [Finite ι] {v : E} {p : ι → E} {A : Set E},
+  (∀ (i : ι), p i ≠ v) →
+    (∀ (i j : ι), i ≠ j → PolygonMotion.Unfolded v (p i) (p j)) →
+      (∀ (i : ι), PolygonMotion.Clear v (p i) A) →
+        ∃ K g,
+          LipschitzWith K g ∧ (∀ x ∈ A, g x = 0) ∧ ∀ (i : ι), ∀ s ∈ Icc 0 1, g (PolygonMotion.seg v (p i) s) = 1 - s
+'PolygonMotion.field' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolygonMotion.small : ∀ (K : ℝ≥0), ∃ ε, 0 < ε ∧ ∀ (z : ℝ), 0 ≤ z → z ≤ ε → ↑K * z ≤ 1 / 2
+'_private.AuditPolygonMotion.0.PolygonMotion.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PolygonMotion.lip : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {T : Type u_2}
+  {D : T → E} {K : ℝ≥0} {g : E → ℝ},
+  LipschitzWith K g →
+    (∀ (t : T), ↑K * ‖D t‖ ≤ 1 / 2) → ∀ (t : T), LipschitzWith (Nonneg.mk (1 / 2) ⋯) fun x => g x • D t
+'_private.AuditPolygonMotion.0.PolygonMotion.lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PolygonMotion.local_move : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {ι : Type u_2}
+  [Finite ι] {v : E} {p : ι → E} {A : Set E} [CompleteSpace E],
+  (∀ (i : ι), p i ≠ v) →
+    (∀ (i j : ι), i ≠ j → PolygonMotion.Unfolded v (p i) (p j)) →
+      (∀ (i : ι), PolygonMotion.Clear v (p i) A) →
+        ∃ ε,
+          0 < ε ∧
+            ∀ {T : Type u_3} [inst_4 : TopologicalSpace T] (t₀ : T) (u : T → E),
+              Continuous u →
+                u t₀ = v →
+                  (∀ (t : T), dist (u t) v ≤ ε) →
+                    ∃ Φ,
+                      (∀ (t : T) (x : E), (Φ (t, x)).1 = t) ∧
+                        (∀ (x : E), Φ (t₀, x) = (t₀, x)) ∧
+                          (∀ (t : T), ∀ x ∈ A, Φ (t, x) = (t, x)) ∧
+                            ∀ (t : T) (i : ι),
+                              ∀ s ∈ Icc 0 1, Φ (t, PolygonMotion.seg v (p i) s) = (t, PolygonMotion.seg (u t) (p i) s)
+'PolygonMotion.local_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PolygonMotion.Related : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → {ι : Type u_2} → (ι → E) → Set E → E → E → Prop
+'PolygonMotion.Related' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PolygonMotion.nearby : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {ι : Type u_2}
+  [Finite ι] {v : E} {p : ι → E} {A : Set E} [CompleteSpace E],
+  (∀ (i : ι), p i ≠ v) →
+    (∀ (i j : ι), i ≠ j → PolygonMotion.Unfolded v (p i) (p j)) →
+      (∀ (i : ι), PolygonMotion.Clear v (p i) A) → ∃ ε, 0 < ε ∧ ∀ (w : E), dist w v < ε → PolygonMotion.Related p A v w
+'PolygonMotion.nearby' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PolygonMotion.between : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {ι : Type u_2}
+  [Finite ι] {p : ι → E} {A : Set E} [CompleteSpace E] {T : Type u_3} {Y : Type u_4} [inst_4 : TopologicalSpace T]
+  [PreconnectedSpace T] {u : T → E},
+  Continuous u →
+    (∀ (t : T) (i : ι), p i ≠ u t) →
+      (∀ (t : T) (i j : ι), i ≠ j → PolygonMotion.Unfolded (u t) (p i) (p j)) →
+        (∀ (t : T) (i : ι), PolygonMotion.Clear (u t) (p i) A) →
+          ∀ (f : E → Y), (∀ (x y : E), PolygonMotion.Related p A x y → f x = f y) → ∀ (s t : T), f (u s) = f (u t)
+'PolygonMotion.between' depends on axioms: [propext, Classical.choice, Quot.sound]

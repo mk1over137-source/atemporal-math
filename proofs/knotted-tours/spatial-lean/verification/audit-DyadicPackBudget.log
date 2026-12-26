@@ -1,0 +1,19 @@
+@DyadicPack.heavy : {r N : ℕ} → ℝ → ℕ → (Fin r → Fin N → ℝ) → Finset (Fin r → ℤ)
+'DyadicPack.heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.from_mass : ∀ {r M N : ℕ} {θ : ℝ},
+  0 < θ →
+    0 < M →
+      ∀ (t : Fin r → Fin N → ℝ),
+        2 * θ * (3 * ↑M) ^ r ≤ ∑ u ∈ DyadicPack.box r M, Trigap.product (DyadicPack.form t u) →
+          θ * ↑M ^ r ≤ ↑(DyadicPack.heavy θ M t).card
+'_private.AuditDyadicPackBudget.0.DyadicPack.from_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.heavy_size : ∀ {r M N : ℕ} {θ : ℝ},
+  0 < r →
+    0 < M →
+      0 < θ →
+        ∀ (t : Fin r → Fin N → ℝ),
+          8 * θ * (6 * ↑r) ^ r ≤ DyadicPack.chance M t → θ * ↑M ^ r ≤ ↑(DyadicPack.heavy θ M t).card
+'DyadicPack.heavy_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.heavy_budget : ∀ {r M N : ℕ} {θ : ℝ} {t : Fin r → Fin N → ℝ} {u : Fin r → ℤ},
+  0 < θ → u ∈ DyadicPack.heavy θ M t → 4 * ∑ j, Trigap.torus (DyadicPack.form t u j) ^ 2 ≤ -Real.log θ
+'DyadicPack.heavy_budget' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,21 @@
+@SharpTour.staircase : ∀ {D : ℝ},
+  0 ≤ D →
+    ∀ {x : ℝ},
+      x ≤ D →
+        ∀ (J : ℕ), x ≤ D / (↑J + 1) ^ 16 + ∑ i ∈ Finset.range J, if D / (↑i + 2) ^ 16 < x then D / (↑i + 1) ^ 16 else 0
+'_private.AuditSharpSum.0.SharpTour.staircase' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SharpTour.layer : ∀ {D H : ℝ},
+  0 ≤ D →
+    0 ≤ H → ∀ (i : ℕ) {c : ℕ}, ↑c ≤ H * (↑i + 2) ^ 14 → ↑c * (D / (↑i + 1) ^ 16) ≤ H * 2 ^ 14 * D * (1 / (↑i + 1) ^ 2)
+'_private.AuditSharpSum.0.SharpTour.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SharpTour.base_term : ∀ {D : ℝ}, 0 ≤ D → ∀ (Q : ℕ), ↑Q * (D / (↑Q + 1) ^ 16) ≤ D
+'_private.AuditSharpSum.0.SharpTour.base_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharpTour.sumCost : ℝ → ℝ → ℝ
+'SharpTour.sumCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SharpTour.sum_levels : ∀ {D H : ℝ} {Q : ℕ} (f : ℕ → ℝ),
+  0 ≤ D →
+    0 ≤ H →
+      (∀ (i : ℕ), f i ≤ D) →
+        (∀ (L : ℕ), 0 < L → ↑{a ∈ Finset.range Q | D / ↑L ^ 16 < f a}.card ≤ H * ↑L ^ 14) →
+          ∑ a ∈ Finset.range Q, f a ≤ SharpTour.sumCost D H
+'SharpTour.sum_levels' depends on axioms: [propext, Classical.choice, Quot.sound]

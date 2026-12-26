@@ -1,0 +1,14 @@
+@SharpTour.conditionalMass : {n : ℕ} → Cross (Fin n) → Tie n → ℝ → Perm (Fin n) → ℝ
+'SharpTour.conditionalMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SharpTour.average_mass : ∀ {n : ℕ} {C : Cross (Fin n)} (tie : Tie n) (u : ℝ),
+  (𝔼 x, if tourSum C tie x = u then 1 else 0) = 𝔼 x, SharpTour.conditionalMass C tie u x
+'SharpTour.average_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SharpTour.average_bound : ∀ {n r : ℕ} {C : Cross (Fin n)} (tie : Tie n) (u : ℝ),
+  0 < r →
+    32 * r ≤ n →
+      Witnesses C →
+        ∀ {B : ℝ},
+          0 ≤ B →
+            (∀ (ω : Perm (Fin n)), threshold r ≤ frequency C r ω → SharpTour.conditionalMass C tie u ω ≤ B / ↑n ^ 2) →
+              (𝔼 x, if tourSum C tie x = u then 1 else 0) ≤ B / ↑n ^ 2 + Real.exp (-ExchangeMinor.rate r * ↑n)
+'SharpTour.average_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

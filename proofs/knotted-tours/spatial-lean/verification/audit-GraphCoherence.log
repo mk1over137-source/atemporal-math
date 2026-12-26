@@ -1,0 +1,28 @@
+StraightTour.Coherent : (n : ℕ) → [NeZero n] → Prop
+'StraightTour.Coherent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.Represented.value : ∀ {n : ℕ} [inst : NeZero n] {F : Set Point → ℤ},
+  StraightTour.Represented n F →
+    ∀ {x : Fin n → Point}, Regular x → ∀ (σ : Perm (Fin n)), F (StraightTour.polygon x σ) = arrows (x ∘ ⇑σ)
+'StraightTour.Represented.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+StraightTour.Presentation : ℕ → Type
+'_private.AuditGraphCoherence.0.StraightTour.Presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.index : {n : ℕ} → [NeZero n] → StraightTour.Presentation n → Quotient StraightTour.ambientSetoid
+'_private.AuditGraphCoherence.0.StraightTour.index' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.score : {n : ℕ} → StraightTour.Presentation n → ℤ
+'_private.AuditGraphCoherence.0.StraightTour.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.factors : ∀ {n : ℕ} [inst : NeZero n],
+  StraightTour.Coherent n → Function.FactorsThrough StraightTour.score StraightTour.index
+'_private.AuditGraphCoherence.0.StraightTour.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.coherent_iff : ∀ {n : ℕ} [inst : NeZero n],
+  StraightTour.Coherent n ↔ ∃ F, StraightTour.Invariant F ∧ StraightTour.Represented n F
+'StraightTour.coherent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+StraightTour.coherent_classes : ∃ C,
+  0 < C ∧
+    ∀ (n : ℕ) [inst : NeZero n],
+      3 ≤ n →
+        StraightTour.Coherent n →
+          ∀ (x : Fin n → Point),
+            StraightTour.Embedded x →
+              (∀ (U : Set Point), StraightTour.fraction x U ≤ C / ↑n ^ 2) ∧
+                ↑n ^ 2 ≤ C * ↑(Nat.card ↑(Set.range (StraightTour.kind x)))
+'StraightTour.coherent_classes' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,73 @@
+LinkOriented.test : Bool → Piece → Piece → Prop
+'_private.AuditLinkSignedSplit.0.LinkOriented.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkOriented.hit : Bool → Piece → Piece → ℝ → Prop
+'_private.AuditLinkSignedSplit.0.LinkOriented.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkOriented.test_iff : ∀ (rev : Bool) (e f : Piece),
+  LinkOriented.test rev e f ↔ ∃ x ∈ e.overlap f, LinkOriented.hit rev e f x
+'_private.AuditLinkSignedSplit.0.LinkOriented.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkOriented.signAt : Bool → Piece → Piece → ℤ
+'_private.AuditLinkSignedSplit.0.LinkOriented.signAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkOriented.countAt : Bool → Piece → Piece → ℤ
+'_private.AuditLinkSignedSplit.0.LinkOriented.countAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkOriented.hit_eq : ∀ (rev : Bool) (e f : Piece),
+  LinkOriented.test rev e f → LinkOriented.countAt rev e f = LinkOriented.signAt rev e f
+'_private.AuditLinkSignedSplit.0.LinkOriented.hit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkOriented.miss_eq : ∀ (rev : Bool) (e f : Piece), ¬LinkOriented.test rev e f → LinkOriented.countAt rev e f = 0
+'_private.AuditLinkSignedSplit.0.LinkOriented.miss_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkOriented.SameLine : Piece → Piece → Prop
+'_private.AuditLinkSignedSplit.0.LinkOriented.SameLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.test_restrict : ∀ {a e f : Piece} (rev : Bool),
+  LinkOriented.SameLine a e → e.l ≤ a.l → a.r ≤ e.r → LinkOriented.test rev a f → LinkOriented.test rev e f
+'_private.AuditLinkSignedSplit.0.LinkOriented.test_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.test_partition : ∀ {a b e f : Piece} (rev : Bool),
+  LinkOriented.SameLine a e →
+    LinkOriented.SameLine b e →
+      a.l = e.l →
+        a.r = b.l →
+          b.r = e.r → a.Regular f → LinkOriented.test rev e f → LinkOriented.test rev a f ∨ LinkOriented.test rev b f
+'_private.AuditLinkSignedSplit.0.LinkOriented.test_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.unique_half : ∀ {a b e f : Piece} (rev : Bool),
+  LinkOriented.SameLine a e →
+    LinkOriented.SameLine b e → a.r = b.l → a.Regular f → LinkOriented.test rev a f → LinkOriented.test rev b f → False
+'_private.AuditLinkSignedSplit.0.LinkOriented.unique_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.count_partition : ∀ {a b e f : Piece} (rev : Bool),
+  LinkOriented.SameLine a e →
+    LinkOriented.SameLine b e →
+      a.l = e.l →
+        a.r = b.l →
+          b.r = e.r →
+            a.Regular f → LinkOriented.countAt rev e f = LinkOriented.countAt rev a f + LinkOriented.countAt rev b f
+'_private.AuditLinkSignedSplit.0.LinkOriented.count_partition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LinkOriented.line_eq : ∀ {a e : Piece} {x y : ℝ},
+  x ≠ y → a.atX x = e.atX x → a.atX y = e.atX y → LinkOriented.SameLine a e
+'_private.AuditLinkSignedSplit.0.LinkOriented.line_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.interior : ∀ {F : Frame} {S : Set Point} {d : Side},
+  F.Good S →
+    d.On S →
+      ∀ {p : Point},
+        p ∈ openSegment ℝ d.p d.q →
+          (F.X d.p < F.X p ∧ F.X p < F.X d.q ∨ F.X d.q < F.X p ∧ F.X p < F.X d.p) ∧
+            (F.render d).atX (F.X p) = vertex (F.apply p)
+'_private.AuditLinkSignedSplit.0.LinkOriented.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.ends_frame : ∀ {F : Frame} {S : Set Point} {u : Side},
+  F.Good S →
+    u.On S → (F.render u).atX (F.X u.p) = vertex (F.apply u.p) ∧ (F.render u).atX (F.X u.q) = vertex (F.apply u.q)
+'_private.AuditLinkSignedSplit.0.LinkOriented.ends_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.bounds : ∀ {F : Frame} {S : Set Point} {u : Side},
+  F.Good S → u.On S → (F.render u).l = min (F.X u.p) (F.X u.q) ∧ (F.render u).r = max (F.X u.p) (F.X u.q)
+'_private.AuditLinkSignedSplit.0.LinkOriented.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.subdivide : ∀ {F : Frame} {S : Set Point} {u v d w : Side},
+  F.Good S →
+    d.On S →
+      w.On S →
+        u.q ∈ S →
+          u.p = d.p →
+            u.q = v.p →
+              v.q = d.q →
+                u.q ∈ openSegment ℝ d.p d.q →
+                  Disjoint d.image w.image →
+                    LinkOriented.weight F d w = LinkOriented.weight F u w + LinkOriented.weight F v w ∧
+                      LinkOriented.weight F w d = LinkOriented.weight F w u + LinkOriented.weight F w v
+'LinkOriented.subdivide' depends on axioms: [propext, Classical.choice, Quot.sound]

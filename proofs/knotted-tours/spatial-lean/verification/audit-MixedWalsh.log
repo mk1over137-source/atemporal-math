@@ -1,0 +1,73 @@
+@MixedWalsh.diff : {ι : Type u_1} → [DecidableEq ι] → (Finset ι → ℝ) → Finset ι → Finset ι → ℝ
+'MixedWalsh.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MixedWalsh.alt : ∀ {ι : Type u_1} [inst : DecidableEq ι] (B T : Finset ι), T ∈ B.powerset → chi B T = (-1) ^ #T
+'_private.AuditMixedWalsh.0.MixedWalsh.alt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MixedWalsh.toggle_sum : ∀ {ι : Type u_1} [inst : DecidableEq ι] (B S : Finset ι),
+  ∑ T ∈ B.powerset, (-1) ^ #T * chi S T = if B ⊆ S then 2 ^ #B else 0
+'_private.AuditMixedWalsh.0.MixedWalsh.toggle_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MixedWalsh.coeff_translate : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] (F : Finset ι → ℝ)
+  (T S : Finset ι), coeff (fun x => F (x ∆ T)) S = chi S T * coeff F S
+'_private.AuditMixedWalsh.0.MixedWalsh.coeff_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MixedWalsh.coeff_diff : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] (F : Finset ι → ℝ)
+  (B S : Finset ι), coeff (MixedWalsh.diff F B) S = if B ⊆ S then 2 ^ #B * coeff F S else 0
+'MixedWalsh.coeff_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MixedWalsh.degree_iff : ∀ {ι : Type u_1} [inst : DecidableEq ι] {F : Finset ι → ℝ} {d : ℕ} [inst_1 : Fintype ι],
+  Degree F d ↔ ∀ (B : Finset ι), #B = d + 1 → ∀ (x : Finset ι), MixedWalsh.diff F B x = 0
+'MixedWalsh.degree_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MixedWalsh.top_diff : ∀ {ι : Type u_1} [inst : DecidableEq ι] {F : Finset ι → ℝ} {d : ℕ} [inst_1 : Fintype ι],
+  Degree F d → ∀ {B : Finset ι}, #B = d → ∀ (x : Finset ι), MixedWalsh.diff F B x = 2 ^ d * coeff F B * chi B x
+'MixedWalsh.top_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MixedWalsh.rebase : ∀ {ι : Type u_1} [inst : DecidableEq ι] [Fintype ι] (F : Finset ι → ℝ) {T B : Finset ι},
+  T ⊆ B → ∀ (x : Finset ι), MixedWalsh.diff F B (x ∆ T) = chi B T * MixedWalsh.diff F B x
+'MixedWalsh.rebase' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MixedWalsh.degree_test : ∀ {ι : Type u_1} [inst : DecidableEq ι] {F : Finset ι → ℝ} {d : ℕ} [inst_1 : Fintype ι],
+  (∀ (B : Finset ι), #B = d + 1 → ∀ (x : Finset ι), Disjoint x B → MixedWalsh.diff F B x = 0) → Degree F d
+'MixedWalsh.degree_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MixedWalsh.Faces : {ι : Type u_1} → [DecidableEq ι] → (Finset ι → ℝ) → ℕ → Prop
+'MixedWalsh.Faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MixedWalsh.quartics_of_faces : ∀ {ι : Type u_1} [inst : DecidableEq ι] {F : Finset ι → ℝ} [inst_1 : Fintype ι] {L : ℕ},
+  MixedWalsh.Faces F L → Quartics F L
+'MixedWalsh.quartics_of_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MixedWalsh.one_miss : ∀ {ι : Type u_1} [inst : DecidableEq ι] {F : Finset ι → ℝ} (u : ℝ) (B : Finset ι),
+  #B = 4 →
+    (∀ (x : Finset ι), MixedWalsh.diff F B x ≠ 0) →
+      ∀ (x : Finset ι), 1 ≤ ∑ T ∈ B.powerset, (1 - if F (x ∆ T) = u then 1 else 0)
+'_private.AuditMixedWalsh.0.MixedWalsh.one_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MixedWalsh.loss_four : ∀ {ι : Type u_1} [inst : DecidableEq ι] {F : Finset ι → ℝ} [inst_1 : Fintype ι] (u : ℝ)
+  (B : Finset ι), #B = 4 → (∀ (x : Finset ι), MixedWalsh.diff F B x ≠ 0) → 1 ≤ 16 * (1 - mass F u)
+'_private.AuditMixedWalsh.0.MixedWalsh.loss_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MixedWalsh.conditional_loss : ∀ {ι : Type u_1} [inst : DecidableEq ι] {F : Finset ι → ℝ} [inst_1 : Fintype ι] {L : ℕ},
+  MixedWalsh.Faces F L → ∀ (u : ℝ), (if 2 ≤ L then 1 else 0) ≤ 16 * (1 - mass F u)
+'_private.AuditMixedWalsh.0.MixedWalsh.conditional_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MixedWalsh.finiteprop : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] {Ω : Type u_2}
+  [inst_2 : Fintype Ω] [Nonempty Ω] {n : ℕ},
+  0 < n →
+    ∀ {Z : ℕ → Ω → ℕ},
+      Trials Z (n / 8) rate →
+        ∀ {A : Ω → Finset ι → ℝ},
+          (∀ (ω : Ω), MixedWalsh.Faces (A ω) (Z (n / 8) ω)) →
+            ∀ (u : ℝ), tail (n / 8) / 16 ≤ 1 - mass (uncurry A) u ∧ mass (uncurry A) u ^ 2 < 1032696 / (5 * ↑n)
+'MixedWalsh.finiteprop' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MixedWalsh.pStar : {X : Type u_1} → [Fintype X] → (X → ℝ) → ℝ
+'MixedWalsh.pStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MixedWalsh.pStar_bounds : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] {Ω : Type u_2}
+  [inst_2 : Fintype Ω] [Nonempty Ω] {n : ℕ},
+  0 < n →
+    ∀ {Z : ℕ → Ω → ℕ},
+      Trials Z (n / 8) rate →
+        ∀ {A : Ω → Finset ι → ℝ},
+          (∀ (ω : Ω), MixedWalsh.Faces (A ω) (Z (n / 8) ω)) →
+            tail (n / 8) / 16 ≤ 1 - MixedWalsh.pStar (uncurry A) ∧ MixedWalsh.pStar (uncurry A) ^ 2 ≤ 1032696 / (5 * ↑n)
+'MixedWalsh.pStar_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MixedWalsh.away : ∀ {X : Type u_1} {K : Type u_2} [inst : Fintype X] [Nonempty X] [inst_2 : DecidableEq K] (f : X → K)
+  (I : K → ℤ) (k : K), 1 - mass (fun x => ↑(I (f x))) ↑(I k) ≤ ↑(#{x | f x ≠ k}) / ↑(Fintype.card X)
+'_private.AuditMixedWalsh.0.MixedWalsh.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+@MixedWalsh.away_sixteen : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] {Ω : Type u_2}
+  [inst_2 : Fintype Ω] [Nonempty Ω] {n : ℕ},
+  16 ≤ n →
+    ∀ {Z : ℕ → Ω → ℕ},
+      Trials Z (n / 8) rate →
+        ∀ {K : Type u_3} [inst_4 : DecidableEq K] (f : Ω × Finset ι → K) (I : K → ℤ),
+          (∀ (ω : Ω), MixedWalsh.Faces (fun x => ↑(I (f (ω, x)))) (Z (n / 8) ω)) →
+            ∀ (k : K), 1 / 840 < ↑(#{x | f x ≠ k}) / ↑(Fintype.card (Ω × Finset ι))
+'MixedWalsh.away_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]

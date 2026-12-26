@@ -1,0 +1,48 @@
+GaussFormula.writhe : Step → Step → ℤ
+'GaussFormula.writhe' depends on axioms: [propext, Classical.choice, Quot.sound]
+GaussFormula.MeetsAt : Step → Step → ℝ → Prop
+'GaussFormula.MeetsAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.correct_direction : ∀ {α : Type u_1} [inst : LinearOrder α] (p : GaussFormula.Track α) (e f : Step)
+  (x y : ℝ),
+  x ≠ y →
+    GaussFormula.MeetsAt e f y →
+      (p.a < p.b ↔ if e.right = true then x < y else y < x) →
+        GaussFormula.adjusted p (GaussFormula.writhe e f) =
+          if 0 < (y - x) * (f.piece.m - e.piece.m) then stepSign f else -stepSign f
+'_private.AuditGaussSigns.0.GaussFormula.correct_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.triangle_signs : ∀ {α : Type u_1} [inst : LinearOrder α] (p q : GaussFormula.Track α) (e f g : Step)
+  (x y z : ℝ),
+  GaussFormula.MeetsAt e f x →
+    GaussFormula.MeetsAt e g y →
+      GaussFormula.MeetsAt f g z →
+        x ≠ y →
+          x ≠ z →
+            (p.a < p.b ↔ if e.right = true then x < y else y < x) →
+              (q.a < q.b ↔ if f.right = true then x < z else z < x) →
+                GaussFormula.adjusted p (GaussFormula.writhe e g) = GaussFormula.adjusted q (GaussFormula.writhe f g)
+'GaussFormula.triangle_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.move_three_pieces : ∀ {α : Type u_1} [inst : LinearOrder α] (p q r : GaussFormula.Track α)
+  (d : List (GaussFormula.Arrow α)) (e f g : Step) (x y z : ℝ),
+  GaussFormula.MeetsAt e f x →
+    GaussFormula.MeetsAt e g y →
+      GaussFormula.MeetsAt f g z →
+        x ≠ y →
+          x ≠ z →
+            (p.a < p.b ↔ if e.right = true then x < y else y < x) →
+              (q.a < q.b ↔ if f.right = true then x < z else z < x) →
+                GaussFormula.Separate p q →
+                  GaussFormula.Separate p r →
+                    GaussFormula.Separate q r →
+                      GaussFormula.Clear p.a p.b d →
+                        GaussFormula.Clear q.a q.b d →
+                          GaussFormula.Clear r.a r.b d →
+                            have s := GaussFormula.writhe e f;
+                            have t := GaussFormula.writhe e g;
+                            have u := GaussFormula.writhe f g;
+                            GaussFormula.value
+                                (GaussFormula.upper p q s :: GaussFormula.long p r t :: GaussFormula.lower q r u :: d) =
+                              GaussFormula.value
+                                (GaussFormula.upper (GaussFormula.exchanged p) (GaussFormula.exchanged q) s ::
+                                  GaussFormula.long (GaussFormula.exchanged p) (GaussFormula.exchanged r) t ::
+                                    GaussFormula.lower (GaussFormula.exchanged q) (GaussFormula.exchanged r) u :: d)
+'GaussFormula.move_three_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,16 @@
+@SharpTour.height : {n : ℕ} → Cross (Fin n) → Perm (Fin n) → Tie n → ℕ → ℕ → ℝ
+'SharpTour.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SharpTour.height_le : ∀ {n K : ℕ} (C : Cross (Fin n)) (ω : Perm (Fin n)) (tie : Tie n) (a : ℕ),
+  SharpTour.height C ω tie K a ≤ 1
+'SharpTour.height_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SharpTour.cost_exists : ∀ {η : ℝ},
+  0 < η →
+    ∃ D,
+      1 ≤ D ∧
+        ∀ {m J L : ℕ} (A : Cross (Fin m)) (v : Perm (Fin m)) (p : Tie m),
+          Reciprocal A →
+            0 < L →
+              L ≤ m / 16 →
+                {a ∈ range (2 ^ J) | D / ↑L ^ 16 < SharpTour.height A v p J a} ⊆
+                  grid (DyadicBridge.event A v ((m / 16 / L) ^ 3).sqrt η (1 / ↑L ^ 1024)) J
+'SharpTour.cost_exists' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,23 @@
+LatticeLimit.law : (ℝ → ℝ) → MeasureTheory.Measure ℝ
+'_private.AuditLatticeMoments.0.LatticeLimit.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.law_prob : ∀ {f : ℝ → ℝ},
+  Continuous f → (∀ (x : ℝ), 0 ≤ f x) → ∫ (x : ℝ), f x = 1 → MeasureTheory.IsProbabilityMeasure (LatticeLimit.law f)
+'_private.AuditLatticeMoments.0.LatticeLimit.law_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.law_moment : ∀ {f : ℝ → ℝ},
+  Continuous f → (∀ (x : ℝ), 0 ≤ f x) → ∀ (k : ℕ), ∫ (x : ℝ), x ^ k ∂LatticeLimit.law f = ∫ (x : ℝ), x ^ k * f x
+'_private.AuditLatticeMoments.0.LatticeLimit.law_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.law_finite : ∀ {f : ℝ → ℝ},
+  Continuous f →
+    (∀ (x : ℝ), 0 ≤ f x) →
+      ∀ (k : ℕ),
+        MeasureTheory.Integrable (fun x => x ^ k) (LatticeLimit.law f) ↔
+          MeasureTheory.Integrable (fun x => x ^ k * f x) MeasureTheory.volume
+'_private.AuditLatticeMoments.0.LatticeLimit.law_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.Indeterminate : MeasureTheory.ProbabilityMeasure ℝ → Prop
+'LatticeLimit.Indeterminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.indeterminate_of_lower : ∀ {ν : MeasureTheory.ProbabilityMeasure ℝ},
+  MeasureTheory.Integrable (LatticeLimit.cyclicChar ν) MeasureTheory.volume →
+    (∀ (k : ℕ), MeasureTheory.Integrable (fun x => x ^ k) ↑ν) →
+      ∀ {a b : ℝ},
+        0 < a → 0 < b → (∀ (x : ℝ), b * Real.exp (-a * √|x|) ≤ LatticeLimit.density ν x) → LatticeLimit.Indeterminate ν
+'LatticeLimit.indeterminate_of_lower' depends on axioms: [propext, Classical.choice, Quot.sound]

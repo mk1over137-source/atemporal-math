@@ -1,0 +1,26 @@
+@TourObservable.selected : {n : ℕ} → (Fin n → Point) → ℤ
+'TourObservable.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.measurable_selected : ∀ {n : ℕ}, Measurable TourObservable.selected
+'TourObservable.measurable_selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.selected_reorder : ∀ {n : ℕ} {x : Fin n → Point},
+  TourObservable.Viewable x →
+    ∀ (ω : Perm (Fin n)),
+      TourObservable.selected (x ∘ ⇑ω) = gauss (straight (TourObservable.view (TourObservable.camera x) x)) ω
+'TourObservable.selected_reorder' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.selected_regular : ∀ {n : ℕ} {x : Fin n → Point},
+  TourObservable.Viewable x →
+    GeneralPosition x → TourObservable.Regular (TourObservable.view (TourObservable.camera x) x)
+'TourObservable.selected_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.selected_estimates : ∀ {n : ℕ} {x : Fin n → Point},
+  0 < n → TourObservable.Viewable x → GeneralPosition x → Estimates fun ω => ↑(TourObservable.selected (x ∘ ⇑ω))
+'TourObservable.selected_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.selected_decay : ∀ {n : ℕ} {μ : ProbabilityMeasure (Fin n → Point)},
+  Exchangeable μ →
+    (∀ᵐ (x : Fin n → Point) ∂↑μ, GeneralPosition x ∧ TourObservable.Viewable x) →
+      ∀ {T a c C : ℝ},
+        (∀ (x : Fin n → Point), TourObservable.Regular x → Decay (finiteLaw (gauss (straight x))) T a c C) →
+          Decay (μ.map TourObservable.selected) T a c C
+'TourObservable.selected_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.selected_law : ∀ {ν : ProbabilityMeasure Point},
+  PlanesNull ↑ν → ∀ (n : ℕ), (vertexLaw (Fin n) ν).map TourObservable.selected = TourObservable.law n ν
+'TourObservable.selected_law' depends on axioms: [propext, Classical.choice, Quot.sound]

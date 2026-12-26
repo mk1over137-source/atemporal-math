@@ -1,0 +1,23 @@
+LinkParity.Frame : Type
+'LinkParity.Frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Frame.apply : LinkParity.Frame → PlaneNull.Point → PlaneNull.Point
+'LinkParity.Frame.apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Frame.X : LinkParity.Frame → PlaneNull.Point → ℝ
+'LinkParity.Frame.X' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Frame.Good : LinkParity.Frame → Set PlaneNull.Point → Prop
+'LinkParity.Frame.Good' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Frame.injective : ∀ (F : LinkParity.Frame), Function.Injective F.apply
+'LinkParity.Frame.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Frame.line : ∀ (F : LinkParity.Frame) (p q : PlaneNull.Point) (s : ℝ),
+  F.apply ((AffineMap.lineMap p q) s) = (AffineMap.lineMap (F.apply p) (F.apply q)) s
+'LinkParity.Frame.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Frame.separate : ∀ (a b c d : ℝ), ∀ᶠ (t : ℝ) in Filter.atTop, a + t * b = c + t * d → a = c ∧ b = d
+'LinkParity.Frame.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Frame.horizontal : ∀ (S : Set PlaneNull.Point), S.Finite → ∃ a b, Set.InjOn { a := a, b := b, c := 0 }.X S
+'_private.AuditLinkParityFrame.0.LinkParity.Frame.horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Frame.vertical : ∀ (F : LinkParity.Frame) (p q r : PlaneNull.Point),
+  ∀ᶠ (c : ℝ) in Filter.atTop,
+    F.X p ≠ F.X q → ∀ w ∈ segment ℝ p q, F.X w = F.X r → w.ofLp 1 + c * w.ofLp 2 = r.ofLp 1 + c * r.ofLp 2 → w = r
+'LinkParity.Frame.vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Frame.exists_good : ∀ (S : Set PlaneNull.Point), S.Finite → ∃ F, F.Good S
+'LinkParity.Frame.exists_good' depends on axioms: [propext, Classical.choice, Quot.sound]

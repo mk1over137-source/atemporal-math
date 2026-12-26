@@ -1,0 +1,33 @@
+Trigap.Bits : Type u_1 → Type u_1
+'Trigap.Bits' does not depend on any axioms
+Trigap.diff : Bool × Bool → ℝ
+'Trigap.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Trigap.phase : ℝ → ℂ
+'Trigap.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Trigap.factor : ℝ → ℝ
+'Trigap.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Trigap.factor_nonneg : ∀ (x : ℝ), 0 ≤ Trigap.factor x
+'Trigap.factor_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Trigap.factor_le : ∀ (x : ℝ), Trigap.factor x ≤ 1
+'Trigap.factor_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Trigap.phase_diff : ∀ (x : ℝ), (Finset.univ.expect fun b => Trigap.phase (x * Trigap.diff b)) = ↑(Trigap.factor x)
+'Trigap.phase_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.lin : {ι : Type u_1} → [Fintype ι] → (ι → ℝ) → Trigap.Bits ι → ℝ
+'Trigap.lin' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.product : {ι : Type u_1} → [Fintype ι] → (ι → ℝ) → ℝ
+'Trigap.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.phase_sum : ∀ {ι : Type u_1} [inst : Fintype ι] (f : ι → ℝ), Trigap.phase (∑ i, f i) = ∏ i, Trigap.phase (f i)
+'_private.AuditTrigapFactor.0.Trigap.phase_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.phase_lin : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (t : ι → ℝ),
+  (Finset.univ.expect fun x => Trigap.phase (Trigap.lin t x)) = ↑(Trigap.product t)
+'Trigap.phase_lin' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.cosine_lin : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (t : ι → ℝ),
+  (Finset.univ.expect fun x => Real.cos (2 * Real.pi * Trigap.lin t x)) = Trigap.product t
+'Trigap.cosine_lin' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.product_nonneg : ∀ {ι : Type u_1} [inst : Fintype ι] (t : ι → ℝ), 0 ≤ Trigap.product t
+'Trigap.product_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.product_le : ∀ {ι : Type u_1} [inst : Fintype ι] (t : ι → ℝ), Trigap.product t ≤ 1
+'Trigap.product_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.delete : ∀ {ι : Type u_1} [inst : Fintype ι] (t : ι → ℝ) (s : Finset ι),
+  Trigap.product t ≤ ∏ i ∈ s, Trigap.factor (t i)
+'Trigap.delete' depends on axioms: [propext, Classical.choice, Quot.sound]

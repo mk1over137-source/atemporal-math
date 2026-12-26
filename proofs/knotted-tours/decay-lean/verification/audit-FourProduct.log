@@ -1,0 +1,6 @@
+@FourWalk.factor : ∀ {α β : Type} [inst : Fintype α] [inst_1 : Fintype β] (f : α → ℝ) (g : β → ℝ),
+  (Finset.univ.expect fun x => f x.1 * g x.2) = (Finset.univ.expect fun i => f i) * Finset.univ.expect fun j => g j
+'_private.AuditFourProduct.0.FourWalk.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourWalk.product_moment : ∀ (m r : ℕ),
+  (Finset.univ.expect fun w => FourWalk.product w ^ r) = (Finset.univ.expect fun w => FourWalk.walk w ^ r) ^ 4
+'FourWalk.product_moment' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,442 @@
+JonesOrder.wave : ℝ → ℂ
+'JonesOrder.wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesOrder.cube : {α : Type u_1} → {n : ℕ} → ((Fin n → α) → ℝ) → (Fin n → α × α) → ℝ
+'JonesOrder.cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesOrder.decouple : ∀ {α β : Type u_1} [inst : Fintype α] [inst_1 : Fintype β] {n : ℕ},
+  0 < n →
+    ∀ (f : β → (Fin n → α) → ℝ),
+      ∃ r,
+        ‖Finset.univ.expect fun b => Finset.univ.expect fun x => JonesOrder.wave (f b x)‖ ^ 2 ^ n ≤ r ∧
+          (Finset.univ.expect fun b => Finset.univ.expect fun p => JonesOrder.wave (JonesOrder.cube (f b) p)) = ↑r
+'JonesOrder.decouple' depends on axioms: [propext, Classical.choice, Quot.sound]
+JonesOrder.bitDiff : ZMod 2 × ZMod 2 → ℝ
+'JonesOrder.bitDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+JonesOrder.factor : ℕ → ℝ → ℝ
+'JonesOrder.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+JonesOrder.lazy_product : ∀ (d : ℕ),
+  0 < d →
+    ∀ (t : ℝ),
+      (Finset.univ.expect fun x => JonesOrder.wave (t * ∏ j, JonesOrder.bitDiff (x j))) = ↑(JonesOrder.factor d t)
+'JonesOrder.lazy_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesOrder.factor_nonneg : ∀ {d : ℕ}, 0 < d → ∀ (t : ℝ), 0 ≤ JonesOrder.factor d t
+'JonesOrder.factor_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesOrder.row_mean : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {d : ℕ},
+  0 < d →
+    ∀ (Y : ι → ℝ),
+      (Finset.univ.expect fun p => JonesOrder.wave (∑ i, Y i * ∏ j, JonesOrder.bitDiff ((p j).1 i, (p j).2 i))) =
+        ↑(∏ i, JonesOrder.factor d (Y i))
+'JonesOrder.row_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesOrder.decouple_product : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {d : ℕ},
+  0 < d →
+    ∀ (f : (Fin (d + 1) → ι → ZMod 2) → ℝ) (Y : (ι → ZMod 2) × (ι → ZMod 2) → ι → ℝ),
+      (∀ (u : (ι → ZMod 2) × (ι → ZMod 2)) (p : Fin d → (ι → ZMod 2) × (ι → ZMod 2)),
+          JonesOrder.cube f (Fin.cons u p) = ∑ i, Y u i * ∏ j, JonesOrder.bitDiff ((p j).1 i, (p j).2 i)) →
+        ‖Finset.univ.expect fun x => JonesOrder.wave (f x)‖ ^ 2 ^ (d + 1) ≤
+          Finset.univ.expect fun u => ∏ i, JonesOrder.factor d (Y u i)
+'JonesOrder.decouple_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesDyadic.sparse_count : ∀ {ι : Type u_1} {K : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  [inst_2 : Fintype K] [inst_3 : DecidableEq K] [inst_4 : Zero K] (s : ℕ),
+  {y | {i | y i ≠ 0}.card ≤ s}.card ≤ (1 + Fintype.card ι * Fintype.card K) ^ s
+'JonesDyadic.sparse_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesDyadic.column_power_dvd : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (A : Matrix ι ι ℤ) (a : ℤ)
+  (s : Finset ι), (∀ j ∈ s, ∀ (i : ι), a ∣ A i j) → a ^ s.card ∣ A.det
+'JonesDyadic.column_power_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesDyadic.odd_basis_det : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  (E : Module.Basis ι (ZMod 2) (ι → ZMod 2)) (w : ι → ι → ℤ),
+  (∀ (j i : ι), ↑(w j i) = E j i) → ¬2 ∣ (Matrix.of w).transpose.det
+'JonesDyadic.odd_basis_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesDyadic.parityKernel : {ι : Type u_1} → [Fintype ι] → Matrix ι ι ℤ → ℕ → Set (ι → ZMod 2)
+'JonesDyadic.parityKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesDyadic.independent_dvd : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (C : Matrix ι ι ℤ) (h : ℕ)
+  (S : Set (ι → ZMod 2)) [inst_2 : Fintype ↑S],
+  S ⊆ JonesDyadic.parityKernel C h → LinearIndepOn (ZMod 2) id S → 2 ^ (h * Fintype.card ↑S) ∣ C.det
+'JonesDyadic.independent_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesDyadic.kernel_bound : ∀ {α : Type u_1} {ι : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  [inst_2 : Fintype α] (C : Matrix ι ι ℤ) (h d : ℕ),
+  0 < h →
+    ¬2 ^ (d + 1) ∣ C.det →
+      ∀ (f : α → ι → ZMod 2),
+        Function.Injective f → (∀ (x : α), f x ∈ JonesDyadic.parityKernel C h) → Fintype.card α ≤ 2 ^ (d / h)
+'JonesDyadic.kernel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesDyadic.residue : {ι : Type u_1} → [Fintype ι] → Matrix ι ι ℤ → (h : ℕ) → (ι → ℤ) → (ι → ZMod 2) → ι → ZMod (2 ^ h)
+'JonesDyadic.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesDyadic.collision : ∀ {ι : Type u_1} [inst : Fintype ι] (C : Matrix ι ι ℤ) (h : ℕ) (b : ι → ℤ) {x y : ι → ZMod 2},
+  JonesDyadic.residue C h b x = JonesDyadic.residue C h b y → x - y ∈ JonesDyadic.parityKernel C h
+'JonesDyadic.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesDyadic.fiber_bound : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (C : Matrix ι ι ℤ) (h d : ℕ),
+  0 < h →
+    ¬2 ^ (d + 1) ∣ C.det →
+      ∀ (b : ι → ℤ) (A : Finset (ι → ZMod 2)) (z : ι → ZMod (2 ^ h)),
+        {x ∈ A | JonesDyadic.residue C h b x = z}.card ≤ 2 ^ (d / h)
+'JonesDyadic.fiber_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesDyadic.sparse_mod_bound : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (C : Matrix ι ι ℤ)
+  (h d s : ℕ),
+  0 < h →
+    ¬2 ^ (d + 1) ∣ C.det →
+      ∀ (b : ι → ℤ),
+        {x | {i | ¬2 ^ h ∣ C.mulVec ((fun j => ↑(x j).val) - b) i}.card ≤ s}.card ≤
+          (1 + Fintype.card ι * 2 ^ h) ^ s * 2 ^ (d / h)
+'JonesDyadic.sparse_mod_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesDyadic.sparse_bound : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (C : Matrix ι ι ℤ) (m s : ℕ),
+  ¬2 ^ (6 * m * Fintype.card ι + 1) ∣ C.det →
+    ∀ (b : ι → ℤ),
+      {x | {i | ¬2 ^ (24 * m + 1) ∣ C.mulVec ((fun j => ↑(x j).val) - b) i}.card ≤ s}.card ≤
+        (1 + Fintype.card ι * 2 ^ (24 * m + 1)) ^ s * 2 ^ (Fintype.card ι / 4)
+'JonesDyadic.sparse_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesFejer.phase : {D : ℕ} → ℕ → (Fin D → ℤ) → (Fin D → ℤ) → ℂ
+'JonesFejer.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesFejer.phase_sub_right : ∀ {D : ℕ} (q : ℕ) (a x b : Fin D → ℤ),
+  JonesFejer.phase q a (x - b) = JonesFejer.phase q a x * (starRingEnd ℂ) (JonesFejer.phase q a b)
+'JonesFejer.phase_sub_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesFejer.phase_sub_left : ∀ {D : ℕ} (q : ℕ) (a b x : Fin D → ℤ),
+  JonesFejer.phase q (a - b) x = JonesFejer.phase q a x * (starRingEnd ℂ) (JonesFejer.phase q b x)
+'JonesFejer.phase_sub_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesFejer.phase_congr_one : ∀ {D q : ℕ} (a x b : Fin D → ℤ),
+  (∀ (i : Fin D), x i ≡ b i [ZMOD ↑q]) → JonesFejer.phase q a (x - b) = 1
+'JonesFejer.phase_congr_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesFejer.energy_eq : ∀ {Ω : Type u_1} {U : Type u_2} [inst : Fintype Ω] [inst_1 : Fintype U] (z : Ω → U → ℂ),
+  ∑ ω, ‖∑ i, z ω i‖ ^ 2 = ∑ i, ∑ j, (∑ ω, z ω i * (starRingEnd ℂ) (z ω j)).re
+'JonesFejer.energy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesFejer.energy_le : ∀ {Ω : Type u_1} {U : Type u_2} [inst : Fintype Ω] [inst_1 : Fintype U] (z : Ω → U → ℂ) {ε : ℝ},
+  0 ≤ ε →
+    (∀ (ω : Ω) (i : U), ‖z ω i‖ ≤ 1) →
+      (∀ (i j : U), i ≠ j → ‖∑ ω, z ω i * (starRingEnd ℂ) (z ω j)‖ ≤ ↑(Fintype.card Ω) * ε) →
+        ∑ ω, ‖∑ i, z ω i‖ ^ 2 ≤ ↑(Fintype.card U) * (↑(Fintype.card Ω) + ↑(Fintype.card U) * (↑(Fintype.card Ω) * ε))
+'JonesFejer.energy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesFejer.fejer_le : ∀ {Ω : Type u_1} {U : Type u_2} [inst : Fintype Ω] [inst_1 : Fintype U] [Nonempty U]
+  (P : Ω → Prop) [inst_3 : DecidablePred P] (z : Ω → U → ℂ),
+  (∀ (ω : Ω), P ω → ∀ (i : U), z ω i = 1) →
+    ∀ {ε : ℝ},
+      0 ≤ ε →
+        (∀ (ω : Ω) (i : U), ‖z ω i‖ ≤ 1) →
+          (∀ (i j : U), i ≠ j → ‖∑ ω, z ω i * (starRingEnd ℂ) (z ω j)‖ ≤ ↑(Fintype.card Ω) * ε) →
+            ↑{ω | P ω}.card / ↑(Fintype.card Ω) ≤ (↑(Fintype.card U))⁻¹ + ε
+'JonesFejer.fejer_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesFejer.joint_le : ∀ {Ω : Type u_1} [inst : Fintype Ω] {D H : ℕ} (X : Ω → Fin D → ℤ) (q : ℕ),
+  0 < H →
+    ∀ (b : Fin D → ℤ) {ε : ℝ},
+      0 ≤ ε →
+        (∀ (a : Fin D → ℤ),
+            a ≠ 0 → (∀ (i : Fin D), |a i| < ↑H) → ‖∑ ω, JonesFejer.phase q a (X ω)‖ ≤ ↑(Fintype.card Ω) * ε) →
+          ↑{ω | ∀ (i : Fin D), X ω i ≡ b i [ZMOD ↑q]}.card / ↑(Fintype.card Ω) ≤ (↑H ^ D)⁻¹ + ε
+'JonesFejer.joint_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesFejer.log_sq_rate : ∀ {n : ℝ} {D H : ℕ} {ε : ℝ},
+  0 < n →
+    5000 ≤ Real.log n →
+      Real.log n / 40000 ≤ ↑D →
+        n ^ (1 / 250) ≤ ↑H → ε ≤ Real.exp (-n ^ (1 / 40)) → (↑H ^ D)⁻¹ + ε ≤ Real.exp (-(Real.log n ^ 2 / 20000000))
+'JonesFejer.log_sq_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesFejer.dimension_ge : ∀ {n : ℝ}, 80000 ≤ Real.log n → Real.log n / 40000 ≤ ↑(⌊Real.log n / 20000⌋₊ - 1)
+'JonesFejer.dimension_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesFejer.width_ge : ∀ {n : ℝ},
+  0 < n →
+    80000 ≤ Real.log n → n ^ (1 / 250) ≤ ↑(2 ^ ⌊Real.log n / Real.log 2 / 200⌋₊ / 2 ^ (24 * ⌊Real.log n / 20000⌋₊ + 1))
+'JonesFejer.width_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.short_ne : ∀ {a y : ℤ} {k h : ℕ}, a ≠ 0 → |a| < 2 ^ k → ¬2 ^ h ∣ y → ¬2 ^ (h + k) ∣ a * y
+'JonesBounds.short_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.cos_gap : ∀ {z : ℤ} {q : ℕ}, ¬↑q ∣ z → 8 / ↑q ^ 2 ≤ 1 - Real.cos (2 * Real.pi / ↑q * ↑z)
+'JonesBounds.cos_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.except_le : ∀ {Ω : Type u_1} [inst : Fintype Ω] (f : Ω → ℝ) (bad : Ω → Prop) [inst_1 : DecidablePred bad]
+  {c : ℝ},
+  0 ≤ c →
+    (∀ (x : Ω), f x ≤ 1) →
+      (∀ (x : Ω), ¬bad x → f x ≤ c) → (Finset.univ.expect fun x => f x) ≤ ↑{x | bad x}.card / ↑(Fintype.card Ω) + c
+'JonesBounds.except_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.many_le : ∀ {ι : Type u_1} [inst : Fintype ι] {d h k s : ℕ},
+  0 < d →
+    ∀ {a : ℤ},
+      a ≠ 0 →
+        |a| < 2 ^ k →
+          ∀ (y : ι → ℤ),
+            s < {i | ¬2 ^ h ∣ y i}.card →
+              ∏ i, JonesOrder.factor d (2 * Real.pi / ↑(2 ^ (h + k)) * ↑(a * y i)) ≤
+                Real.exp (-↑s * (1 / 2) ^ d * (8 / ↑(2 ^ (h + k)) ^ 2))
+'JonesBounds.many_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.angle : {ι : Type u_1} → [Fintype ι] → Matrix ι ι ℤ → ℤ → ℕ → (ι → ZMod 2) × (ι → ZMod 2) → ι → ℝ
+'JonesBounds.angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+JonesBounds.cost : ℕ → ℕ → ℕ → ℕ → ℕ → ℝ
+'JonesBounds.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.angle_le : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (C : Matrix ι ι ℤ) {m d k : ℕ}
+  (s : ℕ),
+  0 < d →
+    ¬2 ^ (6 * m * Fintype.card ι + 1) ∣ C.det →
+      ∀ {a : ℤ},
+        a ≠ 0 →
+          |a| < 2 ^ k →
+            ∀ (b : ι → ZMod 2),
+              (Finset.univ.expect fun x =>
+                  ∏ i, JonesOrder.factor d (JonesBounds.angle C a (2 ^ (24 * m + 1 + k)) (x, b) i)) ≤
+                JonesBounds.cost (Fintype.card ι) m s d (2 ^ (24 * m + 1 + k))
+'JonesBounds.angle_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.conditional_le : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (C : Matrix ι ι ℤ)
+  {m d k : ℕ} (s : ℕ),
+  0 < d →
+    ¬2 ^ (6 * m * Fintype.card ι + 1) ∣ C.det →
+      ∀ {a : ℤ},
+        a ≠ 0 →
+          |a| < 2 ^ k →
+            ∀ (f : (Fin (d + 1) → ι → ZMod 2) → ℝ),
+              (∀ (u : (ι → ZMod 2) × (ι → ZMod 2)) (p : Fin d → (ι → ZMod 2) × (ι → ZMod 2)),
+                  JonesOrder.cube f (Fin.cons u p) =
+                    ∑ i,
+                      JonesBounds.angle C a (2 ^ (24 * m + 1 + k)) u i *
+                        ∏ j, JonesOrder.bitDiff ((p j).1 i, (p j).2 i)) →
+                ‖Finset.univ.expect fun x => JonesOrder.wave (f x)‖ ^ 2 ^ (d + 1) ≤
+                  JonesBounds.cost (Fintype.card ι) m s d (2 ^ (24 * m + 1 + k))
+'JonesBounds.conditional_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.cost_le : ∀ {n : ℝ} {R m s q : ℕ},
+  0 < n →
+    80000 ≤ Real.log n →
+      R = ⌊n ^ (1 / 20)⌋₊ →
+        ↑m ≤ Real.log n / 20000 →
+          s = ⌊↑R / (100 * Real.log n)⌋₊ →
+            q = 2 ^ ⌊Real.log n / Real.log 2 / 200⌋₊ →
+              JonesBounds.cost R m s (4 * m - 3) q ≤ (Real.exp (-n ^ (1 / 40)) / 2) ^ 2 ^ (4 * m - 3 + 1)
+'JonesBounds.cost_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.WindowHistory : {Ω : Type u_1} → ℕ → ℕ → ℕ → (Ω → Prop) → Prop
+'JonesBounds.WindowHistory' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.window_probability : ∀ {Ω : Type u_1} [inst : Fintype Ω] {n m R : ℕ} {bad : Ω → Prop}
+  [inst_1 : DecidablePred bad],
+  JonesBounds.WindowHistory n m R bad →
+    ↑{ω | bad ω}.card / ↑(Fintype.card Ω) ≤ ↑m * ↑R * Real.exp (-↑(n / (8 * m * R) / 2) / (12 * (2 * ↑m + ↑R) + 24) ^ 8)
+'JonesBounds.window_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.window_trials : ∀ {n m R : ℕ} {x : ℝ},
+  2000 ≤ x → ↑n = x ^ 40 → 0 < m * R → ↑m * ↑R ≤ x ^ 3 → 2 * x ^ 35 ≤ ↑(n / (8 * m * R) / 2)
+'JonesBounds.window_trials' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.window_cost : ∀ {m R : ℕ} {x : ℝ}, 2000 ≤ x → ↑m ≤ x → ↑R ≤ x ^ 2 → (12 * (2 * ↑m + ↑R) + 24) ^ 8 ≤ x ^ 21
+'JonesBounds.window_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.window_decay : ∀ {n m R : ℕ} {x : ℝ},
+  2000 ≤ x →
+    ↑n = x ^ 40 →
+      ↑m ≤ x →
+        ↑R ≤ x ^ 2 →
+          ↑m * ↑R * Real.exp (-↑(n / (8 * m * R) / 2) / (12 * (2 * ↑m + ↑R) + 24) ^ 8) ≤ Real.exp (-x ^ 14) / 2
+'JonesBounds.window_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.window_estimate : ∀ {Ω : Type u_1} [inst : Fintype Ω] {n m R : ℕ} {bad : Ω → Prop}
+  [inst_1 : DecidablePred bad],
+  JonesBounds.WindowHistory n m R bad →
+    80000 ≤ Real.log ↑n →
+      ↑m ≤ Real.log ↑n / 20000 →
+        R = ⌊↑n ^ (1 / 20)⌋₊ → ∀ {a : ℝ}, a ≤ 14 / 40 → ↑{ω | bad ω}.card / ↑(Fintype.card Ω) ≤ Real.exp (-↑n ^ a) / 2
+'JonesBounds.window_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.window_bound : ∀ {Ω : Type u_1} [inst : Fintype Ω] {n m R : ℕ} {bad : Ω → Prop}
+  [inst_1 : DecidablePred bad],
+  JonesBounds.WindowHistory n m R bad →
+    80000 ≤ Real.log ↑n →
+      ↑m ≤ Real.log ↑n / 20000 →
+        R = ⌊↑n ^ (1 / 20)⌋₊ → ↑{ω | bad ω}.card / ↑(Fintype.card Ω) ≤ Real.exp (-↑n ^ (1 / 40)) / 2
+'JonesBounds.window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+JonesBounds.PathCertificate : ℕ → ℕ → ℤ → Prop
+'JonesBounds.PathCertificate' depends on axioms: [propext]
+@JonesBounds.path_det_sharp : ∀ {m R : ℕ} {det : ℤ},
+  JonesBounds.PathCertificate m R det → ¬2 ^ ((2 * m - 3 + 4 * m) * R + 1) ∣ det
+'JonesBounds.path_det_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.path_det : ∀ {m R : ℕ} {det : ℤ}, JonesBounds.PathCertificate m R det → ¬2 ^ (6 * m * R + 1) ∣ det
+'JonesBounds.path_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.path_iff_bound : ∀ {m R : ℕ},
+  0 < m → 0 < R → ∀ {det : ℤ}, JonesBounds.PathCertificate m R det ↔ ¬2 ^ ((2 * m - 3 + 4 * m) * R + 1) ∣ det
+'JonesBounds.path_iff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.Switches : {Ω : Type u_1} → ℕ → ℕ → ℕ → (Ω → Prop) → Prop
+'JonesBounds.Switches' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.card_le_switches : ∀ {Ω : Type u_1} {U : Type u_2} [inst : Fintype U] (σ : U → Equiv.Perm Ω)
+  {A D : Finset Ω}, (∀ x ∈ A, ∃ u, (σ u) x ∈ D) → A.card ≤ Fintype.card U * D.card
+'JonesBounds.card_le_switches' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.switches_history : ∀ {Ω : Type u_1} {n m R : ℕ} {bad : Ω → Prop},
+  JonesBounds.Switches n m R bad → JonesBounds.WindowHistory n m R bad
+'JonesBounds.switches_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.even_coefficient : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] {L E : Matrix I I ℤ}
+  {c : ℤ}, ¬2 ∣ L.det → 2 ∣ E.det → (∀ (i j : I), 2 ∣ c * L i j + E i j) → 2 ∣ c
+'JonesBounds.even_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.dyadic_coefficient : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] {L E : Matrix I I ℤ}
+  {c : ℤ} {k : ℕ}, ¬2 ∣ L.det → E.det = 0 → (∀ (i j : I), 2 ^ k ∣ c * L i j + E i j) → 2 ^ k ∣ c
+'JonesBounds.dyadic_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.survive : ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] {L E : Matrix I I ℤ} {c : ℤ} {t : ℕ}
+  {Q : I → I → Fin 3 → Fin 3 → ℤ},
+  ¬2 ∣ L.det →
+    E.det = 0 →
+      ¬2 ^ (t + 1) ∣ c →
+        (∀ (i j : I), ∑ a, ∑ b, Q i j a b = 16 * (c * L i j + E i j)) → ∃ i j a b, ¬2 ^ (t + 4 + 1) ∣ Q i j a b
+'JonesBounds.survive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.balanced : ∀ {Ω : Type u_1} {U : Type u_2} {V : Type u_3} {W : Type u_4} [inst : Fintype Ω]
+  [inst_1 : Fintype U] [inst_2 : Fintype V] [Fintype W] [Nonempty W] (e : U × V ≃ Ω × W) (g : Ω → ℂ),
+  (Finset.univ.expect fun ω => g ω) = Finset.univ.expect fun b => Finset.univ.expect fun x => g (e (b, x)).1
+'JonesBounds.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.MinorTrials : {Ω : Type u_1} → ℕ → ℕ → ℕ → (Ω → Prop) → Prop
+'JonesBounds.MinorTrials' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.minor_switches : ∀ {Ω : Type u_1} {n m R : ℕ} {bad : Ω → Prop},
+  JonesBounds.MinorTrials n m R bad → JonesBounds.Switches n m R bad
+'JonesBounds.minor_switches' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.minor_iff_switches : ∀ {Ω : Type u_1} {n m R : ℕ} {bad : Ω → Prop},
+  JonesBounds.MinorTrials n m R bad ↔ JonesBounds.Switches n m R bad
+'JonesBounds.minor_iff_switches' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.minor_history : ∀ {Ω : Type u_1} {n m R : ℕ} {bad : Ω → Prop},
+  JonesBounds.MinorTrials n m R bad → JonesBounds.WindowHistory n m R bad
+'JonesBounds.minor_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.radians : {D : ℕ} → ℕ → (Fin D → ℤ) → (Fin D → ℤ) → ℝ
+'JonesBounds.radians' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.Good : {R d : ℕ} → ℕ → ℕ → ℤ → ((Fin (d + 1) → Fin R → ZMod 2) → ℝ) → Prop
+'JonesBounds.Good' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.split_le : ∀ {Ω : Type u_1} [inst : Fintype Ω] {D R d m k s q : ℕ} (X : Ω → Fin D → ℤ) (a : Fin D → ℤ)
+  (i : Fin D),
+  a i ≠ 0 →
+    |a i| < 2 ^ k →
+      0 < d →
+        q = 2 ^ (24 * m + 1 + k) →
+          ∀ {B : ℕ} (pick : Fin B → (Fin (d + 1) → Fin R → ZMod 2) → Ω),
+            (∀ (g : Ω → ℂ),
+                (Finset.univ.expect fun ω => g ω) =
+                  Finset.univ.expect fun b => Finset.univ.expect fun x => g (pick b x)) →
+              ∀ (bad : Fin B → Prop) [inst_1 : DecidablePred bad],
+                (∀ (b : Fin B), ¬bad b → JonesBounds.Good q m (a i) fun x => JonesBounds.radians q a (X (pick b x))) →
+                  ∀ {ε : ℝ},
+                    0 ≤ ε →
+                      ↑{b | bad b}.card / ↑B ≤ ε / 2 →
+                        JonesBounds.cost R m s d q ≤ (ε / 2) ^ 2 ^ (d + 1) →
+                          ‖∑ ω, JonesFejer.phase q a (X ω)‖ ≤ ↑(Fintype.card Ω) * ε
+'JonesBounds.split_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.short_at_order : ∀ {M m l : ℕ},
+  m ≤ M → ∀ {A : ℤ}, |A| < ↑(2 ^ l / 2 ^ (24 * M + 1)) → ∃ k, 2 ^ l = 2 ^ (24 * m + 1 + k) ∧ |A| < 2 ^ k
+'JonesBounds.short_at_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+JonesBounds.topOrder : ℕ → ℕ
+'JonesBounds.topOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+JonesBounds.modulus : ℕ → ℕ
+'JonesBounds.modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+JonesBounds.groups : ℕ → ℕ
+'JonesBounds.groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.Selection : {Ω : Type u_1} →
+  (n : ℕ) → (Ω → Fin (JonesBounds.topOrder n - 1) → ℤ) → (Fin (JonesBounds.topOrder n - 1) → ℤ) → Prop
+'JonesBounds.Selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.bias_le : ∀ {Ω : Type u_1} [inst : Fintype Ω] {n : ℕ},
+  80000 ≤ Real.log ↑n →
+    ∀ (X : Ω → Fin (JonesBounds.topOrder n - 1) → ℤ) (a : Fin (JonesBounds.topOrder n - 1) → ℤ),
+      (∀ (i : Fin (JonesBounds.topOrder n - 1)),
+          |a i| < ↑(JonesBounds.modulus n / 2 ^ (24 * JonesBounds.topOrder n + 1))) →
+        JonesBounds.Selection n X a →
+          ‖∑ ω, JonesFejer.phase (JonesBounds.modulus n) a (X ω)‖ ≤ ↑(Fintype.card Ω) * Real.exp (-↑n ^ (1 / 40))
+'JonesBounds.bias_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.prescribed_le : ∀ {Ω : Type u_1} [inst : Fintype Ω] {n : ℕ},
+  80000 ≤ Real.log ↑n →
+    ∀ (X : Ω → Fin (JonesBounds.topOrder n - 1) → ℤ),
+      (∀ (a : Fin (JonesBounds.topOrder n - 1) → ℤ),
+          a ≠ 0 →
+            (∀ (i : Fin (JonesBounds.topOrder n - 1)),
+                |a i| < ↑(JonesBounds.modulus n / 2 ^ (24 * JonesBounds.topOrder n + 1))) →
+              JonesBounds.Selection n X a) →
+        ∀ (E : Finset Ω) (b : Fin (JonesBounds.topOrder n - 1) → ℤ),
+          (∀ ω ∈ E, ∀ (i : Fin (JonesBounds.topOrder n - 1)), X ω i ≡ b i [ZMOD ↑(JonesBounds.modulus n)]) →
+            ↑E.card / ↑(Fintype.card Ω) ≤ Real.exp (-(Real.log ↑n ^ 2 / 20000000))
+'JonesBounds.prescribed_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+JonesBounds.Passes : ℤ → ℤ → Prop
+'JonesBounds.Passes' depends on axioms: [propext]
+JonesBounds.firstScore : ℕ → ℤ → (ℕ → ℤ) → ℤ
+'JonesBounds.firstScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+JonesBounds.rowInput : ℕ → ℕ → ℤ → ℤ
+'JonesBounds.rowInput' depends on axioms: [propext]
+JonesBounds.searchOutput : ℕ → ℕ → (ℕ → ℕ → ℤ) → ℕ → ℤ
+'JonesBounds.searchOutput' depends on axioms: [propext, Classical.choice, Quot.sound]
+JonesBounds.incoming : ℕ → ℕ → (ℕ → ℕ → ℤ) → ℕ → ℤ
+'JonesBounds.incoming' depends on axioms: [propext, Classical.choice, Quot.sound]
+JonesBounds.Found : ℕ → ℕ → (ℕ → ℕ → ℤ) → ℕ → Prop
+'JonesBounds.Found' depends on axioms: [propext, Classical.choice, Quot.sound]
+JonesBounds.Waiting : ℕ → ℕ → (ℕ → ℕ → ℤ) → ℕ → ℕ → Prop
+'JonesBounds.Waiting' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.search_first : ∀ {m T : ℕ} {Q : ℕ → ℕ → ℤ} {i : ℕ},
+  JonesBounds.Found m T Q i →
+    ∃ t < T,
+      (∀ s < t, ¬JonesBounds.Passes (JonesBounds.incoming m T Q i) (Q i s)) ∧
+        JonesBounds.Passes (JonesBounds.incoming m T Q i) (Q i t) ∧ JonesBounds.searchOutput m T Q (i + 1) = Q i t
+'JonesBounds.search_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.ScoreMinors : {Ω : Type u_1} → ℕ → ℕ → ℕ → (Ω → ℕ → ℕ → ℤ) → Prop
+'JonesBounds.ScoreMinors' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.score_trials : ∀ {Ω : Type u_1} [Finite Ω] {n m R : ℕ} {Q : Ω → ℕ → ℕ → ℤ},
+  JonesBounds.ScoreMinors m R (n / (8 * m * R) / 2) Q →
+    JonesBounds.MinorTrials n m R fun x => ¬∀ i < m * R, JonesBounds.Found m (n / (8 * m * R) / 2) (Q x) i
+'JonesBounds.score_trials' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.score_path : ∀ {m T R : ℕ} {Q : ℕ → ℕ → ℤ},
+  (0 < R → 0 < m) →
+    (∀ i < m * R, JonesBounds.Found m T Q i) → JonesBounds.PathCertificate m R (JonesBounds.searchOutput m T Q (m * R))
+'JonesBounds.score_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.ScoreSelection : {Ω : Type u_1} →
+  (n : ℕ) → (Ω → Fin (JonesBounds.topOrder n - 1) → ℤ) → (Fin (JonesBounds.topOrder n - 1) → ℤ) → Prop
+'JonesBounds.ScoreSelection' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.selection_of_scores : ∀ {Ω : Type u_1} {n : ℕ} {X : Ω → Fin (JonesBounds.topOrder n - 1) → ℤ}
+  {a : Fin (JonesBounds.topOrder n - 1) → ℤ}, JonesBounds.ScoreSelection n X a → JonesBounds.Selection n X a
+'JonesBounds.selection_of_scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.prescribed_of_scores : ∀ {Ω : Type u_1} [inst : Fintype Ω] {n : ℕ},
+  80000 ≤ Real.log ↑n →
+    ∀ (X : Ω → Fin (JonesBounds.topOrder n - 1) → ℤ),
+      (∀ (a : Fin (JonesBounds.topOrder n - 1) → ℤ),
+          a ≠ 0 →
+            (∀ (i : Fin (JonesBounds.topOrder n - 1)),
+                |a i| < ↑(JonesBounds.modulus n / 2 ^ (24 * JonesBounds.topOrder n + 1))) →
+              JonesBounds.ScoreSelection n X a) →
+        ∀ (E : Finset Ω) (b : Fin (JonesBounds.topOrder n - 1) → ℤ),
+          (∀ ω ∈ E, ∀ (i : Fin (JonesBounds.topOrder n - 1)), X ω i ≡ b i [ZMOD ↑(JonesBounds.modulus n)]) →
+            ↑E.card / ↑(Fintype.card Ω) ≤ Real.exp (-(Real.log ↑n ^ 2 / 20000000))
+'JonesBounds.prescribed_of_scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesOrder.avg_pair : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : Fintype β] (f : α × β → ℂ),
+  𝔼 p, f p = 𝔼 x, 𝔼 y, f (x, y)
+'_private.AuditJonesOrder.0.JonesOrder.avg_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesOrder.avg_cons : ∀ {α : Type u_1} [inst : Fintype α] {d : ℕ} (f : (Fin (d + 1) → α) → ℂ),
+  𝔼 p, f p = 𝔼 x, 𝔼 y, f (Fin.cons x y)
+'_private.AuditJonesOrder.0.JonesOrder.avg_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesOrder.avg_real : ∀ {α : Type u_1} [inst : Fintype α] (f : α → ℝ), ↑(𝔼 x, f x) = 𝔼 x, ↑(f x)
+'_private.AuditJonesOrder.0.JonesOrder.avg_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesOrder.avg_sq : ∀ {α : Type u_1} [inst : Fintype α] (f : α → ℂ), ‖𝔼 x, f x‖ ^ 2 ≤ 𝔼 x, ‖f x‖ ^ 2
+'_private.AuditJonesOrder.0.JonesOrder.avg_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesOrder.avg_delta : ∀ {α : Type u_1} [inst : Fintype α] (f : α → ℝ),
+  ↑(‖𝔼 x, JonesOrder.wave (f x)‖ ^ 2) = 𝔼 p, JonesOrder.wave (f p.1 - f p.2)
+'_private.AuditJonesOrder.0.JonesOrder.avg_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesOrder.cs : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : Fintype β] (f : β → α → ℝ),
+  ∃ r, ‖𝔼 b, 𝔼 x, JonesOrder.wave (f b x)‖ ^ 2 ≤ r ∧ 𝔼 b, 𝔼 p, JonesOrder.wave (f b p.1 - f b p.2) = ↑r
+'_private.AuditJonesOrder.0.JonesOrder.cs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesOrder.cs_head : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : Fintype β] {n : ℕ}
+  (f : β → (Fin (n + 1) → α) → ℝ),
+  ∃ r,
+    ‖𝔼 b, 𝔼 x, JonesOrder.wave (f b x)‖ ^ 2 ≤ r ∧
+      𝔼 p, 𝔼 y, JonesOrder.wave (f p.1 (Fin.cons p.2.1 y) - f p.1 (Fin.cons p.2.2 y)) = ↑r
+'_private.AuditJonesOrder.0.JonesOrder.cs_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+JonesOrder.avg_bit : ∀ (g : ZMod 2 → ℂ), 𝔼 x, g x = (g 0 + g 1) / 2
+'_private.AuditJonesOrder.0.JonesOrder.avg_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+JonesOrder.avg_step : ∀ (d : ℕ) (t : ℝ),
+  𝔼 x, JonesOrder.wave (t * ∏ j, JonesOrder.bitDiff (x j)) =
+    (2 + 𝔼 x, JonesOrder.wave (t * ∏ j, JonesOrder.bitDiff (x j)) +
+        𝔼 x, JonesOrder.wave (-t * ∏ j, JonesOrder.bitDiff (x j))) /
+      4
+'_private.AuditJonesOrder.0.JonesOrder.avg_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesOrder.avg_prod : ∀ {ι : Type u_1} {α : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Fintype α]
+  (g : ι → α → ℂ), 𝔼 x, ∏ i, g i (x i) = ∏ i, 𝔼 a, g i a
+'_private.AuditJonesOrder.0.JonesOrder.avg_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.floor_log_bounds : ∀ {x : ℝ}, 1 ≤ x → 1 ≤ ↑⌊x⌋₊ ∧ log x - 1 ≤ log ↑⌊x⌋₊ ∧ log ↑⌊x⌋₊ ≤ log x
+'_private.AuditJonesCost.0.JonesBounds.floor_log_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.log_scale_le : ∀ {L : ℝ}, 80000 ≤ L → log (100 * L) ≤ L / 100
+'_private.AuditJonesCost.0.JonesBounds.log_scale_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.sparse_count_log : ∀ {L : ℝ} {R s : ℕ},
+  80000 ≤ L → L / 20 - 1 ≤ log ↑R → s = ⌊↑R / (100 * L)⌋₊ → 0 < ↑s ∧ L / 25 - 2 ≤ log ↑s ∧ ↑s * L ≤ ↑R / 100
+'_private.AuditJonesCost.0.JonesBounds.sparse_count_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.sparse_term_le : ∀ {L : ℝ} {m R s : ℕ},
+  80000 ≤ L →
+    ↑m ≤ L / 20000 →
+      log ↑R ≤ L / 20 → ↑s * L ≤ ↑R / 100 → ↑((1 + R * 2 ^ (24 * m + 1)) ^ s * 2 ^ (R / 4)) / 2 ^ R ≤ rexp (-↑R / 4)
+'_private.AuditJonesCost.0.JonesBounds.sparse_term_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.cost_log_target : ∀ {L z : ℝ} {d : ℕ},
+  80000 ≤ L → ↑d ≤ L / 5000 → log z = L / 40 → log (4 * 2 ^ (d + 1) * z) ≤ L / 38
+'_private.AuditJonesCost.0.JonesBounds.cost_log_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.cost_log_dense : ∀ {L : ℝ} {s q d : ℕ},
+  ↑d ≤ L / 5000 →
+    0 < ↑s → L / 25 - 2 ≤ log ↑s → 0 < ↑q → log ↑q ≤ L / 200 → L / 38 ≤ log (↑s * (1 / 2) ^ d * (8 / ↑q ^ 2))
+'_private.AuditJonesCost.0.JonesBounds.cost_log_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.cost_sum_le : ∀ {P : ℕ} {z : ℝ},
+  1 ≤ ↑P → 1 ≤ z → rexp (-(4 * ↑P * z)) + rexp (-(4 * ↑P * z)) ≤ (rexp (-z) / 2) ^ P
+'_private.AuditJonesCost.0.JonesBounds.cost_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.star_bound : ∀ {x : ℤ} {t : ℕ},
+  ¬2 ^ (t + 1) ∣ x → ∀ (m : ℕ), ¬2 ^ (t + (2 * m - 3) + 1) ∣ x * ((-1) ^ m * 3 * 2 ^ (2 * m - 3))
+'_private.AuditJonesPath.0.JonesBounds.star_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.input_ne_zero : ∀ {m T : ℕ} {Q : ℕ → ℕ → ℤ} {i : ℕ},
+  (∀ j < i, JonesBounds.Found m T Q j) → JonesBounds.incoming m T Q i ≠ 0
+'_private.AuditJonesSearch.0.JonesBounds.input_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.exact_power : ∀ {c : ℤ}, c ≠ 0 → ∃ v, 2 ^ v ∣ c ∧ ¬2 ^ (v + 1) ∣ c
+'_private.AuditJonesSearch.0.JonesBounds.exact_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+@JonesBounds.first_failure : ∀ {m R T : ℕ} {Q : ℕ → ℕ → ℤ},
+  (¬∀ i < m * R, JonesBounds.Found m T Q i) → ∃ i, JonesBounds.Waiting m T Q (↑i) T
+'_private.AuditJonesSearch.0.JonesBounds.first_failure' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,43 @@
+LinkParity.Frame.ratio : LinkParity.Frame → ℝ → ℝ → ℝ → ℝ
+'_private.AuditLinkProjection.0.LinkParity.Frame.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Frame.shift_separates : ∀ (G : LinkParity.Frame) {p q : PlaneNull.Point},
+  G.X p ≠ G.X q →
+    ∀ {A B : ℝ}, B ≠ A * G.c → ∀ᶠ (c : ℝ) in Filter.atTop, (G.shift (G.ratio A B c)).X p ≠ (G.shift (G.ratio A B c)).X q
+'_private.AuditLinkProjection.0.LinkParity.Frame.shift_separates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LinkParity.Frame.raise_good : ∀ {S : Set PlaneNull.Point} (F : LinkParity.Frame),
+  S.Finite → Set.InjOn F.X S → ∀ᶠ (c : ℝ) in Filter.atTop, { a := F.a, b := F.b, c := c }.Good S
+'_private.AuditLinkProjection.0.LinkParity.Frame.raise_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Frame.change_x : ∀ {G : LinkParity.Frame} {S : Set PlaneNull.Point},
+  G.Good S → S.Finite → ∀ {A B : ℝ}, B ≠ A * G.c → ∀ᶠ (c : ℝ) in Filter.atTop, (G.shift (G.ratio A B c)).Good S
+'_private.AuditLinkProjection.0.LinkParity.Frame.change_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Frame.bridge : ∀ {F G : LinkParity.Frame} {S : Set PlaneNull.Point},
+  S.Finite →
+    F.Good S →
+      G.Good S →
+        ∃ c u, { a := F.a, b := F.b, c := c }.Good S ∧ (G.shift u).Good S ∧ F.b + (G.a + u - F.a) * c = G.b + u * G.c
+'_private.AuditLinkProjection.0.LinkParity.Frame.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Frame.same_x : ∀ {F G : LinkParity.Frame} {S : Set PlaneNull.Point} (L : LinkParity.Frame → ZMod 2),
+  (∀ (H : LinkParity.Frame) (r : ℝ), H.Good S → (H.raise r).Good S → L H = L (H.raise r)) →
+    F.Good S → G.Good S → F.a = G.a → F.b = G.b → L F = L G
+'_private.AuditLinkProjection.0.LinkParity.Frame.same_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Frame.compare : ∀ {F G : LinkParity.Frame} {S : Set PlaneNull.Point} (L : LinkParity.Frame → ZMod 2),
+  (∀ (H : LinkParity.Frame) (r : ℝ), H.Good S → (H.raise r).Good S → L H = L (H.raise r)) →
+    (∀ (H : LinkParity.Frame) (r : ℝ), H.Good S → (H.shift r).Good S → L H = L (H.shift r)) →
+      S.Finite → F.Good S → G.Good S → L F = L G
+'LinkParity.Frame.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.closed_independent : ∀ {S : Set PlaneNull.Point},
+  S.Finite →
+    ∀ {F G : LinkParity.Frame},
+      F.Good S →
+        G.Good S →
+          ∀ {A B : List LinkParity.Side},
+            LinkParity.Closed A →
+              LinkParity.Closed B →
+                (∀ e ∈ A, e.On S) →
+                  (∀ f ∈ B, f.On S) →
+                    (∀ e ∈ A, ∀ f ∈ B, Disjoint e.image f.image) →
+                      LinkParity.crossings (List.map F.render A) (List.map F.render B) =
+                        LinkParity.crossings (List.map G.render A) (List.map G.render B)
+'LinkParity.closed_independent' depends on axioms: [propext, Classical.choice, Quot.sound]

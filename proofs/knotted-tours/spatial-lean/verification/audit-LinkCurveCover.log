@@ -1,0 +1,24 @@
+LinkOriented.radial_unique : ∀ (u : Side), Set.InjOn (dist u.p) u.image
+'_private.AuditLinkCurveCover.0.LinkOriented.radial_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.radial_between : ∀ {f : Point ↪ Point} {e u : Side},
+  Continuous ⇑f →
+    Set.MapsTo (⇑f) e.image u.image →
+      ∀ {z : Point}, z ∈ e.image → dist u.p (f z) ∈ Set.uIcc (dist u.p (f e.p)) (dist u.p (f e.q))
+'_private.AuditLinkCurveCover.0.LinkOriented.radial_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.straight_of_contained : ∀ {f : Point ↪ Point} {e u : Side},
+  Continuous ⇑f → Set.MapsTo (⇑f) e.image u.image → LinkOriented.Straight f e
+'LinkOriented.straight_of_contained' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.CoversMeetings : {κ : Type u_1} → (κ → Side) → Set Point → Prop
+'LinkOriented.CoversMeetings' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkOriented.side_closed : ∀ (u : Side), IsClosed u.image
+'_private.AuditLinkCurveCover.0.LinkOriented.side_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.connected_cover : ∀ {κ : Type u_1} [Finite κ] {b : κ → Side} {C s : Set Point},
+  IsPreconnected s →
+    s.Nonempty → s ⊆ LinkOriented.traceSet b → LinkOriented.CoversMeetings b C → Disjoint s C → ∃ i, s ⊆ (b i).image
+'_private.AuditLinkCurveCover.0.LinkOriented.connected_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.covered_side : ∀ {f : Point ↪ Point} {e : Side} {κ : Type u_1} [Finite κ] {b : κ → Side} {C : Set Point},
+  Continuous ⇑f →
+    Set.MapsTo (⇑f) e.image (LinkOriented.traceSet b) →
+      LinkOriented.CoversMeetings b C →
+        (∀ p ∈ openSegment ℝ e.p e.q, f p ∉ C) → ∃ j, Set.MapsTo (⇑f) e.image (b j).image
+'LinkOriented.covered_side' depends on axioms: [propext, Classical.choice, Quot.sound]

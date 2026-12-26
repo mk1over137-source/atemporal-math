@@ -1,0 +1,14 @@
+@StraightTour.markPair : {n : ℕ} → StraightTour.Marks n ≃ Tuple n × Tuple n
+'StraightTour.markPair' depends on axioms: [Quot.sound]
+@StraightTour.term8 : {n : ℕ} → StraightTour.Marks n → (Fin n → Point) → ℝ
+'StraightTour.term8' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.square : ∀ {n : ℕ} (x : Fin n → Point), ↑(arrows x) ^ 2 = ∑ p, StraightTour.term8 p x
+'StraightTour.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.termMean : {n : ℕ} → (Fin n → Point) → StraightTour.Marks n → ℝ
+'StraightTour.termMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.square_mean : ∀ {n : ℕ} (x : Fin n → Point), 𝔼 ω, ↑(arrows (x ∘ ⇑ω)) ^ 2 = ∑ p, StraightTour.termMean x p
+'StraightTour.square_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.mean_zero : ∀ {n : ℕ} (x : Fin n → Point) (p : StraightTour.Marks n) (i : Fin n),
+  (∀ (y : Fin n → Point), StraightTour.term8 p (y ∘ ⇑(StraightTour.endpoints i)) = -StraightTour.term8 p y) →
+    StraightTour.termMean x p = 0
+'StraightTour.mean_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

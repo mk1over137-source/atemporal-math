@@ -1,0 +1,19 @@
+@ShuffleCS.triple : {I : Type u_1} → {A : Type u_2} → {n : ℕ} → (Fin 3 × I × A ↪ Fin n) → I × A × A × A → Fin 3 ↪ Fin n
+'ShuffleCS.triple' depends on axioms: [propext]
+@ShuffleCS.score : {n : ℕ} → ℝ → (Fin n → Fin n → Fin n → ℝ) → (Fin 3 → Fin n) → ℝ
+'ShuffleCS.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.fraction : {I : Type u_1} →
+  {A : Type u_2} →
+    [Fintype I] → [Fintype A] → {n : ℕ} → ℝ → (Fin n → Fin n → Fin n → ℝ) → (Fin 3 × I × A ↪ Fin n) → Perm (Fin n) → ℝ
+'ShuffleCS.fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.coord : ∀ {I : Type u_1} {A : Type u_2} [inst : Fintype I] [inst_1 : Fintype A] [Nonempty A] (j : Fin 3)
+  (f : I × A → ℝ), 𝔼 s, f (s.1, ![s.2.1, s.2.2.1, s.2.2.2] j) = 𝔼 p, f p
+'_private.AuditShuffleMark.0.ShuffleCS.coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.hit_at : ∀ {I : Type u_1} {A : Type u_2} [inst : Fintype I] [inst_1 : Fintype A] [Nonempty I] [Nonempty A]
+  {n : ℕ} (e : Fin 3 × I × A ↪ Fin n) (j : Fin 3) (a : Fin n),
+  (𝔼 s, if (ShuffleCS.triple e s) j = a then 1 else 0) ≤ 1 / (↑(Fintype.card I) * ↑(Fintype.card A))
+'ShuffleCS.hit_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.fraction_mean : ∀ {I : Type u_1} {A : Type u_2} [inst : Fintype I] [inst_1 : Fintype A] [Nonempty I]
+  [Nonempty A] {n : ℕ} (M : ℝ) (t : Fin n → Fin n → Fin n → ℝ) (e : Fin 3 × I × A ↪ Fin n),
+  𝔼 x, ShuffleCS.fraction M t e x = 𝔼 z, ShuffleCS.score M t ⇑z
+'ShuffleCS.fraction_mean' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,23 @@
+DyadicPack.Window : ℕ → ℕ → Type
+'DyadicPack.Window' does not depend on any axioms
+@DyadicPack.Hits : {r : ℕ} → ℕ → (Fin r → ℝ) → Prop
+'DyadicPack.Hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.argument : {r M : ℕ} → (Fin r → ℝ) → DyadicPack.Window r M → ℝ
+'DyadicPack.argument' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.window_mass : ∀ {r M : ℕ}, 0 < r → (↑M / (2 * ↑r)) ^ r ≤ ↑(Fintype.card (DyadicPack.Window r M))
+'DyadicPack.window_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.small_argument : ∀ {r M : ℕ} {x : Fin r → ℝ},
+  0 < M → DyadicPack.Hits M x → ∀ (a : DyadicPack.Window r M), |∑ i, ↑↑(a i) * (x i - ↑(round (x i)))| ≤ 1 / 8
+'_private.AuditDyadicPackEnergy.0.DyadicPack.small_argument' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.cosine_good : ∀ {r M : ℕ} {x : Fin r → ℝ},
+  0 < M → DyadicPack.Hits M x → ∀ (a : DyadicPack.Window r M), 1 / 2 ≤ Real.cos (DyadicPack.argument x a)
+'DyadicPack.cosine_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.square_identity : ∀ {ι : Type u_1} [inst : Fintype ι] (g : ι → ℝ),
+  ∑ i, ∑ j, Real.cos (g i - g j) = (∑ i, Real.cos (g i)) ^ 2 + (∑ i, Real.sin (g i)) ^ 2
+'DyadicPack.square_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.majorant : ∀ {r M : ℕ},
+  0 < M →
+    ∀ (x : Fin r → ℝ),
+      (if DyadicPack.Hits M x then 1 else 0) * (↑(Fintype.card (DyadicPack.Window r M)) / 2) ^ 2 ≤
+        ∑ a, ∑ b, Real.cos (DyadicPack.argument x a - DyadicPack.argument x b)
+'DyadicPack.majorant' depends on axioms: [propext, Classical.choice, Quot.sound]

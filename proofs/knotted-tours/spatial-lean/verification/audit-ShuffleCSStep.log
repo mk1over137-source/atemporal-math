@@ -1,0 +1,42 @@
+ShuffleCS.phase_sub : ∀ (t x y : ℝ),
+  Trigap.phase (t * (x - y)) = Trigap.phase (t * x) * (starRingEnd ℂ) (Trigap.phase (t * y))
+'_private.AuditShuffleCSStep.0.ShuffleCS.phase_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.mean_real : ∀ {A : Type u_1} [inst : Fintype A] (P : ShuffleCS.Law A) (f : A → ℝ),
+  ↑(ShuffleCS.mean P f) = ShuffleCS.mean P fun a => ↑(f a)
+'_private.AuditShuffleCSStep.0.ShuffleCS.mean_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.square : ∀ {A : Type u_1} [inst : Fintype A] (P : ShuffleCS.Law A) (f : A → ℝ) (t : ℝ),
+  ↑(‖ShuffleCS.mean P fun a => Trigap.phase (t * f a)‖ ^ 2) =
+    ShuffleCS.mean (ShuffleCS.joint P P) fun p => Trigap.phase (t * (f p.1 - f p.2))
+'ShuffleCS.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.head : ∀ {A : Type u_1} {B : Type u_2} [inst : Fintype A] [inst_1 : Fintype B] (P : ShuffleCS.Law A)
+  (Q : ShuffleCS.Law B) (f : A × B → ℝ) (t : ℝ),
+  ∃ r,
+    ‖ShuffleCS.mean (ShuffleCS.joint P Q) fun x => Trigap.phase (t * f x)‖ ^ 2 ≤ r ∧
+      (ShuffleCS.mean (ShuffleCS.joint P P) fun p =>
+          ShuffleCS.mean Q fun b => Trigap.phase (t * (f (p.1, b) - f (p.2, b)))) =
+        ↑r
+'ShuffleCS.head' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.DifferenceBound : {A : Type u_1} →
+  {B : Type u_2} → [Fintype A] → [Fintype B] → ℕ → ShuffleCS.Law A → ShuffleCS.Law B → ((A → ℝ) → B → ℝ) → Prop
+'ShuffleCS.DifferenceBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.DifferenceBound.average : ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} [inst : Fintype A]
+  [inst_1 : Fintype B] [inst_2 : Fintype C] {P : ShuffleCS.Law A} {Q : ShuffleCS.Law B} {n : ℕ} {D : (A → ℝ) → B → ℝ},
+  ShuffleCS.DifferenceBound n P Q D →
+    ∀ (R : ShuffleCS.Law C) (f : C → A → ℝ) (t : ℝ),
+      ∃ r,
+        ‖ShuffleCS.mean R fun c => ShuffleCS.mean P fun a => Trigap.phase (t * f c a)‖ ^ 2 ^ n ≤ r ∧
+          (ShuffleCS.mean R fun c => ShuffleCS.mean Q fun b => Trigap.phase (t * D (f c) b)) = ↑r
+'ShuffleCS.DifferenceBound.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.single : ∀ {A : Type u_1} [inst : Fintype A] (P : ShuffleCS.Law A),
+  ShuffleCS.DifferenceBound 1 P (ShuffleCS.joint P P) fun f p => f p.1 - f p.2
+'ShuffleCS.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.prepend : {A : Type u_1} →
+  {B : Type u_2} → {C : Type u_3} → ((A → ℝ) → B → ℝ) → (C × A → ℝ) → (C × C) × B → ℝ
+'ShuffleCS.prepend' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.DifferenceBound.step : ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} [inst : Fintype A] [inst_1 : Fintype B]
+  [inst_2 : Fintype C] {P : ShuffleCS.Law A} {Q : ShuffleCS.Law B} {n : ℕ} {D : (A → ℝ) → B → ℝ},
+  ShuffleCS.DifferenceBound n P Q D →
+    ∀ (R : ShuffleCS.Law C),
+      ShuffleCS.DifferenceBound (n + 1) (ShuffleCS.joint R P) (ShuffleCS.joint (ShuffleCS.joint R R) Q)
+        (ShuffleCS.prepend D)
+'ShuffleCS.DifferenceBound.step' depends on axioms: [propext, Classical.choice, Quot.sound]

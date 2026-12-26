@@ -1,0 +1,6 @@
+@FourWalk.integral_walk : ∀ {m : ℕ} (w : FourWalk.Sample m), ∃ z, FourWalk.walk w = ↑z
+'_private.AuditFourPeriod.0.FourWalk.integral_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourWalk.integral_product : ∀ {m : ℕ} (w : FourWalk.Quad m), ∃ z, FourWalk.product w = ↑z
+'_private.AuditFourPeriod.0.FourWalk.integral_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourWalk.T_fold : ∀ (m : ℕ) (u : ℝ), FourWalk.T m u = FourWalk.T m |u - ↑(round u)|
+'FourWalk.T_fold' depends on axioms: [propext, Classical.choice, Quot.sound]

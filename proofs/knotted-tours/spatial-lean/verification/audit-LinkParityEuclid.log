@@ -1,0 +1,66 @@
+LinkParity.vertex : PlaneNull.Point → LinkParity.Vertex
+'LinkParity.vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.piece : (e : PlaneNull.Point × PlaneNull.Point) → e.1.ofLp 0 ≠ e.2.ofLp 0 → LinkParity.Piece
+'LinkParity.piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.endpoints : ∀ {p q : PlaneNull.Point} (h : p.ofLp 0 ≠ q.ofLp 0),
+  (LinkParity.piece (p, q) h).atX (p.ofLp 0) = LinkParity.vertex p ∧
+    (LinkParity.piece (p, q) h).atX (q.ofLp 0) = LinkParity.vertex q
+'LinkParity.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.piece_symm : ∀ {p q : PlaneNull.Point} (h : p.ofLp 0 ≠ q.ofLp 0),
+  LinkParity.piece (p, q) h = LinkParity.piece (q, p) ⋯
+'LinkParity.piece_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.joins_piece : ∀ {p q : PlaneNull.Point} (h : p.ofLp 0 ≠ q.ofLp 0),
+  LinkParity.Joins [LinkParity.piece (p, q) h] (LinkParity.vertex p) (LinkParity.vertex q)
+'LinkParity.joins_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.vertex_injective : Function.Injective LinkParity.vertex
+'LinkParity.vertex_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.piece_line : ∀ {p q : PlaneNull.Point} (h : p.ofLp 0 ≠ q.ofLp 0) (t : ℝ),
+  LinkParity.vertex ((AffineMap.lineMap p q) ((t - p.ofLp 0) / (q.ofLp 0 - p.ofLp 0))) =
+    (LinkParity.piece (p, q) h).atX t
+'LinkParity.piece_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.on_line : ∀ {p q : PlaneNull.Point} (h : p.ofLp 0 ≠ q.ofLp 0) (t : ℝ),
+  ∃ v ∈ line[ℝ, p, q], LinkParity.vertex v = (LinkParity.piece (p, q) h).atX t
+'_private.AuditLinkParityEuclid.0.LinkParity.on_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.skew : ∀ {m : ℕ} {x : Fin m → PlaneNull.Point} {i j k l : Fin m},
+  PlaneNull.GeneralPosition x → [i, j, k, l].Nodup → Disjoint ↑line[ℝ, x i, x j] ↑line[ℝ, x k, x l]
+'_private.AuditLinkParityEuclid.0.LinkParity.skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Projected : {m : ℕ} → (Fin m → PlaneNull.Point) → Prop
+'LinkParity.Projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.clear_end : ∀ {m : ℕ} {x : Fin m → PlaneNull.Point} {i j k : Fin m},
+  (Function.Injective fun i => (x i).ofLp 0) →
+    LinkParity.Projected x →
+      [i, j, k].Nodup →
+        ∀ (hij : (x i).ofLp 0 ≠ (x j).ofLp 0) (f : LinkParity.Piece),
+          f.atX ((x k).ofLp 0) = LinkParity.vertex (x k) → f.Clear (LinkParity.piece (x i, x j) hij) ((x k).ofLp 0)
+'_private.AuditLinkParityEuclid.0.LinkParity.clear_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.clear_both : ∀ {m : ℕ} {x : Fin m → PlaneNull.Point} {i j k l : Fin m},
+  (Function.Injective fun i => (x i).ofLp 0) →
+    LinkParity.Projected x →
+      [i, j, k, l].Nodup →
+        ∀ (hij : (x i).ofLp 0 ≠ (x j).ofLp 0) (hkl : (x k).ofLp 0 ≠ (x l).ofLp 0),
+          have e := LinkParity.piece (x i, x j) hij;
+          have f := LinkParity.piece (x k, x l) hkl;
+          e.Clear f e.l ∧ e.Clear f e.r
+'_private.AuditLinkParityEuclid.0.LinkParity.clear_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.regular : ∀ {m : ℕ} {x : Fin m → PlaneNull.Point} {i j k l : Fin m},
+  (Function.Injective fun i => (x i).ofLp 0) →
+    LinkParity.Projected x →
+      PlaneNull.GeneralPosition x →
+        [i, j, k, l].Nodup →
+          ∀ (hij : (x i).ofLp 0 ≠ (x j).ofLp 0) (hkl : (x k).ofLp 0 ≠ (x l).ofLp 0),
+            (LinkParity.piece (x i, x j) hij).Regular (LinkParity.piece (x k, x l) hkl)
+'LinkParity.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.graph_edges : ∀ {m : ℕ} (x : Fin m → PlaneNull.Point),
+  ∃ g, ∀ (a b : Fin m) (h : (x a).ofLp 0 ≠ (x b).ofLp 0), g {a, b} = [LinkParity.piece (x a, x b) h]
+'_private.AuditLinkParityEuclid.0.LinkParity.graph_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.euclidean_diagram : ∀ {m : ℕ} (x : Fin m → PlaneNull.Point),
+  (Function.Injective fun i => (x i).ofLp 0) →
+    LinkParity.Projected x →
+      PlaneNull.GeneralPosition x →
+        ∃ D W C,
+          LinkParity.Diagram D W C ∧
+            ∀ (a b c d : Fin m),
+              [a, b, c, d].Nodup →
+                ∀ (hab : (x a).ofLp 0 ≠ (x b).ofLp 0) (hcd : (x c).ofLp 0 ≠ (x d).ofLp 0),
+                  C {a, b} {c, d} = (LinkParity.piece (x a, x b) hab).cross (LinkParity.piece (x c, x d) hcd)
+'LinkParity.euclidean_diagram' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,43 @@
+DensityEstimate.exp_remainder : ∀ (s : ℝ), ‖Complex.exp (↑s * Complex.I) - 1 - ↑s * Complex.I‖ ≤ s ^ 2 / 2
+'DensityEstimate.exp_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+DensityEstimate.wave : ℝ → ℝ → ℂ
+'_private.AuditProjectionBias.0.DensityEstimate.wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+DensityEstimate.wave_norm : ∀ (t x : ℝ), ‖DensityEstimate.wave t x‖ = 1
+'_private.AuditProjectionBias.0.DensityEstimate.wave_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+DensityEstimate.wave_error : ∀ (t x y : ℝ),
+  ‖DensityEstimate.wave t x - DensityEstimate.wave t y - (x - y) • (DensityEstimate.wave t y * (↑t * Complex.I))‖ ≤
+    t ^ 2 / 2 * (x - y) ^ 2
+'_private.AuditProjectionBias.0.DensityEstimate.wave_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+DensityEstimate.wave_continuous : ∀ (t : ℝ), Continuous (DensityEstimate.wave t)
+'_private.AuditProjectionBias.0.DensityEstimate.wave_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DensityEstimate.wave_integrable : ∀ {Ω : Type u_1} [m₀ : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsFiniteMeasure μ] {X : Ω → ℝ},
+  MeasureTheory.Integrable X μ → ∀ (t : ℝ), MeasureTheory.Integrable (fun ω => DensityEstimate.wave t (X ω)) μ
+'_private.AuditProjectionBias.0.DensityEstimate.wave_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DensityEstimate.wave_map : ∀ {Ω : Type u_1} [m₀ : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {X : Ω → ℝ},
+  AEMeasurable X μ →
+    ∀ (t : ℝ), MeasureTheory.charFun (MeasureTheory.Measure.map X μ) t = ∫ (ω : Ω), DensityEstimate.wave t (X ω) ∂μ
+'_private.AuditProjectionBias.0.DensityEstimate.wave_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.orthogonal : ∀ {Ω : Type u_1} {m : MeasurableSpace Ω} [m₀ : MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsFiniteMeasure μ] {X : Ω → ℝ},
+  m ≤ m₀ →
+    MeasureTheory.Integrable X μ →
+      ∀ {G : Ω → ℂ},
+        MeasureTheory.StronglyMeasurable G →
+          ∀ {B : ℝ},
+            (∀ (ω : Ω), ‖G ω‖ ≤ B) →
+              MeasureTheory.Integrable ((X - μ[X | m]) • G) μ ∧ ∫ (ω : Ω), ((X - μ[X | m]) • G) ω ∂μ = 0
+'_private.AuditProjectionBias.0.DensityEstimate.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.charFun_projection : ∀ {Ω : Type u_1} {m : MeasurableSpace Ω} [m₀ : MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsFiniteMeasure μ] {X : Ω → ℝ},
+  m ≤ m₀ →
+    MeasureTheory.MemLp X 2 μ →
+      ∀ (t : ℝ),
+        ‖MeasureTheory.charFun (MeasureTheory.Measure.map X μ) t -
+              MeasureTheory.charFun (MeasureTheory.Measure.map μ[X | m] μ) t‖ ≤
+          t ^ 2 / 2 * ∫ (ω : Ω), (X ω - μ[X | m] ω) ^ 2 ∂μ
+'DensityEstimate.charFun_projection' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,64 @@
+PlaneNull.Point : Type
+'PlaneNull.Point' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlaneNull.PlanesNull : MeasureTheory.Measure PlaneNull.Point → Prop
+'PlaneNull.PlanesNull' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.GeneralPosition : {ι : Type u_1} → (ι → PlaneNull.Point) → Prop
+'PlaneNull.GeneralPosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.PlanesNull.null_subspace : ∀ {μ : MeasureTheory.Measure PlaneNull.Point},
+  PlaneNull.PlanesNull μ → ∀ (S : AffineSubspace ℝ PlaneNull.Point), S.direction < ⊤ → μ ↑S = 0
+'PlaneNull.PlanesNull.null_subspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.PlanesNull.ae_avoids : ∀ {μ : MeasureTheory.Measure PlaneNull.Point},
+  PlaneNull.PlanesNull μ →
+    ∀ {n : ℕ}, n ≤ 3 → ∀ (x : Fin n → PlaneNull.Point), ∀ᵐ (p : PlaneNull.Point) ∂μ, p ∉ affineSpan ℝ (Set.range x)
+'PlaneNull.PlanesNull.ae_avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.insert_fresh : ∀ {n : ℕ} (p : Fin (n + 1) → PlaneNull.Point) (i : Fin (n + 1)),
+  AffineIndependent ℝ (p ∘ i.succAbove) → p i ∉ affineSpan ℝ (Set.range (p ∘ i.succAbove)) → AffineIndependent ℝ p
+'_private.AuditPlaneNull.0.PlaneNull.insert_fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.PlanesNull.ae_independent : ∀ {μ : MeasureTheory.Measure PlaneNull.Point} [MeasureTheory.SigmaFinite μ],
+  PlaneNull.PlanesNull μ →
+    ∀ {n : ℕ}, n ≤ 4 → ∀ᵐ (p : Fin n → PlaneNull.Point) ∂MeasureTheory.Measure.pi fun x => μ, AffineIndependent ℝ p
+'PlaneNull.PlanesNull.ae_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.PlanesNull.ae_generalPosition : ∀ {μ : MeasureTheory.Measure PlaneNull.Point}
+  [MeasureTheory.IsProbabilityMeasure μ],
+  PlaneNull.PlanesNull μ →
+    ∀ (ι : Type u_1) [inst : Fintype ι],
+      ∀ᵐ (x : ι → PlaneNull.Point) ∂MeasureTheory.Measure.pi fun x => μ, PlaneNull.GeneralPosition x
+'PlaneNull.PlanesNull.ae_generalPosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.GeneralPosition.injective : ∀ {ι : Type u_1} {x : ι → PlaneNull.Point},
+  PlaneNull.GeneralPosition x → Function.Injective x
+'PlaneNull.GeneralPosition.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.augment : {m : ℕ} →
+  (Fin m → PlaneNull.Point) → PlaneNull.Point × PlaneNull.Point → Fin m ⊕ Fin 2 → PlaneNull.Point
+'PlaneNull.augment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.PlanesNull.ae_augmented : ∀ {μ : MeasureTheory.Measure PlaneNull.Point}
+  [MeasureTheory.IsProbabilityMeasure μ],
+  PlaneNull.PlanesNull μ →
+    ∀ (m : ℕ),
+      ∀ᵐ (x : Fin m → PlaneNull.Point) ∂MeasureTheory.Measure.pi fun x => μ,
+        ∀ᵐ (z : PlaneNull.Point × PlaneNull.Point) ∂μ.prod μ, PlaneNull.GeneralPosition (PlaneNull.augment x z)
+'PlaneNull.PlanesNull.ae_augmented' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlaneNull.GeometricChains : (PlaneNull.Point × PlaneNull.Point →
+    PlaneNull.Point × PlaneNull.Point → PlaneNull.Point × PlaneNull.Point → ℝ) →
+  Prop
+'PlaneNull.GeometricChains' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.PlanesNull.ae_chains : ∀ {μ : MeasureTheory.Measure PlaneNull.Point} [MeasureTheory.IsProbabilityMeasure μ],
+  PlaneNull.PlanesNull μ →
+    ∀
+      {J :
+        PlaneNull.Point × PlaneNull.Point → PlaneNull.Point × PlaneNull.Point → PlaneNull.Point × PlaneNull.Point → ℝ},
+      PlaneNull.GeometricChains J →
+        ∀ (m : ℕ),
+          0 < m → ∀ᵐ (x : Fin m → PlaneNull.Point) ∂MeasureTheory.Measure.pi fun x => μ, KernelRank.ChainSample μ J x
+'PlaneNull.PlanesNull.ae_chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PlaneNull.PlanesNull.average_infinite_rank : ∀ {μ : MeasureTheory.Measure PlaneNull.Point}
+  [inst : MeasureTheory.IsProbabilityMeasure μ],
+  PlaneNull.PlanesNull μ →
+    ∀
+      (J :
+        PlaneNull.Point × PlaneNull.Point → PlaneNull.Point × PlaneNull.Point → PlaneNull.Point × PlaneNull.Point → ℝ)
+      (hm : Measurable fun p => J p.1.1 p.1.2 p.2) {C : ℝ}
+      (hc :
+        ∀ (e f : PlaneNull.Point × PlaneNull.Point),
+          ∀ᵐ (z : PlaneNull.Point × PlaneNull.Point) ∂μ.prod μ, ‖J e f z‖ ≤ C),
+      PlaneNull.GeometricChains J → ¬FiniteDimensional ℝ ↥(↑(KernelRank.averageOperator J hm hc)).range
+'PlaneNull.PlanesNull.average_infinite_rank' depends on axioms: [propext, Classical.choice, Quot.sound]

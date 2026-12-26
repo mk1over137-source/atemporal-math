@@ -1,0 +1,147 @@
+FiniteAtoms.rate : ↑unitInterval
+'FiniteAtoms.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteAtoms.step : ↑unitInterval → (ℕ → ℝ) → ℕ → ℝ
+'FiniteAtoms.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteAtoms.step_mono : ∀ {p : ↑unitInterval} {f : ℕ → ℝ}, Monotone f → Monotone (FiniteAtoms.step p f)
+'_private.AuditFiniteAtoms.0.FiniteAtoms.step_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteAtoms.weight : ↑unitInterval → ℕ → ℕ → ℝ
+'_private.AuditFiniteAtoms.0.FiniteAtoms.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteAtoms.next_weight : ∀ {m : ℕ} {p : ↑unitInterval},
+  ∀ k ≤ m,
+    FiniteAtoms.weight p (m + 1) (k + 1) = FiniteAtoms.weight p m k * ↑p + FiniteAtoms.weight p m (k + 1) * (1 - ↑p)
+'_private.AuditFiniteAtoms.0.FiniteAtoms.next_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteAtoms.bin_expansion : ∀ (p : ↑unitInterval) (m : ℕ) (f : ℕ → ℝ),
+  ∫ (k : ℕ), f k ∂Bin(m, p) = ∑ k ∈ range (m + 1), FiniteAtoms.weight p m k * f k
+'_private.AuditFiniteAtoms.0.FiniteAtoms.bin_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteAtoms.bin_step : ∀ (p : ↑unitInterval) (m : ℕ) (f : ℕ → ℝ),
+  ∫ (k : ℕ), f k ∂Bin(m + 1, p) = ∫ (k : ℕ), FiniteAtoms.step p f k ∂Bin(m, p)
+'FiniteAtoms.bin_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteAtoms.Trials : {Ω : Type u_1} → [Fintype Ω] → (ℕ → Ω → ℕ) → ℕ → ↑unitInterval → Prop
+'FiniteAtoms.Trials' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteAtoms.fibre_step : ∀ {p : ↑unitInterval} {Ω : Type u_1} {S : Finset Ω} {k : ℕ} {z : Ω → ℕ},
+  (∀ ω ∈ S, k ≤ z ω) →
+    ↑p * ↑(#S) ≤ ↑(#({ω ∈ S | k < z ω})) → ∀ {f : ℕ → ℝ}, Monotone f → ↑(#S) * FiniteAtoms.step p f k ≤ ∑ ω ∈ S, f (z ω)
+'_private.AuditFiniteAtoms.0.FiniteAtoms.fibre_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteAtoms.sum_step : ∀ {m : ℕ} {p : ↑unitInterval} {Ω : Type u_1} [inst : Fintype Ω] {Z : ℕ → Ω → ℕ},
+  FiniteAtoms.Trials Z m p →
+    ∀ {t : ℕ}, t < m → ∀ {f : ℕ → ℝ}, Monotone f → ∑ ω, FiniteAtoms.step p f (Z t ω) ≤ ∑ ω, f (Z (t + 1) ω)
+'_private.AuditFiniteAtoms.0.FiniteAtoms.sum_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteAtoms.domination : ∀ {m : ℕ} {p : ↑unitInterval} {Ω : Type u_1} [inst : Fintype Ω] {Z : ℕ → Ω → ℕ},
+  FiniteAtoms.Trials Z m p → ∀ {f : ℕ → ℝ}, Monotone f → ↑(Fintype.card Ω) * ∫ (k : ℕ), f k ∂Bin(m, p) ≤ ∑ ω, f (Z m ω)
+'FiniteAtoms.domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteAtoms.tail : ℕ → ℝ
+'FiniteAtoms.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteAtoms.geTwo : ℕ → ℝ
+'_private.AuditFiniteAtoms.0.FiniteAtoms.geTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteAtoms.geTwo_mono : Monotone FiniteAtoms.geTwo
+'_private.AuditFiniteAtoms.0.FiniteAtoms.geTwo_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteAtoms.tail_eq : ∀ (m : ℕ), FiniteAtoms.tail m = ∫ (k : ℕ), FiniteAtoms.geTwo k ∂Bin(m, FiniteAtoms.rate)
+'_private.AuditFiniteAtoms.0.FiniteAtoms.tail_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteAtoms.tail_mono : Monotone FiniteAtoms.tail
+'FiniteAtoms.tail_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteAtoms.tail_two : FiniteAtoms.tail 2 / 16 = 25 / 15876
+'FiniteAtoms.tail_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteAtoms.success_tail : ∀ {m : ℕ} {Ω : Type u_1} [inst : Fintype Ω] {Z : ℕ → Ω → ℕ},
+  FiniteAtoms.Trials Z m FiniteAtoms.rate → ↑(Fintype.card Ω) * FiniteAtoms.tail m ≤ ↑(#{ω | 2 ≤ Z m ω})
+'FiniteAtoms.success_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteAtoms.recip : ℕ → ℝ
+'FiniteAtoms.recip' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteAtoms.recip_shift : ∀ (p : ↑unitInterval) (m k : ℕ),
+  (↑m + 1) * ↑p * (FiniteAtoms.weight p m k * FiniteAtoms.recip k) = FiniteAtoms.weight p (m + 1) (k + 1)
+'_private.AuditFiniteAtoms.0.FiniteAtoms.recip_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteAtoms.bin_recip : ∀ (p : ↑unitInterval) (m : ℕ),
+  (↑m + 1) * ↑p * ∫ (k : ℕ), FiniteAtoms.recip k ∂Bin(m, p) = 1 - (1 - ↑p) ^ (m + 1)
+'FiniteAtoms.bin_recip' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteAtoms.success_recip : ∀ {m : ℕ} {p : ↑unitInterval} {Ω : Type u_1} [inst : Fintype Ω] {Z : ℕ → Ω → ℕ},
+  FiniteAtoms.Trials Z m p → (↑m + 1) * ↑p * ∑ ω, FiniteAtoms.recip (Z m ω) ≤ ↑(Fintype.card Ω)
+'FiniteAtoms.success_recip' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteAtoms.Cube : Type
+'FiniteAtoms.Cube' does not depend on any axioms
+FiniteAtoms.sign : Bool → ℝ
+'_private.AuditFiniteAtoms.0.FiniteAtoms.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteAtoms.fourth : (FiniteAtoms.Cube → ℝ) → ℝ
+'FiniteAtoms.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteAtoms.fourth_const : ∀ (u : ℝ), (FiniteAtoms.fourth fun x => u) = 0
+'_private.AuditFiniteAtoms.0.FiniteAtoms.fourth_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteAtoms.hits : {Θ : Type u_1} → [Fintype Θ] → (Θ → ℝ) → ℝ → ℝ
+'FiniteAtoms.hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteAtoms.mass : {Θ : Type u_1} → [Fintype Θ] → (Θ → ℝ) → ℝ → ℝ
+'FiniteAtoms.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteAtoms.hits_nonneg : ∀ {Θ : Type u_1} [inst : Fintype Θ] (F : Θ → ℝ) (u : ℝ), 0 ≤ FiniteAtoms.hits F u
+'_private.AuditFiniteAtoms.0.FiniteAtoms.hits_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteAtoms.mass_le_one : ∀ {Θ : Type u_1} [inst : Fintype Θ] [Nonempty Θ] (F : Θ → ℝ) (u : ℝ),
+  FiniteAtoms.mass F u ≤ 1
+'_private.AuditFiniteAtoms.0.FiniteAtoms.mass_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteAtoms.hits_fourth : ∀ {F : FiniteAtoms.Cube → ℝ}, FiniteAtoms.fourth F ≠ 0 → ∀ (u : ℝ), FiniteAtoms.hits F u ≤ 15
+'FiniteAtoms.hits_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteAtoms.Chart : (Θ : Type u_1) → [Fintype Θ] → Type u_1
+'FiniteAtoms.Chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteAtoms.slice : {Θ : Type u_1} →
+  [inst : Fintype Θ] → (Θ → ℝ) → FiniteAtoms.Chart Θ → Fin (Fintype.card Θ / 16) → FiniteAtoms.Cube → ℝ
+'FiniteAtoms.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteAtoms.Mixed : {Θ : Type u_1} → [inst : Fintype Θ] → {r : ℕ} → (Θ → ℝ) → (Fin r → FiniteAtoms.Chart Θ) → Prop
+'FiniteAtoms.Mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteAtoms.hits_slice : ∀ {Θ : Type u_1} [inst : Fintype Θ] (F : Θ → ℝ) (e : FiniteAtoms.Chart Θ) (u : ℝ),
+  ∑ b, FiniteAtoms.hits (FiniteAtoms.slice F e b) u = FiniteAtoms.hits F u
+'_private.AuditFiniteAtoms.0.FiniteAtoms.hits_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteAtoms.mass_mixed : ∀ {Θ : Type u_1} [inst : Fintype Θ] {r : ℕ} [Nonempty Θ] {F : Θ → ℝ}
+  {e : Fin r → FiniteAtoms.Chart Θ}, FiniteAtoms.Mixed F e → 0 < r → ∀ (u : ℝ), 16 * FiniteAtoms.mass F u ≤ 15
+'FiniteAtoms.mass_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteAtoms.variation : {Θ : Type u_1} → [inst : Fintype Θ] → (Θ → ℝ) → FiniteAtoms.Chart Θ → ℝ → ℝ
+'FiniteAtoms.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteAtoms.Projection : {Θ : Type u_1} → [inst : Fintype Θ] → {r : ℕ} → (Θ → ℝ) → (Fin r → FiniteAtoms.Chart Θ) → Prop
+'FiniteAtoms.Projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteAtoms.total_variation_lower : ∀ {Θ : Type u_1} [inst : Fintype Θ] {r : ℕ} {F : Θ → ℝ}
+  {e : Fin r → FiniteAtoms.Chart Θ},
+  FiniteAtoms.Mixed F e → ∀ (u : ℝ), ↑r * FiniteAtoms.hits F u ≤ ∑ i, FiniteAtoms.variation F (e i) u
+'_private.AuditFiniteAtoms.0.FiniteAtoms.total_variation_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FiniteAtoms.mass_projection : ∀ {Θ : Type u_1} [inst : Fintype Θ] {r : ℕ} [Nonempty Θ] {F : Θ → ℝ}
+  {e : Fin r → FiniteAtoms.Chart Θ},
+  FiniteAtoms.Mixed F e → FiniteAtoms.Projection F e → ∀ (u : ℝ), ↑r * FiniteAtoms.mass F u ^ 2 ≤ 2048
+'FiniteAtoms.mass_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteAtoms.mass_sq : ∀ {Θ : Type u_1} [inst : Fintype Θ] [Nonempty Θ] {F : Θ → ℝ} {L : ℕ}
+  {e : Fin (L / 2) → FiniteAtoms.Chart Θ},
+  FiniteAtoms.Mixed F e → FiniteAtoms.Projection F e → ∀ (u : ℝ), FiniteAtoms.mass F u ^ 2 ≤ 4098 * FiniteAtoms.recip L
+'FiniteAtoms.mass_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteAtoms.mass_pair : ∀ {Ω : Type u_1} [inst : Fintype Ω] {Θ : Type u_2} [inst_1 : Fintype Θ] (A : Ω → Θ → ℝ)
+  (u : ℝ), FiniteAtoms.mass (Function.uncurry A) u = (∑ ω, FiniteAtoms.mass (A ω) u) / ↑(Fintype.card Ω)
+'FiniteAtoms.mass_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteAtoms.single_loss : ∀ {Θ : Type u_1} [inst : Fintype Θ] [Nonempty Θ] {L : ℕ} {F : Θ → ℝ}
+  {e : Fin (L / 2) → FiniteAtoms.Chart Θ},
+  FiniteAtoms.Mixed F e → ∀ (u : ℝ), (if 2 ≤ L then 1 else 0) ≤ 16 * (1 - FiniteAtoms.mass F u)
+'_private.AuditFiniteAtoms.0.FiniteAtoms.single_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteAtoms.atom_tail : ∀ {m : ℕ} {Ω : Type u_1} [inst : Fintype Ω] {Θ : Type u_2} [inst_1 : Fintype Θ] [Nonempty Ω]
+  [Nonempty Θ] {Z : ℕ → Ω → ℕ},
+  FiniteAtoms.Trials Z m FiniteAtoms.rate →
+    ∀ {A : Ω → Θ → ℝ} {e : (ω : Ω) → Fin (Z m ω / 2) → FiniteAtoms.Chart Θ},
+      (∀ (ω : Ω), FiniteAtoms.Mixed (A ω) (e ω)) →
+        ∀ (u : ℝ), FiniteAtoms.tail m / 16 ≤ 1 - FiniteAtoms.mass (Function.uncurry A) u
+'FiniteAtoms.atom_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteAtoms.atom_sixteen : ∀ {Ω : Type u_1} [inst : Fintype Ω] {Θ : Type u_2} [inst_1 : Fintype Θ] [Nonempty Ω]
+  [Nonempty Θ] {n : ℕ},
+  16 ≤ n →
+    ∀ {Z : ℕ → Ω → ℕ},
+      FiniteAtoms.Trials Z (n / 8) FiniteAtoms.rate →
+        ∀ {A : Ω → Θ → ℝ} {e : (ω : Ω) → Fin (Z (n / 8) ω / 2) → FiniteAtoms.Chart Θ},
+          (∀ (ω : Ω), FiniteAtoms.Mixed (A ω) (e ω)) → ∀ (u : ℝ), 1 / 840 < 1 - FiniteAtoms.mass (Function.uncurry A) u
+'FiniteAtoms.atom_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteAtoms.atom_recip : ∀ {m : ℕ} {p : ↑unitInterval} {Ω : Type u_1} [inst : Fintype Ω] {Θ : Type u_2}
+  [inst_1 : Fintype Θ] [Nonempty Ω] [Nonempty Θ] {Z : ℕ → Ω → ℕ},
+  FiniteAtoms.Trials Z m p →
+    ∀ {A : Ω → Θ → ℝ} {e : (ω : Ω) → Fin (Z m ω / 2) → FiniteAtoms.Chart Θ},
+      (∀ (ω : Ω), FiniteAtoms.Mixed (A ω) (e ω)) →
+        (∀ (ω : Ω), FiniteAtoms.Projection (A ω) (e ω)) →
+          ∀ (u : ℝ), (↑m + 1) * ↑p * FiniteAtoms.mass (Function.uncurry A) u ^ 2 ≤ 4098
+'FiniteAtoms.atom_recip' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FiniteAtoms.atom_sq : ∀ {Ω : Type u_1} [inst : Fintype Ω] {Θ : Type u_2} [inst_1 : Fintype Θ] [Nonempty Ω] [Nonempty Θ]
+  {n : ℕ},
+  0 < n →
+    ∀ {Z : ℕ → Ω → ℕ},
+      FiniteAtoms.Trials Z (n / 8) FiniteAtoms.rate →
+        ∀ {A : Ω → Θ → ℝ} {e : (ω : Ω) → Fin (Z (n / 8) ω / 2) → FiniteAtoms.Chart Θ},
+          (∀ (ω : Ω), FiniteAtoms.Mixed (A ω) (e ω)) →
+            (∀ (ω : Ω), FiniteAtoms.Projection (A ω) (e ω)) →
+              ∀ (u : ℝ), FiniteAtoms.mass (Function.uncurry A) u ^ 2 < 1032696 / (5 * ↑n)
+'FiniteAtoms.atom_sq' depends on axioms: [propext, Classical.choice, Quot.sound]

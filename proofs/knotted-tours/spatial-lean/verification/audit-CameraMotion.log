@@ -1,0 +1,58 @@
+TourObservable.undo : TourObservable.Parameters → TourObservable.Parameters
+'_private.AuditCameraMotion.0.TourObservable.undo' depends on axioms: [propext, Classical.choice, Quot.sound]
+TourObservable.undo_left : ∀ (t : TourObservable.Parameters) (p : Point),
+  TourObservable.onPoint (TourObservable.undo t) (TourObservable.onPoint t p) = p
+'_private.AuditCameraMotion.0.TourObservable.undo_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+TourObservable.undo_right : ∀ (t : TourObservable.Parameters) (p : Point),
+  TourObservable.onPoint t (TourObservable.onPoint (TourObservable.undo t) p) = p
+'_private.AuditCameraMotion.0.TourObservable.undo_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+TourObservable.undo_cont : Continuous TourObservable.undo
+'_private.AuditCameraMotion.0.TourObservable.undo_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+TourObservable.onPoint_cont : Continuous fun z => TourObservable.onPoint z.1 z.2
+'_private.AuditCameraMotion.0.TourObservable.onPoint_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+TourObservable.depth_cont : Continuous fun z => (TourObservable.depth z.1.1 z.1.2) z.2
+'_private.AuditCameraMotion.0.TourObservable.depth_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+TourObservable.forward : ℝ → ℝ → TourObservable.Parameters → ↑unitInterval → Point → Point
+'_private.AuditCameraMotion.0.TourObservable.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+TourObservable.backward : ℝ → ℝ → TourObservable.Parameters → ↑unitInterval → Point → Point
+'_private.AuditCameraMotion.0.TourObservable.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+TourObservable.forward_cont : ∀ (a b : ℝ) (t : TourObservable.Parameters),
+  Continuous fun z => TourObservable.forward a b t z.1 z.2
+'_private.AuditCameraMotion.0.TourObservable.forward_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+TourObservable.backward_cont : ∀ (a b : ℝ) (t : TourObservable.Parameters),
+  Continuous fun z => TourObservable.backward a b t z.1 z.2
+'_private.AuditCameraMotion.0.TourObservable.backward_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+TourObservable.cameraMotion : ℝ → ℝ → TourObservable.Parameters → ↑unitInterval → Point ≃ₜ Point
+'TourObservable.cameraMotion' depends on axioms: [propext, Classical.choice, Quot.sound]
+TourObservable.cameraMotion_line : ∀ (a b : ℝ) (t : TourObservable.Parameters) (s : ↑unitInterval) (p q : Point)
+  (r : ℝ),
+  (TourObservable.cameraMotion a b t s) ((AffineMap.lineMap p q) r) =
+    (AffineMap.lineMap ((TourObservable.cameraMotion a b t s) p) ((TourObservable.cameraMotion a b t s) q)) r
+'TourObservable.cameraMotion_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+TourObservable.cameraMotion_segment : ∀ (a b : ℝ) (t : TourObservable.Parameters) (s : ↑unitInterval) (p q : Point),
+  ⇑(TourObservable.cameraMotion a b t s) '' segment ℝ p q =
+    segment ℝ ((TourObservable.cameraMotion a b t s) p) ((TourObservable.cameraMotion a b t s) q)
+'TourObservable.cameraMotion_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+TourObservable.cameraMotion_zero : ∀ (a b : ℝ) (t : TourObservable.Parameters) (p : Point),
+  (TourObservable.cameraMotion a b t 0) p = p
+'TourObservable.cameraMotion_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+TourObservable.cameraMotion_one : ∀ (a b : ℝ) (t : TourObservable.Parameters) (p : Point),
+  (TourObservable.cameraMotion a b t 1) p = TourObservable.onPoint t ((TourObservable.depth a b) p)
+'TourObservable.cameraMotion_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+TourObservable.camera_isotopy : ∀ (a b : ℝ) (t : TourObservable.Parameters),
+  ∃ M,
+    (Continuous fun z => (M z.1) z.2) ∧
+      (Continuous fun z => (M z.1).symm z.2) ∧
+        (∀ (p : Point), (M 0) p = p) ∧
+          (∀ (p : Point), (M 1) p = TourObservable.onPoint t ((TourObservable.depth a b) p)) ∧
+            ∀ (s : ↑unitInterval) (p q : Point), ⇑(M s) '' segment ℝ p q = segment ℝ ((M s) p) ((M s) q)
+'TourObservable.camera_isotopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.regular_isotopy : ∀ {n : ℕ} {x : Fin n → Point},
+  GeneralPosition x →
+    ∃ M,
+      (Continuous fun z => (M z.1) z.2) ∧
+        (Continuous fun z => (M z.1).symm z.2) ∧
+          (∀ (p : Point), (M 0) p = p) ∧
+            TourObservable.Regular (⇑(M 1) ∘ x) ∧
+              ∀ (s : ↑unitInterval) (p q : Point), ⇑(M s) '' segment ℝ p q = segment ℝ ((M s) p) ((M s) q)
+'TourObservable.regular_isotopy' depends on axioms: [propext, Classical.choice, Quot.sound]
