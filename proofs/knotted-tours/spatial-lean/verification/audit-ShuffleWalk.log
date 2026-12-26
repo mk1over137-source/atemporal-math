@@ -1,0 +1,22 @@
+@ShuffleCS.delta : {A : Type u_1} →
+  {V : Type u_2} → [inst : AddCommGroup V] → [inst_1 : Module ℝ V] → A × A → (A → V) →ₗ[ℝ] V
+'ShuffleCS.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.edge : {A : Type u_1} → [DecidableEq A] → A → (A → Bool) → (A → Bool) × (A → Bool)
+'ShuffleCS.edge' does not depend on any axioms
+@ShuffleCS.change_one : ∀ {A : Type u_1} {V : Type u_2} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  [inst_2 : DecidableEq A] (i : A) (z : A → Bool) (a b : Bool) (f : (A → Bool) → V),
+  f (update z i a) - f (update z i b) = diff (a, b) • (ShuffleCS.delta (ShuffleCS.edge i z)) f
+'_private.AuditShuffleWalk.0.ShuffleCS.change_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.walk : ∀ {A : Type u_1} {V : Type u_2} [inst : AddCommGroup V] [inst_1 : Module ℝ V] [inst_2 : DecidableEq A]
+  (p : (A → Bool) × (A → Bool)) (S : Finset A),
+  ∃ z,
+    ∀ (f : (A → Bool) → V),
+      (f fun i => if i ∈ S then p.1 i else p.2 i) - f p.2 =
+        ∑ i ∈ S, ShuffleCS.change p i • (ShuffleCS.delta (ShuffleCS.edge i (z i))) f
+'_private.AuditShuffleWalk.0.ShuffleCS.walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.split_vector : ∀ {A : Type u_1} {V : Type u_2} [inst : AddCommGroup V] [inst_1 : Module ℝ V]
+  [inst_2 : DecidableEq A] [inst_3 : Fintype A] (p : (A → Bool) × (A → Bool)),
+  ∃ z,
+    ∀ (f : (A → Bool) → V),
+      (ShuffleCS.delta p) f = ∑ i, ShuffleCS.change p i • (ShuffleCS.delta (ShuffleCS.edge i (z i))) f
+'ShuffleCS.split_vector' depends on axioms: [propext, Classical.choice, Quot.sound]

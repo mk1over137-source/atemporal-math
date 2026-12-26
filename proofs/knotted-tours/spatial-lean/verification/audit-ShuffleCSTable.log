@@ -1,0 +1,28 @@
+@ShuffleCS.four : {A : Type u_1} →
+  {B : Type u_2} →
+    {C : Type u_3} →
+      {D : Type u_4} →
+        {S : Type u_5} → {T : Type u_6} → (ShuffleCS.Six A B C D S T → ℝ) → ShuffleCS.Copies A B C D S T → S → T → ℝ
+'ShuffleCS.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.mixed_eq : ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} {D : Type u_4} {S : Type u_5} {T : Type u_6}
+  (f : ShuffleCS.Six A B C D S T → ℝ) (p : ShuffleCS.Copies A B C D S T),
+  ShuffleCS.mixed f p =
+    have s := p.2.2.2.2.1;
+    have t := p.2.2.2.2.2;
+    ShuffleCS.four f p s.1 t.1 - ShuffleCS.four f p s.2 t.1 - (ShuffleCS.four f p s.1 t.2 - ShuffleCS.four f p s.2 t.2)
+'ShuffleCS.mixed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ShuffleCS.entry : ℝ → ℝ → Bool → Bool → ℝ
+'ShuffleCS.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+ShuffleCS.entry_difference : ∀ (u v : ℝ) (s t : Bool × Bool),
+  ShuffleCS.entry u v s.1 t.1 - ShuffleCS.entry u v s.2 t.1 -
+      (ShuffleCS.entry u v s.1 t.2 - ShuffleCS.entry u v s.2 t.2) =
+    Trigap.diff s * Trigap.diff t * (2 * (u - v))
+'ShuffleCS.entry_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.change : {I : Type u_1} → (I → Bool) × (I → Bool) → I → ℝ
+'ShuffleCS.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.mixed_order : ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} {D : Type u_4} {I : Type u_5} [inst : Fintype I]
+  (f : ShuffleCS.Six A B C D (I → Bool) (I → Bool) → ℝ) (p : ShuffleCS.Copies A B C D (I → Bool) (I → Bool))
+  (u v : I → ℝ) (g h : (I → Bool) → ℝ),
+  (∀ (s t : I → Bool), ShuffleCS.four f p s t = g s + h t + ∑ i, ShuffleCS.entry (u i) (v i) (s i) (t i)) →
+    ShuffleCS.mixed f p = ∑ i, ShuffleCS.change p.2.2.2.2.1 i * ShuffleCS.change p.2.2.2.2.2 i * (2 * (u i - v i))
+'ShuffleCS.mixed_order' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,15 @@
+LatticeLimit.progression : ∀ (μ : ProbabilityMeasure ℤ) (u q : ℤ),
+  q ≠ 0 → (↑μ).real {k | u ≡ k [ZMOD q]} = ∑' (j : ℤ), LatticeLimit.atom μ (u + q * j)
+'LatticeLimit.progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.summable_weight : ∀ (B : ℝ), Summable fun j => B / (1 + ↑j ^ 2)
+'LatticeLimit.summable_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.exp_bound_four : ∀ {c : ℝ}, 0 < c → ∀ (z : ℝ), (1 + z ^ 2) * rexp (-c * √|z|) ≤ 1 + 24 / c ^ 4
+'_private.AuditLatticePeriod.0.LatticeLimit.exp_bound_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.weight_bound : ∀ {x d M r z y c C : ℝ},
+  0 < c →
+    0 ≤ C →
+      0 < d →
+        d ≤ r →
+          |x| ≤ M →
+            z = x + y * r → C * rexp (-c * √|z|) ≤ (1 + 2 * (1 + M ^ 2) / d ^ 2) * C * (1 + 24 / c ^ 4) / (1 + y ^ 2)
+'LatticeLimit.weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

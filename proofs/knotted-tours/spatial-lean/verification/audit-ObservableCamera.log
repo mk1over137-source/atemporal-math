@@ -1,0 +1,37 @@
+TourObservable.Parameters : Type
+'TourObservable.Parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.view : {n : ℕ} → TourObservable.Parameters → (Fin n → Point) → Fin n → Point
+'TourObservable.view' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.view_zero : ∀ {n : ℕ} (x : Fin n → Point), TourObservable.view 0 x = x
+'TourObservable.view_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.view_continuous : ∀ {n : ℕ}, Continuous fun p => TourObservable.view p.1 p.2
+'TourObservable.view_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.view_generalPosition : ∀ {n : ℕ} {x : Fin n → Point},
+  GeneralPosition x → ∀ (t : TourObservable.Parameters), GeneralPosition (TourObservable.view t x)
+'TourObservable.view_generalPosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.Viewable : {n : ℕ} → (Fin n → Point) → Prop
+'TourObservable.Viewable' depends on axioms: [propext, Classical.choice, Quot.sound]
+TourObservable.cameras : ℕ → TourObservable.Parameters
+'_private.AuditObservableCamera.0.TourObservable.cameras' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.viewable_iff : ∀ {n : ℕ} (x : Fin n → Point),
+  TourObservable.Viewable x ↔ ∃ i, TourObservable.Clear (TourObservable.view (TourObservable.cameras i) x)
+'_private.AuditObservableCamera.0.TourObservable.viewable_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@TourObservable.viewable_open : ∀ {n : ℕ}, IsOpen {x | TourObservable.Viewable x}
+'TourObservable.viewable_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.search : ∀ {n : ℕ} (x : Fin n → Point),
+  ∃ i, TourObservable.Clear (TourObservable.view (TourObservable.cameras i) x) ∨ ¬TourObservable.Viewable x
+'_private.AuditObservableCamera.0.TourObservable.search' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.camera : {n : ℕ} → (Fin n → Point) → TourObservable.Parameters
+'TourObservable.camera' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.measurable_camera : ∀ {n : ℕ}, Measurable TourObservable.camera
+'TourObservable.measurable_camera' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.camera_clear : ∀ {n : ℕ} {x : Fin n → Point},
+  TourObservable.Viewable x → TourObservable.Clear (TourObservable.view (TourObservable.camera x) x)
+'TourObservable.camera_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.camera_zero : ∀ {n : ℕ} {x : Fin n → Point}, TourObservable.Clear x → TourObservable.camera x = 0
+'TourObservable.camera_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.camera_relabel : ∀ {n : ℕ} (x : Fin n → Point) (ω : Equiv.Perm (Fin n)),
+  TourObservable.camera (x ∘ ⇑ω) = TourObservable.camera x
+'TourObservable.camera_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,142 @@
+@AtomCorollaries.Lower : {Ω : Type u_1} → [inst : MeasurableSpace Ω] → Measure Ω → (Ω → ℤ) → ℕ → ℝ → ℝ → ℝ → Prop
+'AtomCorollaries.Lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+AtomCorollaries.width : ∀ (x y : ℝ), y - x - 1 ≤ ↑(Finset.Icc ⌈x⌉ ⌊y⌋).card
+'_private.AuditAtomCorollaries.0.AtomCorollaries.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AtomCorollaries.band_bound : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
+  {A : Ω → ℤ},
+  Measurable A →
+    ∀ (x y m : ℝ),
+      0 ≤ m →
+        (∀ (k : ℤ), x ≤ ↑k → ↑k ≤ y → m ≤ μ.real {ω | A ω = k}) → (y - x - 1) * m ≤ μ.real {ω | x ≤ ↑(A ω) ∧ ↑(A ω) ≤ y}
+'_private.AuditAtomCorollaries.0.AtomCorollaries.band_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AtomCorollaries.atom_lower : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : Measure Ω} {A : Ω → ℤ} {c C c₀ ε : ℝ}
+  {n : ℕ},
+  0 < c →
+    0 ≤ C →
+      0 < ε →
+        0 < n →
+          2 * ε ≤ c₀ * Real.log ↑n ^ 2 →
+            AtomCorollaries.Lower μ A n c C c₀ →
+              ∀ (k : ℤ), |↑k| ≤ 2 * ε * ↑n ^ 2 → c * Real.exp (-C * √(2 * ε)) / ↑n ^ 2 ≤ μ.real {ω | A ω = k}
+'_private.AuditAtomCorollaries.0.AtomCorollaries.atom_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AtomCorollaries.two_bands : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ] {A : Ω → ℤ}
+  {c C c₀ ε : ℝ} {n : ℕ},
+  0 < c →
+    0 ≤ C →
+      0 < ε →
+        0 < n →
+          2 * ε ≤ c₀ * Real.log ↑n ^ 2 →
+            2 ≤ ε * ↑n ^ 2 →
+              Measurable A →
+                AtomCorollaries.Lower μ A n c C c₀ →
+                  have d := ε / 2 * (c * Real.exp (-C * √(2 * ε)));
+                  have w := ε * ↑n ^ 2;
+                  d ≤ μ.real {ω | w ≤ ↑(A ω) ∧ ↑(A ω) ≤ 2 * w} ∧ d ≤ μ.real {ω | -(2 * w) ≤ ↑(A ω) ∧ ↑(A ω) ≤ -w}
+'_private.AuditAtomCorollaries.0.AtomCorollaries.two_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AtomCorollaries.threshold : ∀ {c₀ ε : ℝ},
+  0 < c₀ → 0 < ε → ∀ᶠ (n : ℕ) in atTop, 0 < n ∧ 2 * ε ≤ c₀ * Real.log ↑n ^ 2 ∧ 2 ≤ ε * ↑n ^ 2
+'_private.AuditAtomCorollaries.0.AtomCorollaries.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AtomCorollaries.bothsign : ∀ {c C c₀ ε : ℝ},
+  0 < c →
+    0 ≤ C →
+      0 < c₀ →
+        0 < ε →
+          ∃ d,
+            0 < d ∧
+              ∀ᶠ (n : ℕ) in atTop,
+                ∀ {X : Type u_1} [inst : MeasurableSpace X] (ν : Measure X) [IsFiniteMeasure ν] (f : X → ℤ),
+                  Measurable f →
+                    AtomCorollaries.Lower ν f n c C c₀ →
+                      have w := ε * ↑n ^ 2;
+                      d ≤ ν.real {ω | w ≤ ↑(f ω) ∧ ↑(f ω) ≤ 2 * w} ∧ d ≤ ν.real {ω | -(2 * w) ≤ ↑(f ω) ∧ ↑(f ω) ≤ -w}
+'AtomCorollaries.bothsign' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AtomCorollaries.integer_window : ∀ {r : ℝ}, 0 ≤ r → ↑(Finset.Icc (-⌊r⌋) ⌊r⌋).card = 2 * ↑⌊r⌋ + 1
+'_private.AuditAtomCorollaries.0.AtomCorollaries.integer_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@AtomCorollaries.crossing_window : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
+  {A : Ω → ℤ} {M : ℝ},
+  (∀ (k : ℤ), μ.real {ω | A ω = k} ≤ M) →
+    ∀ (cr : Ω → ℕ),
+      (∀ᵐ (ω : Ω) ∂μ, |↑(A ω)| ≤ ↑(cr ω) ^ 2) → ∀ (s : ℝ), μ.real {ω | ↑(cr ω) ≤ s} ≤ (2 * ↑⌊s ^ 2⌋ + 1) * M
+'AtomCorollaries.crossing_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AtomCorollaries.crossing : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ] {A : Ω → ℤ}
+  {C : ℝ} {n : ℕ},
+  (∀ (k : ℤ), μ.real {ω | A ω = k} ≤ C / ↑n ^ 2) →
+    ∀ (cr : Ω → ℕ),
+      (∀ᵐ (ω : Ω) ∂μ, |↑(A ω)| ≤ ↑(cr ω) ^ 2) → ∀ (s : ℝ), μ.real {ω | ↑(cr ω) ≤ s} ≤ 2 * C * (1 + s ^ 2) / ↑n ^ 2
+'AtomCorollaries.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AtomCorollaries.average_event : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {ι : Type u_2} [inst_1 : Fintype ι]
+  [Nonempty ι] {ν : Measure Ω} [IsProbabilityMeasure ν] (T : ι → Ω → Ω),
+  (∀ (i : ι), MeasurePreserving (T i) ν ν) →
+    ∀ {E : Set Ω},
+      MeasurableSet E → ∀ {M : ℝ}, (∀ᵐ (ω : Ω) ∂ν, ∑ i, E.indicator 1 (T i ω) ≤ ↑(Fintype.card ι) * M) → ν.real E ≤ M
+'AtomCorollaries.average_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AtomCorollaries.exchangeable_crossing : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {A : Ω → ℤ} {C : ℝ} {n : ℕ}
+  {ν : Measure Ω} [IsProbabilityMeasure ν] (T : Equiv.Perm (Fin n) → Ω → Ω),
+  (∀ (i : Equiv.Perm (Fin n)), MeasurePreserving (T i) ν ν) →
+    Measurable A →
+      (∀ᵐ (ω : Ω) ∂ν, ∀ (k : ℤ), ↑{i | A (T i ω) = k}.card ≤ ↑n.factorial * (C / ↑n ^ 2)) →
+        ∀ (cr : Ω → ℕ),
+          (∀ᵐ (ω : Ω) ∂ν, |↑(A ω)| ≤ ↑(cr ω) ^ 2) → ∀ (s : ℝ), ν.real {ω | ↑(cr ω) ≤ s} ≤ 2 * C * (1 + s ^ 2) / ↑n ^ 2
+'AtomCorollaries.exchangeable_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AtomCorollaries.tails : ∀ {c C c₀ ε : ℝ},
+  0 < c →
+    0 ≤ C →
+      0 < c₀ →
+        0 < ε →
+          ∃ d,
+            0 < d ∧
+              ∀ᶠ (n : ℕ) in atTop,
+                ∀ {X : Type u_1} [inst : MeasurableSpace X] (ν : Measure X) [IsFiniteMeasure ν] (f : X → ℤ),
+                  Measurable f →
+                    AtomCorollaries.Lower ν f n c C c₀ →
+                      d ≤ ν.real {ω | ε * ↑n ^ 2 ≤ ↑(f ω)} ∧ d ≤ ν.real {ω | ↑(f ω) ≤ -(ε * ↑n ^ 2)}
+'AtomCorollaries.tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AtomCorollaries.halves : ∀ {c C c₀ : ℝ},
+  0 < c →
+    0 ≤ C →
+      0 < c₀ →
+        ∃ d,
+          0 < d ∧
+            ∀ᶠ (n : ℕ) in atTop,
+              ∀ {X : Type u_1} [inst : MeasurableSpace X] (ν : Measure X) [IsFiniteMeasure ν] (f : X → ℤ),
+                Measurable f →
+                  AtomCorollaries.Lower ν f n c C c₀ →
+                    d ≤ ν.real {ω | ↑n ^ 2 / 2 ≤ ↑(f ω) ∧ ↑(f ω) ≤ ↑n ^ 2} ∧
+                      d ≤ ν.real {ω | -↑n ^ 2 ≤ ↑(f ω) ∧ ↑(f ω) ≤ -(↑n ^ 2 / 2)}
+'AtomCorollaries.halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AtomCorollaries.UniformLower : {X : Type u_1} → [Fintype X] → (X → ℤ) → ℕ → ℝ → ℝ → ℝ → Prop
+'AtomCorollaries.UniformLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AtomCorollaries.tours : {X : Type u_1} → [Fintype X] → Bool → (X → ℤ) → ℕ
+'AtomCorollaries.tours' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AtomCorollaries.count_event : ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : MeasurableSpace X]
+  [MeasurableSingletonClass X] (P : X → Prop) [inst_3 : DecidablePred P],
+  Measure.count.real {x | P x} = ↑(Finset.filter P Finset.univ).card
+'_private.AuditAtomCorollaries.0.AtomCorollaries.count_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AtomCorollaries.tour_lower : ∀ {c C c₀ : ℝ} {n : ℕ} {X : Type u_1} [inst : Fintype X] [Nonempty X] {f : X → ℤ},
+  0 < c →
+    0 ≤ C →
+      0 < n →
+        2 * (1 / 2) ≤ c₀ * Real.log ↑n ^ 2 →
+          2 ≤ 1 / 2 * ↑n ^ 2 →
+            AtomCorollaries.UniformLower f n c C c₀ →
+              ∀ (sign : Bool), c * Real.exp (-C) / 4 * ↑(Fintype.card X) ≤ ↑(AtomCorollaries.tours sign f)
+'_private.AuditAtomCorollaries.0.AtomCorollaries.tour_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AtomCorollaries.minimum_tours : ∀ {c C c₀ : ℝ},
+  0 < c →
+    0 ≤ C →
+      0 < c₀ →
+        ∃ d,
+          0 < d ∧
+            ∀ᶠ (n : ℕ) in atTop,
+              ∀ {X : Type u_1} [inst : Fintype X],
+                Fintype.card X ≤ (n - 1).factorial →
+                  (n - 1).factorial ≤ 2 * Fintype.card X →
+                    ∀ (S : Set (X → ℤ)),
+                      S.Nonempty →
+                        (∀ f ∈ S, AtomCorollaries.UniformLower f n c C c₀) →
+                          ∀ (sign : Bool),
+                            have m := sInf (AtomCorollaries.tours sign '' S);
+                            d * ↑(n - 1).factorial ≤ ↑m ∧ m ≤ (n - 1).factorial
+'AtomCorollaries.minimum_tours' depends on axioms: [propext, Classical.choice, Quot.sound]

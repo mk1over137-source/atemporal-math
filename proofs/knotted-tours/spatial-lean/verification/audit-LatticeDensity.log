@@ -1,0 +1,104 @@
+LatticeLimit.inner_flip : (innerₗ ℝ).flip = innerₗ ℝ
+'_private.AuditLatticeDensity.0.LatticeLimit.inner_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.cont_inner : Continuous fun p => ((innerₗ ℝ) p.1) p.2
+'_private.AuditLatticeDensity.0.LatticeLimit.cont_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.cyclicChar_integral : ∀ (ν : ProbabilityMeasure ℝ),
+  LatticeLimit.cyclicChar ν = VectorFourier.fourierIntegral 𝐞 (↑ν) (-innerₗ ℝ) fun x => 1
+'_private.AuditLatticeDensity.0.LatticeLimit.cyclicChar_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LatticeLimit.cyclicChar_test : ∀ {ν : ProbabilityMeasure ℝ},
+  Integrable (LatticeLimit.cyclicChar ν) volume →
+    ∀ (f : 𝓢(ℝ, ℂ)), ∫ (x : ℝ), 𝓕 (LatticeLimit.cyclicChar ν) x * f x = ∫ (x : ℝ), f x ∂↑ν
+'LatticeLimit.cyclicChar_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.density : ProbabilityMeasure ℝ → ℝ → ℝ
+'LatticeLimit.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.zero_transform : ∀ {ν : ProbabilityMeasure ℝ},
+  ¬Integrable (LatticeLimit.cyclicChar ν) volume → 𝓕 (LatticeLimit.cyclicChar ν) = 0
+'_private.AuditLatticeDensity.0.LatticeLimit.zero_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.continuous_transform : ∀ (ν : ProbabilityMeasure ℝ), Continuous (𝓕 (LatticeLimit.cyclicChar ν))
+'_private.AuditLatticeDensity.0.LatticeLimit.continuous_transform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LatticeLimit.bump_pairing : ∀ {ν : ProbabilityMeasure ℝ},
+  Integrable (LatticeLimit.cyclicChar ν) volume →
+    ∀ {c : ℝ} (b : ContDiffBump c) (L : ℂ →L[ℝ] ℝ),
+      ∫ (x : ℝ), ↑b x * L (𝓕 (LatticeLimit.cyclicChar ν) x) = (∫ (x : ℝ), ↑b x ∂↑ν) * L 1
+'_private.AuditLatticeDensity.0.LatticeLimit.bump_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.nonneg_by_test : ∀ {g : ℝ → ℝ},
+  Continuous g → (∀ (c : ℝ) (b : ContDiffBump c), 0 ≤ ∫ (x : ℝ), ↑b x * g x) → ∀ (x : ℝ), 0 ≤ g x
+'_private.AuditLatticeDensity.0.LatticeLimit.nonneg_by_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.transform_nonneg : ∀ (ν : ProbabilityMeasure ℝ) (L : ℂ →L[ℝ] ℝ),
+  0 ≤ L 1 → ∀ (x : ℝ), 0 ≤ L (𝓕 (LatticeLimit.cyclicChar ν) x)
+'_private.AuditLatticeDensity.0.LatticeLimit.transform_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LatticeLimit.density_nonneg : ∀ (ν : ProbabilityMeasure ℝ) (x : ℝ), 0 ≤ LatticeLimit.density ν x
+'LatticeLimit.density_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.ofReal_density : ∀ (ν : ProbabilityMeasure ℝ) (x : ℝ),
+  ↑(LatticeLimit.density ν x) = 𝓕 (LatticeLimit.cyclicChar ν) x
+'LatticeLimit.ofReal_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.continuous_density : ∀ (ν : ProbabilityMeasure ℝ), Continuous (LatticeLimit.density ν)
+'_private.AuditLatticeDensity.0.LatticeLimit.continuous_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LatticeLimit.integral_ball_le : ∀ (ν : ProbabilityMeasure ℝ) (r : ℝ),
+  ∫ (x : ℝ) in Metric.closedBall 0 r, LatticeLimit.density ν x ≤ 1
+'_private.AuditLatticeDensity.0.LatticeLimit.integral_ball_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LatticeLimit.integrable_density : ∀ (ν : ProbabilityMeasure ℝ), Integrable (LatticeLimit.density ν) volume
+'LatticeLimit.integrable_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.integrable_transform : ∀ (ν : ProbabilityMeasure ℝ), Integrable (𝓕 (LatticeLimit.cyclicChar ν)) volume
+'_private.AuditLatticeDensity.0.LatticeLimit.integrable_transform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LatticeLimit.eq_withDensity : ∀ {ν : ProbabilityMeasure ℝ},
+  Integrable (LatticeLimit.cyclicChar ν) volume →
+    ↑ν = volume.withDensity fun x => ENNReal.ofReal (LatticeLimit.density ν x)
+'LatticeLimit.eq_withDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.probability_eq_integral : ∀ {ν : ProbabilityMeasure ℝ},
+  Integrable (LatticeLimit.cyclicChar ν) volume → ∀ (S : Set ℝ), (↑ν).real S = ∫ (x : ℝ) in S, LatticeLimit.density ν x
+'LatticeLimit.probability_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.integral_density : ∀ {ν : ProbabilityMeasure ℝ},
+  Integrable (LatticeLimit.cyclicChar ν) volume → ∫ (x : ℝ), LatticeLimit.density ν x = 1
+'LatticeLimit.integral_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.integrable_cyclicChar_of_weak : ∀ {T : ℕ → ℝ},
+  Tendsto T atTop atTop →
+    ∀ (μ : ℕ → ProbabilityMeasure ℤ) (ν : ProbabilityMeasure ℝ),
+      Tendsto (fun n => LatticeLimit.scaled (μ n) (T n)) atTop (𝓝 ν) →
+        ∀ {a c C : ℝ},
+          0 < a →
+            0 < c →
+              (∀ᶠ (n : ℕ) in atTop,
+                  ∀ (s : ℝ),
+                    |s| ≤ T n / 2 →
+                      ‖charFun (↑(LatticeLimit.scaled (μ n) (T n))) (2 * π * s)‖ ≤ C * rexp (-c * ‖s‖ ^ a)) →
+                Integrable (LatticeLimit.cyclicChar ν) volume
+'LatticeLimit.integrable_cyclicChar_of_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.weak_lattice_density : ∀ {T : ℕ → ℝ},
+  Tendsto T atTop atTop →
+    ∀ (μ : ℕ → ProbabilityMeasure ℤ) (ν : ProbabilityMeasure ℝ),
+      Tendsto (fun n => LatticeLimit.scaled (μ n) (T n)) atTop (𝓝 ν) →
+        ∀ {a c C : ℝ},
+          0 < a →
+            0 < c →
+              (∀ᶠ (n : ℕ) in atTop,
+                  ∀ (s : ℝ),
+                    |s| ≤ T n / 2 →
+                      ‖charFun (↑(LatticeLimit.scaled (μ n) (T n))) (2 * π * s)‖ ≤ C * rexp (-c * ‖s‖ ^ a)) →
+                ContDiff ℝ ∞ (LatticeLimit.density ν) ∧
+                  (∀ (x : ℝ), ↑(LatticeLimit.density ν x) = 𝓕 (LatticeLimit.cyclicChar ν) x) ∧
+                    (∀ (x : ℝ), 0 ≤ LatticeLimit.density ν x) ∧
+                      Integrable (LatticeLimit.density ν) volume ∧
+                        ∫ (x : ℝ), LatticeLimit.density ν x = 1 ∧
+                          (↑ν = volume.withDensity fun x => ENNReal.ofReal (LatticeLimit.density ν x)) ∧
+                            (∀ (S : Set ℝ), (↑ν).real S = ∫ (x : ℝ) in S, LatticeLimit.density ν x) ∧
+                              ∀ (j : ℕ) (ε : ℝ),
+                                0 < ε →
+                                  ∀ᶠ (n : ℕ) in atTop,
+                                    ∀ (k : ℤ),
+                                      ‖↑(T n) ^ (j + 1) * LatticeLimit.difference^[j] (LatticeLimit.mass (μ n)) k -
+                                            iteratedDeriv j (fun x => ↑(LatticeLimit.density ν x)) (↑k / T n)‖ <
+                                        ε
+'LatticeLimit.weak_lattice_density' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,32 @@
+ShuffleCS.phase_neg : ∀ (u : ℝ), Trigap.phase (-u) = (starRingEnd ℂ) (Trigap.phase u)
+'_private.AuditShuffleCSMask.0.ShuffleCS.phase_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+ShuffleCS.bit_mask : ∀ (u : ℝ),
+  (Finset.univ.expect fun s => Finset.univ.expect fun t => Trigap.phase (Trigap.diff s * Trigap.diff t * u)) =
+    (6 + Trigap.phase u + (starRingEnd ℂ) (Trigap.phase u)) / 8
+'_private.AuditShuffleCSMask.0.ShuffleCS.bit_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.conj_mean : ∀ {α : Type u_1} [inst : Fintype α] (u : α → ℂ),
+  (Finset.univ.expect fun i => (starRingEnd ℂ) (u i)) = (starRingEnd ℂ) (Finset.univ.expect fun i => u i)
+'_private.AuditShuffleCSMask.0.ShuffleCS.conj_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.masked : {A : Type u_1} →
+  {B : Type u_2} →
+    {C : Type u_3} →
+      [Fintype A] →
+        [Fintype B] → [Fintype C] → [DecidableEq A] → [DecidableEq B] → [DecidableEq C] → (A → B → C → ℝ) → ℝ
+'ShuffleCS.masked' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.masked_eq : ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} [inst : Fintype A] [inst_1 : Fintype B]
+  [inst_2 : Fintype C] [inst_3 : DecidableEq A] [inst_4 : DecidableEq B] [inst_5 : DecidableEq C] (t : A → B → C → ℝ),
+  (Finset.univ.expect fun x =>
+      Finset.univ.expect fun y =>
+        Finset.univ.expect fun z =>
+          Finset.univ.expect fun s =>
+            Finset.univ.expect fun r => Trigap.phase (Trigap.diff s * Trigap.diff r * Trigap.form t x y z)) =
+    ↑(ShuffleCS.masked t)
+'ShuffleCS.masked_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.masked_nonneg : ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} [inst : Fintype A] [inst_1 : Fintype B]
+  [inst_2 : Fintype C] [inst_3 : DecidableEq A] [inst_4 : DecidableEq B] [inst_5 : DecidableEq C] (t : A → B → C → ℝ),
+  0 ≤ ShuffleCS.masked t
+'ShuffleCS.masked_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.masked_gap : ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} [inst : Fintype A] [inst_1 : Fintype B]
+  [inst_2 : Fintype C] [inst_3 : DecidableEq A] [inst_4 : DecidableEq B] [inst_5 : DecidableEq C] (t : A → B → C → ℝ),
+  ShuffleCS.masked t ≤ 1 - min 1 (4 * Trigap.mass t) / 4608
+'ShuffleCS.masked_gap' depends on axioms: [propext, Classical.choice, Quot.sound]

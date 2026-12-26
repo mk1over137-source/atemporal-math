@@ -1,0 +1,25 @@
+ExchangeMinor.Index : ℕ → Type
+'ExchangeMinor.Index' does not depend on any axioms
+ExchangeMinor.poolRate : ℕ → ℝ
+'ExchangeMinor.poolRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangeMinor.poolRate_pos : ∀ (r : ℕ), 0 < ExchangeMinor.poolRate r
+'ExchangeMinor.poolRate_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.accept : {r n : ℕ} → EightTrials.Cross (Fin n) → (ExchangeMinor.Index r → Fin n) → ℝ
+'ExchangeMinor.accept' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.accept_bounds : ∀ {r n : ℕ} (B : EightTrials.Cross (Fin n)) (z : ExchangeMinor.Index r → Fin n),
+  ExchangeMinor.accept B z ∈ Set.Icc 0 1
+'ExchangeMinor.accept_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.hit : ∀ {r n : ℕ} {B : EightTrials.Cross (Fin n)},
+  ExchangeMinor.Witnesses B → ∀ (e : Fin (28 * r + 3) ↪ Fin n), ∃ u, ExchangeMinor.accept B (⇑e ∘ ⇑u) = 1
+'_private.AuditMinorChance.0.ExchangeMinor.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.pool_probability : ∀ {r n : ℕ} {B : EightTrials.Cross (Fin n)},
+  ExchangeMinor.Witnesses B →
+    ∀ (e : Fin (28 * r + 3) ↪ Fin n),
+      ExchangeMinor.poolRate r ≤ Finset.univ.expect fun u => ExchangeMinor.accept B (⇑e ∘ ⇑u)
+'ExchangeMinor.pool_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.chance : ∀ {r n : ℕ} {B : EightTrials.Cross (Fin n)},
+  ExchangeMinor.Witnesses B →
+    28 * r + 3 ≤ n →
+      ∀ (p : ExchangeMinor.Index r → Fin n),
+        Function.Injective p → ExchangeMinor.poolRate r ≤ Finset.univ.expect fun x => ExchangeMinor.accept B (⇑x ∘ p)
+'ExchangeMinor.chance' depends on axioms: [propext, Classical.choice, Quot.sound]

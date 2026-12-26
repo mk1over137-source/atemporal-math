@@ -1,0 +1,23 @@
+@StraightTour.shift_bound : ∀ {n : ℕ} (x y : Fin n → PlaneNull.Point) (K : Fin n → NNReal)
+  (g : Fin n → PlaneNull.Point → ℝ),
+  (∀ (i : Fin n), LipschitzWith (K i) (g i)) →
+    ∀ (t : ↑unitInterval), LipschitzWith (∑ i, ‖y i - x i‖₊ * K i) fun p => ↑t • ∑ i, g i p • (y i - x i)
+'_private.AuditGraphShift.0.StraightTour.shift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.motion_fibres : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [CompleteSpace E] {K : NNReal}
+  {D : ↑unitInterval → E → E},
+  K < 1 →
+    (∀ (t : ↑unitInterval), LipschitzWith K (D t)) →
+      (Continuous fun z => D z.1 z.2) →
+        ∃ M,
+          (Continuous fun z => (M z.1) z.2) ∧
+            (Continuous fun z => (M z.1).symm z.2) ∧ ∀ (t : ↑unitInterval) (p : E), (M t) p = p + D t p
+'_private.AuditGraphShift.0.StraightTour.motion_fibres' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.small_shift : ∀ {n : ℕ} (x : Fin n → PlaneNull.Point) (K : Fin n → NNReal)
+  (g : Fin n → PlaneNull.Point → ℝ),
+  (∀ (i : Fin n), LipschitzWith (K i) (g i)) →
+    ∀ᶠ (y : Fin n → PlaneNull.Point) in nhds x,
+      ∃ M,
+        (Continuous fun z => (M z.1) z.2) ∧
+          (Continuous fun z => (M z.1).symm z.2) ∧
+            (∀ (p : PlaneNull.Point), (M 0) p = p) ∧ ∀ (p : PlaneNull.Point), (M 1) p = p + ∑ i, g i p • (y i - x i)
+'StraightTour.small_shift' depends on axioms: [propext, Classical.choice, Quot.sound]

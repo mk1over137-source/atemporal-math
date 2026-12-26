@@ -1,0 +1,26 @@
+@ShuffleCS.traversal : {ι : Type u_1} → [inst : LinearOrder ι] → (x y z v : ι) → x < y → y < z → z < v → Quad ι
+'ShuffleCS.traversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.sort_three : ∀ {I : Type u_1} {D : Type u_2} {ι : Type u_3} [inst : LinearOrder I] [inst_1 : LinearOrder ι]
+  {n : ℕ} {x y z v : ι} (s t : I → Bool) (i j k : I) (a b c : Fin n) (d : D) (l : Fin n → Fin n → ℝ) (m : Fin n → D → ℝ)
+  (X Y : ι → ι → Bool → Bool → ℝ),
+  (x < y ↔ ShuffleCS.earlier s t i j 0 1) →
+    (x < z ↔ ShuffleCS.earlier s t i k 0 2) →
+      (y < z ↔ ShuffleCS.earlier s t j k 1 2) →
+        [x, y, z, v].Nodup →
+          x < v →
+            y < v →
+              z < v →
+                mixed (X x y) = l a b →
+                  mixed (X y x) = l b a →
+                    mixed (X x z) = l a c →
+                      mixed (X z x) = l c a →
+                        mixed (X y z) = l b c →
+                          mixed (X z y) = l c b →
+                            mixed (Y x v) = m a d →
+                              mixed (Y y v) = m b d →
+                                mixed (Y z v) = m c d →
+                                  ∃ q,
+                                    [x, y, z, v].toFinset = slots q ∧
+                                      mixed (X (q 0) (q 2)) * mixed (Y (q 1) (q 3)) =
+                                        ShuffleCS.opposite l m s t i j k a b c d
+'ShuffleCS.sort_three' depends on axioms: [propext, Classical.choice, Quot.sound]

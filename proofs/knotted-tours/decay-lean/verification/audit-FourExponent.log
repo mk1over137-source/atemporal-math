@@ -1,0 +1,7 @@
+@FourWalk.absorb : ∀ {c : ℝ},
+  0 < c →
+    ∃ A d, 0 < A ∧ 0 < d ∧ ∀ (g : ℕ), Real.exp (-↑g / 4294967296) + 4 * ↑g * Real.exp (-c * ↑g) ≤ A * Real.exp (-d * ↑g)
+'FourWalk.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourWalk.of_floor : ∀ {A d : ℝ},
+  0 < A → 0 < d → ∀ (x : ℝ), A * Real.exp (-d * ↑⌊x⌋₊) ≤ A * Real.exp d * Real.exp (-d * x)
+'FourWalk.of_floor' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,63 @@
+LinkOriented.direction : Frame → Side → ℤ
+'LinkOriented.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkOriented.weight : Frame → Side → Side → ℤ
+'LinkOriented.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkOriented.dx : Frame → Side → ℝ
+'_private.AuditLinkSignedShift.0.LinkOriented.dx' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkOriented.dy : Frame → Side → (fun x => ℝ) 1
+'_private.AuditLinkSignedShift.0.LinkOriented.dy' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkOriented.projected : Frame → Side → Side → ℝ
+'_private.AuditLinkSignedShift.0.LinkOriented.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.resolved : ∀ {F : Frame} {S : Set Point} {e f : Side},
+  F.Good S →
+    e.On S →
+      f.On S →
+        LinkOriented.projected F e f = LinkOriented.dx F e * LinkOriented.dx F f * ((F.render f).m - (F.render e).m)
+'_private.AuditLinkSignedShift.0.LinkOriented.resolved' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkOriented.polarity : ℝ → ℤ
+'_private.AuditLinkSignedShift.0.LinkOriented.polarity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.polarity_mul : ∀ {a b : ℝ},
+  a ≠ 0 → b ≠ 0 → LinkOriented.polarity (a * b) = LinkOriented.polarity a * LinkOriented.polarity b
+'_private.AuditLinkSignedShift.0.LinkOriented.polarity_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.by_det : ∀ {F : Frame} {S : Set Point} {e f : Side},
+  F.Good S →
+    e.On S →
+      f.On S →
+        Disjoint e.image f.image →
+          LinkOriented.weight F e f =
+            if (F.render e).cross (F.render f) = 1 then LinkOriented.polarity (LinkOriented.projected F e f) else 0
+'_private.AuditLinkSignedShift.0.LinkOriented.by_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.weight_shift : ∀ {F : Frame} {S : Set Point} {e f : Side} (r : ℝ),
+  F.Good S →
+    (F.shift r).Good S →
+      e.On S → f.On S → Disjoint e.image f.image → LinkOriented.weight F e f = LinkOriented.weight (F.shift r) e f
+'LinkOriented.weight_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.oriented_ends : ∀ {F : Frame} {S : Set Point} {e : Side},
+  F.Good S →
+    e.On S →
+      ∀ (P : Vertex → ℤ),
+        LinkOriented.direction F e * (P ((F.render e).atX (F.render e).l) - P ((F.render e).atX (F.render e).r)) =
+          P (vertex (F.apply e.p)) - P (vertex (F.apply e.q))
+'LinkOriented.oriented_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkOriented.contribution : Frame → (Piece → Vertex → ℤ) → Side → Point → ℤ
+'LinkOriented.contribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.boundary_terms : ∀ {F : Frame} {S : Set Point} {e f : Side},
+  F.Good S →
+    e.On S →
+      ∀ (P : Piece → Vertex → ℤ),
+        LinkOriented.direction F e * LinkOriented.direction F f *
+            (P (F.render f) ((F.render e).atX (F.render e).l) - P (F.render f) ((F.render e).atX (F.render e).r)) =
+          LinkOriented.contribution F P f e.p - LinkOriented.contribution F P f e.q
+'_private.AuditLinkSignedShift.0.LinkOriented.boundary_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.weight_raise : ∀ {F : Frame} {S : Set Point} {e f : Side} (r : ℝ),
+  F.Good S →
+    (F.raise r).Good S →
+      e.On S →
+        f.On S →
+          Disjoint e.image f.image →
+            LinkOriented.weight F e f - LinkOriented.weight (F.raise r) e f =
+              LinkOriented.contribution F (LinkOriented.upper r) f e.p -
+                  LinkOriented.contribution F (LinkOriented.upper r) f e.q +
+                (LinkOriented.contribution F (LinkOriented.lower r) e f.p -
+                  LinkOriented.contribution F (LinkOriented.lower r) e f.q)
+'LinkOriented.weight_raise' depends on axioms: [propext, Classical.choice, Quot.sound]

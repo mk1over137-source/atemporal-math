@@ -1,0 +1,25 @@
+@DyadicPack.Near : {q : ℕ} → ZMod q → ℕ → ZMod q → Prop
+'DyadicPack.Near' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.small : {q : ℕ} → [NeZero q] → ZMod q → ℕ → Finset (ZMod q)
+'DyadicPack.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.joint : {q : ℕ} → [NeZero q] → ZMod q → ZMod q → ℕ → Finset (ZMod q)
+'DyadicPack.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.mem_small : ∀ {T q : ℕ} {p z : ZMod q} [inst : NeZero q], z ∈ DyadicPack.small p T ↔ DyadicPack.Near p T z
+'DyadicPack.mem_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.mem_joint : ∀ {T q : ℕ} {p p' z : ZMod q} [inst : NeZero q],
+  z ∈ DyadicPack.joint p p' T ↔ DyadicPack.Near p T z ∧ DyadicPack.Near p' T z
+'DyadicPack.mem_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.Near.sub : ∀ {T q : ℕ} {p z w : ZMod q},
+  DyadicPack.Near p T z → DyadicPack.Near p T w → DyadicPack.Near p (2 * T) (z - w)
+'DyadicPack.Near.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.small_size : ∀ {T q : ℕ} {p : ZMod q} [inst : NeZero q], IsUnit p → (DyadicPack.small p T).card ≤ 2 * T + 1
+'DyadicPack.small_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.Pool : {r q : ℕ} → ZMod q → Matrix (Fin r) (Fin r) ℤ → ℕ → ℕ → Finset (Fin r → ℤ) → Prop
+'DyadicPack.Pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.single_bound : ∀ {r M T k h : ℕ} {p : ZMod (2 ^ k)},
+  IsUnit p →
+    ∀ {A : Matrix (Fin r) (Fin r) ℤ},
+      ¬2 ^ (h + 1) ∣ A.det →
+        ∀ {B : Finset (Fin r → ℤ)},
+          DyadicPack.Pool p A M T B → B.card ≤ ((2 * T + 1) * (2 ^ h * (2 * M) / 2 ^ k + 1)) ^ r
+'DyadicPack.single_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

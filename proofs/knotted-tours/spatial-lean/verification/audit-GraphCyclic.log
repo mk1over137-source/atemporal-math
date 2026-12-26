@@ -1,0 +1,14 @@
+StraightTour.Cyclic : (n : ℕ) → [NeZero n] → Type
+'StraightTour.Cyclic' depends on axioms: [propext, Quot.sound]
+@StraightTour.cyclic_nonempty : ∀ {n : ℕ} [inst : NeZero n], Nonempty (StraightTour.Cyclic n)
+'StraightTour.cyclic_nonempty' depends on axioms: [propext, Quot.sound]
+StraightTour.cyclicEquiv : (n : ℕ) → [inst : NeZero n] → StraightTour.Cyclic n × Fin n ≃ Perm (Fin n)
+'StraightTour.cyclicEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+StraightTour.cyclic_card : ∀ (n : ℕ) [inst : NeZero n], Fintype.card (StraightTour.Cyclic n) = (n - 1).factorial
+'StraightTour.cyclic_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.finite_event : ∀ {Ω : Type u_1} [inst : Fintype Ω] [inst_1 : Nonempty Ω] (f : Ω → ℤ) (s : Set ℤ),
+  (↑(finiteLaw f)).real s = 𝔼 i, s.indicator 1 (f i)
+'_private.AuditGraphCyclic.0.StraightTour.finite_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.cyclic_law : ∀ {n : ℕ} [inst : NeZero n] (f : Perm (Fin n) → ℤ),
+  (∀ (ω : Perm (Fin n)) (k : Fin n), f (Equiv.trans (Equiv.addRight k) ω) = f ω) → finiteLaw f = finiteLaw fun ω => f ↑ω
+'StraightTour.cyclic_law' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,34 @@
+@DyadicPack.test : {I : Type u_1} → {N : ℕ} → (I → Fin N → ℤ) → ℕ → ℝ → Trigap.Bits (Fin N) → I → Prop
+'DyadicPack.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.submatrix : {I : Type u_1} →
+  {N r : ℕ} → (I → Fin N → ℤ) → (Fin r → I) → (Fin r → Fin N) → Matrix (Fin r) (Fin r) ℤ
+'DyadicPack.submatrix' depends on axioms: [Quot.sound]
+@DyadicPack.score : {I : Type u_1} → {N r : ℕ} → (I → Fin N → ℤ) → ℕ → (Fin r → I) → ℝ
+'DyadicPack.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.restricted : {I : Type u_1} → {N r : ℕ} → (I → Fin N → ℤ) → (Fin r → I) → ℝ → Fin r → Fin N → ℝ
+'DyadicPack.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.good : {I : Type u_1} →
+  {N : ℕ} → [inst : Fintype I] → DyadicPack.Law I → (I → Fin N → ℤ) → ℕ → ℝ → ℝ → Finset (Trigap.Bits (Fin N))
+'DyadicPack.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.exceptional : {I : Type u_1} →
+  {N : ℕ} → [inst : Fintype I] → DyadicPack.Law I → (I → Fin N → ℤ) → ℕ → ℝ → ℝ → ℝ → Prop
+'DyadicPack.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.half : ∀ {I : Type u_1} {N r M : ℕ} {η δ t : ℝ} [inst : Fintype I] {w : DyadicPack.Law I}
+  {C : I → Fin N → ℤ} {s : Fin r → I},
+  DyadicPack.exceptional w C M η δ t →
+    (DyadicPack.good w C M η t).card ≤
+        2 * (DyadicPack.kept (DyadicPack.good w C M η t) (DyadicPack.test C M t) s).card →
+      δ / 2 ≤ DyadicPack.chance M (DyadicPack.restricted C s t)
+'_private.AuditDyadicPackRows.0.DyadicPack.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.common_rows : ∀ {I : Type u_1} {N r M h : ℕ} {η δ α t t' : ℝ} [inst : Fintype I] {w : DyadicPack.Law I}
+  {C : I → Fin N → ℤ},
+  0 ≤ η →
+    8 * ↑r * η < α →
+      α ≤ (w.iid r).avg (DyadicPack.score C h) →
+        DyadicPack.exceptional w C M η δ t →
+          DyadicPack.exceptional w C M η δ t' →
+            ∃ s,
+              α / 2 ≤ DyadicPack.score C h s ∧
+                δ / 2 ≤ DyadicPack.chance M (DyadicPack.restricted C s t) ∧
+                  δ / 2 ≤ DyadicPack.chance M (DyadicPack.restricted C s t')
+'DyadicPack.common_rows' depends on axioms: [propext, Classical.choice, Quot.sound]

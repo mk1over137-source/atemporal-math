@@ -1,0 +1,49 @@
+LinkParity.Joins : List LinkParity.Piece → LinkParity.Vertex → LinkParity.Vertex → Prop
+'LinkParity.Joins' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.crossings : List LinkParity.Piece → List LinkParity.Piece → ZMod 2
+'LinkParity.crossings' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.winding : List LinkParity.Piece → LinkParity.Vertex → ZMod 2
+'LinkParity.winding' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Joins.boundary : ∀ {es : List LinkParity.Piece} {a b : LinkParity.Vertex},
+  LinkParity.Joins es a b →
+    ∀ (F : LinkParity.Vertex → ZMod 2), (List.map (fun e => F (e.atX e.l) + F (e.atX e.r)) es).sum = F a + F b
+'LinkParity.Joins.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.commute : ∀ (es fs : List LinkParity.Piece) (g : LinkParity.Piece → LinkParity.Piece → ZMod 2),
+  (List.map (fun e => (List.map (g e) fs).sum) es).sum = (List.map (fun f => (List.map (fun e => g e f) es).sum) fs).sum
+'_private.AuditLinkParityPath.0.LinkParity.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.mixed_sum : ∀ {fs : List LinkParity.Piece} {c d : LinkParity.Vertex} (e : LinkParity.Piece),
+  LinkParity.Joins fs c d →
+    (∀ f ∈ fs, e.Regular f) →
+      (List.map (fun f => e.cross f + f.cross e) fs).sum =
+        LinkParity.Piece.before e.l c.x + LinkParity.Piece.before e.l d.x + LinkParity.winding fs (e.atX e.l) +
+              (LinkParity.Piece.before e.r c.x + LinkParity.Piece.before e.r d.x + LinkParity.winding fs (e.atX e.r)) +
+            e.ray c +
+          e.ray d
+'_private.AuditLinkParityPath.0.LinkParity.mixed_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Joins.crossing_rule : ∀ {es fs : List LinkParity.Piece} {a b c d : LinkParity.Vertex},
+  LinkParity.Joins es a b →
+    LinkParity.Joins fs c d →
+      (∀ e ∈ es, ∀ f ∈ fs, e.Regular f) →
+        LinkParity.crossings es fs + LinkParity.crossings fs es =
+          LinkParity.Piece.before a.x c.x + LinkParity.Piece.before a.x d.x + LinkParity.Piece.before b.x c.x +
+                    LinkParity.Piece.before b.x d.x +
+                  LinkParity.winding es c +
+                LinkParity.winding es d +
+              LinkParity.winding fs a +
+            LinkParity.winding fs b
+'LinkParity.Joins.crossing_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.projected_diagram : ∀ {α : Type u_1} [inst : DecidableEq α] (p : α → LinkParity.Vertex)
+  (g : Finset α → List LinkParity.Piece),
+  (Function.Injective fun i => (p i).x) →
+    (∀ (i j : α), i ≠ j → LinkParity.Joins (g {i, j}) (p i) (p j)) →
+      (∀ (i j k l : α), [i, j, k, l].Nodup → ∀ e ∈ g {i, j}, ∀ f ∈ g {k, l}, e.Regular f) →
+        LinkParity.Diagram (fun i j => LinkParity.Piece.before (p i).x (p j).x)
+          (fun T i => LinkParity.winding (g T) (p i)) fun T U => LinkParity.crossings (g T) (g U)
+'LinkParity.projected_diagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.polygon_rank_bound : ∀ {α : Type u_1} [inst : DecidableEq α] [inst_1 : Fintype α]
+  (p : α → LinkParity.Vertex) (g : Finset α → List LinkParity.Piece),
+  (Function.Injective fun i => (p i).x) →
+    (∀ (i j : α), i ≠ j → LinkParity.Joins (g {i, j}) (p i) (p j)) →
+      (∀ (i j k l : α), [i, j, k, l].Nodup → ∀ e ∈ g {i, j}, ∀ f ∈ g {k, l}, e.Regular f) →
+        Fintype.card α ≤ 12 * TriangleRank.linkRank (LinkParity.link fun T U => LinkParity.crossings (g T) (g U)) + 8
+'LinkParity.polygon_rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,22 @@
+Trigap.energy : ℝ → ℝ
+'Trigap.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Trigap.energy_nonneg : ∀ (x : ℝ), 0 ≤ Trigap.energy x
+'Trigap.energy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Trigap.torus : ℝ → ℝ
+'Trigap.torus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Trigap.torus_energy : ∀ (x : ℝ), 4 * Trigap.torus x ^ 2 ≤ Trigap.energy x
+'Trigap.torus_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.linear_majorant : ∀ {ι : Type u_1} (t : ι → ℝ) (s : Finset ι),
+  (∏ i ∈ s, Trigap.factor (t i)) * (1 + ∑ i ∈ s, Trigap.energy (t i)) ≤ 1
+'_private.AuditTrigapProduct.0.Trigap.linear_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.product_gap : ∀ {ι : Type u_1} [inst : Fintype ι] (t : ι → ℝ),
+  min 1 (∑ i, Trigap.energy (t i)) ≤ 2 * (1 - Trigap.product t)
+'Trigap.product_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.factor_double : ∀ {x : ℝ}, 1 / 2 ≤ Trigap.factor x → Trigap.factor (2 * x) ≤ Trigap.factor x ^ 4
+'_private.AuditTrigapProduct.0.Trigap.factor_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.product_double_small : ∀ {ι : Type u_1} [inst : Fintype ι] {t : ι → ℝ},
+  1 / 2 ≤ Trigap.product t → (Trigap.product fun i => 2 * t i) ≤ Trigap.product t ^ 4
+'_private.AuditTrigapProduct.0.Trigap.product_double_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.product_double : ∀ {ι : Type u_1} [inst : Fintype ι] (t : ι → ℝ),
+  (3 - 4 * Trigap.product t + Trigap.product fun i => 2 * t i) ≤ 8 * (1 - Trigap.product t) ^ 2
+'Trigap.product_double' depends on axioms: [propext, Classical.choice, Quot.sound]

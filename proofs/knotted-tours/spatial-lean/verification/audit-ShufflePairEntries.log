@@ -1,0 +1,47 @@
+@ShuffleCS.order_entries : ∀ {N L : ℕ},
+  0 < L →
+    L ≤ N →
+      ∀ (F : ShuffleCS.Experiment (3 * N) (Fin N) → ℝ) (r : ℝ) (l : Fin (3 * N) → Fin (3 * N) → ℝ)
+        (m : Fin (3 * N) → Fin N → ℝ),
+        (∀ (i j : Fin (3 * N)), l i j = l j i) →
+          ∀ {η : ℝ},
+            0 < η →
+              (∀ (ω : Equiv.Perm (Fin (3 * N)) × ShuffleCS.Unused (ShuffleCS.orderSlots N L)),
+                  ShuffleCS.Opposites (ShuffleCS.orderSlots N L) ω.1 l m fun x =>
+                    F (ShuffleCS.experiment (ShuffleCS.orderSlots N L) ω x)) →
+                ‖Finset.univ.expect fun y => Trigap.phase (r * F y)‖ ^ 64 ≤
+                  ↑(ShuffleCS.exceptional η (ShuffleCS.cutoff (N / L)) (ShuffleCS.pairTensor l m r)).dens +
+                    2 * Real.exp (-ShuffleCS.rate η (η ^ 2 / (8 * 36 ^ 2)) * ↑L)
+'ShuffleCS.order_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.smallRows : {n : ℕ} → ℝ → (Fin n → Fin n → Fin n → ℝ) → Finset (Fin 3 ↪ Fin n)
+'ShuffleCS.smallRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.smallRows_score : ∀ {n : ℕ},
+  3 ≤ n →
+    ∀ (M : ℝ) (t : Fin n → Fin n → Fin n → ℝ),
+      (↑(ShuffleCS.smallRows M t).dens + Finset.univ.expect fun z => ShuffleCS.score M t ⇑z) = 1
+'ShuffleCS.smallRows_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.exceptional_eq : ∀ {n : ℕ} {D : Type u_1} [inst : Fintype D] [inst_1 : DecidableEq D],
+  3 ≤ n →
+    ∀ (η M : ℝ) (t : Trigap.Bits D → Fin n → Fin n → Fin n → ℝ),
+      ShuffleCS.exceptional η M t = {d | 1 - η ≤ ↑(ShuffleCS.smallRows M (t d)).dens}
+'ShuffleCS.exceptional_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.order_rows : ∀ {η : ℝ},
+  0 < η →
+    ∃ c,
+      0 < c ∧
+        ∀ {N L : ℕ},
+          0 < L →
+            L ≤ N →
+              ∀ (F : ShuffleCS.Experiment (3 * N) (Fin N) → ℝ) (r : ℝ) (l : Fin (3 * N) → Fin (3 * N) → ℝ)
+                (m : Fin (3 * N) → Fin N → ℝ),
+                (∀ (i j : Fin (3 * N)), l i j = l j i) →
+                  (∀ (ω : Equiv.Perm (Fin (3 * N)) × ShuffleCS.Unused (ShuffleCS.orderSlots N L)),
+                      ShuffleCS.Opposites (ShuffleCS.orderSlots N L) ω.1 l m fun x =>
+                        F (ShuffleCS.experiment (ShuffleCS.orderSlots N L) ω x)) →
+                    ‖Finset.univ.expect fun y => Trigap.phase (r * F y)‖ ^ 64 ≤
+                      ↑{d |
+                              1 - η ≤
+                                ↑(ShuffleCS.smallRows (ShuffleCS.cutoff (N / L))
+                                      (ShuffleCS.pairTensor l m r d)).dens}.dens +
+                        2 * Real.exp (-c * ↑L)
+'ShuffleCS.order_rows' depends on axioms: [propext, Classical.choice, Quot.sound]

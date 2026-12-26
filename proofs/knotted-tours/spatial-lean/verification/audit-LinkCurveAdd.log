@@ -1,0 +1,37 @@
+@LinkOriented.Cuts.endpoints : ∀ {e : Side} {L : List Side} {S : Set Point},
+  LinkOriented.Cuts e L → (∀ u ∈ L, u.On S) → e.On S
+'LinkOriented.Cuts.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.Cuts.sum : ∀ {e : Side} {L : List Side} {S : Set Point},
+  LinkOriented.Cuts e L →
+    (∀ u ∈ L, u.On S) →
+      ∀ (P : Side → ℤ),
+        (∀ (u : Side),
+            u.image ⊆ e.image →
+              u.On S →
+                ∀ m ∈ S,
+                  ∀ (h : Sbtw ℝ u.p m u.q), P u = P { p := u.p, q := m, ne := ⋯ } + P { p := m, q := u.q, ne := ⋯ }) →
+          P e = ∑ i, P (L.get i)
+'LinkOriented.Cuts.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.Cuts.weights : ∀ {e : Side} {L : List Side} {S : Set Point} {F : Frame} {w : Side},
+  LinkOriented.Cuts e L →
+    (∀ u ∈ L, u.On S) →
+      F.Good S →
+        w.On S →
+          Disjoint e.image w.image →
+            LinkOriented.weight F e w = ∑ i, LinkOriented.weight F (L.get i) w ∧
+              LinkOriented.weight F w e = ∑ i, LinkOriented.weight F w (L.get i)
+'LinkOriented.Cuts.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.pieces : {ι : Type u_1} → (R : ι → List Side) → (k : ι) × Fin (R k).length → Side
+'LinkOriented.pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.pieces_subset : ∀ {ι : Type u_1} {a : ι → Side} {R : ι → List Side},
+  (∀ (i : ι), LinkOriented.Cuts (a i) (R i)) →
+    ∀ (i : (k : ι) × Fin (R k).length), (LinkOriented.pieces R i).image ⊆ (a i.fst).image
+'LinkOriented.pieces_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.trace_pieces : ∀ {ι : Type u_1} {a : ι → Side} {R : ι → List Side},
+  (∀ (i : ι), LinkOriented.Cuts (a i) (R i)) → LinkOriented.traceSet (LinkOriented.pieces R) = LinkOriented.traceSet a
+'LinkOriented.trace_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.cycle_pieces : ∀ {ι : Type u_1} {a : ι → Side} {R : ι → List Side} [inst : Fintype ι],
+  LinkOriented.Cycle (LinkOriented.chain a fun x => 1) →
+    (∀ (i : ι), LinkOriented.Cuts (a i) (R i)) →
+      LinkOriented.Cycle (LinkOriented.chain (LinkOriented.pieces R) fun x => 1)
+'LinkOriented.cycle_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]

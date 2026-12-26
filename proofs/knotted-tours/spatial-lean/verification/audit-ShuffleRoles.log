@@ -1,0 +1,16 @@
+@ShuffleCS.roleTag : {I : Type u_1} → {A : Type u_2} → {N : ℕ} → I × A ⊕ I × A ⊕ I × A ⊕ Fin N ↪ Fin 3 × I × A ⊕ Fin N
+'ShuffleCS.roleTag' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.roleSlot : {I : Type u_1} →
+  {A : Type u_2} →
+    {n N : ℕ} → (Fin 3 × I × A ↪ Fin n) → (I → Bool) → (I → Bool) → I × A ⊕ I × A ⊕ I × A ⊕ Fin N ↪ Fin (n + N)
+'ShuffleCS.roleSlot' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.outside_role : ∀ {I : Type u_1} {A : Type u_2} {n N : ℕ} (e : Fin 3 × I × A ↪ Fin n) (s t : I → Bool)
+  {i : Fin n}, i ∉ Set.range ⇑e → ¬∃ z, (ShuffleCS.roleSlot e s t) z = Fin.castAdd N ((ShuffleCS.slotPerm e s t) i)
+'_private.AuditShuffleRoles.0.ShuffleCS.outside_role' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.role_bits : ∀ {I : Type u_1} {A : Type u_2} {n N : ℕ} (e : Fin 3 × I × A ↪ Fin n) (s t : I → Bool)
+  (ω : Equiv.Perm (Fin n) × ShuffleCS.Unused e),
+  ∃ x,
+    ∀ (a b c : I × A → Bool) (d : Fin N → Bool),
+      have w := ShuffleCS.experiment e ω (Function.curry a, Function.curry b, Function.curry c, d, s, t);
+      Fin.append w.2.1 w.2.2 = ShuffleCS.assemble (ShuffleCS.roleSlot e s t) x a b c d
+'ShuffleCS.role_bits' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,13 @@
+@FourWalk.change : {g m : ℕ} → (FourWalk.Input g m → ℝ) → FourWalk.Both g m → ℝ
+'FourWalk.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourWalk.change_add : ∀ {g m : ℕ} (f h : FourWalk.Input g m → ℝ) (p : FourWalk.Both g m),
+  FourWalk.change (fun x => f x + h x) p = FourWalk.change f p + FourWalk.change h p
+'FourWalk.change_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourWalk.change_smul : ∀ {g m : ℕ} (c : ℝ) (f : FourWalk.Input g m → ℝ) (p : FourWalk.Both g m),
+  FourWalk.change (fun x => c * f x) p = c * FourWalk.change f p
+'FourWalk.change_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourWalk.weight : {g m : ℕ} → Fin g → FourWalk.Bits g m → ℝ
+'FourWalk.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourWalk.weight_diff : ∀ {g m : ℕ} (i : Fin g) (x y : FourWalk.Bits g m),
+  FourWalk.weight i x - FourWalk.weight i y = ∑ k, FourWalk.delta (x i k, y i k)
+'FourWalk.weight_diff' depends on axioms: [propext, Classical.choice, Quot.sound]

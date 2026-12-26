@@ -1,0 +1,43 @@
+@BlockSampling.Reads : {α : Type u_1} → Finset α → (Equiv.Perm α → ℝ) → Prop
+'BlockSampling.Reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BlockSampling.extend_pair : ∀ {α : Type u_1} {s t : Finset α},
+  Disjoint s t → ∀ (δ : Equiv.Perm α), (∀ i ∈ s, ∀ j ∈ t, δ j ≠ i) → ∃ σ, (∀ i ∈ s, σ i = i) ∧ ∀ j ∈ t, σ j = δ j
+'_private.AuditSamplingCoupling.0.BlockSampling.extend_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BlockSampling.chance : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (i j : α),
+  (Finset.univ.expect fun δ => if δ j = i then 1 else 0) = 1 / ↑(Fintype.card α)
+'_private.AuditSamplingCoupling.0.BlockSampling.chance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BlockSampling.hits : {α : Type u_1} → [DecidableEq α] → Finset α → Finset α → Equiv.Perm α → ℝ
+'_private.AuditSamplingCoupling.0.BlockSampling.hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BlockSampling.hits_nonneg : ∀ {α : Type u_1} [inst : DecidableEq α] (s t : Finset α) (δ : Equiv.Perm α),
+  0 ≤ BlockSampling.hits s t δ
+'_private.AuditSamplingCoupling.0.BlockSampling.hits_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BlockSampling.hits_ge : ∀ {α : Type u_1} [inst : DecidableEq α] {s t : Finset α} {δ : Equiv.Perm α} {i j : α},
+  i ∈ s → j ∈ t → δ j = i → 1 ≤ BlockSampling.hits s t δ
+'_private.AuditSamplingCoupling.0.BlockSampling.hits_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BlockSampling.hits_expect : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (s t : Finset α),
+  (Finset.univ.expect fun δ => BlockSampling.hits s t δ) = ↑s.card * ↑t.card / ↑(Fintype.card α)
+'_private.AuditSamplingCoupling.0.BlockSampling.hits_expect' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BlockSampling.joint_eq : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {s t : Finset α}
+  {f g : Equiv.Perm α → ℝ},
+  BlockSampling.Reads s f →
+    BlockSampling.Reads t g →
+      Disjoint s t →
+        ∀ (δ : Equiv.Perm α),
+          (∀ i ∈ s, ∀ j ∈ t, δ j ≠ i) →
+            (Finset.univ.expect fun π => f π * g (π * δ)) = Finset.univ.expect fun π => f π * g π
+'_private.AuditSamplingCoupling.0.BlockSampling.joint_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BlockSampling.mixed_mean : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] (f g : Equiv.Perm α → ℝ),
+  (Finset.univ.expect fun δ => Finset.univ.expect fun π => f π * g (π * δ)) =
+    (Finset.univ.expect fun π => f π) * Finset.univ.expect fun π => g π
+'_private.AuditSamplingCoupling.0.BlockSampling.mixed_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BlockSampling.covariance_perm : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {s t : Finset α}
+  {f g : Equiv.Perm α → ℝ},
+  BlockSampling.Reads s f →
+    BlockSampling.Reads t g →
+      Disjoint s t →
+        (∀ (π : Equiv.Perm α), f π ∈ Set.Icc 0 1) →
+          (∀ (π : Equiv.Perm α), g π ∈ Set.Icc 0 1) →
+            ((Finset.univ.expect fun π => f π * g π) -
+                (Finset.univ.expect fun π => f π) * Finset.univ.expect fun π => g π) ≤
+              ↑s.card * ↑t.card / ↑(Fintype.card α)
+'BlockSampling.covariance_perm' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,19 @@
+@Adjacency.expect_snoc : ∀ {r : ℕ} (f : Trigap.Bits (Fin (r + 1)) → ℝ),
+  (Finset.univ.expect fun u => f u) = Finset.univ.expect fun v => Finset.univ.expect fun b => f (Fin.snoc v b)
+'_private.AuditAdjacentTriangle.0.Adjacency.expect_snoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Adjacency.last_bound : ∀ {r : ℕ} (a : Fin (r + 1) → Fin (r + 1) → ℝ),
+  (∀ (j : Fin r), a (Fin.last r) j.castSucc = 0) →
+    ∀ (t R : ℝ),
+      (∀ (x : ℝ),
+          (Finset.univ.expect fun b => Trigap.factor (x + t * a (Fin.last r) (Fin.last r) * Trigap.diff b)) ≤ R) →
+        ∀ (v : Trigap.Bits (Fin r)),
+          (Finset.univ.expect fun b => ∏ j, Trigap.factor (t * ∑ i, a i j * Trigap.diff (Fin.snoc v b i))) ≤
+            (∏ j, Trigap.factor (t * ∑ i, a i.castSucc j.castSucc * Trigap.diff (v i))) * R
+'_private.AuditAdjacentTriangle.0.Adjacency.last_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Adjacency.triangle : ∀ {r : ℕ} (a : Fin r → Fin r → ℝ),
+  (∀ (i j : Fin r), j < i → a i j = 0) →
+    ∀ (t R : ℝ),
+      0 ≤ R →
+        (∀ (i : Fin r) (x : ℝ), (Finset.univ.expect fun b => Trigap.factor (x + t * a i i * Trigap.diff b)) ≤ R) →
+          (Finset.univ.expect fun u => ∏ j, Trigap.factor (t * ∑ i, a i j * Trigap.diff (u i))) ≤ R ^ r
+'Adjacency.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]

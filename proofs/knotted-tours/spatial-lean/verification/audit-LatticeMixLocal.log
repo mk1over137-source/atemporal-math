@@ -1,0 +1,59 @@
+LatticeLimit.vertexSequence : (ℕ → ProbabilityMeasure PlaneNull.Point) →
+  ((n : ℕ) → (Fin n → PlaneNull.Point) → ℤ) → ℕ → ProbabilityMeasure ℤ
+'LatticeLimit.vertexSequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.vertexLaw.local_law : ∀ {P : ℕ → ProbabilityMeasure PlaneNull.Point}
+  {A : (n : ℕ) → (Fin n → PlaneNull.Point) → ℤ} {T R : ℕ → ℝ} {ν : ProbabilityMeasure ℝ} {a b B c C K : ℝ},
+  (∀ (n : ℕ), PlaneNull.PlanesNull ↑(P n)) →
+    (∀ (n : ℕ), Measurable (A n)) →
+      Filter.Tendsto T Filter.atTop Filter.atTop →
+        Filter.Tendsto R Filter.atTop Filter.atTop →
+          Filter.Tendsto (fun n => LatticeLimit.scaled (LatticeLimit.vertexSequence P A n) (T n)) Filter.atTop
+              (nhds ν) →
+            0 < a →
+              0 < b →
+                0 < c →
+                  0 < C →
+                    (∀ᶠ (n : ℕ) in Filter.atTop,
+                        ∀ (x : Fin n → PlaneNull.Point),
+                          PlaneNull.GeneralPosition x → LatticeLimit.Decay (LatticeLimit.tourLaw (A n) x) (T n) a b B) →
+                      (∀ (n : ℕ) (x : Fin n → PlaneNull.Point),
+                          PlaneNull.GeneralPosition x → LatticeLimit.High (LatticeLimit.tourLaw (A n) x) (T n) K) →
+                        (∀ᶠ (n : ℕ) in Filter.atTop,
+                            ∀ (x : Fin n → PlaneNull.Point),
+                              PlaneNull.GeneralPosition x →
+                                ∀ (k : ℤ),
+                                  |↑k / T n| ≤ R n →
+                                    c * rexp (-C * √|↑k / T n|) ≤
+                                        T n * LatticeLimit.atom (LatticeLimit.tourLaw (A n) x) k ∧
+                                      T n * LatticeLimit.atom (LatticeLimit.tourLaw (A n) x) k ≤
+                                        C * rexp (-c * √|↑k / T n|)) →
+                          have μ := LatticeLimit.vertexSequence P A;
+                          ContDiff ℝ (↑⊤) (LatticeLimit.density ν) ∧
+                            (∀ (x : ℝ), 0 < LatticeLimit.density ν x) ∧
+                              ∫ (x : ℝ), LatticeLimit.density ν x = 1 ∧
+                                (↑ν = ℙ.withDensity fun x => ENNReal.ofReal (LatticeLimit.density ν x)) ∧
+                                  (∀ (x : ℝ),
+                                      c * rexp (-C * √|x|) ≤ LatticeLimit.density ν x ∧
+                                        LatticeLimit.density ν x ≤ C * rexp (-c * √|x|)) ∧
+                                    (∀ (j : ℕ) (ε : ℝ),
+                                        0 < ε →
+                                          ∀ᶠ (n : ℕ) in Filter.atTop,
+                                            ∀ (k : ℤ),
+                                              ‖↑(T n) ^ (j + 1) *
+                                                      LatticeLimit.difference^[j] (LatticeLimit.mass (μ n)) k -
+                                                    iteratedDeriv j (fun x => ↑(LatticeLimit.density ν x)) (↑k / T n)‖ <
+                                                ε) ∧
+                                      (∃ x,
+                                          (∀ (y : ℝ), LatticeLimit.density ν y ≤ LatticeLimit.density ν x) ∧
+                                            Filter.Tendsto (fun n => T n * LatticeLimit.largest (μ n)) Filter.atTop
+                                              (nhds (LatticeLimit.density ν x))) ∧
+                                        (∀ (k : ℕ → ℤ) (x : ℝ),
+                                            Filter.Tendsto (fun n => ↑(k n) / T n) Filter.atTop (nhds x) →
+                                              Filter.Tendsto (fun n => T n * LatticeLimit.atom (μ n) (k n)) Filter.atTop
+                                                (nhds (LatticeLimit.density ν x))) ∧
+                                          (∀ (k : ℕ),
+                                              Filter.Tendsto
+                                                (fun n => ∫ (x : ℝ), x ^ k ∂↑(LatticeLimit.scaled (μ n) (T n)))
+                                                Filter.atTop (nhds (∫ (x : ℝ), x ^ k ∂↑ν))) ∧
+                                            LatticeLimit.Indeterminate ν
+'LatticeLimit.vertexLaw.local_law' depends on axioms: [propext, Classical.choice, Quot.sound]

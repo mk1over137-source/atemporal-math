@@ -1,0 +1,64 @@
+@LinkParity.link : {α : Type u_1} → [DecidableEq α] → TriangleRank.Link α → TriangleRank.Link α
+'LinkParity.link' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.triple : ∀ {α : Type u_1} [inst : DecidableEq α] (f : Finset α → ZMod 2) {a b c : α},
+  [a, b, c].Nodup → ∑ i ∈ {a, b, c}, f ({a, b, c}.erase i) = f {b, c} + (f {a, c} + f {a, b})
+'_private.AuditLinkParity.0.LinkParity.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.tetra : ∀ {α : Type u_1} [inst : DecidableEq α] (C : TriangleRank.Link α),
+  TriangleRank.Tetra (LinkParity.link C)
+'LinkParity.tetra' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.flip_link : ∀ {α : Type u_1} [inst : DecidableEq α] (C : TriangleRank.Link α),
+  flip (LinkParity.link C) = LinkParity.link (flip C)
+'_private.AuditLinkParity.0.LinkParity.flip_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.tetra_flip : ∀ {α : Type u_1} [inst : DecidableEq α] (C : TriangleRank.Link α),
+  TriangleRank.Tetra (flip (LinkParity.link C))
+'LinkParity.tetra_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.row : {α : Type u_1} → [DecidableEq α] → TriangleRank.Link α → Finset α → α → α → α → ZMod 2
+'LinkParity.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.expand : ∀ {α : Type u_1} [inst : DecidableEq α] (C : TriangleRank.Link α) {a b c d x y : α},
+  [a, b, c].Nodup →
+    [d, x, y].Nodup →
+      LinkParity.link C {a, b, c} {d, x, y} =
+        LinkParity.row C {b, c} d x y + (LinkParity.row C {a, c} d x y + LinkParity.row C {a, b} d x y)
+'LinkParity.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.EdgeRule : {α : Type u_1} →
+  [DecidableEq α] → (α → α → ZMod 2) → (Finset α → α → ZMod 2) → TriangleRank.Link α → Prop
+'LinkParity.EdgeRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Diagram : {α : Type u_1} →
+  [DecidableEq α] → (α → α → ZMod 2) → (Finset α → α → ZMod 2) → TriangleRank.Link α → Prop
+'LinkParity.Diagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.EdgeRule.symm : ∀ {α : Type u_1} [inst : DecidableEq α] {D : α → α → ZMod 2} {W : Finset α → α → ZMod 2}
+  {C : TriangleRank.Link α},
+  LinkParity.EdgeRule D W C →
+    ∀ {a b c d x y : α},
+      [a, b, c, d, x, y].Nodup → LinkParity.link C {a, b, c} {d, x, y} = LinkParity.link C {d, x, y} {a, b, c}
+'LinkParity.EdgeRule.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.boundary : {α : Type u_1} → [DecidableEq α] → (Finset α → α → ZMod 2) → α → α → α → ZMod 2
+'_private.AuditLinkParity.0.LinkParity.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.quadruple : {α : Type u_1} → [DecidableEq α] → TriangleRank.Link α → α → α → α → α → ZMod 2
+'_private.AuditLinkParity.0.LinkParity.quadruple' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Diagram.four : ∀ {α : Type u_1} [inst : DecidableEq α] {D : α → α → ZMod 2} {W : Finset α → α → ZMod 2}
+  {C : TriangleRank.Link α},
+  LinkParity.Diagram D W C →
+    ∀ {a b c d : α},
+      [a, b, c, d].Nodup →
+        LinkParity.quadruple C a b c d =
+          1 + LinkParity.boundary W a b c + LinkParity.boundary W a b d + LinkParity.boundary W a c d +
+            LinkParity.boundary W b c d
+'_private.AuditLinkParity.0.LinkParity.Diagram.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Diagram.five : ∀ {α : Type u_1} [inst : DecidableEq α] {D : α → α → ZMod 2} {W : Finset α → α → ZMod 2}
+  {C : TriangleRank.Link α},
+  LinkParity.Diagram D W C →
+    ∀ {a b c d e : α},
+      [a, b, c, d, e].Nodup →
+        LinkParity.quadruple C a b c d + LinkParity.quadruple C a b c e + LinkParity.quadruple C a b d e +
+              LinkParity.quadruple C a c d e +
+            LinkParity.quadruple C b c d e =
+          1
+'_private.AuditLinkParity.0.LinkParity.Diagram.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Diagram.parity : ∀ {α : Type u_1} [inst : DecidableEq α] {D : α → α → ZMod 2} {W : Finset α → α → ZMod 2}
+  {C : TriangleRank.Link α}, LinkParity.Diagram D W C → TriangleRank.Parity (LinkParity.link C)
+'LinkParity.Diagram.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Diagram.rank_bound : ∀ {α : Type u_1} [inst : DecidableEq α] {D : α → α → ZMod 2}
+  {W : Finset α → α → ZMod 2} {C : TriangleRank.Link α} [inst_1 : Fintype α],
+  LinkParity.Diagram D W C → Fintype.card α ≤ 12 * TriangleRank.linkRank (LinkParity.link C) + 8
+'LinkParity.Diagram.rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

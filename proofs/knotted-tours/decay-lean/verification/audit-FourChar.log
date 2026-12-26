@@ -1,0 +1,20 @@
+FourWalk.delta_sum : ∀ (t : ℝ), ∑ b, Complex.exp (↑(2 * t * FourWalk.delta b) * Complex.I) = 4 * ↑(Real.cos t) ^ 2
+'_private.AuditFourChar.0.FourWalk.delta_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourWalk.walk_char : ∀ (m : ℕ) (t : ℝ),
+  (Finset.univ.expect fun w => Complex.exp (↑(2 * t * FourWalk.walk w) * Complex.I)) = ↑((Real.cos t ^ 2) ^ m)
+'FourWalk.walk_char' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourWalk.char_integral : ∀ (m : ℕ) (u : ℝ),
+  (Finset.univ.expect fun w => Complex.exp (↑(2 * Real.pi * u * FourWalk.product w) * Complex.I)) =
+    ↑(Finset.univ.expect fun v =>
+        (Real.cos (Real.pi * u * FourWalk.walk v.1 * FourWalk.walk v.2.1 * FourWalk.walk v.2.2) ^ 2) ^ m)
+'_private.AuditFourChar.0.FourWalk.char_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourWalk.T_eq_cos : ∀ (m : ℕ) (u : ℝ),
+  FourWalk.T m u =
+    Finset.univ.expect fun v =>
+      (Real.cos (Real.pi * u * FourWalk.walk v.1 * FourWalk.walk v.2.1 * FourWalk.walk v.2.2) ^ 2) ^ m
+'FourWalk.T_eq_cos' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourWalk.T_nonneg : ∀ (m : ℕ) (u : ℝ), 0 ≤ FourWalk.T m u
+'FourWalk.T_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourWalk.char_eq : ∀ (m : ℕ) (u : ℝ),
+  (Finset.univ.expect fun w => Complex.exp (↑(2 * Real.pi * u * FourWalk.product w) * Complex.I)) = ↑(FourWalk.T m u)
+'FourWalk.char_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

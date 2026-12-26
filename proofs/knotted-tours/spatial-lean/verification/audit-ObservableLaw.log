@@ -1,0 +1,66 @@
+TourObservable.law : ℕ → ProbabilityMeasure Point → ProbabilityMeasure ℤ
+'TourObservable.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.tour_eq : ∀ {n : ℕ} {x : Fin n → Point},
+  Projected x → tourLaw TourObservable.arrows x = finiteLaw (gauss (straight x))
+'TourObservable.tour_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.gauss_ae : ∀ {n : ℕ} {ν : ProbabilityMeasure Point},
+  PlanesNull ↑ν →
+    ∀ (ω : Perm (Fin n)),
+      (fun x => TourObservable.arrows (x ∘ ⇑ω)) =ᵐ[↑(vertexLaw (Fin n) ν)] fun x => gauss (straight x) ω
+'TourObservable.gauss_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.gauss_law : ∀ {ν : ProbabilityMeasure Point},
+  PlanesNull ↑ν →
+    ∀ (n : ℕ),
+      AEMeasurable (fun x => gauss (straight x) 1) ↑(vertexLaw (Fin n) ν) ∧
+        ((vertexLaw (Fin n) ν).map fun x => gauss (straight x) 1) = TourObservable.law n ν
+'TourObservable.gauss_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.coefficient_ae : ∀ {n : ℕ} {ν : ProbabilityMeasure Point},
+  PlanesNull ↑ν →
+    ∀ {S : List (GaussFormula.Arrow (GaussFormula.TourTime n)) → Prop}
+      {K : List (GaussFormula.Arrow (GaussFormula.TourTime n)) → Polynomial ℤ}
+      {L :
+        GaussFormula.Arrow (GaussFormula.TourTime n) →
+          List (GaussFormula.Arrow (GaussFormula.TourTime n)) → Polynomial ℤ},
+      GaussFormula.Conway S K L →
+        (∀ (x : Fin n → Point), TourObservable.Regular x → S (GaussFormula.diagram (straight x) 1)) →
+          (fun x => (K (GaussFormula.diagram (straight x) 1)).coeff 2) =ᵐ[↑(vertexLaw (Fin n) ν)] TourObservable.arrows
+'TourObservable.coefficient_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.trials_ae : ∀ {ν : ProbabilityMeasure Point},
+  PlanesNull ↑ν →
+    ∀ (n : ℕ),
+      ∀ᵐ (x : Fin n → Point) ∂↑(vertexLaw (Fin n) ν),
+        FiniteAtoms.Trials (count fun e => decide (exchange (oriented x) e ≠ 0)) (n / 8) FiniteAtoms.rate
+'TourObservable.trials_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.tour_ae : ∀ {n : ℕ} {ν : ProbabilityMeasure Point},
+  PlanesNull ↑ν →
+    ∀ {P : ProbabilityMeasure ℤ → Prop},
+      (∀ (x : Fin n → Point), TourObservable.Regular x → P (finiteLaw (gauss (straight x)))) →
+        ∀ᵐ (x : Fin n → Point) ∂↑(vertexLaw (Fin n) ν), P (tourLaw TourObservable.arrows x)
+'_private.AuditObservableLaw.0.TourObservable.tour_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.law_decay : ∀ {n : ℕ} {ν : ProbabilityMeasure Point} {T a c C : ℝ},
+  PlanesNull ↑ν →
+    (∀ (x : Fin n → Point), TourObservable.Regular x → Decay (finiteLaw (gauss (straight x))) T a c C) →
+      Decay (TourObservable.law n ν) T a c C
+'TourObservable.law_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.law_high : ∀ {n : ℕ} {ν : ProbabilityMeasure Point} {T K : ℝ},
+  PlanesNull ↑ν →
+    (∀ (x : Fin n → Point), TourObservable.Regular x → High (finiteLaw (gauss (straight x))) T K) →
+      High (TourObservable.law n ν) T K
+'TourObservable.law_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.law_smoothed : ∀ {n : ℕ} {ν : ProbabilityMeasure Point} {T c C : ℝ},
+  PlanesNull ↑ν →
+    (∀ (x : Fin n → Point), TourObservable.Regular x → Smoothed (finiteLaw (gauss (straight x))) T c C) →
+      Smoothed (TourObservable.law n ν) T c C
+'TourObservable.law_smoothed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.law_atom_le : ∀ {n : ℕ} {ν : ProbabilityMeasure Point} {T C : ℝ},
+  PlanesNull ↑ν →
+    ∀ {k : ℤ},
+      (∀ (x : Fin n → Point), TourObservable.Regular x → T * atom (finiteLaw (gauss (straight x))) k ≤ C) →
+        T * atom (TourObservable.law n ν) k ≤ C
+'TourObservable.law_atom_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.le_law_atom : ∀ {n : ℕ} {ν : ProbabilityMeasure Point} {T C : ℝ},
+  PlanesNull ↑ν →
+    ∀ {k : ℤ},
+      (∀ (x : Fin n → Point), TourObservable.Regular x → C ≤ T * atom (finiteLaw (gauss (straight x))) k) →
+        C ≤ T * atom (TourObservable.law n ν) k
+'TourObservable.le_law_atom' depends on axioms: [propext, Classical.choice, Quot.sound]

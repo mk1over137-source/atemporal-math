@@ -1,0 +1,49 @@
+@DensityEstimate.discrepancy_mean : ∀ {N : ℕ} (μ : Measure ℝ) [IsProbabilityMeasure μ],
+  0 < N → ∀ (s : ℝ), (∫ (w : Fin N → ℝ), DensityEstimate.discrepancy μ w s ∂Measure.pi fun x => μ) ≤ 1 / √↑N
+'_private.AuditDensityEstimate.0.DensityEstimate.discrepancy_mean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DensityEstimate.expected_discrepancy : ∀ {N : ℕ} {B : ℝ} (μ : Measure ℝ) [IsProbabilityMeasure μ],
+  0 < N →
+    0 ≤ B →
+      (∫ (w : Fin N → ℝ), ∫ (s : ℝ) in Icc (-B) B, DensityEstimate.discrepancy μ w s ∂Measure.pi fun x => μ) ≤
+        2 * B / √↑N
+'DensityEstimate.expected_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.bias_sampling : ∀ {N : ℕ} {B : ℝ} (μ : Measure ℝ) [IsProbabilityMeasure μ],
+  0 < N →
+    0 ≤ B →
+      ∀ {R : ℝ} {f : ℝ → ℂ},
+        (∀ (x : ℝ), ‖DensityEstimate.cut B (fun s => charFun μ (2 * π * s)) x - f x‖ ≤ R) →
+          Integrable (DensityEstimate.supError B f) (Measure.pi fun x => μ) ∧
+            (∫ (w : Fin N → ℝ), DensityEstimate.supError B f w ∂Measure.pi fun x => μ) ≤ 2 * B / √↑N + R
+'DensityEstimate.bias_sampling' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.cut_diff : ∀ {B : ℝ} (μ : Measure ℝ) [IsProbabilityMeasure μ] {A : ℝ} {ν : ProbabilityMeasure ℝ},
+  0 ≤ B →
+    (∀ s ∈ Icc (-B) B, ‖charFun μ (2 * π * s) - cyclicChar ν s‖ ≤ A) →
+      ∀ (x : ℝ),
+        ‖DensityEstimate.cut B (fun s => charFun μ (2 * π * s)) x - DensityEstimate.cut B (cyclicChar ν) x‖ ≤ 2 * B * A
+'_private.AuditDensityEstimate.0.DensityEstimate.cut_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.cutoff_bias : ∀ {B : ℝ} (μ : Measure ℝ) [IsProbabilityMeasure μ] {ν : ProbabilityMeasure ℝ}
+  {C c A : ℝ},
+  0 ≤ B →
+    0 < c →
+      0 ≤ C →
+        (∀ (s : ℝ), ‖cyclicChar ν s‖ ≤ C * rexp (-c * |s| ^ (1 / 6))) →
+          (∀ s ∈ Icc (-B) B, ‖charFun μ (2 * π * s) - cyclicChar ν s‖ ≤ A) →
+            ∀ (x : ℝ),
+              ‖DensityEstimate.cut B (fun s => charFun μ (2 * π * s)) x - ↑(density ν x)‖ ≤
+                2 * B * A + DensityEstimate.tailCost C c * rexp (-(c / 2) * B ^ (1 / 6))
+'DensityEstimate.cutoff_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.cutoff_sampling : ∀ {N : ℕ} {B : ℝ} (μ : Measure ℝ) [IsProbabilityMeasure μ] {ν : ProbabilityMeasure ℝ}
+  {C c a b : ℝ},
+  0 < N →
+    0 ≤ B →
+      0 < c →
+        0 ≤ C →
+          (∀ (s : ℝ), ‖cyclicChar ν s‖ ≤ C * rexp (-c * |s| ^ (1 / 6))) →
+            (∀ s ∈ Icc (-B) B, ‖charFun μ (2 * π * s) - cyclicChar ν s‖ ≤ a * B ^ 2 + b * B ^ 4) →
+              Integrable (DensityEstimate.supError B fun x => ↑(density ν x)) (Measure.pi fun x => μ) ∧
+                (∫ (w : Fin N → ℝ), DensityEstimate.supError B (fun x => ↑(density ν x)) w ∂Measure.pi fun x => μ) ≤
+                  2 * a * B ^ 3 + 2 * b * B ^ 5 + 2 * B / √↑N +
+                    DensityEstimate.tailCost C c * rexp (-(c / 2) * B ^ (1 / 6))
+'DensityEstimate.cutoff_sampling' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,50 @@
+@TourObservable.mass_eq : ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : Nonempty X] (v : X → ℤ) (k : ℤ),
+  FiniteAtoms.mass (fun i => ↑(v i)) ↑k = atom (finiteLaw v) k
+'_private.AuditObservableAtoms.0.TourObservable.mass_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.atom_le_star : ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : Nonempty X] (v : X → ℤ) (k : ℤ),
+  atom (finiteLaw v) k ≤ pStar fun i => ↑(v i)
+'_private.AuditObservableAtoms.0.TourObservable.atom_le_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.deterministic : ∀ {n : ℕ},
+  0 < n →
+    ∀ (k : ℤ) (x : Fin n → Point),
+      GeneralPosition x →
+        Projected x →
+          atom (finiteLaw (gauss (straight x))) k ≤ 1 - tail (n / 8) / 16 ∧
+            atom (finiteLaw (gauss (straight x))) k ≤ √(1032696 / (5 * ↑n))
+'_private.AuditObservableAtoms.0.TourObservable.deterministic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@TourObservable.estimates_of_le : ∀ {n : ℕ} {ν : ProbabilityMeasure Point} {r : ℝ},
+  0 ≤ r →
+    PlanesNull ↑ν →
+      0 < n →
+        ∀ (k : ℤ),
+          r ≤ atom (TourObservable.law n ν) k →
+            tail (n / 8) / 16 ≤ 1 - r ∧ r ^ 2 ≤ 1032696 / (5 * ↑n) ∧ (16 ≤ n → 1 / 840 < 1 - r)
+'_private.AuditObservableAtoms.0.TourObservable.estimates_of_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@TourObservable.law_estimates : ∀ {n : ℕ} {ν : ProbabilityMeasure Point},
+  PlanesNull ↑ν →
+    0 < n →
+      ∀ (k : ℤ),
+        tail (n / 8) / 16 ≤ 1 - atom (TourObservable.law n ν) k ∧
+          atom (TourObservable.law n ν) k ^ 2 ≤ 1032696 / (5 * ↑n) ∧
+            (16 ≤ n → 1 / 840 < 1 - atom (TourObservable.law n ν) k)
+'TourObservable.law_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.classProbability : {n : ℕ} →
+  ProbabilityMeasure Point → List (GaussFormula.Arrow (GaussFormula.TourTime n)) → ℝ
+'TourObservable.classProbability' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.class_le_atom : ∀ {n : ℕ} {ν : ProbabilityMeasure Point},
+  PlanesNull ↑ν →
+    ∀ (d : List (GaussFormula.Arrow (GaussFormula.TourTime n))),
+      TourObservable.classProbability ν d ≤ atom (TourObservable.law n ν) (GaussFormula.value d)
+'TourObservable.class_le_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.class_estimates : ∀ {n : ℕ} {ν : ProbabilityMeasure Point},
+  PlanesNull ↑ν →
+    0 < n →
+      ∀ (d : List (GaussFormula.Arrow (GaussFormula.TourTime n))),
+        tail (n / 8) / 16 ≤ 1 - TourObservable.classProbability ν d ∧
+          TourObservable.classProbability ν d ^ 2 ≤ 1032696 / (5 * ↑n) ∧
+            (16 ≤ n → 1 / 840 < 1 - TourObservable.classProbability ν d)
+'TourObservable.class_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]

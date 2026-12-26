@@ -1,0 +1,27 @@
+@StraightTour.step_ne : ∀ {n : ℕ} [inst : NeZero n] (ω : Equiv.Perm (Fin n)), 3 ≤ n → ∀ (i : Fin n), ω i ≠ ω (i + 1)
+'_private.AuditGraphCircle.0.StraightTour.step_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.twice_ne : ∀ {n : ℕ} [inst : NeZero n], 3 ≤ n → ∀ (i : Fin n), i + 1 + 1 ≠ i
+'_private.AuditGraphCircle.0.StraightTour.twice_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.tourArcs : {n : ℕ} →
+  [NeZero n] → (Fin n → PlaneNull.Point) → Equiv.Perm (Fin n) → C(Fin n × ↑unitInterval, PlaneNull.Point)
+'_private.AuditGraphCircle.0.StraightTour.tourArcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.arc_start : ∀ {n : ℕ} [inst : NeZero n] {x : Fin n → PlaneNull.Point} (ω : Equiv.Perm (Fin n)),
+  3 ≤ n →
+    StraightTour.Embedded x →
+      ∀ {i j : Fin n} {s t : ↑unitInterval},
+        ↑s < 1 → (StraightTour.tourArcs x ω) (i, s) = (StraightTour.tourArcs x ω) (j, t) → i = j ∨ i = j + 1
+'_private.AuditGraphCircle.0.StraightTour.arc_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.arcs_injective : ∀ {n : ℕ} [inst : NeZero n] {x : Fin n → PlaneNull.Point} (ω : Equiv.Perm (Fin n)),
+  3 ≤ n →
+    StraightTour.Embedded x →
+      ∀ (p q : Fin n × ↑unitInterval),
+        ↑p.2 < 1 → ↑q.2 < 1 → (StraightTour.tourArcs x ω) p = (StraightTour.tourArcs x ω) q → p = q
+'_private.AuditGraphCircle.0.StraightTour.arcs_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.arcs_range : ∀ {n : ℕ} [inst : NeZero n] (ω : Equiv.Perm (Fin n)) (x : Fin n → PlaneNull.Point),
+  Set.range ⇑(StraightTour.tourArcs x ω) = StraightTour.polygon x ω
+'_private.AuditGraphCircle.0.StraightTour.arcs_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.polygon_embedding : ∀ {n : ℕ} [inst : NeZero n] {x : Fin n → PlaneNull.Point},
+  3 ≤ n →
+    StraightTour.Embedded x →
+      ∀ (ω : Equiv.Perm (Fin n)), ∃ g, Topology.IsEmbedding g ∧ Set.range g = StraightTour.polygon x ω
+'StraightTour.polygon_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]

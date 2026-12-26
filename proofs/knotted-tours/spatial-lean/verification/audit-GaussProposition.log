@@ -1,0 +1,42 @@
+@GaussFormula.classMass : {n : ℕ} →
+  (Fin n → Fin n → List Step) → List (GaussFormula.Arrow (GaussFormula.TourTime n)) → ℝ
+'GaussFormula.classMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.class_le_mass : ∀ {n : ℕ} (p : Fin n → Fin n → List Step)
+  (d : List (GaussFormula.Arrow (GaussFormula.TourTime n))),
+  GaussFormula.classMass p d ≤ mass (fun ω => ↑(gauss p ω)) ↑(GaussFormula.value d)
+'GaussFormula.class_le_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.point_le_sup : ∀ {X : Type u_1} [inst : Fintype X] [Nonempty X] (f : X → ℝ) (u : ℤ), mass f ↑u ≤ pStar f
+'_private.AuditGaussProposition.0.GaussFormula.point_le_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.ClassEstimates : {n : ℕ} → (Fin n → Fin n → List Step) → Prop
+'GaussFormula.ClassEstimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.class_estimates : ∀ {n : ℕ} {p : Fin n → Fin n → List Step},
+  (Estimates fun ω => ↑(gauss p ω)) → GaussFormula.ClassEstimates p
+'GaussFormula.class_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.away_from_diagram : ∀ {n : ℕ} {p : Fin n → Fin n → List Step},
+  GaussFormula.ClassEstimates p →
+    16 ≤ n →
+      ∀ (d : List (GaussFormula.Arrow (GaussFormula.TourTime n))),
+        1 / 840 < ↑(#{ω | ¬GaussFormula.Related (GaussFormula.diagram p ω) d}) / ↑(Fintype.card (Perm (Fin n)))
+'GaussFormula.away_from_diagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.CoefficientEstimates : {n : ℕ} → (Fin n → Fin n → List Step) → Prop
+'GaussFormula.CoefficientEstimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.coefficient_estimates : ∀ {n : ℕ} {p : Fin n → Fin n → List Step},
+  (Estimates fun ω => ↑(gauss p ω)) → GaussFormula.CoefficientEstimates p
+'GaussFormula.coefficient_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.spatial_proposition : ∀ {n : ℕ},
+  0 < n →
+    ∀ (v : Fin n → Point) (g : Finset (Fin n) → List Side),
+      Function.Injective v →
+        (∀ (i j : Fin n), i ≠ j → Route (g {i, j}) (v i) (v j)) →
+          (∀ (i j k l : Fin n), [i, j, k, l].Nodup → ∀ e ∈ g {i, j}, ∀ f ∈ g {k, l}, Disjoint e.image f.image) →
+            ∃ F J p,
+              Realizes v g F J ∧
+                Travels (fun i => vertex (F.apply (v i))) (fun T => List.map F.render (g T)) J p ∧
+                  GaussFormula.ClassEstimates p ∧
+                    GaussFormula.CoefficientEstimates p ∧
+                      (16 ≤ n →
+                        ∀ (d : List (GaussFormula.Arrow (GaussFormula.TourTime n))),
+                          1 / 840 <
+                            ↑(#{ω | ¬GaussFormula.Related (GaussFormula.diagram p ω) d}) /
+                              ↑(Fintype.card (Perm (Fin n))))
+'GaussFormula.spatial_proposition' depends on axioms: [propext, Classical.choice, Quot.sound]

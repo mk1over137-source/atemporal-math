@@ -1,0 +1,28 @@
+@CassonGauss.lo : {m : ℕ} → Fin m → Fin (2 * m)
+'CassonGauss.lo' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.hi : {m : ℕ} → Fin m → Fin (2 * m)
+'CassonGauss.hi' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.interlace : {m : ℕ} → (i j : Fin m) → i < j → CassonGauss.Quad (Fin (2 * m))
+'_private.AuditCassonGaussPacking.0.CassonGauss.interlace' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.apart : ∀ {m : ℕ} {i j k l : Fin m} (h : i < j) (g : k < l),
+  j < k → Disjoint (CassonGauss.slots (CassonGauss.interlace i j h)) (CassonGauss.slots (CassonGauss.interlace k l g))
+'_private.AuditCassonGaussPacking.0.CassonGauss.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.nonzero : ∀ {m : ℕ} {A : Finset (Fin (2 * m)) → ℝ} {R : Exchange.Cube (Fin (2 * m))}
+  {X Y : Fin (2 * m) → Fin (2 * m) → Bool → Bool → ℝ},
+  CassonGauss.Short R →
+    A = (R + CassonGauss.ordered X Y) ∘ PassageAtoms.state →
+      ∀ {i j : Fin m} (h : i < j),
+        CassonGauss.mixed (X (CassonGauss.lo i) (CassonGauss.hi i)) ≠ 0 →
+          CassonGauss.mixed (Y (CassonGauss.lo j) (CassonGauss.hi j)) ≠ 0 →
+            MixedWalsh.diff A (CassonGauss.slots (CassonGauss.interlace i j h)) ∅ ≠ 0
+'_private.AuditCassonGaussPacking.0.CassonGauss.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.faces : ∀ {m : ℕ} {A : Finset (Fin (2 * m)) → ℝ} {R : Exchange.Cube (Fin (2 * m))}
+  {X Y : Fin (2 * m) → Fin (2 * m) → Bool → Bool → ℝ},
+  CassonGauss.Short R →
+    A = (R + CassonGauss.ordered X Y) ∘ PassageAtoms.state →
+      ∀ (S : Finset (Fin m)),
+        (∀ i ∈ S,
+            CassonGauss.mixed (X (CassonGauss.lo i) (CassonGauss.hi i)) ≠ 0 ∧
+              CassonGauss.mixed (Y (CassonGauss.lo i) (CassonGauss.hi i)) ≠ 0) →
+          MixedWalsh.Faces A S.card
+'CassonGauss.faces' depends on axioms: [propext, Classical.choice, Quot.sound]

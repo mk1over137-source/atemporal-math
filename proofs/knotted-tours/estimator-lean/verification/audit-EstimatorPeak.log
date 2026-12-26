@@ -1,0 +1,18 @@
+@DensityEstimate.samplePeak : {N : ℕ} → ℝ → (Fin N → ℝ) → ℝ
+'DensityEstimate.samplePeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.estimate_bdd : ∀ {N : ℕ} (B : ℝ) (w : Fin N → ℝ),
+  BddAbove (range fun x => (DensityEstimate.estimate B w x).re)
+'_private.AuditEstimatorPeak.0.DensityEstimate.estimate_bdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.measurable_samplePeak : ∀ {N : ℕ} (B : ℝ), Measurable (DensityEstimate.samplePeak B)
+'DensityEstimate.measurable_samplePeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.samplePeak_error : ∀ {N : ℕ} {B R : ℝ} {w : Fin N → ℝ} {f : ℝ → ℝ},
+  (∀ (x : ℝ), |(DensityEstimate.estimate B w x).re - f x| ≤ R) → |DensityEstimate.samplePeak B w - ⨆ x, f x| ≤ R
+'DensityEstimate.samplePeak_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.expected_zero_peak : ∀ {N : ℕ} {μ : Measure ℝ} {B R : ℝ} {f : ℝ → ℝ},
+  Integrable (DensityEstimate.supError B fun x => ↑(f x)) (Measure.pi fun x => μ) →
+    (∀ (w : Fin N → ℝ) (x : ℝ),
+        ‖DensityEstimate.estimate B w x - ↑(f x)‖ ≤ DensityEstimate.supError B (fun y => ↑(f y)) w) →
+      (∫ (w : Fin N → ℝ), DensityEstimate.supError B (fun x => ↑(f x)) w ∂Measure.pi fun x => μ) ≤ R →
+        (∫ (w : Fin N → ℝ), |(DensityEstimate.estimate B w 0).re - f 0| ∂Measure.pi fun x => μ) ≤ R ∧
+          (∫ (w : Fin N → ℝ), |DensityEstimate.samplePeak B w - ⨆ x, f x| ∂Measure.pi fun x => μ) ≤ R
+'DensityEstimate.expected_zero_peak' depends on axioms: [propext, Classical.choice, Quot.sound]

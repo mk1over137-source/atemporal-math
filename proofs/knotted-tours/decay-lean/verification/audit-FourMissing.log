@@ -1,0 +1,11 @@
+@ShuffleCS.cube_of_zero : ∀ {n : ℕ} {X : Fin n → Type u_1} (f : ((i : Fin n) → X i) → ℝ),
+  (∀ (x : (i : Fin n) → X i), f x = 0) → ∀ (p : (i : Fin n) → X i × X i), ShuffleCS.cube f p = 0
+'_private.AuditFourMissing.0.ShuffleCS.cube_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.cube_missing : ∀ {n : ℕ} {X : Fin n → Type u_1} (f : ((i : Fin n) → X i) → ℝ) (j : Fin n),
+  (∀ (x y : (i : Fin n) → X i), (∀ (i : Fin n), i ≠ j → x i = y i) → f x = f y) →
+    ∀ (p : (i : Fin n) → X i × X i), ShuffleCS.cube f p = 0
+'ShuffleCS.cube_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourWalk.missing : ∀ {g m : ℕ} (f : FourWalk.Input g m → ℝ) (j : Fin 4),
+  (∀ (x y : FourWalk.Input g m), (∀ (i : Fin 4), i ≠ j → x i = y i) → f x = f y) →
+    ∀ (p : FourWalk.Both g m), ShuffleCS.cube f p = 0
+'FourWalk.missing' depends on axioms: [propext, Classical.choice, Quot.sound]

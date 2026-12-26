@@ -1,0 +1,46 @@
+@EightTrials.index : {n : ℕ} → Fin (n / 8) → Fin 8 → Fin n
+'_private.AuditEightTrials.0.EightTrials.index' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.index_eq : ∀ {n : ℕ} {i k : Fin (n / 8)} {x y : Fin 8},
+  EightTrials.index i x = EightTrials.index k y → i = k ∧ x = y
+'_private.AuditEightTrials.0.EightTrials.index_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.positions : {n : ℕ} → Fin (n / 8) → Fin 8 ↪ Fin n
+'EightTrials.positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.labels : {n : ℕ} → Fin (n / 8) → Perm (Fin n) → Fin 8 ↪ Fin n
+'EightTrials.labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.shuffle : {n : ℕ} → Fin (n / 8) → Perm (Fin 8) → Perm (Perm (Fin n))
+'_private.AuditEightTrials.0.EightTrials.shuffle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.shuffled : ∀ {n : ℕ} {i : Fin (n / 8)} {σ : Perm (Fin 8)} {ω : Perm (Fin n)},
+  EightTrials.labels i ((EightTrials.shuffle i σ) ω) = (Equiv.toEmbedding σ).trans (EightTrials.labels i ω)
+'_private.AuditEightTrials.0.EightTrials.shuffled' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.not_shuffled : ∀ {n : ℕ} {i k : Fin (n / 8)} {σ : Perm (Fin 8)} {ω : Perm (Fin n)},
+  i ≠ k → EightTrials.labels k ((EightTrials.shuffle i σ) ω) = EightTrials.labels k ω
+'_private.AuditEightTrials.0.EightTrials.not_shuffled' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.count : {n : ℕ} → ((Fin 8 ↪ Fin n) → Bool) → ℕ → Perm (Fin n) → ℕ
+'EightTrials.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.count_step : ∀ {n : ℕ} (good : (Fin 8 ↪ Fin n) → Bool) (i : Fin (n / 8)) (ω : Perm (Fin n)),
+  EightTrials.count good (↑i + 1) ω = EightTrials.count good (↑i) ω + (good (EightTrials.labels i ω)).toNat
+'_private.AuditEightTrials.0.EightTrials.count_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.earlier : ∀ {n : ℕ} (good : (Fin 8 ↪ Fin n) → Bool) (i : Fin (n / 8)) (σ : Perm (Fin 8))
+  (ω : Perm (Fin n)), EightTrials.count good (↑i) ((EightTrials.shuffle i σ) ω) = EightTrials.count good (↑i) ω
+'_private.AuditEightTrials.0.EightTrials.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.LocalRate : {n : ℕ} → {D : Type u_1} → [Fintype D] → ((Fin 8 ↪ Fin n) → Bool) → (D → Perm (Fin 8)) → Prop
+'EightTrials.LocalRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.average : ∀ {D : Type u_1} [inst : Fintype D] {Ω : Type u_2} [inst_1 : Fintype Ω] [Nonempty D]
+  (T : D → Perm Ω) (A B : Ω → Prop) [inst_3 : DecidablePred A] [inst_4 : DecidablePred B],
+  (∀ (d : D) (ω : Ω), A ((T d) ω) ↔ A ω) →
+    (∀ (ω : Ω), ↑rate * ↑(Fintype.card D) ≤ ↑(#{d | B ((T d) ω)})) → ↑rate * ↑(#{ω | A ω}) ≤ ↑(#{ω | A ω ∧ B ω})
+'EightTrials.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.conditional : ∀ {n : ℕ} {D : Type u_1} [inst : Fintype D] {good : (Fin 8 ↪ Fin n) → Bool} [Nonempty D]
+  {R : D → Perm (Fin 8)},
+  EightTrials.LocalRate good R →
+    ∀ (i : Fin (n / 8)) (k : ℕ),
+      ↑rate * ↑(#{ω | EightTrials.count good (↑i) ω = k}) ≤
+        ↑(#{ω | EightTrials.count good (↑i) ω = k ∧ k < EightTrials.count good (↑i + 1) ω})
+'_private.AuditEightTrials.0.EightTrials.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.trials : ∀ {n : ℕ} {D : Type u_1} [inst : Fintype D] {good : (Fin 8 ↪ Fin n) → Bool} [Nonempty D]
+  {R : D → Perm (Fin 8)}, EightTrials.LocalRate good R → Trials (EightTrials.count good) (n / 8) rate
+'EightTrials.trials' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.trials_of_orderings : ∀ {n : ℕ} {good : (Fin 8 ↪ Fin n) → Bool},
+  (∀ (e : Fin 8 ↪ Fin n), 6400 ≤ #{σ | good ((Equiv.toEmbedding σ).trans e) = true}) →
+    Trials (EightTrials.count good) (n / 8) rate
+'EightTrials.trials_of_orderings' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,22 @@
+@StraightTour.kind : {n : ℕ} →
+  [inst : NeZero n] → (Fin n → Point) → StraightTour.Cyclic n → Quotient StraightTour.ambientSetoid
+'StraightTour.kind' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.kind_eq : ∀ {n : ℕ} [inst : NeZero n] (x : Fin n → Point) (ω τ : StraightTour.Cyclic n),
+  StraightTour.kind x ω = StraightTour.kind x τ ↔
+    StraightTour.Ambient (StraightTour.polygon x ↑ω) (StraightTour.polygon x ↑τ)
+'StraightTour.kind_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.fraction : {n : ℕ} → [NeZero n] → (Fin n → Point) → Set Point → ℝ
+'StraightTour.fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.fraction_le : ∀ {n : ℕ} [inst : NeZero n] (x : Fin n → Point) {F : Set Point → ℤ},
+  StraightTour.Invariant F → ∀ (U : Set Point), StraightTour.fraction x U ≤ largest (StraightTour.cyclicLaw x F)
+'StraightTour.fraction_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+StraightTour.class_bounds : ∃ C,
+  0 < C ∧
+    ∀ (n : ℕ) [inst : NeZero n],
+      3 ≤ n →
+        ∀ (x : Fin n → Point),
+          StraightTour.Embedded x →
+            (∃ F, StraightTour.Invariant F ∧ StraightTour.Represented n F) →
+              (∀ (U : Set Point), StraightTour.fraction x U ≤ C / ↑n ^ 2) ∧
+                ↑n ^ 2 ≤ C * ↑(Nat.card ↑(Set.range (StraightTour.kind x)))
+'StraightTour.class_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

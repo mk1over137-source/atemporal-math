@@ -1,0 +1,16 @@
+@EightTrials.transpose : {α : Type u_1} → EightTrials.Cross α → EightTrials.Cross α
+'EightTrials.transpose' does not depend on any axioms
+@EightTrials.Reciprocal : {n : ℕ} → EightTrials.Cross (Fin n) → Prop
+'EightTrials.Reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.EndpointRule : {α : Type u_1} → EightTrials.Cross α → Prop
+'EightTrials.EndpointRule' does not depend on any axioms
+@EightTrials.line : ∀ {α : Type u_1} {A : EightTrials.Cross α} {F G : α → α → α → ℤ},
+  (∀ (a b c d : α), [a, b, c, d].Nodup → A a b c d - A c d a b = F a b c - F a b d + (G c d a - G c d b)) →
+    ∀ (x : Fin 4 → α) (c d : α),
+      (∀ (i j : Fin 4), i ≠ j → [x i, x j, c, d].Nodup) →
+        EightTrials.cycle A x c d - EightTrials.cycle (EightTrials.transpose A) x c d =
+          EightTrials.cycle F x c - EightTrials.cycle F x d
+'_private.AuditEightTrialsReciprocal.0.EightTrials.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.reciprocal : ∀ {n : ℕ} {A : EightTrials.Cross (Fin n)},
+  EightTrials.EndpointRule A → EightTrials.Reciprocal A
+'EightTrials.reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]

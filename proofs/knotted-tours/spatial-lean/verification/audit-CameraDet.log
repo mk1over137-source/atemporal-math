@@ -1,0 +1,11 @@
+TourObservable.det3 : Point → Point → Point → ℝ
+'TourObservable.det3' depends on axioms: [propext, Classical.choice, Quot.sound]
+TourObservable.det3_of_independent : ∀ (v : Fin 3 → Point),
+  LinearIndependent ℝ v → TourObservable.det3 (v 0) (v 1) (v 2) ≠ 0
+'_private.AuditCameraDet.0.TourObservable.det3_of_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@TourObservable.det3_ne : ∀ {n : ℕ} {x : Fin n → Point},
+  GeneralPosition x →
+    ∀ {i j k l : Fin n}, [i, j, k, l].Nodup → TourObservable.det3 (x j - x i) (x k - x i) (x l - x i) ≠ 0
+'TourObservable.det3_ne' depends on axioms: [propext, Classical.choice, Quot.sound]

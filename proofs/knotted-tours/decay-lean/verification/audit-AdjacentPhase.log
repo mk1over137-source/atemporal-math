@@ -1,0 +1,14 @@
+Adjacency.shifted_mean : ∀ (t x : ℝ),
+  (Finset.univ.expect fun b => Trigap.factor (x + t * Trigap.diff b)) =
+    1 / 2 + Real.cos (2 * Real.pi * x) * Trigap.factor t / 2
+'_private.AuditAdjacentPhase.0.Adjacency.shifted_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Adjacency.deficit : ∀ (t : ℝ), 4 * |t - ↑(round t)| ^ 2 ≤ 1 - Trigap.factor t
+'_private.AuditAdjacentPhase.0.Adjacency.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Adjacency.shifted : ∀ (t x : ℝ),
+  (Finset.univ.expect fun b => Trigap.factor (x + t * Trigap.diff b)) ≤ Real.exp (-2 * |t - ↑(round t)| ^ 2)
+'Adjacency.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Adjacency.signed : ∀ {a : ℝ},
+  a = 1 ∨ a = -1 →
+    ∀ (t x : ℝ),
+      (Finset.univ.expect fun b => Trigap.factor (x + t * a * Trigap.diff b)) ≤ Real.exp (-2 * |t - ↑(round t)| ^ 2)
+'Adjacency.signed' depends on axioms: [propext, Classical.choice, Quot.sound]

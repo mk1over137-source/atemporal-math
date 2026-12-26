@@ -1,0 +1,19 @@
+@DyadicPack.close : {r N : ℕ} → ℝ → (Fin r → Fin N → ℝ) → (Fin r → ℤ) → Fin N → Prop
+'DyadicPack.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.column_miss : ∀ {r N M : ℕ} {X θ ε : ℝ} (hN : 0 < N),
+  0 < X →
+    0 < θ →
+      -Real.log θ ≤ 4 * X ^ 2 * (ε * ↑N) →
+        ∀ {t : Fin r → Fin N → ℝ} {u : Fin r → ℤ},
+          u ∈ DyadicPack.heavy θ M t →
+            ((DyadicPack.Law.uniform N hN).avg fun j => DyadicPack.flag ¬DyadicPack.close X t u j) ≤ ε
+'DyadicPack.column_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.residue_near : ∀ {k : ℕ} {X : ℝ} (p : ZMod (2 ^ k)) (a : ℤ),
+  Trigap.torus (DyadicPack.frequency p * ↑a) ≤ X → DyadicPack.Near p ⌊2 ^ k * X⌋₊ ↑a
+'DyadicPack.residue_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.lift_pool : ∀ {I : Type u_1} {r N k : ℕ} (C : I → Fin N → ℤ) (s : Fin r → I) (b : Fin r → Fin N)
+  (p : ZMod (2 ^ k)) (θ X : ℝ) (M : ℕ),
+  have t := DyadicPack.restricted C s (DyadicPack.frequency p);
+  DyadicPack.Pool p (DyadicPack.submatrix C s b).transpose M ⌊2 ^ k * X⌋₊
+    (DyadicPack.kept (DyadicPack.heavy θ M t) (DyadicPack.close X t) b)
+'DyadicPack.lift_pool' depends on axioms: [propext, Classical.choice, Quot.sound]

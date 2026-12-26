@@ -1,0 +1,28 @@
+@ShuffleCS.positions : {A : Type u_1} →
+  {B : Type u_2} → {C : Type u_3} → {D : Type u_4} → {ι : Type u_5} → (A ⊕ B ⊕ C ⊕ D ↪ ι) → A → B → C → D → List ι
+'ShuffleCS.positions' does not depend on any axioms
+@ShuffleCS.positions_nodup : ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} {D : Type u_4} {ι : Type u_5}
+  (e : A ⊕ B ⊕ C ⊕ D ↪ ι) (i : A) (j : B) (k : C) (l : D), (ShuffleCS.positions e i j k l).Nodup
+'ShuffleCS.positions_nodup' depends on axioms: [propext]
+@ShuffleCS.restriction : ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} {D : Type u_4} {ι : Type u_5}
+  [inst : DecidableEq A] [inst_1 : DecidableEq B] [inst_2 : DecidableEq C] [inst_3 : DecidableEq D]
+  [inst_4 : LinearOrder ι] (e : A ⊕ B ⊕ C ⊕ D ↪ ι) (x : ι → Bool) (f : Exchange.Cube ι) (i : A) (j : B) (k : C) (l : D)
+  (a : A → Bool) (b : B → Bool) (c : C → Bool) (d : D → Bool),
+  (ShuffleCS.delta (ShuffleCS.edge l d))
+      ((ShuffleCS.delta (ShuffleCS.edge k c))
+        ((ShuffleCS.delta (ShuffleCS.edge j b))
+          ((ShuffleCS.delta (ShuffleCS.edge i a)) fun x₁ x₂ x₃ x₄ => f (ShuffleCS.assemble e x x₁ x₂ x₃ x₄)))) =
+    (Exchange.diff (ShuffleCS.positions e i j k l)) f (ShuffleCS.assemble e x a b c d)
+'ShuffleCS.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.of_ordered : ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} {D : Type u_4} {ι : Type u_5}
+  [inst : DecidableEq A] [inst_1 : DecidableEq B] [inst_2 : DecidableEq C] [inst_3 : DecidableEq D]
+  [inst_4 : LinearOrder ι] (e : A ⊕ B ⊕ C ⊕ D ↪ ι) (x : ι → Bool) [inst_5 : Fintype ι] {R : Exchange.Cube ι}
+  {X Y : ι → ι → Bool → Bool → ℝ},
+  Short R →
+    ∀ (K : A → B → C → D → ℝ),
+      (∀ (i : A) (j : B) (k : C) (l : D),
+          ∃ q,
+            (ShuffleCS.positions e i j k l).toFinset = slots q ∧
+              mixed (X (q 0) (q 2)) * mixed (Y (q 1) (q 3)) = K i j k l) →
+        ShuffleCS.Entries (fun a b c d => (R + ordered X Y) (ShuffleCS.assemble e x a b c d)) K
+'ShuffleCS.of_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]

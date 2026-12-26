@@ -1,0 +1,58 @@
+@LinkOriented.blockSides : {n : ℕ} → (Finset (Fin n) → List Side) → (Fin 4 → Fin n) → Set Side
+'LinkOriented.blockSides' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.Drawing.cycle_support : ∀ {n : ℕ} {v : Fin n → Point} {g : Finset (Fin n) → List Side}
+  {J : Fin n → Fin n → LinkOriented.Chain},
+  LinkOriented.Drawing v g J →
+    ∀ {x : Fin 4 → Fin n}, Function.Injective x → LinkOriented.Supported (cycle J x) (LinkOriented.blockSides g x)
+'LinkOriented.Drawing.cycle_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.Drawing.cycle_closed : ∀ {n : ℕ} {v : Fin n → Point} {g : Finset (Fin n) → List Side}
+  {J : Fin n → Fin n → LinkOriented.Chain},
+  LinkOriented.Drawing v g J → ∀ {x : Fin 4 → Fin n}, Function.Injective x → LinkOriented.Cycle (cycle J x)
+'LinkOriented.Drawing.cycle_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.pair_cycles : ∀ {n : ℕ} (F : Frame) (J : Fin n → Fin n → LinkOriented.Chain) (x y : Fin 4 → Fin n),
+  LinkOriented.pairing F (cycle J x) (cycle J y) = cycle (cycle (pathCross (LinkOriented.projectDrawing F J)) x) y
+'_private.AuditLinkSignedExchange.0.LinkOriented.pair_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.Drawing.exchange_independent : ∀ {n : ℕ} {v : Fin n → Point} {g : Finset (Fin n) → List Side}
+  {J : Fin n → Fin n → LinkOriented.Chain} {S : Set Point},
+  (∀ (t : Finset (Fin n)), ∀ e ∈ g t, e.On S) →
+    (∀ (i j k l : Fin n), [i, j, k, l].Nodup → ∀ e ∈ g {i, j}, ∀ f ∈ g {k, l}, Disjoint e.image f.image) →
+      LinkOriented.Drawing v g J →
+        S.Finite →
+          ∀ {F G : Frame},
+            F.Good S →
+              G.Good S →
+                ∀ (a : Fin 8 ↪ Fin n),
+                  exchange (pathCross (LinkOriented.projectDrawing F J)) a =
+                    exchange (pathCross (LinkOriented.projectDrawing G J)) a
+'LinkOriented.Drawing.exchange_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.corners : {n : ℕ} → (Fin n → Point) → (Finset (Fin n) → List Side) → Set Point
+'LinkOriented.corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.finite_corners : ∀ {n : ℕ} (v : Fin n → Point) (g : Finset (Fin n) → List Side),
+  (LinkOriented.corners v g).Finite
+'LinkOriented.finite_corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.on_corners : ∀ {n : ℕ} (v : Fin n → Point) (g : Finset (Fin n) → List Side) (T : Finset (Fin n)),
+  ∀ e ∈ g T, e.On (LinkOriented.corners v g)
+'LinkOriented.on_corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.projected_regular : ∀ {n : ℕ} {v : Fin n → Point} {g : Finset (Fin n) → List Side} {F : Frame}
+  {J : Fin n → Fin n → Eval},
+  Realizes v g F J →
+    ∀ (i j k l : Fin n),
+      [i, j, k, l].Nodup → ∀ e ∈ List.map F.render (g {i, j}), ∀ f ∈ List.map F.render (g {k, l}), e.Regular f
+'_private.AuditLinkSignedExchange.0.LinkOriented.projected_regular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LinkOriented.spatial_trials : ∀ {n : ℕ} {v : Fin n → Point} {g : Finset (Fin n) → List Side},
+  (∀ (i j k l : Fin n), [i, j, k, l].Nodup → ∀ e ∈ g {i, j}, ∀ f ∈ g {k, l}, Disjoint e.image f.image) →
+    Function.Injective v →
+      (∀ (i j : Fin n), i ≠ j → Route (g {i, j}) (v i) (v j)) →
+        ∃ J L,
+          LinkOriented.Drawing v g J ∧
+            (∃ F, F.Good (LinkOriented.corners v g)) ∧
+              (∀ (F : Frame),
+                  F.Good (LinkOriented.corners v g) →
+                    Realizes v g F (LinkOriented.projectDrawing F J) ∧
+                      Reciprocal (pathCross (LinkOriented.projectDrawing F J)) ∧
+                        exchange (pathCross (LinkOriented.projectDrawing F J)) = L) ∧
+                (∀ (e : Fin 8 ↪ Fin n), 6400 ≤ {σ | L ((Equiv.toEmbedding σ).trans e) ≠ 0}.card) ∧
+                  FiniteAtoms.Trials (count fun e => decide (L e ≠ 0)) (n / 8) FiniteAtoms.rate
+'LinkOriented.spatial_trials' depends on axioms: [propext, Classical.choice, Quot.sound]

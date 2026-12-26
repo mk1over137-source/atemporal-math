@@ -1,0 +1,36 @@
+@BlockSampling.slot : {n : ℕ} → Fin (n / 4) → Fin 4 → Fin n
+'BlockSampling.slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+BlockSampling.Record : ℕ → Type
+'BlockSampling.Record' depends on axioms: [propext, Quot.sound]
+@BlockSampling.record : {n : ℕ} → Equiv.Perm (Fin n) → Fin (n / 4) → BlockSampling.Record n
+'BlockSampling.record' depends on axioms: [propext, Classical.choice, Quot.sound]
+BlockSampling.slots : (n : ℕ) → Finset (Fin (n / 4)) → Finset (Fin n)
+'BlockSampling.slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BlockSampling.slots_card : ∀ {n d : ℕ} {s : Finset (Fin (n / 4))},
+  s ∈ BlockSampling.choices (n / 4) d → (BlockSampling.slots n s).card ≤ 4 * d
+'BlockSampling.slots_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BlockSampling.slots_disjoint : ∀ {n : ℕ} {s t : Finset (Fin (n / 4))},
+  Disjoint s t → Disjoint (BlockSampling.slots n s) (BlockSampling.slots n t)
+'BlockSampling.slots_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BlockSampling.blockEvent : {n : ℕ} →
+  ((s : Finset (Fin (n / 4))) → Set (↥s → BlockSampling.Record n)) → Finset (Fin (n / 4)) → Set (Equiv.Perm (Fin n))
+'BlockSampling.blockEvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BlockSampling.reads_blocks : ∀ {n : ℕ} (A : (s : Finset (Fin (n / 4))) → Set (↥s → BlockSampling.Record n))
+  (s : Finset (Fin (n / 4))), BlockSampling.Reads (BlockSampling.slots n s) ((BlockSampling.blockEvent A s).indicator 1)
+'BlockSampling.reads_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BlockSampling.block_sampling_exact : ∀ {n d : ℕ} (A : (s : Finset (Fin (n / 4))) → Set (↥s → BlockSampling.Record n))
+  {ρ : ℝ},
+  0 < ρ →
+    (∀ s ∈ BlockSampling.choices (n / 4) d, ρ ≤ BlockSampling.uniform (BlockSampling.blockEvent A s)) →
+      BlockSampling.uniform
+          {σ | BlockSampling.successes d (BlockSampling.blockEvent A) σ < ρ / 2 * ↑((n / 4).choose d)} ≤
+        4 * (↑(4 * d) ^ 2 / ↑n + ↑d ^ 2 / ↑(n / 4)) / ρ ^ 2
+'BlockSampling.block_sampling_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BlockSampling.block_sampling : ∀ {n d : ℕ} (A : (s : Finset (Fin (n / 4))) → Set (↥s → BlockSampling.Record n))
+  {ρ : ℝ},
+  0 < ρ →
+    (∀ s ∈ BlockSampling.choices (n / 4) d, ρ ≤ BlockSampling.uniform (BlockSampling.blockEvent A s)) →
+      BlockSampling.uniform
+          {σ | BlockSampling.successes d (BlockSampling.blockEvent A) σ < ρ / 2 * ↑((n / 4).choose d)} ≤
+        20 * ↑d ^ 2 / ρ ^ 2 / ↑(n / 4)
+'BlockSampling.block_sampling' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,15 @@
+@LatticeLimit.maximum_of_upper : ∀ {f : ℝ → ℝ},
+  Continuous f → 0 < f 0 → ∀ {c C : ℝ}, 0 < c → (∀ (x : ℝ), f x ≤ C * Real.exp (-c * √|x|)) → ∃ x, ∀ (y : ℝ), f y ≤ f x
+'LatticeLimit.maximum_of_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.largest : MeasureTheory.ProbabilityMeasure ℤ → ℝ
+'LatticeLimit.largest' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.atom_le : ∀ (μ : MeasureTheory.ProbabilityMeasure ℤ) (k : ℤ),
+  LatticeLimit.atom μ k ≤ LatticeLimit.largest μ
+'_private.AuditLatticePeak.0.LatticeLimit.atom_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.LocalApprox.peak : ∀ {T : ℕ → ℝ} {μ : ℕ → MeasureTheory.ProbabilityMeasure ℤ} {f : ℝ → ℝ},
+  LatticeLimit.LocalApprox T μ f →
+    Continuous f →
+      Filter.Tendsto T Filter.atTop Filter.atTop →
+        ∀ {x : ℝ},
+          (∀ (y : ℝ), f y ≤ f x) → Filter.Tendsto (fun n => T n * LatticeLimit.largest (μ n)) Filter.atTop (nhds (f x))
+'LatticeLimit.LocalApprox.peak' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+FourWalk.copies : (g m : ℕ) → (Fin 4 → (Fin g → Fin m → Bool) × (Fin g → Fin m → Bool)) ≃ (Fin g → FourWalk.Quad m)
+'FourWalk.copies' depends on axioms: [propext, Quot.sound]
+@FourWalk.copies_product : ∀ {g m : ℕ} (p : Fin 4 → (Fin g → Fin m → Bool) × (Fin g → Fin m → Bool)) (i : Fin g),
+  FourWalk.product ((FourWalk.copies g m) p i) = ∏ j, ∑ k, FourWalk.delta ((p j).1 i k, (p j).2 i k)
+'FourWalk.copies_product' depends on axioms: [propext, Classical.choice, Quot.sound]

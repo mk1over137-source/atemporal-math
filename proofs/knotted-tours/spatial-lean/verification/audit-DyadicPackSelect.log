@@ -1,0 +1,50 @@
+@DyadicPack.retained_size : ∀ {N r M : ℕ} {θ X D δ : ℝ},
+  0 < r →
+    0 < M →
+      0 < θ →
+        2 * D ^ r ≤ θ →
+          16 * θ * (6 * ↑r) ^ r ≤ δ →
+            ∀ {t : Fin r → Fin N → ℝ},
+              δ / 2 ≤ DyadicPack.chance M t →
+                ∀ (b : Fin r → Fin N),
+                  (DyadicPack.heavy θ M t).card ≤
+                      2 * (DyadicPack.kept (DyadicPack.heavy θ M t) (DyadicPack.close X t) b).card →
+                    ⌈(D * ↑M) ^ r⌉₊ ≤ (DyadicPack.kept (DyadicPack.heavy θ M t) (DyadicPack.close X t) b).card
+'_private.AuditDyadicPackSelect.0.DyadicPack.retained_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.common_columns : ∀ {I : Type u_1} {N r M k h : ℕ} {η θ X D δ α : ℝ},
+  0 < r →
+    0 < M →
+      0 < N →
+        0 ≤ η →
+          8 * ↑r * η < α / 2 →
+            0 < X →
+              0 < θ →
+                -Real.log θ ≤ 4 * X ^ 2 * (η * ↑N) →
+                  2 * D ^ r ≤ θ →
+                    16 * θ * (6 * ↑r) ^ r ≤ δ →
+                      ∀ {C : I → Fin N → ℤ} {s : Fin r → I} {p p' : ZMod (2 ^ k)},
+                        α / 2 ≤ DyadicPack.score C h s →
+                          δ / 2 ≤ DyadicPack.chance M (DyadicPack.restricted C s (DyadicPack.frequency p)) →
+                            δ / 2 ≤ DyadicPack.chance M (DyadicPack.restricted C s (DyadicPack.frequency p')) →
+                              ∃ A U V,
+                                ¬2 ^ (h + 1) ∣ A.det ∧
+                                  ⌈(D * ↑M) ^ r⌉₊ ≤ U.card ∧
+                                    ⌈(D * ↑M) ^ r⌉₊ ≤ V.card ∧
+                                      DyadicPack.Pool p A M ⌊2 ^ k * X⌋₊ U ∧ DyadicPack.Pool p' A M ⌊2 ^ k * X⌋₊ V
+'_private.AuditDyadicPackSelect.0.DyadicPack.common_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.extract : ∀ {I : Type u_1} {N r M h : ℕ} {η θ X D δ α : ℝ} [inst : Fintype I] (k : ℕ),
+  0 < r →
+    0 < M →
+      0 < N →
+        0 ≤ η →
+          8 * ↑r * η < α / 2 →
+            0 < X →
+              0 < θ →
+                -Real.log θ ≤ 4 * X ^ 2 * (η * ↑N) →
+                  2 * D ^ r ≤ θ →
+                    16 * θ * (6 * ↑r) ^ r ≤ δ →
+                      ∀ {w : DyadicPack.Law I} {C : I → Fin N → ℤ},
+                        α ≤ (w.iid r).avg (DyadicPack.score C h) →
+                          DyadicPack.Common (DyadicPack.layer (DyadicPack.exceptional w C M η δ) k) r h M ⌊2 ^ k * X⌋₊
+                            ⌈(D * ↑M) ^ r⌉₊
+'DyadicPack.extract' depends on axioms: [propext, Classical.choice, Quot.sound]

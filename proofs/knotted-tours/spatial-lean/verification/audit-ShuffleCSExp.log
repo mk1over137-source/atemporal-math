@@ -1,0 +1,27 @@
+@ShuffleCS.marked : {A : Type u_1} →
+  {B : Type u_2} → {C : Type u_3} → [Fintype A] → [Fintype B] → [Fintype C] → ℝ → (A → B → C → ℝ) → Finset (A × B × C)
+'ShuffleCS.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.marked_mass : ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} [inst : Fintype A] [inst_1 : Fintype B]
+  [inst_2 : Fintype C] {M : ℝ}, 0 < M → ∀ (t : A → B → C → ℝ), ↑(ShuffleCS.marked M t).card ≤ 16 * M ^ 2 * Trigap.mass t
+'_private.AuditShuffleCSExp.0.ShuffleCS.marked_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.mass_nonneg : ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} [inst : Fintype A] [inst_1 : Fintype B]
+  [inst_2 : Fintype C] (t : A → B → C → ℝ), 0 ≤ Trigap.mass t
+'_private.AuditShuffleCSExp.0.ShuffleCS.mass_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.marked_clip : ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} [inst : Fintype A] [inst_1 : Fintype B]
+  [inst_2 : Fintype C] {M : ℝ},
+  0 < M →
+    M ^ 2 ≤ ↑(Fintype.card (A × B × C)) →
+      ∀ (t : A → B → C → ℝ), ↑(ShuffleCS.marked M t).card ≤ 4 * ↑(Fintype.card (A × B × C)) * min 1 (4 * Trigap.mass t)
+'_private.AuditShuffleCSExp.0.ShuffleCS.marked_clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.masked_product_le : ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} {I : Type u_4} [inst : Fintype A]
+  [inst_1 : Fintype B] [inst_2 : Fintype C] [inst_3 : DecidableEq A] [inst_4 : DecidableEq B] [inst_5 : DecidableEq C]
+  [inst_6 : Fintype I] (t : I → A → B → C → ℝ), ∏ i, ShuffleCS.masked (t i) ≤ 1
+'ShuffleCS.masked_product_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.marked_product : ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} {I : Type u_4} [inst : Fintype A]
+  [inst_1 : Fintype B] [inst_2 : Fintype C] [inst_3 : DecidableEq A] [inst_4 : DecidableEq B] [inst_5 : DecidableEq C]
+  [inst_6 : Fintype I] (t : I → A → B → C → ℝ) {η M : ℝ},
+  0 < M →
+    M ^ 2 ≤ ↑(Fintype.card (A × B × C)) →
+      η * ↑(Fintype.card I) * ↑(Fintype.card (A × B × C)) / 2 ≤ ∑ i, ↑(ShuffleCS.marked M (t i)).card →
+        ∏ i, ShuffleCS.masked (t i) ≤ Real.exp (-(η / 36864) * ↑(Fintype.card I))
+'ShuffleCS.marked_product' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,122 @@
+@SignWalsh.Duo : {ι : Type u_1} → Finset (Finset ι) → Type u_1
+'_private.AuditSignInterval.0.SignWalsh.Duo' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.paired : {ι : Type u_1} →
+  {S T : Finset (Finset ι)} →
+    (SignWalsh.Part S →ₗ[ℝ] SignWalsh.Part T) →
+      (SignWalsh.Part S →ₗ[ℝ] SignWalsh.Part T) → SignWalsh.Duo S →ₗ[ℝ] SignWalsh.Duo T
+'_private.AuditSignInterval.0.SignWalsh.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.size_duo : ∀ {ι : Type u_1} (S : Finset (Finset ι)), finrank ℝ (SignWalsh.Duo S) = #S + #S
+'_private.AuditSignInterval.0.SignWalsh.size_duo' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.proj_sq : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] (T : Finset (Finset ι))
+  (f : Finset ι → ℝ), ↑(Fintype.card (Finset ι)) * ‖SignWalsh.project T f‖ ^ 2 ≤ ∑ x, f x ^ 2
+'_private.AuditSignInterval.0.SignWalsh.proj_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.compress_pm : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] {S T : Finset (Finset ι)}
+  (f g : Finset ι → ℝ) (a b : SignWalsh.Part S),
+  ((SignWalsh.compress S T f) a - (SignWalsh.compress S T g) b =
+      SignWalsh.project T fun x => f x * SignWalsh.expand a x - g x * SignWalsh.expand b x) ∧
+    (SignWalsh.compress S T g) a + (SignWalsh.compress S T f) b =
+      SignWalsh.project T fun x => g x * SignWalsh.expand a x + f x * SignWalsh.expand b x
+'_private.AuditSignInterval.0.SignWalsh.compress_pm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.paired_contr : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] {S T : Finset (Finset ι)}
+  (f g : Finset ι → ℝ),
+  (∀ (x : Finset ι), f x ^ 2 + g x ^ 2 = 1) →
+    ∀ (z : SignWalsh.Duo S), ‖(SignWalsh.paired (SignWalsh.compress S T f) (SignWalsh.compress S T g)) z‖ ≤ ‖z‖
+'_private.AuditSignInterval.0.SignWalsh.paired_contr' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.paired_rank : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] {S T : Finset (Finset ι)}
+  (f g : Finset ι → ℝ),
+  (∀ (x : Finset ι), f x ^ 2 + g x ^ 2 = 1) →
+    2 * (∑ i ∈ S, ∑ j ∈ T, SignWalsh.coeff f (i ∆ j) ^ 2 + ∑ i ∈ S, ∑ j ∈ T, SignWalsh.coeff g (i ∆ j) ^ 2) ≤
+      ↑(finrank ℝ ↥(SignWalsh.paired (SignWalsh.compress S T f) (SignWalsh.compress S T g)).range)
+'_private.AuditSignInterval.0.SignWalsh.paired_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.expand_ops : ∀ {ι : Type u_1} [inst : DecidableEq ι] {T : Finset (Finset ι)} (v w : SignWalsh.Part T)
+  (x : Finset ι),
+  SignWalsh.expand (v - w) x = SignWalsh.expand v x - SignWalsh.expand w x ∧
+    SignWalsh.expand (v + w) x = SignWalsh.expand v x + SignWalsh.expand w x
+'_private.AuditSignInterval.0.SignWalsh.expand_ops' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.project_zero : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] {T : Finset (Finset ι)}
+  (z : SignWalsh.Part T), SignWalsh.project Tᶜ (SignWalsh.expand z) = 0
+'_private.AuditSignInterval.0.SignWalsh.project_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.kernel_zero : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] {S T : Finset (Finset ι)}
+  {F : Finset ι → ℝ} {s : ℝ} (M N : SignWalsh.Part S →ₗ[ℝ] SignWalsh.Part T),
+  0 < s →
+    (∀ (z : SignWalsh.Part S) (x : Finset ι), SignWalsh.expand (M z) x = F x * SignWalsh.expand z x) →
+      (∀ (z : SignWalsh.Part S) (x : Finset ι), SignWalsh.expand (N z) x = s * SignWalsh.expand z x) →
+        ∀ (z : SignWalsh.Duo S) (w : SignWalsh.Duo T),
+          (∀ (x : Finset ι),
+              SignWalsh.expand (WithLp.fst w) x =
+                  F x * SignWalsh.expand (WithLp.fst z) x - s * SignWalsh.expand (WithLp.snd z) x ∧
+                SignWalsh.expand (WithLp.snd w) x =
+                  s * SignWalsh.expand (WithLp.fst z) x + F x * SignWalsh.expand (WithLp.snd z) x) →
+            (SignWalsh.paired (SignWalsh.compress T Tᶜ (SignWalsh.re s ∘ F))
+                  (SignWalsh.compress T Tᶜ (SignWalsh.im s ∘ F)))
+                w =
+              0
+'_private.AuditSignInterval.0.SignWalsh.kernel_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.kernel_bound : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] {S T : Finset (Finset ι)}
+  {F : Finset ι → ℝ} {s : ℝ} (M N : SignWalsh.Part S →ₗ[ℝ] SignWalsh.Part T),
+  0 < s →
+    (∀ (z : SignWalsh.Part S) (x : Finset ι), SignWalsh.expand (M z) x = F x * SignWalsh.expand z x) →
+      (∀ (z : SignWalsh.Part S) (x : Finset ι), SignWalsh.expand (N z) x = s * SignWalsh.expand z x) →
+        #S + #S ≤
+          finrank ℝ
+            ↥(SignWalsh.paired (SignWalsh.compress T Tᶜ (SignWalsh.re s ∘ F))
+                  (SignWalsh.compress T Tᶜ (SignWalsh.im s ∘ F))).ker
+'_private.AuditSignInterval.0.SignWalsh.kernel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.phase_boundary : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] {F : Finset ι → ℝ} {d : ℕ}
+  {s : ℝ},
+  SignWalsh.Degree F d →
+    0 < s →
+      ∀ (k : ℕ),
+        ∑ i with #i ≤ k, ∑ j with k < #j, SignWalsh.coeff (SignWalsh.re s ∘ F) (i ∆ j) ^ 2 +
+            ∑ i with #i ≤ k, ∑ j with k < #j, SignWalsh.coeff (SignWalsh.im s ∘ F) (i ∆ j) ^ 2 ≤
+          ↑(#{i | #i ≤ k}) - ↑(#{i | #i + d ≤ k})
+'_private.AuditSignInterval.0.SignWalsh.phase_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.phase_spectral : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] {F : Finset ι → ℝ} {d : ℕ}
+  {s : ℝ},
+  SignWalsh.Degree F d →
+    0 < s →
+      ∑ S, √(↑(#S) / 2) * (SignWalsh.coeff (SignWalsh.re s ∘ F) S ^ 2 + SignWalsh.coeff (SignWalsh.im s ∘ F) S ^ 2) ≤
+        2 * ↑d
+'_private.AuditSignInterval.0.SignWalsh.phase_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.phase_total : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] {F : Finset ι → ℝ} {d r : ℕ}
+  {s : ℝ},
+  SignWalsh.Degree F d →
+    0 < s →
+      ∀ (B : Fin r → Finset ι),
+        Pairwise (Disjoint on B) →
+          (∀ (i : Fin r), #(B i) = d) →
+            ∑ i, (SignWalsh.energySum (SignWalsh.re s ∘ F) (B i) + SignWalsh.energySum (SignWalsh.im s ∘ F) (B i)) ≤
+              ↑(Fintype.card (Finset ι)) * (2 * 2 ^ d) * (√(2 * ↑r) * (2 * ↑d))
+'_private.AuditSignInterval.0.SignWalsh.phase_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.separated : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] {F : Finset ι → ℝ} {d : ℕ} {s : ℝ},
+  SignWalsh.Degree F d →
+    ∀ {B : Finset ι},
+      #B = d → 0 < d → s ≤ |SignWalsh.coeff F B| → ∀ (x : Finset ι), ∃ T ∈ B.powerset, s ≤ |F x - F (x ∆ T)|
+'_private.AuditSignInterval.0.SignWalsh.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.phase_lower : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] {F : Finset ι → ℝ} {d : ℕ}
+  {s : ℝ},
+  SignWalsh.Degree F d →
+    ∀ {B : Finset ι},
+      #B = d →
+        0 < d →
+          s ≤ |SignWalsh.coeff F B| →
+            0 < s →
+              2 / 5 * ↑(#{x | |F x| ≤ s}) ≤
+                SignWalsh.energySum (SignWalsh.re s ∘ F) B + SignWalsh.energySum (SignWalsh.im s ∘ F) B
+'_private.AuditSignInterval.0.SignWalsh.phase_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.centered : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] (F : Finset ι → ℝ) (u : ℝ)
+  {S : Finset ι}, 0 < #S → SignWalsh.coeff (fun x => F x - u) S = SignWalsh.coeff F S
+'_private.AuditSignInterval.0.SignWalsh.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SignWalsh.sign_interval : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] {F : Finset ι → ℝ} {d r : ℕ}
+  {s : ℝ},
+  SignWalsh.Degree F d →
+    ∀ (u : ℝ),
+      1 ≤ d →
+        1 ≤ r →
+          ∀ (B : Fin r → Finset ι),
+            Pairwise (Disjoint on B) →
+              (∀ (i : Fin r), #(B i) = d) →
+                0 < s →
+                  (∀ (i : Fin r), s ≤ |SignWalsh.coeff F (B i)|) →
+                    ↑(#{x | |F x - u| ≤ s}) / ↑(Fintype.card (Finset ι)) ≤ 10 * ↑d * 2 ^ d * √(2 / ↑r)
+'SignWalsh.sign_interval' depends on axioms: [propext, Classical.choice, Quot.sound]

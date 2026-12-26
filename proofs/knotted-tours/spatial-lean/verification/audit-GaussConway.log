@@ -1,0 +1,28 @@
+@GaussFormula.Conway : {α : Type u_1} →
+  [LinearOrder α] →
+    (List (GaussFormula.Arrow α) → Prop) →
+      (List (GaussFormula.Arrow α) → Polynomial ℤ) →
+        (GaussFormula.Arrow α → List (GaussFormula.Arrow α) → Polynomial ℤ) → Prop
+'GaussFormula.Conway' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.knot_constant : ∀ {α : Type u_1} [inst : LinearOrder α] {S : List (GaussFormula.Arrow α) → Prop}
+  {K : List (GaussFormula.Arrow α) → Polynomial ℤ}
+  {L : GaussFormula.Arrow α → List (GaussFormula.Arrow α) → Polynomial ℤ},
+  GaussFormula.Conway S K L → ∀ {d : List (GaussFormula.Arrow α)}, S d → (K d).coeff 0 = 1
+'GaussFormula.knot_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.smooth_change : ∀ {α : Type u_1} [inst : LinearOrder α] {x y : GaussFormula.Arrow α}
+  (a b : List (GaussFormula.Arrow α)),
+  GaussFormula.straddles x y →
+    GaussFormula.smoothing x (a ++ y :: b) - GaussFormula.smoothing x (a ++ GaussFormula.switched y :: b) = y.sign
+'_private.AuditGaussConway.0.GaussFormula.smooth_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.link_linear : ∀ {α : Type u_1} [inst : LinearOrder α] {S : List (GaussFormula.Arrow α) → Prop}
+  {K : List (GaussFormula.Arrow α) → Polynomial ℤ}
+  {L : GaussFormula.Arrow α → List (GaussFormula.Arrow α) → Polynomial ℤ},
+  GaussFormula.Conway S K L →
+    ∀ {d : List (GaussFormula.Arrow α)} {x : GaussFormula.Arrow α},
+      S (x :: d) → (L x d).coeff 1 = GaussFormula.smoothing x d
+'GaussFormula.link_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.conway_coeff_two : ∀ {α : Type u_1} [inst : LinearOrder α] {S : List (GaussFormula.Arrow α) → Prop}
+  {K : List (GaussFormula.Arrow α) → Polynomial ℤ}
+  {L : GaussFormula.Arrow α → List (GaussFormula.Arrow α) → Polynomial ℤ},
+  GaussFormula.Conway S K L → ∀ {d : List (GaussFormula.Arrow α)}, S d → (K d).coeff 2 = GaussFormula.value d
+'GaussFormula.conway_coeff_two' depends on axioms: [propext, Classical.choice, Quot.sound]

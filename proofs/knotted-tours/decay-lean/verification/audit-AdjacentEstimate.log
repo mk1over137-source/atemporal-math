@@ -1,0 +1,22 @@
+Adjacency.RankExperiment : ℝ → ℕ → ℝ → ℂ → Prop
+'Adjacency.RankExperiment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Adjacency.rank_bound : ∀ {ρ : ℝ} {n : ℕ} {t : ℝ} {z : ℂ},
+  0 < ρ → Adjacency.RankExperiment ρ n t z → ‖z‖ ≤ 2 * Real.exp (-ρ * ↑n * |t - ↑(round t)| ^ 2)
+'Adjacency.rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Adjacency.Windows : ℝ → ℝ → ℕ → ℝ → ℂ → Prop
+'Adjacency.Windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Adjacency.relax : ∀ {u C c A a x : ℝ},
+  x ≤ C * Real.exp (-c * u) → C ≤ A → a ≤ c → 0 ≤ A → 0 ≤ u → x ≤ A * Real.exp (-a * u)
+'_private.AuditAdjacentEstimate.0.Adjacency.relax' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Adjacency.petal_estimate : ∀ {ρ b₀ : ℝ},
+  0 < ρ →
+    0 < b₀ →
+      ∃ A a,
+        0 < A ∧
+          0 < a ∧
+            ∀ {n : ℕ} {t : ℝ} {z : ℂ},
+              0 < n →
+                Adjacency.RankExperiment ρ n t z →
+                  (0 < |16 * t - ↑(round (16 * t))| → Adjacency.Windows b₀ 16 n t z) →
+                    ‖z‖ ≤ A * Real.exp (-a * (↑n ^ 2 * |t - ↑(round t)|) ^ (1 / 6))
+'Adjacency.petal_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]

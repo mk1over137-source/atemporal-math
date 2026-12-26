@@ -1,0 +1,10 @@
+@StraightTour.sum_atoms : ∀ {α : Type} [inst : Fintype α] [inst_1 : Nonempty α] (f : α → ℤ),
+  ∑ k ∈ Finset.image f Finset.univ, atom (finiteLaw f) k = 1
+'_private.AuditGraphCard.0.StraightTour.sum_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.count_of_upper : ∀ {α : Type} [inst : Fintype α] [inst_1 : Nonempty α] (f : α → ℤ) {n : ℕ} {C : ℝ},
+  0 < n → largest (finiteLaw f) ≤ C / ↑n ^ 2 → ↑n ^ 2 ≤ C * ↑(Finset.image f Finset.univ).card
+'StraightTour.count_of_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.count_of_factors : ∀ {α β : Type} [inst : Fintype α] [inst_1 : Nonempty α] (f : α → ℤ) (g : α → β),
+  (∀ (x y : α), g x = g y → f x = f y) →
+    ∀ {n : ℕ} {C : ℝ}, 0 < n → largest (finiteLaw f) ≤ C / ↑n ^ 2 → ↑n ^ 2 ≤ C * ↑(Nat.card ↑(Set.range g))
+'StraightTour.count_of_factors' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,25 @@
+@Trigap.form_cycle : ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} [inst : Fintype A] [inst_1 : Fintype B]
+  [inst_2 : Fintype C] (t : A → B → C → ℝ) (x : Trigap.Bits A) (y : Trigap.Bits B) (z : Trigap.Bits C),
+  Trigap.form t x y z = Trigap.form (fun b c a => t a b c) y z x
+'Trigap.form_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.expectation_cycle : ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} [inst : Fintype A] [inst_1 : Fintype B]
+  [inst_2 : Fintype C] [inst_3 : DecidableEq A] [inst_4 : DecidableEq B] [inst_5 : DecidableEq C] (t : A → B → C → ℝ),
+  Trigap.expectation t = Trigap.expectation fun b c a => t a b c
+'Trigap.expectation_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.delete_last : ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} [inst : Fintype A] [inst_1 : Fintype B]
+  [inst_2 : Fintype C] [inst_3 : DecidableEq A] [inst_4 : DecidableEq B] [inst_5 : DecidableEq C] (t : A → B → C → ℝ)
+  (s : Finset C), (Trigap.expectation t).re ≤ (Trigap.expectation fun a b c => if c ∈ s then t a b c else 0).re
+'Trigap.delete_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.delete_first : ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} [inst : Fintype A] [inst_1 : Fintype B]
+  [inst_2 : Fintype C] [inst_3 : DecidableEq A] [inst_4 : DecidableEq B] [inst_5 : DecidableEq C] (t : A → B → C → ℝ)
+  (s : Finset A), (Trigap.expectation t).re ≤ (Trigap.expectation fun a b c => if a ∈ s then t a b c else 0).re
+'Trigap.delete_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.delete_middle : ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} [inst : Fintype A] [inst_1 : Fintype B]
+  [inst_2 : Fintype C] [inst_3 : DecidableEq A] [inst_4 : DecidableEq B] [inst_5 : DecidableEq C] (t : A → B → C → ℝ)
+  (s : Finset B), (Trigap.expectation t).re ≤ (Trigap.expectation fun a b c => if b ∈ s then t a b c else 0).re
+'Trigap.delete_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Trigap.delete_coordinates : ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3} [inst : Fintype A] [inst_1 : Fintype B]
+  [inst_2 : Fintype C] [inst_3 : DecidableEq A] [inst_4 : DecidableEq B] [inst_5 : DecidableEq C] (t : A → B → C → ℝ)
+  (s : Finset A) (u : Finset B) (v : Finset C),
+  (Trigap.expectation t).re ≤ (Trigap.expectation fun a b c => if a ∈ s ∧ b ∈ u ∧ c ∈ v then t a b c else 0).re
+'Trigap.delete_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]

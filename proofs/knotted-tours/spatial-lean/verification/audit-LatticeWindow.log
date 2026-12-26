@@ -1,0 +1,31 @@
+LatticeLimit.width : ℝ → ℝ
+'LatticeLimit.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.Smoothed : ProbabilityMeasure ℤ → ℝ → ℝ → ℝ → Prop
+'LatticeLimit.Smoothed' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.width_pow : ∀ (n : ℝ), LatticeLimit.width n ^ 5 = rexp (-log n / 4)
+'LatticeLimit.width_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.mesh : ∀ {n : ℝ}, 1 ≤ n → 1 / n ^ 2 ≤ LatticeLimit.width n
+'_private.AuditLatticeWindow.0.LatticeLimit.mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.Smoothed.discrete : ∀ {μ : ProbabilityMeasure ℤ} {L c C n : ℝ},
+  LatticeLimit.Smoothed μ n c C →
+    LatticeLimit.Gradient μ (n ^ 2) L →
+      0 ≤ L →
+        1 ≤ n →
+          ∀ (k : ℤ),
+            c / 5 * rexp (-C * √|↑k / n ^ 2|) - (C / 5 + 2 * L) * LatticeLimit.width n ≤ n ^ 2 * LatticeLimit.atom μ k
+'LatticeLimit.Smoothed.discrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.eventually_small : ∀ {c : ℝ},
+  0 < c → ∀ (C L : ℝ), ∀ᶠ (n : ℝ) in atTop, (C / 5 + 2 * L) * rexp (-log n / 40) ≤ c / 10
+'_private.AuditLatticeWindow.0.LatticeLimit.eventually_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.central : ∀ {L c C : ℝ},
+  0 < c →
+    0 < C →
+      0 ≤ L →
+        ∀ᶠ (n : ℝ) in atTop,
+          ∀ (ν : ProbabilityMeasure ℤ),
+            LatticeLimit.Smoothed ν n c C →
+              LatticeLimit.Gradient ν (n ^ 2) L →
+                ∀ (k : ℤ),
+                  |↑k / n ^ 2| ≤ (log n / (40 * C)) ^ 2 →
+                    c / 10 * rexp (-C * √|↑k / n ^ 2|) ≤ n ^ 2 * LatticeLimit.atom ν k
+'LatticeLimit.central' depends on axioms: [propext, Classical.choice, Quot.sound]

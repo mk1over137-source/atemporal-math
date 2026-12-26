@@ -1,0 +1,16 @@
+LatticeLimit.High : ProbabilityMeasure ℤ → ℝ → ℝ → Prop
+'LatticeLimit.High' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.high_markov : ∀ {μ : ProbabilityMeasure ℤ} {T K : ℝ},
+  LatticeLimit.High μ T K →
+    0 < K → ∀ (k : ℤ) (j : ℕ), 4 * K * ↑j ^ 2 ≤ |↑k / T| → (↑μ).real {i | |↑k| ≤ |↑i|} ≤ rexp (-↑j)
+'_private.AuditLatticeTail.0.LatticeLimit.high_markov' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.High.tail : ∀ {μ : ProbabilityMeasure ℤ} {T K : ℝ},
+  LatticeLimit.High μ T K → 0 < K → ∀ (k : ℤ), (↑μ).real {i | |↑k| ≤ |↑i|} ≤ rexp (1 - √|↑k / T| / √(4 * K))
+'LatticeLimit.High.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.High.upper : ∀ {μ : ProbabilityMeasure ℤ} {T L K : ℝ},
+  LatticeLimit.High μ T K →
+    LatticeLimit.Gradient μ T L →
+      0 < K →
+        0 < L →
+          ∀ (k : ℤ), T * LatticeLimit.atom μ k ≤ √(4 * L) * rexp (1 / 2) * rexp (-(1 / (2 * √(4 * K))) * √|↑k / T|)
+'LatticeLimit.High.upper' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,24 @@
+LatticeLimit.clip : ℝ → ℝ → ℝ
+'_private.AuditLatticeConvergence.0.LatticeLimit.clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.ends : ∀ {M : ℝ}, 0 < M → ∀ (x : ℝ), -M ≤ LatticeLimit.clip M x ∧ LatticeLimit.clip M x ≤ M
+'_private.AuditLatticeConvergence.0.LatticeLimit.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.truncatePower : ℕ → (M : ℝ) → 0 < M → BoundedContinuousFunction ℝ ℝ
+'_private.AuditLatticeConvergence.0.LatticeLimit.truncatePower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LatticeLimit.error : ∀ {M : ℝ}, 0 < M → ∀ (x : ℝ), |x - LatticeLimit.clip M x| ≤ x ^ 2 / M
+'_private.AuditLatticeConvergence.0.LatticeLimit.error' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.integral_error : ∀ {ν : ProbabilityMeasure ℝ} {M : ℝ} (hM : 0 < M) (k : ℕ),
+  (∀ (j : ℕ), Integrable (fun x => x ^ j) ↑ν) →
+    |∫ (x : ℝ), x ^ k ∂↑ν - ∫ (x : ℝ), (LatticeLimit.truncatePower k M hM) x ∂↑ν| ≤ (∫ (x : ℝ), x ^ (k * 2) ∂↑ν) / M
+'_private.AuditLatticeConvergence.0.LatticeLimit.integral_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LatticeLimit.Controlled : (ℕ → ProbabilityMeasure ℝ) → Prop
+'LatticeLimit.Controlled' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.Controlled.moments : ∀ {ν : ProbabilityMeasure ℝ} {ρ : ℕ → ProbabilityMeasure ℝ},
+  LatticeLimit.Controlled ρ →
+    Tendsto ρ atTop (𝓝 ν) →
+      (∀ (j : ℕ), Integrable (fun x => x ^ j) ↑ν) →
+        ∀ (k : ℕ), Tendsto (fun n => ∫ (x : ℝ), x ^ k ∂↑(ρ n)) atTop (𝓝 (∫ (x : ℝ), x ^ k ∂↑ν))
+'LatticeLimit.Controlled.moments' depends on axioms: [propext, Classical.choice, Quot.sound]

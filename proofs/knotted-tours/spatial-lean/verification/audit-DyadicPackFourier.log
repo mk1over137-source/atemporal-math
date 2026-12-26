@@ -1,0 +1,31 @@
+DyadicPack.box : (r : ℕ) → ℕ → Finset (Fin r → ℤ)
+'DyadicPack.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.box_mem : ∀ {r M : ℕ} {u : Fin r → ℤ}, u ∈ DyadicPack.box r M ↔ ∀ (i : Fin r), |u i| ≤ ↑M
+'DyadicPack.box_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicPack.box_card : ∀ (r M : ℕ), (DyadicPack.box r M).card = (2 * M + 1) ^ r
+'DyadicPack.box_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.delta : {r M : ℕ} → DyadicPack.Window r M → DyadicPack.Window r M → Fin r → ℤ
+'DyadicPack.delta' does not depend on any axioms
+@DyadicPack.delta_mem : ∀ {r M : ℕ} (a b : DyadicPack.Window r M), DyadicPack.delta a b ∈ DyadicPack.box r M
+'DyadicPack.delta_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.delta_inj : ∀ {r M : ℕ} (a : DyadicPack.Window r M), Function.Injective (DyadicPack.delta a)
+'DyadicPack.delta_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.form : {r N : ℕ} → (Fin r → Fin N → ℝ) → (Fin r → ℤ) → Fin N → ℝ
+'DyadicPack.form' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.chance : {r N : ℕ} → ℕ → (Fin r → Fin N → ℝ) → ℝ
+'DyadicPack.chance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.argument_sub : ∀ {r M N : ℕ} (x : Trigap.Bits (Fin N)) (t : Fin r → Fin N → ℝ)
+  (a b : DyadicPack.Window r M),
+  DyadicPack.argument (fun i => Trigap.lin (t i) x) a - DyadicPack.argument (fun i => Trigap.lin (t i) x) b =
+    2 * Real.pi * Trigap.lin (DyadicPack.form t (DyadicPack.delta a b)) x
+'DyadicPack.argument_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.shifted_sum : ∀ {r M N : ℕ} (t : Fin r → Fin N → ℝ) (a : DyadicPack.Window r M),
+  ∑ b, Trigap.product (DyadicPack.form t (DyadicPack.delta a b)) ≤
+    ∑ u ∈ DyadicPack.box r M, Trigap.product (DyadicPack.form t u)
+'DyadicPack.shifted_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.weighted_total : ∀ {r M N : ℕ},
+  0 < r →
+    0 < M →
+      ∀ (t : Fin r → Fin N → ℝ),
+        DyadicPack.chance M t * (↑M / (2 * ↑r)) ^ r / 4 ≤ ∑ u ∈ DyadicPack.box r M, Trigap.product (DyadicPack.form t u)
+'DyadicPack.weighted_total' depends on axioms: [propext, Classical.choice, Quot.sound]

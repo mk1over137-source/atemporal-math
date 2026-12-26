@@ -1,0 +1,104 @@
+@EightTrials.cycle : {α : Type u_1} → {G : Type u_2} → [AddCommGroup G] → (α → α → G) → (Fin 4 → α) → G
+'EightTrials.cycle' depends on axioms: [propext]
+@EightTrials.tri : {α : Type u_1} → {G : Type u_2} → [AddCommGroup G] → (α → α → G) → α → α → α → G
+'_private.AuditEightTrialsSigned.0.EightTrials.tri' does not depend on any axioms
+@EightTrials.facet : {α : Type u_1} → {G : Type u_2} → [AddCommGroup G] → (α → α → G) → (Fin 4 → α) → Fin 4 → G
+'_private.AuditEightTrialsSigned.0.EightTrials.facet' depends on axioms: [propext]
+EightTrials.order : Fin 6 → Fin 4 → Fin 4
+'EightTrials.order' depends on axioms: [propext]
+@EightTrials.boundary : ∀ {α : Type u_1} {G : Type u_2} [inst : AddCommGroup G] (A : α → α → G) (x : Fin 4 → α),
+  ∑ i, EightTrials.facet A x i = 0
+'_private.AuditEightTrialsSigned.0.EightTrials.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.faces_cycle : ∀ {α : Type u_1} {G : Type u_2} [inst : AddCommGroup G] (A : α → α → G) (x : Fin 4 → α),
+  (∀ (a b : α), A a b = -A b a) →
+    ∀ (i : Fin 6),
+      EightTrials.cycle A (x ∘ EightTrials.order i) =
+        EightTrials.facet A x (EightTrials.lo i) - EightTrials.facet A x (EightTrials.hi i)
+'_private.AuditEightTrialsSigned.0.EightTrials.faces_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.facet_sub : ∀ {α : Type u_1} {G : Type u_2} [inst : AddCommGroup G] (A B : α → α → G) (x : Fin 4 → α)
+  (i : Fin 4), EightTrials.facet (A - B) x i = EightTrials.facet A x i - EightTrials.facet B x i
+'_private.AuditEightTrialsSigned.0.EightTrials.facet_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.facet_sum : ∀ {G : Type u_1} [inst : AddCommGroup G] {β : Type u_2} (A : Fin 4 → β → β → G) (x : Fin 4 → β)
+  (j : Fin 4), ∑ i, EightTrials.facet (A i) x j = EightTrials.facet (∑ i, A i) x j
+'_private.AuditEightTrialsSigned.0.EightTrials.facet_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.Cross : Type u_1 → Type u_1
+'EightTrials.Cross' does not depend on any axioms
+@EightTrials.Signed : {α : Type u_1} → [DecidableEq α] → EightTrials.Cross α → TriangleRank.Link α → Prop
+'EightTrials.Signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.links : {α : Type u_1} → EightTrials.Cross α → (Fin 4 → α) → (Fin 4 → α) → EightTrials.Table
+'EightTrials.links' depends on axioms: [propext, Quot.sound]
+@EightTrials.balanced_links : ∀ {α : Type u_1} (A : EightTrials.Cross α) (x y : Fin 4 → α),
+  EightTrials.Balanced (EightTrials.links A x y)
+'EightTrials.balanced_links' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.exchange_link : ∀ {α : Type u_1} [inst : DecidableEq α] {A : EightTrials.Cross α}
+  {C : TriangleRank.Link α},
+  EightTrials.Signed A C →
+    ∀ (x y : Fin 4 → α) (i j : Fin 6),
+      EightTrials.cycle (EightTrials.cycle A (x ∘ EightTrials.order i)) (y ∘ EightTrials.order j) =
+        EightTrials.difference (EightTrials.links A x y) i j
+'EightTrials.exchange_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.tri_mod : ∀ {α : Type u_1} [inst : DecidableEq α] {A : EightTrials.Cross α} {C : TriangleRank.Link α},
+  EightTrials.Signed A C →
+    ∀ {a b c d x y : α},
+      [a, b, c, d, x, y].Nodup →
+        ↑(EightTrials.tri (EightTrials.tri A a b c) d x y) = LinkParity.link C {a, b, c} {d, x, y}
+'_private.AuditEightTrialsSigned.0.EightTrials.tri_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.facet_mod : ∀ {α : Type u_1} (A : α → α → ℤ) (e : Fin 8 ↪ α) (s : EightTrials.Split) (b : Bool)
+  (i : Fin 4),
+  ↑(EightTrials.facet A (⇑e ∘ EightTrials.side s b) i) =
+    have p := EightTrials.face s b i;
+    ↑(EightTrials.tri A (e p.1) (e p.2.1) (e p.2.2))
+'_private.AuditEightTrialsSigned.0.EightTrials.facet_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.facet_mod_left : ∀ {α : Type u_1} (A : EightTrials.Cross α) (e : Fin 8 ↪ α) (s : EightTrials.Split)
+  (i : Fin 4) (c d : α),
+  ↑(EightTrials.facet A (⇑e ∘ EightTrials.side s false) i c d) =
+    have p := EightTrials.face s false i;
+    ↑(EightTrials.tri A (e p.1) (e p.2.1) (e p.2.2) c d)
+'_private.AuditEightTrialsSigned.0.EightTrials.facet_mod_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@EightTrials.tables : {n : ℕ} → EightTrials.Cross (Fin n) → (Fin 8 ↪ Fin n) → EightTrials.Split → EightTrials.Table
+'EightTrials.tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.agreement_mod : ∀ {n : ℕ} {A : EightTrials.Cross (Fin n)} {C : TriangleRank.Link (Fin n)},
+  EightTrials.Signed A C →
+    ∀ (e : Fin 8 ↪ Fin n) (c : EightTrials.Cell),
+      ↑(EightTrials.tables A e c.1 c.2.1 c.2.2) = EightTrials.bit C e (EightTrials.triangles c)
+'_private.AuditEightTrialsSigned.0.EightTrials.agreement_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.table_agrees : ∀ {n : ℕ} {A : EightTrials.Cross (Fin n)} {C : TriangleRank.Link (Fin n)},
+  EightTrials.Signed A C → ∀ (e : Fin 8 ↪ Fin n), EightTrials.Agrees C e (EightTrials.tables A e)
+'EightTrials.table_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.localOrder : Fin 6 → Fin 6 → Fin 8 → Fin 8
+'_private.AuditEightTrialsSigned.0.EightTrials.localOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.local_injective : ∀ (i j : Fin 6), Function.Injective (EightTrials.localOrder i j)
+'_private.AuditEightTrialsSigned.0.EightTrials.local_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EightTrials.rearrange : EightTrials.Choice → Equiv.Perm (Fin 8)
+'EightTrials.rearrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.exchange : {n : ℕ} → EightTrials.Cross (Fin n) → (Fin 8 ↪ Fin n) → ℤ
+'EightTrials.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.ordered_value : ∀ {n : ℕ} {A : EightTrials.Cross (Fin n)} {C : TriangleRank.Link (Fin n)},
+  EightTrials.Signed A C →
+    ∀ (e : Fin 8 ↪ Fin n) (d : EightTrials.Choice),
+      EightTrials.exchange A ((Equiv.toEmbedding (EightTrials.rearrange d)).trans e) =
+        EightTrials.difference (EightTrials.tables A e d.1) d.2.1 d.2.2
+'_private.AuditEightTrialsSigned.0.EightTrials.ordered_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.local_count : ∀ {n : ℕ} {A : EightTrials.Cross (Fin n)} {C : TriangleRank.Link (Fin n)}
+  {D : Fin n → Fin n → ZMod 2} {W : Finset (Fin n) → Fin n → ZMod 2},
+  LinkParity.Diagram D W C →
+    EightTrials.Signed A C →
+      ∀ (e : Fin 8 ↪ Fin n),
+        200 ≤ {d | EightTrials.exchange A ((Equiv.toEmbedding (EightTrials.rearrange d)).trans e) ≠ 0}.card
+'EightTrials.local_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.signed_trials : ∀ {n : ℕ} {A : EightTrials.Cross (Fin n)} {C : TriangleRank.Link (Fin n)}
+  {D : Fin n → Fin n → ZMod 2} {W : Finset (Fin n) → Fin n → ZMod 2},
+  LinkParity.Diagram D W C →
+    EightTrials.Signed A C →
+      FiniteAtoms.Trials (EightTrials.count fun e => decide (EightTrials.exchange A e ≠ 0)) (n / 8) FiniteAtoms.rate
+'EightTrials.signed_trials' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.facebound : ∀ {n : ℕ} {A : EightTrials.Cross (Fin n)} {C : TriangleRank.Link (Fin n)}
+  {D : Fin n → Fin n → ZMod 2} {W : Finset (Fin n) → Fin n → ZMod 2},
+  LinkParity.Diagram D W C →
+    EightTrials.Signed A C →
+      ∀ (e : Fin 8 ↪ Fin n), 6400 ≤ {σ | EightTrials.exchange A ((Equiv.toEmbedding σ).trans e) ≠ 0}.card
+'EightTrials.facebound' depends on axioms: [propext, Classical.choice, Quot.sound]

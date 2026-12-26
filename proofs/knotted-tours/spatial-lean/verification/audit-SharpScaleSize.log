@@ -1,0 +1,25 @@
+@SharpTour.block_sizes : ∀ {n L : ℕ},
+  0 < L →
+    64 * L ≤ n →
+      have N := n / 16;
+      have M := ((N / L) ^ 3).sqrt;
+      L ≤ N ∧ 2 ≤ M ∧ n ≤ 32 * N ∧ n ^ 3 ≤ 1048576 * L ^ 3 * M ^ 2
+'SharpTour.block_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SharpTour.delta_power : ∀ {L : ℝ}, 1 ≤ L → ∀ (m : ℕ) (p : ℝ), (1 / L ^ m) ^ p = L ^ (-↑m * p)
+'_private.AuditSharpScaleSize.0.SharpTour.delta_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SharpTour.delta_log : ∀ {L : ℝ},
+  1 ≤ L →
+    ∀ (m : ℕ),
+      have δ := 1 / L ^ m;
+      0 < δ ∧ δ ≤ 1 ∧ 0 ≤ Real.log (2 / δ) ∧ Real.log (2 / δ) ≤ (↑m + 1) * L
+'_private.AuditSharpScaleSize.0.SharpTour.delta_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SharpTour.delta_controls : ∀ {L : ℝ},
+  1 ≤ L →
+    ∀ m ≤ 1024,
+      have δ := 1 / L ^ m;
+      0 < δ ∧
+        δ ≤ 1 ∧
+          0 ≤ Real.log (2 / δ) ∧
+            Real.log (2 / δ) ≤ 1025 * L ∧
+              1 / L ≤ δ ^ (1 / ↑102400) ∧ 1 / L ≤ δ ^ (2 / ↑102400) ∧ δ ^ (-1 / ↑102400) ≤ L ∧ δ ^ (-4 / ↑102400) ≤ L
+'SharpTour.delta_controls' depends on axioms: [propext, Classical.choice, Quot.sound]

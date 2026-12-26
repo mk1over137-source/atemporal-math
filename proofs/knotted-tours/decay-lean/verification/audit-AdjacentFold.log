@@ -1,0 +1,26 @@
+@Adjacency.near_integer : ∀ {t : ℝ}, |t - ↑(round t)| < 1 / 32 → |16 * t - ↑(round (16 * t))| = 16 * |t - ↑(round t)|
+'_private.AuditAdjacentFold.0.Adjacency.near_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Adjacency.scale_le : ∀ {n d : ℝ}, 1 ≤ n → 0 ≤ d → d ≤ 1 / 2 → (n ^ 2 * d) ^ (1 / 6) ≤ n
+'_private.AuditAdjacentFold.0.Adjacency.scale_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Adjacency.fold_point : ∀ {C c n t x : ℝ},
+  0 < C →
+    0 < c →
+      1 ≤ n →
+        x ≤ C * Real.exp (-c * n * |t - ↑(round t)| ^ 2) →
+          (0 < |16 * t - ↑(round (16 * t))| →
+              x ≤ C * Real.exp (-c * (n ^ 2 * |16 * t - ↑(round (16 * t))|) ^ (1 / 6))) →
+            x ≤ C * Real.exp (-(c / 1024) * (n ^ 2 * |t - ↑(round t)|) ^ (1 / 6))
+'Adjacency.fold_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Adjacency.fold_decay : ∀ {C c : ℝ},
+  0 < C →
+    0 < c →
+      ∃ A a,
+        0 < A ∧
+          0 < a ∧
+            ∀ {n : ℕ} {t x : ℝ},
+              0 < n →
+                x ≤ C * Real.exp (-c * ↑n * |t - ↑(round t)| ^ 2) →
+                  (0 < |16 * t - ↑(round (16 * t))| →
+                      x ≤ C * Real.exp (-c * (↑n ^ 2 * |16 * t - ↑(round (16 * t))|) ^ (1 / 6))) →
+                    x ≤ A * Real.exp (-a * (↑n ^ 2 * |t - ↑(round t)|) ^ (1 / 6))
+'Adjacency.fold_decay' depends on axioms: [propext, Classical.choice, Quot.sound]

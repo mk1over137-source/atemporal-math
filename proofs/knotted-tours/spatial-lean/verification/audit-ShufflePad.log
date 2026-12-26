@@ -1,0 +1,21 @@
+@ShuffleCS.pad : {ι : Type u_1} →
+  {κ : Type u_2} → [inst : LinearOrder ι] → [inst_1 : LinearOrder κ] → ι ↪o κ → (ι → Bool) → κ → Bool
+'ShuffleCS.pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.pad_assemble : ∀ {ι : Type u_1} {κ : Type u_2} {A : Type u_3} {B : Type u_4} {C : Type u_5} {D : Type u_6}
+  [inst : LinearOrder ι] [inst_1 : LinearOrder κ] (u : ι ↪o κ) (e : A ⊕ B ⊕ C ⊕ D ↪ ι) (x : ι → Bool) (a : A → Bool)
+  (b : B → Bool) (c : C → Bool) (d : D → Bool),
+  ShuffleCS.pad u (ShuffleCS.assemble e x a b c d) =
+    ShuffleCS.assemble (e.trans u.toEmbedding) (ShuffleCS.pad u x) a b c d
+'ShuffleCS.pad_assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.of_prefix : ∀ {ι : Type u_1} {κ : Type u_2} {A : Type u_3} {B : Type u_4} {C : Type u_5} {D : Type u_6}
+  [inst : LinearOrder ι] [inst_1 : LinearOrder κ] (u : ι ↪o κ) [inst_2 : Fintype κ] [inst_3 : DecidableEq A]
+  [inst_4 : DecidableEq B] [inst_5 : DecidableEq C] [inst_6 : DecidableEq D] (e : A ⊕ B ⊕ C ⊕ D ↪ ι) (x : ι → Bool)
+  {R : Exchange.Cube κ} {X Y : κ → κ → Bool → Bool → ℝ},
+  Short R →
+    ∀ (K : A → B → C → D → ℝ),
+      (∀ (i : A) (j : B) (k : C) (l : D),
+          ∃ q,
+            (ShuffleCS.positions e i j k l).toFinset = slots q ∧
+              mixed (X (u (q 0)) (u (q 2))) * mixed (Y (u (q 1)) (u (q 3))) = K i j k l) →
+        ShuffleCS.Entries (fun a b c d => (R + ordered X Y) (ShuffleCS.pad u (ShuffleCS.assemble e x a b c d))) K
+'ShuffleCS.of_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,51 @@
+@CassonGauss.Reads : {ι : Type u_1} → Finset ι → Exchange.Cube ι → Prop
+'CassonGauss.Reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.Reads.vanish : ∀ {ι : Type u_1} [inst : LinearOrder ι] {S : Finset ι} {F : Exchange.Cube ι},
+  CassonGauss.Reads S F → ∀ (l : List ι), ¬l.toFinset ⊆ S → (Exchange.diff l) F = 0
+'CassonGauss.Reads.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+CassonGauss.mixed : (Bool → Bool → ℝ) → ℝ
+'CassonGauss.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.term : {ι : Type u_1} → ι → ι → ι → ι → (Bool → Bool → ℝ) → (Bool → Bool → ℝ) → Exchange.Cube ι
+'CassonGauss.term' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.fourth : ∀ {ι : Type u_1} [inst : LinearOrder ι] {i j k l : ι},
+  [i, j, k, l].Nodup →
+    ∀ (f g : Bool → Bool → ℝ) (x : ι → Bool),
+      (Exchange.diff [i, j, k, l]) (CassonGauss.term i j k l f g) x = CassonGauss.mixed f * CassonGauss.mixed g
+'_private.AuditCassonGauss.0.CassonGauss.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+CassonGauss.Quad : (ι : Type u_1) → [LinearOrder ι] → Type u_1
+'CassonGauss.Quad' depends on axioms: [propext]
+@CassonGauss.slots : {ι : Type u_1} → [inst : LinearOrder ι] → CassonGauss.Quad ι → Finset ι
+'CassonGauss.slots' depends on axioms: [propext, Quot.sound]
+@CassonGauss.quad_nodup : ∀ {ι : Type u_1} [inst : LinearOrder ι] (q : CassonGauss.Quad ι), [q 0, q 1, q 2, q 3].Nodup
+'CassonGauss.quad_nodup' depends on axioms: [propext, Quot.sound]
+@CassonGauss.card_slots : ∀ {ι : Type u_1} [inst : LinearOrder ι] (q : CassonGauss.Quad ι),
+  (CassonGauss.slots q).card = 4
+'CassonGauss.card_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.quad_eq : ∀ {ι : Type u_1} [inst : LinearOrder ι] (q p : CassonGauss.Quad ι),
+  CassonGauss.slots q ⊆ CassonGauss.slots p → q = p
+'_private.AuditCassonGauss.0.CassonGauss.quad_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.Short : {ι : Type u_1} → [Fintype ι] → Exchange.Cube ι → Prop
+'CassonGauss.Short' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.ordered : {ι : Type u_1} →
+  [LinearOrder ι] → [Fintype ι] → (ι → ι → Bool → Bool → ℝ) → (ι → ι → Bool → Bool → ℝ) → Exchange.Cube ι
+'CassonGauss.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.short_zero : ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] {R : Exchange.Cube ι},
+  CassonGauss.Short R → ∀ (l : List ι), 4 ≤ l.toFinset.card → (Exchange.diff l) R = 0
+'_private.AuditCassonGauss.0.CassonGauss.short_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.reads_term : ∀ {ι : Type u_1} [inst : LinearOrder ι] (q : CassonGauss.Quad ι) (f g : Bool → Bool → ℝ),
+  CassonGauss.Reads (CassonGauss.slots q) (CassonGauss.term (q 0) (q 1) (q 2) (q 3) f g)
+'_private.AuditCassonGauss.0.CassonGauss.reads_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.fifth : ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] {R : Exchange.Cube ι}
+  {X Y : ι → ι → Bool → Bool → ℝ} {A : Finset ι → ℝ},
+  CassonGauss.Short R →
+    A = (R + CassonGauss.ordered X Y) ∘ PassageAtoms.state →
+      ∀ (B : Finset ι), B.card = 5 → ∀ (x : Finset ι), Disjoint x B → MixedWalsh.diff A B x = 0
+'CassonGauss.fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.alternating : ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] {R : Exchange.Cube ι}
+  {X Y : ι → ι → Bool → Bool → ℝ} {A : Finset ι → ℝ},
+  CassonGauss.Short R →
+    A = (R + CassonGauss.ordered X Y) ∘ PassageAtoms.state →
+      ∀ (q : CassonGauss.Quad ι),
+        MixedWalsh.diff A (CassonGauss.slots q) ∅ =
+          CassonGauss.mixed (X (q 0) (q 2)) * CassonGauss.mixed (Y (q 1) (q 3))
+'CassonGauss.alternating' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,44 @@
+@EightTrials.interleaved : {n : ℕ} → (Fin 4 → Fin n) → EightTrials.Hit → EightTrials.Hit → Prop
+'EightTrials.interleaved' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.hitPair : {n : ℕ} → (Fin 4 → Fin n) → EightTrials.Hit → EightTrials.Hit → ℤ
+'EightTrials.hitPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.tie : {n : ℕ} → (Fin n → Fin n → List EightTrials.Step) → (Fin 4 → Fin n) → (Fin 4 → Fin n × Fin n) → ℤ
+'EightTrials.tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.interleaved_of_strict : ∀ {n : ℕ} {i : Fin 4 → Fin n},
+  StrictMono i → ∀ (x y : EightTrials.Hit), EightTrials.interleaved i x y
+'EightTrials.interleaved_of_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.strict_term : ∀ {n : ℕ} {i : Fin 4 → Fin n},
+  StrictMono i →
+    ∀ (p : Fin n → Fin n → List EightTrials.Step) (e : Fin 4 → Fin n × Fin n),
+      EightTrials.tie p i e =
+        (List.map EightTrials.Hit.weight (EightTrials.hits (p (e 2).1 (e 2).2) (p (e 0).1 (e 0).2))).sum *
+          (List.map EightTrials.Hit.weight (EightTrials.hits (p (e 1).1 (e 1).2) (p (e 3).1 (e 3).2))).sum
+'EightTrials.strict_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.tie_strict : ∀ {n : ℕ} {v : Fin n → Vertex} {g : Finset (Fin n) → List Piece}
+  {J : Fin n → Fin n → EightTrials.Eval} {p : Fin n → Fin n → List EightTrials.Step},
+  EightTrials.Travels v g J p →
+    ∀ {i : Fin 4 → Fin n},
+      StrictMono i →
+        ∀ (e : Fin 4 → Fin n × Fin n),
+          EightTrials.tie p i e =
+            EightTrials.pathCross J (e 2).1 (e 2).2 (e 0).1 (e 0).2 *
+              EightTrials.pathCross J (e 1).1 (e 1).2 (e 3).1 (e 3).2
+'EightTrials.tie_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.indices_mono : ∀ {n : ℕ} {i : Fin 4 → Fin n} {x y : EightTrials.Hit},
+  EightTrials.interleaved i x y → Monotone i
+'EightTrials.indices_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.tie_nonmono : ∀ {n : ℕ} {i : Fin 4 → Fin n},
+  ¬Monotone i → ∀ (p : Fin n → Fin n → List EightTrials.Step) (e : Fin 4 → Fin n × Fin n), EightTrials.tie p i e = 0
+'EightTrials.tie_nonmono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.straight : {n : ℕ} → (Fin n → PlaneNull.Point) → Fin n → Fin n → List EightTrials.Step
+'EightTrials.straight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.straight_weight : ∀ {n : ℕ} (x : Fin n → PlaneNull.Point) (a b c d : Fin n),
+  (List.map EightTrials.Hit.weight (EightTrials.hits (EightTrials.straight x a b) (EightTrials.straight x c d))).sum =
+    EightTrials.oriented x a b c d
+'EightTrials.straight_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.straight_strict : ∀ {n : ℕ} {i : Fin 4 → Fin n},
+  StrictMono i →
+    ∀ (x : Fin n → PlaneNull.Point) (e : Fin 4 → Fin n × Fin n),
+      EightTrials.tie (EightTrials.straight x) i e =
+        EightTrials.oriented x (e 2).1 (e 2).2 (e 0).1 (e 0).2 * EightTrials.oriented x (e 1).1 (e 1).2 (e 3).1 (e 3).2
+'EightTrials.straight_strict' depends on axioms: [propext, Classical.choice, Quot.sound]

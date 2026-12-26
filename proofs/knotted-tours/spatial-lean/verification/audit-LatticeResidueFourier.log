@@ -1,0 +1,26 @@
+@LatticeLimit.residueFreq : {q : ℕ} → ℝ → ZMod q → ℝ
+'LatticeLimit.residueFreq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.residueFreq_le : ∀ {q : ℕ} [NeZero q] {T : ℝ},
+  0 ≤ T → ∀ (j : ZMod q), |LatticeLimit.residueFreq T j| ≤ T / 2
+'LatticeLimit.residueFreq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.residue_char : ∀ {q : ℕ} [inst : NeZero q] (μ : ProbabilityMeasure ℤ) {T : ℝ},
+  T ≠ 0 →
+    ∀ (j : ZMod q),
+      charFun (↑(LatticeLimit.scaled μ T)) (2 * π * LatticeLimit.residueFreq T j) =
+        ∫ (k : ℤ), ZMod.stdAddChar (j * ↑k) ∂↑μ
+'LatticeLimit.residue_char' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.residue_sum : ∀ {q : ℕ} [inst : NeZero q] (u k : ℤ),
+  ∑ j, ZMod.stdAddChar (j * (↑k - ↑u)) = {k | u ≡ k [ZMOD ↑q]}.indicator (fun x => ↑q) k
+'_private.AuditLatticeResidueFourier.0.LatticeLimit.residue_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@LatticeLimit.residue_inversion : ∀ {q : ℕ} [inst : NeZero q] (μ : ProbabilityMeasure ℤ) {T : ℝ},
+  T ≠ 0 →
+    ∀ (u : ℤ),
+      ∑ j, ZMod.stdAddChar (j * -↑u) * charFun (↑(LatticeLimit.scaled μ T)) (2 * π * LatticeLimit.residueFreq T j) =
+        ↑q * ↑((↑μ).real {k | u ≡ k [ZMOD ↑q]})
+'LatticeLimit.residue_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.residue_error : ∀ {q : ℕ} [inst : NeZero q] (μ : ProbabilityMeasure ℤ) (T : ℝ) (u : ℤ),
+  |↑q * (↑μ).real {k | u ≡ k [ZMOD ↑q]} - 1| ≤
+    ∑ j ∈ univ.erase 0, ‖charFun (↑(LatticeLimit.scaled μ T)) (2 * π * LatticeLimit.residueFreq T j)‖
+'LatticeLimit.residue_error' depends on axioms: [propext, Classical.choice, Quot.sound]

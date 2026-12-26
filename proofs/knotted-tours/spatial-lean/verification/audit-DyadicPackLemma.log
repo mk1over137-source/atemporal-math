@@ -1,0 +1,45 @@
+@DyadicPack.scaled : ∀ {I : Type u_1} [inst : Fintype I] {N r M K h : ℕ} {η δ α A : ℝ},
+  0 < r →
+    0 < M →
+      0 < N →
+        0 < η →
+          8 * ↑r * η < α / 2 →
+            DyadicPack.Costs (DyadicPack.overhead r) (DyadicPack.spread r η) h A →
+              ∀ {d x : ℝ},
+                0 < d →
+                  d ≤ 1 →
+                    d ^ r = δ →
+                      δ ≤ 1 →
+                        0 < x →
+                          x = √(Real.log (2 / δ) / ↑N) →
+                            A * x ≤ d →
+                              A * (1 + 2 ^ K * x ^ 2) ≤ d ^ 2 * ↑M →
+                                ∀ {w : DyadicPack.Law I} {C : I → Fin N → ℤ},
+                                  α ≤ (w.iid r).avg (DyadicPack.score C h) →
+                                    ↑(DyadicPack.grid (DyadicPack.exceptional w C M η δ) K).card ≤
+                                      A * (d⁻¹ + (d ^ 4)⁻¹ * (2 ^ K) ^ 2 * x ^ 2 / ↑M ^ 2)
+'_private.AuditDyadicPackLemma.0.DyadicPack.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.root_form : ∀ {r : ℕ} {δ : ℝ},
+  0 < r →
+    0 < δ →
+      (δ ^ (1 / ↑r)) ^ r = δ ∧
+        (δ ^ (1 / ↑r)) ^ 2 = δ ^ (2 / ↑r) ∧ (δ ^ (1 / ↑r))⁻¹ = δ ^ (-1 / ↑r) ∧ ((δ ^ (1 / ↑r)) ^ 4)⁻¹ = δ ^ (-4 / ↑r)
+'_private.AuditDyadicPackLemma.0.DyadicPack.root_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicPack.dyadic_packing : ∀ (r h : ℕ) (α : ℝ),
+  0 < r →
+    0 < α →
+      ∃ η A,
+        0 < η ∧
+          0 < A ∧
+            ∀ {J : Type u_1} [inst : Fintype J] {n : ℕ} (w : DyadicPack.Law J) (C : J → Fin n → ℤ),
+              0 < n →
+                α ≤ (w.iid r).avg (DyadicPack.score C h) →
+                  ∀ (K M : ℕ) (δ : ℝ),
+                    2 ≤ M →
+                      0 < δ →
+                        δ ≤ 1 →
+                          A * √(Real.log (2 / δ) / ↑n) ≤ δ ^ (1 / ↑r) →
+                            A * (1 + 2 ^ K * Real.log (2 / δ) / ↑n) ≤ δ ^ (2 / ↑r) * ↑M →
+                              ↑(DyadicPack.grid (DyadicPack.exceptional w C M η δ) K).card ≤
+                                A * (δ ^ (-1 / ↑r) + δ ^ (-4 / ↑r) * (2 ^ K) ^ 2 * Real.log (2 / δ) / (↑n * ↑M ^ 2))
+'DyadicPack.dyadic_packing' depends on axioms: [propext, Classical.choice, Quot.sound]

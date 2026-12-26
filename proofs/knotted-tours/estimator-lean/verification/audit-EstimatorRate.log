@@ -1,0 +1,11 @@
+DensityEstimate.rateConstant : ℝ → ℝ → ℝ → ℝ → ℝ
+'DensityEstimate.rateConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+DensityEstimate.rateConstant_pos : ∀ (C c K A : ℝ), 0 < DensityEstimate.rateConstant C c K A
+'DensityEstimate.rateConstant_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.risk_rate : ∀ {M N : ℕ} {B U : ℝ},
+  0 ≤ B →
+    0 ≤ U →
+      ∀ (C c K A : ℝ),
+        DensityEstimate.risk C c K U (A / ↑M) B N ≤
+          DensityEstimate.rateConstant C c K A * (B ^ 3 / ↑M + B ^ 5 * U + B / √↑N + rexp (-(c / 2) * B ^ (1 / 6)))
+'DensityEstimate.risk_rate' depends on axioms: [propext, Classical.choice, Quot.sound]

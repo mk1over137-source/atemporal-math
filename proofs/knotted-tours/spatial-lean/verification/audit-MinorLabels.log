@@ -1,0 +1,18 @@
+ExchangeMinor.Block : Type u_1 → Type u_1
+'ExchangeMinor.Block' does not depend on any axioms
+@ExchangeMinor.Distinct : {α : Type u_1} → {r : ℕ} → Finset α → (Fin r → ExchangeMinor.Block α) → Prop
+'ExchangeMinor.Distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.unique_triangle : ∀ {α : Type u_1} {r : ℕ} [inst : DecidableEq α] {T : Finset α}
+  {A : Fin r → ExchangeMinor.Packet α},
+  ExchangeMinor.Packed T A → ∀ {i u : Fin r} {j v : Fin 4} {z : α}, z ∈ A i j → z ∈ A u v → i = u ∧ j = v
+'_private.AuditMinorLabels.0.ExchangeMinor.unique_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.fill : ∀ {α : Type u_1} [inst : DecidableEq α] {t : Finset α},
+  t.card = 3 → ∀ z ∉ t, ∃ x, Function.Injective x ∧ {x 0, x 1, x 2} = t ∧ x 3 = z ∧ ∀ (j : Fin 4), j ≠ 3 → x j ∈ t
+'_private.AuditMinorLabels.0.ExchangeMinor.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.label : ∀ {α : Type u_1} {r : ℕ} [inst : DecidableEq α] {S T : Finset α}
+  {A : Fin r → ExchangeMinor.Packet α},
+  ExchangeMinor.Packed T A →
+    T ⊆ S →
+      T.card + 4 * r ≤ S.card →
+        ∃ x, ExchangeMinor.Distinct S x ∧ ∀ (i : Fin r) (j : Fin 4), {x i j 0, x i j 1, x i j 2} = A i j
+'ExchangeMinor.label' depends on axioms: [propext, Classical.choice, Quot.sound]

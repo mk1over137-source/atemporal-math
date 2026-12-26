@@ -1,0 +1,11 @@
+@Adjacency.Triangular : {r : ℕ} → (Adjacency.Input r → ℝ) → Prop
+'Adjacency.Triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Adjacency.decay : ∀ {r : ℕ} {f : Adjacency.Input r → ℝ},
+  Adjacency.Triangular f → ∀ (t : ℝ), ‖𝔼 x, phase (t * f x)‖ ≤ Real.exp (-↑r * |t - ↑(round t)| ^ 2 / 2)
+'Adjacency.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Adjacency.average : ∀ {r : ℕ} {Ω : Type} [inst : Fintype Ω] [Nonempty Ω] (f : Ω → Adjacency.Input r → ℝ) (cost : Ω → ℝ)
+  (t : ℝ),
+  (∀ (w : Ω), 0 ≤ cost w) →
+    (∀ (w : Ω), Adjacency.Triangular (f w) ∨ 1 ≤ cost w) →
+      ‖𝔼 w, 𝔼 x, phase (t * f w x)‖ ≤ Real.exp (-↑r * |t - ↑(round t)| ^ 2 / 2) + 𝔼 w, cost w
+'Adjacency.average' depends on axioms: [propext, Classical.choice, Quot.sound]

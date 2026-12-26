@@ -1,0 +1,23 @@
+LatticeLimit.Gradient : ProbabilityMeasure ℤ → ℝ → ℝ → Prop
+'LatticeLimit.Gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.Decay.to_gradient : ∀ {μ : ProbabilityMeasure ℤ} {T a c C : ℝ},
+  LatticeLimit.Decay μ T a c C → 0 < T → 0 < a → 0 < c → LatticeLimit.Gradient μ T (LatticeLimit.cost a c C 1)
+'LatticeLimit.Decay.to_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.steps : ∀ {μ : ProbabilityMeasure ℤ} {T L : ℝ},
+  LatticeLimit.Gradient μ T L →
+    ∀ (k : ℤ) (m : ℕ), T ^ 2 * |LatticeLimit.atom μ (k + ↑m) - LatticeLimit.atom μ k| ≤ ↑m * L
+'_private.AuditLatticeShape.0.LatticeLimit.steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.forward : ∀ {μ : ProbabilityMeasure ℤ} {T L : ℝ},
+  LatticeLimit.Gradient μ T L →
+    ∀ (i k : ℤ), k ≤ i → T ^ 2 * |LatticeLimit.atom μ i - LatticeLimit.atom μ k| ≤ |↑i - ↑k| * L
+'_private.AuditLatticeShape.0.LatticeLimit.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.Gradient.bound : ∀ {μ : ProbabilityMeasure ℤ} {T L : ℝ},
+  LatticeLimit.Gradient μ T L → ∀ (i k : ℤ), T ^ 2 * |LatticeLimit.atom μ i - LatticeLimit.atom μ k| ≤ |↑i - ↑k| * L
+'LatticeLimit.Gradient.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.finset_mass : ∀ (μ : ProbabilityMeasure ℤ) (s : Finset ℤ), (↑μ).real ↑s = ∑ i ∈ s, LatticeLimit.atom μ i
+'LatticeLimit.finset_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.outward : ∀ (k m : ℤ), 0 ≤ m → ∃ s, ↑s.card = ↑m + 1 ∧ ∀ i ∈ s, |↑k| ≤ |↑i| ∧ |↑i - ↑k| ≤ ↑m
+'_private.AuditLatticeShape.0.LatticeLimit.outward' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.Gradient.atom_square : ∀ {μ : ProbabilityMeasure ℤ} {T L : ℝ},
+  LatticeLimit.Gradient μ T L → 0 < L → ∀ (k : ℤ), (T * LatticeLimit.atom μ k) ^ 2 ≤ 4 * L * (↑μ).real {i | |↑k| ≤ |↑i|}
+'LatticeLimit.Gradient.atom_square' depends on axioms: [propext, Classical.choice, Quot.sound]

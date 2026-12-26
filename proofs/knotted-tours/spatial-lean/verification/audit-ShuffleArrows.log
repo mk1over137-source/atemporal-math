@@ -1,0 +1,7 @@
+@ShuffleCS.ArrowExpansion.opposites : ∀ {n N L k : ℕ} {F : ShuffleCS.Experiment n (Fin N) → ℝ} {B : ℕ}
+  {u : Fin (n + N) ↪o Fin B} {X Y : ShuffleCS.PairData B},
+  ShuffleCS.ArrowExpansion u F X Y →
+    ∀ (h : L * 3 * k ≤ n) (ω : Perm (Fin n) × ShuffleCS.Unused (ShuffleCS.slots h)),
+      ShuffleCS.Opposites (ShuffleCS.slots h) ω.1 (ShuffleCS.across (ShuffleCS.active u X))
+        (ShuffleCS.finalPair (ShuffleCS.active u Y)) fun x => F (ShuffleCS.experiment (ShuffleCS.slots h) ω x)
+'ShuffleCS.ArrowExpansion.opposites' depends on axioms: [propext, Classical.choice, Quot.sound]

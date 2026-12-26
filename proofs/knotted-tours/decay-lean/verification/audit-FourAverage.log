@@ -1,0 +1,9 @@
+@FourWalk.average_decay : ∀ {Ω : Type} [inst : Fintype Ω] [Nonempty Ω] {g m : ℕ} {b t : ℝ},
+  0 < |b * t - ↑(round (b * t))| →
+    m = FourWalk.width |b * t - ↑(round (b * t))| →
+      ∀ (f : Ω → FourWalk.Input g m → ℝ) (bad : Ω → ℝ),
+        (∀ (ω : Ω), 0 ≤ bad ω) →
+          (∀ (ω : Ω), FourWalk.Blocks b (f ω) ∨ 1 ≤ bad ω) →
+            ‖Finset.univ.expect fun ω => Finset.univ.expect fun x => Trigap.phase (t * f ω x)‖ ≤
+              Real.exp (-↑g / 4294967296) + Finset.univ.expect fun ω => bad ω
+'FourWalk.average_decay' depends on axioms: [propext, Classical.choice, Quot.sound]

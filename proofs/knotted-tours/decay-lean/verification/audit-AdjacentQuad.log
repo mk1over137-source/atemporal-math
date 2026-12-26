@@ -1,0 +1,18 @@
+Adjacency.Swaps : ℕ → Type
+'Adjacency.Swaps' does not depend on any axioms
+Adjacency.Input : ℕ → Type
+'Adjacency.Input' does not depend on any axioms
+Adjacency.Both : ℕ → Type
+'Adjacency.Both' does not depend on any axioms
+Adjacency.regroup : (r : ℕ) → Adjacency.Both r ≃ Bits (Fin r) × Bits (Fin r)
+'Adjacency.regroup' depends on axioms: [propext, Quot.sound]
+@Adjacency.Mixed : {r : ℕ} → (Adjacency.Input r → ℝ) → (Fin r → Fin r → ℝ) → Prop
+'Adjacency.Mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Adjacency.column : {r : ℕ} → (Fin r → Fin r → ℝ) → ℝ → Bits (Fin r) → Fin r → ℝ
+'_private.AuditAdjacentQuad.0.Adjacency.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Adjacency.average : ∀ {r : ℕ} {f : Adjacency.Input r → ℝ} {a : Fin r → Fin r → ℝ},
+  Adjacency.Mixed f a → ∀ (t : ℝ), 𝔼 p, phase (t * cube f p) = ↑(𝔼 u, product (Adjacency.column a t u))
+'_private.AuditAdjacentQuad.0.Adjacency.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Adjacency.fourth : ∀ {r : ℕ} {f : Adjacency.Input r → ℝ} {a : Fin r → Fin r → ℝ},
+  Adjacency.Mixed f a → ∀ (t : ℝ), ‖𝔼 x, phase (t * f x)‖ ^ 4 ≤ 𝔼 u, ∏ j, factor (t * ∑ i, a i j * diff (u i))
+'Adjacency.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,52 @@
+TourObservable.Segment : Type
+'TourObservable.Segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+TourObservable.intercept : TourObservable.Segment → ℝ
+'TourObservable.intercept' depends on axioms: [propext, Classical.choice, Quot.sound]
+TourObservable.cut : TourObservable.Segment → TourObservable.Segment → ℝ
+'TourObservable.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+TourObservable.stamp : TourObservable.Segment → ℝ → ℝ
+'TourObservable.stamp' depends on axioms: [propext, Classical.choice, Quot.sound]
+TourObservable.event : TourObservable.Segment → TourObservable.Segment → Hit
+'TourObservable.event' depends on axioms: [propext, Classical.choice, Quot.sound]
+TourObservable.meet_coordinate : ∀ (e f : TourObservable.Segment) (he : e.1.ofLp 0 ≠ e.2.ofLp 0)
+  (hf : f.1.ofLp 0 ≠ f.2.ofLp 0),
+  slope e ≠ slope f → ∀ (t : ℝ), ((piece e he).atX t).y = ((piece f hf).atX t).y ↔ t = TourObservable.cut e f
+'_private.AuditObservableCross.0.TourObservable.meet_coordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@TourObservable.side_of_equal_line : ∀ {n : ℕ} {x : Fin n → Point},
+  PlaneNull.Projected x →
+    ∀ {i j k : Fin n},
+      (x k).ofLp 1 = slope (x i, x j) * (x k).ofLp 0 + TourObservable.intercept (x i, x j) → k = i ∨ k = j
+'_private.AuditObservableCross.0.TourObservable.side_of_equal_line' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@TourObservable.crossing_nonparallel : ∀ {n : ℕ} {x : Fin n → Point},
+  PlaneNull.Projected x →
+    ∀ {i j k l : Fin n} (h : (x i).ofLp 0 ≠ (x j).ofLp 0) (g : (x k).ofLp 0 ≠ (x l).ofLp 0),
+      (piece (x i, x j) h).Over (piece (x k, x l) g) → slope (x i, x j) ≠ slope (x k, x l)
+'_private.AuditObservableCross.0.TourObservable.crossing_nonparallel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@TourObservable.signed_of_cross : ∀ {e f : TourObservable.Segment} (he : e.1.ofLp 0 ≠ e.2.ofLp 0)
+  (hf : f.1.ofLp 0 ≠ f.2.ofLp 0),
+  slope e ≠ slope f →
+    (piece e he).Over (piece f hf) →
+      signed e f =
+        (if e.1.ofLp 0 < e.2.ofLp 0 then 1 else -1) *
+          ((if f.1.ofLp 0 < f.2.ofLp 0 then 1 else -1) * signedOver (piece e he) (piece f hf))
+'_private.AuditObservableCross.0.TourObservable.signed_of_cross' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@TourObservable.signed_of_absent : ∀ {e f : TourObservable.Segment} (he : e.1.ofLp 0 ≠ e.2.ofLp 0)
+  (hf : f.1.ofLp 0 ≠ f.2.ofLp 0), ¬(piece e he).Over (piece f hf) → signed e f = 0
+'_private.AuditObservableCross.0.TourObservable.signed_of_absent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@TourObservable.straight_hits : ∀ {n : ℕ} {x : Fin n → Point},
+  PlaneNull.Projected x →
+    ∀ (i j k l : Fin n),
+      have a := hits (straight x i j) (straight x k l);
+      have e := TourObservable.event (x i, x j) (x k, x l);
+      a = [] ∧ e.weight = 0 ∨ a = [e]
+'TourObservable.straight_hits' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,27 @@
+@ShuffleCS.locate : {n b : ℕ} → b = 2 * (n / 8) → Fin b × Fin 4 ↪ Fin n
+'ShuffleCS.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.whole : {n b : ℕ} → b = 2 * (n / 8) → Equiv.Perm (Fin b) → Equiv.Perm (Equiv.Perm (Fin n))
+'ShuffleCS.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.whole_apply : ∀ {n b : ℕ} (hb : b = 2 * (n / 8)) (σ : Equiv.Perm (Fin b)) (ω : Equiv.Perm (Fin n))
+  (i : Fin b) (j : Fin 4),
+  ((ShuffleCS.whole hb σ) ω) ((ShuffleCS.locate hb) (i, j)) = ω ((ShuffleCS.locate hb) (σ i, j))
+'ShuffleCS.whole_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.flips : {n b : ℕ} → b = 2 * (n / 8) → (Fin b → Bool) → Equiv.Perm (Equiv.Perm (Fin n))
+'ShuffleCS.flips' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.arrows : {n b : ℕ} → b = 2 * (n / 8) → EightTrials.Cross (Fin n) → Equiv.Perm (Fin n) → ShuffleCS.PairData b
+'ShuffleCS.arrows' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.arrows_apply : ∀ {n b : ℕ} (hb : b = 2 * (n / 8)) (σ : Equiv.Perm (Fin b)) (ω : Equiv.Perm (Fin n))
+  (C : EightTrials.Cross (Fin n)),
+  ShuffleCS.arrows hb C ((ShuffleCS.whole hb σ) ω) = fun i j => ShuffleCS.arrows hb C ω (σ i) (σ j)
+'ShuffleCS.arrows_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.expansion_blocks : ∀ {n b : ℕ} (hb : b = 2 * (n / 8)) (σ : Equiv.Perm (Fin b)) (ω : Equiv.Perm (Fin n))
+  (C : EightTrials.Cross (Fin n)) (tie : CassonGauss.Tie n),
+  ∃ R,
+    CassonGauss.Short R ∧
+      ∀ (x : Fin b → Bool),
+        CassonGauss.tourSum C tie ((ShuffleCS.flips hb x) ((ShuffleCS.whole hb σ) ω)) =
+          (R +
+              CassonGauss.ordered (fun i j => ShuffleCS.arrows hb (EightTrials.transpose C) ω (σ i) (σ j)) fun i j =>
+                ShuffleCS.arrows hb C ω (σ i) (σ j))
+            x
+'ShuffleCS.expansion_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]

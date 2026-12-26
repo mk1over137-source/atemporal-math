@@ -1,0 +1,31 @@
+@LatticeLimit.finiteLaw : {Ω : Type u_1} → [Fintype Ω] → [Nonempty Ω] → (Ω → ℤ) → ProbabilityMeasure ℤ
+'LatticeLimit.finiteLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.mixed : {Ω : Type u_1} →
+  {X : Type u_2} →
+    [Fintype Ω] → [Nonempty Ω] → [inst : MeasurableSpace X] → ProbabilityMeasure X → (X → Ω → ℤ) → ProbabilityMeasure ℤ
+'LatticeLimit.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.finite_integral : ∀ {Ω : Type u_1} [inst : Fintype Ω] [inst_1 : Nonempty Ω] {E : Type u_2}
+  [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace ℝ E] (v : Ω → ℤ) (g : ℤ → E),
+  have x := ⊤;
+  ∫ (k : ℤ), g k ∂↑(LatticeLimit.finiteLaw v) = ∫ (i : Ω), g (v i) ∂uniformOn Set.univ
+'_private.AuditLatticeMix.0.LatticeLimit.finite_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.finiteLaw.integral : ∀ {Ω : Type u_1} [inst : Fintype Ω] [inst_1 : Nonempty Ω] {E : Type u_2}
+  [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace ℝ E] [CompleteSpace E] (v : Ω → ℤ) (g : ℤ → E),
+  ∫ (k : ℤ), g k ∂↑(LatticeLimit.finiteLaw v) = (↑(Fintype.card Ω))⁻¹ • ∑ i, g (v i)
+'LatticeLimit.finiteLaw.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.mixed.integral : ∀ {Ω : Type u_1} {X : Type u_2} [inst : Fintype Ω] [inst_1 : Nonempty Ω]
+  [inst_2 : MeasurableSpace X] {μ : ProbabilityMeasure X} {D : X → Ω → ℤ} {E : Type u_3} [inst_3 : NormedAddCommGroup E]
+  [inst_4 : NormedSpace ℝ E],
+  (∀ (i : Ω), Measurable fun x => D x i) →
+    ∀ {g : ℤ → E},
+      Integrable g ↑(LatticeLimit.mixed μ D) →
+        Integrable (fun x => ∫ (k : ℤ), g k ∂↑(LatticeLimit.finiteLaw (D x))) ↑μ ∧
+          ∫ (k : ℤ), g k ∂↑(LatticeLimit.mixed μ D) = ∫ (x : X), ∫ (k : ℤ), g k ∂↑(LatticeLimit.finiteLaw (D x)) ∂↑μ
+'LatticeLimit.mixed.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.mixed.integrable : ∀ {Ω : Type u_1} {X : Type u_2} [inst : Fintype Ω] [inst_1 : Nonempty Ω]
+  [inst_2 : MeasurableSpace X] {μ : ProbabilityMeasure X} {D : X → Ω → ℤ} {E : Type u_3}
+  [inst_3 : NormedAddCommGroup E],
+  (∀ (i : Ω), Measurable fun x => D x i) →
+    ∀ {g : ℤ → E} {B : ℝ},
+      (∀ᵐ (x : X) ∂↑μ, ∫ (k : ℤ), ‖g k‖ ∂↑(LatticeLimit.finiteLaw (D x)) ≤ B) → Integrable g ↑(LatticeLimit.mixed μ D)
+'LatticeLimit.mixed.integrable' depends on axioms: [propext, Classical.choice, Quot.sound]

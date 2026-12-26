@@ -1,0 +1,61 @@
+LinkOriented.high : Piece → Piece → ℝ → ℤ
+'_private.AuditLinkSignedClip.0.LinkOriented.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkOriented.changeAt : ℝ → Piece → Piece → ℝ → ℤ
+'_private.AuditLinkSignedClip.0.LinkOriented.changeAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.parity : ∀ {e f : Piece} (r : ℝ),
+  e.Regular f →
+    (Piece.tilt r e).Regular (Piece.tilt r f) →
+      max e.l f.l < min e.r f.r →
+        2 ∣
+          signedOver e f - signedOver (Piece.tilt r e) (Piece.tilt r f) -
+            (LinkOriented.changeAt r e f (max e.l f.l) - LinkOriented.changeAt r e f (min e.r f.r))
+'_private.AuditLinkSignedClip.0.LinkOriented.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkOriented.det : Piece → Piece → ℝ
+'_private.AuditLinkSignedClip.0.LinkOriented.det' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.sign_det : ∀ {e f : Piece}, e.Over f → signedOver e f = if LinkOriented.det e f < 0 then 1 else -1
+'_private.AuditLinkSignedClip.0.LinkOriented.sign_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.preserve : ∀ {e f : Piece} {r : ℝ},
+  signedOver e f ≠ 0 →
+    signedOver (Piece.tilt r e) (Piece.tilt r f) ≠ 0 → signedOver e f = signedOver (Piece.tilt r e) (Piece.tilt r f)
+'_private.AuditLinkSignedClip.0.LinkOriented.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkOriented.range : ∀ (e f : Piece) (r t : ℝ),
+  (0 ≤ r → -1 ≤ LinkOriented.changeAt r e f t ∧ LinkOriented.changeAt r e f t ≤ 0) ∧
+    (r ≤ 0 → 0 ≤ LinkOriented.changeAt r e f t ∧ LinkOriented.changeAt r e f t ≤ 1)
+'_private.AuditLinkSignedClip.0.LinkOriented.range' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.signs : ∀ {e f : Piece},
+  e.Regular f →
+    signedOver e f = 0 ∨
+      signedOver e f = 1 ∧ LinkOriented.high e f (max e.l f.l) = 1 ∧ LinkOriented.high e f (min e.r f.r) = 0 ∨
+        signedOver e f = -1 ∧ LinkOriented.high e f (max e.l f.l) = 0 ∧ LinkOriented.high e f (min e.r f.r) = 1
+'_private.AuditLinkSignedClip.0.LinkOriented.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.signed_overlap : ∀ {e f : Piece} {r : ℝ},
+  e.Regular f →
+    (Piece.tilt r e).Regular (Piece.tilt r f) →
+      max e.l f.l < min e.r f.r →
+        signedOver e f - signedOver (Piece.tilt r e) (Piece.tilt r f) =
+          LinkOriented.changeAt r e f (max e.l f.l) - LinkOriented.changeAt r e f (min e.r f.r)
+'_private.AuditLinkSignedClip.0.LinkOriented.signed_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkOriented.select : Piece → ℝ → (ℝ → ℤ) → ℤ
+'_private.AuditLinkSignedClip.0.LinkOriented.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.endpoints : ∀ {e f : Piece},
+  e.Regular f →
+    ∀ (q : ℝ → ℤ),
+      (if max e.l f.l < min e.r f.r then q (max e.l f.l) - q (min e.r f.r) else 0) =
+        LinkOriented.select f e.l q - LinkOriented.select f e.r q +
+          (LinkOriented.select e f.l q - LinkOriented.select e f.r q)
+'_private.AuditLinkSignedClip.0.LinkOriented.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkOriented.delta : ℝ → Vertex → Vertex → ℤ
+'_private.AuditLinkSignedClip.0.LinkOriented.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkOriented.upper : ℝ → Piece → Vertex → ℤ
+'LinkOriented.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkOriented.lower : ℝ → Piece → Vertex → ℤ
+'LinkOriented.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.no_cross : ∀ {e f : Piece}, ¬max e.l f.l < min e.r f.r → signedOver e f = 0
+'_private.AuditLinkSignedClip.0.LinkOriented.no_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.signed_tilt : ∀ {e f : Piece} (r : ℝ),
+  e.Regular f →
+    (Piece.tilt r e).Regular (Piece.tilt r f) →
+      signedOver e f - signedOver (Piece.tilt r e) (Piece.tilt r f) =
+        LinkOriented.upper r f (e.atX e.l) - LinkOriented.upper r f (e.atX e.r) +
+          (LinkOriented.lower r e (f.atX f.l) - LinkOriented.lower r e (f.atX f.r))
+'LinkOriented.signed_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]

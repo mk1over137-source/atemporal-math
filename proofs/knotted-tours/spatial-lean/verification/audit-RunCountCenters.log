@@ -1,0 +1,20 @@
+StraightTour.Visits : Type
+'StraightTour.Visits' does not depend on any axioms
+@StraightTour.Near : {n : ℕ} → Fin n → Fin n → Prop
+'StraightTour.Near' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.Near.symm : ∀ {n : ℕ} {x y : Fin n}, StraightTour.Near x y → StraightTour.Near y x
+'StraightTour.Near.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.close : {n : ℕ} → (StraightTour.Visits → Fin n) → StraightTour.Visits → Finset StraightTour.Visits
+'_private.AuditRunCountCenters.0.StraightTour.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.mem_close : ∀ {n : ℕ} (p : StraightTour.Visits → Fin n) (i : StraightTour.Visits),
+  i ∈ StraightTour.close p i
+'_private.AuditRunCountCenters.0.StraightTour.mem_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.two_close : ∀ {n : ℕ} {p : StraightTour.Visits → Fin n},
+  (¬∃ i, StraightTour.Isolated p i) → ∀ (i : StraightTour.Visits), 2 ≤ (StraightTour.close p i).card
+'_private.AuditRunCountCenters.0.StraightTour.two_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.centers : ∀ {n : ℕ} {p : StraightTour.Visits → Fin n},
+  (¬∃ i, StraightTour.Isolated p i) →
+    ∃ s,
+      s.card ≤ 4 ∧
+        ∀ (i : StraightTour.Visits), ∃ j ∈ s, ∃ k, StraightTour.Near (p j) (p k) ∧ StraightTour.Near (p k) (p i)
+'StraightTour.centers' depends on axioms: [propext, Classical.choice, Quot.sound]

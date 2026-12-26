@@ -1,0 +1,9 @@
+FourWalk.T_neg : ∀ (m : ℕ) (u : ℝ), FourWalk.T m (-u) = FourWalk.T m u
+'FourWalk.T_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourWalk.signed_char : ∀ (m : ℕ) (u a : ℝ),
+  a = 1 ∨ a = -1 → (Finset.univ.expect fun w => Trigap.phase (u * (a * FourWalk.product w))) = ↑(FourWalk.T m u)
+'_private.AuditFourBlocks.0.FourWalk.signed_char' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourWalk.block_char : ∀ {g m : ℕ} (u : ℝ) (a : Fin g → ℝ),
+  (∀ (i : Fin g), a i = 1 ∨ a i = -1) →
+    (Finset.univ.expect fun w => Trigap.phase (u * ∑ i, a i * FourWalk.product (w i))) = ↑(FourWalk.T m u) ^ g
+'FourWalk.block_char' depends on axioms: [propext, Classical.choice, Quot.sound]

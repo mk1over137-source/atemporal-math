@@ -1,0 +1,31 @@
+@SharpTour.straight_statistic : ∀ {n : ℕ} (x : Fin n → Point) (ω : Perm (Fin n)),
+  tourSum (oriented x) (tie (straight x)) ω = ↑(gauss (straight x) ω)
+'SharpTour.straight_statistic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SharpTour.straight_upper : ∀ {n : ℕ} {E : ℝ} {x : Fin n → Point},
+  SharpTour.Upper E →
+    0 < n →
+      (Function.Injective fun i => (x i).ofLp 0) →
+        LinkParity.Projected x → GeneralPosition x → SharpTour.PathBounds E (straight x)
+'SharpTour.straight_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SharpTour.atom_upper : ∀ {n : ℕ} {E : ℝ} {ν : ProbabilityMeasure Point},
+  SharpTour.Upper E → 0 < n → PlanesNull ↑ν → ∀ (k : ℤ), atom (law n ν) k ≤ E / ↑n ^ 2
+'SharpTour.atom_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SharpTour.coefficient_upper : ∀ {n : ℕ} {E : ℝ} {ν : ProbabilityMeasure Point},
+  SharpTour.Upper E →
+    0 < n →
+      PlanesNull ↑ν →
+        ∀ {S : List (Arrow (TourTime n)) → Prop} {K : List (Arrow (TourTime n)) → Polynomial ℤ}
+          {L : Arrow (TourTime n) → List (Arrow (TourTime n)) → Polynomial ℤ},
+          Conway S K L →
+            (∀ (y : Fin n → Point), Regular y → S (diagram (straight y) 1)) →
+              ∀ (k : ℤ), atom ((vertexLaw (Fin n) ν).map fun y => (K (diagram (straight y) 1)).coeff 2) k ≤ E / ↑n ^ 2
+'SharpTour.coefficient_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+SharpTour.random : ∃ E,
+  0 < E ∧
+    ∀ (n : ℕ),
+      0 < n →
+        ∀ (ν : ProbabilityMeasure Point),
+          PlanesNull ↑ν →
+            (∀ (k : ℤ), atom (law n ν) k ≤ E / ↑n ^ 2) ∧
+              ∀ (d : List (Arrow (TourTime n))), classProbability ν d ≤ E / ↑n ^ 2
+'SharpTour.random' depends on axioms: [propext, Classical.choice, Quot.sound]

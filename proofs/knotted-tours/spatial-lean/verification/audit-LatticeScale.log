@@ -1,0 +1,17 @@
+@LatticeLimit.high_control : ∀ {K : ℝ} {μ : ℕ → ProbabilityMeasure ℤ} {T : ℕ → ℝ},
+  (∀ (n : ℕ), LatticeLimit.High (μ n) (T n) K) → LatticeLimit.Controlled fun n => LatticeLimit.scaled (μ n) (T n)
+'LatticeLimit.high_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.shape : ∀ {K L c C : ℝ} {μ : ℕ → ProbabilityMeasure ℤ},
+  0 < c →
+    0 < C →
+      0 < L →
+        0 < K →
+          (∀ (n : ℕ), LatticeLimit.Gradient (μ n) (↑n ^ 2) L) →
+            (∀ (n : ℕ), LatticeLimit.High (μ n) (↑n ^ 2) K) →
+              (∀ᶠ (n : ℕ) in atTop, LatticeLimit.Smoothed (μ n) (↑n) c C) →
+                ∃ a b,
+                  0 < a ∧
+                    0 < b ∧
+                      (∀ (n : ℕ) (k : ℤ), ↑n ^ 2 * LatticeLimit.atom (μ n) k ≤ b * rexp (-a * √|↑k / ↑n ^ 2|)) ∧
+                        LatticeLimit.Window (fun n => ↑n ^ 2) (fun n => (log ↑n / (40 * C)) ^ 2) μ a b
+'LatticeLimit.shape' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,53 @@
+@LatticeLimit.Exchangeable : {ι : Type u_1} →
+  {X : Type u_2} → [inst : MeasurableSpace X] → ProbabilityMeasure (ι → X) → Prop
+'LatticeLimit.Exchangeable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.vertexLaw : {X : Type u_1} →
+  [inst : MeasurableSpace X] → (ι : Type u_2) → [Fintype ι] → ProbabilityMeasure X → ProbabilityMeasure (ι → X)
+'LatticeLimit.vertexLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.vertexLaw.exchangeable : ∀ {ι : Type u_1} {X : Type u_2} [inst : MeasurableSpace X] [inst_1 : Fintype ι]
+  (ν : ProbabilityMeasure X), LatticeLimit.Exchangeable (LatticeLimit.vertexLaw ι ν)
+'LatticeLimit.vertexLaw.exchangeable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.tourLaw : {ι : Type u_1} →
+  {X : Type u_2} → [Fintype ι] → [DecidableEq ι] → ((ι → X) → ℤ) → (ι → X) → ProbabilityMeasure ℤ
+'LatticeLimit.tourLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.tourLaw.atom_count : ∀ {ι : Type u_1} {X : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  (A : (ι → X) → ℤ) (x : ι → X) (k : ℤ),
+  LatticeLimit.atom (LatticeLimit.tourLaw A x) k = ↑{σ | A (x ∘ ⇑σ) = k}.card / ↑(Fintype.card ι).factorial
+'LatticeLimit.tourLaw.atom_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.Exchangeable.law : ∀ {ι : Type u_1} {X : Type u_2} [inst : MeasurableSpace X] [inst_1 : Fintype ι]
+  [inst_2 : DecidableEq ι] {μ : ProbabilityMeasure (ι → X)} {A : (ι → X) → ℤ},
+  LatticeLimit.Exchangeable μ → Measurable A → μ.map A = LatticeLimit.mixed μ fun x σ => A (x ∘ ⇑σ)
+'LatticeLimit.Exchangeable.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.Exchangeable.decay : ∀ {ι : Type u_1} {X : Type u_2} [inst : MeasurableSpace X] [inst_1 : Fintype ι]
+  [inst_2 : DecidableEq ι] {μ : ProbabilityMeasure (ι → X)} {A : (ι → X) → ℤ} {T a c C : ℝ},
+  LatticeLimit.Exchangeable μ →
+    Measurable A →
+      (∀ᵐ (x : ι → X) ∂↑μ, LatticeLimit.Decay (LatticeLimit.tourLaw A x) T a c C) → LatticeLimit.Decay (μ.map A) T a c C
+'LatticeLimit.Exchangeable.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.Exchangeable.high : ∀ {ι : Type u_1} {X : Type u_2} [inst : MeasurableSpace X] [inst_1 : Fintype ι]
+  [inst_2 : DecidableEq ι] {μ : ProbabilityMeasure (ι → X)} {A : (ι → X) → ℤ} {T K : ℝ},
+  LatticeLimit.Exchangeable μ →
+    Measurable A →
+      (∀ᵐ (x : ι → X) ∂↑μ, LatticeLimit.High (LatticeLimit.tourLaw A x) T K) → LatticeLimit.High (μ.map A) T K
+'LatticeLimit.Exchangeable.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.Exchangeable.atom_le : ∀ {ι : Type u_1} {X : Type u_2} [inst : MeasurableSpace X] [inst_1 : Fintype ι]
+  [inst_2 : DecidableEq ι] {μ : ProbabilityMeasure (ι → X)} {A : (ι → X) → ℤ} {T U : ℝ} {k : ℤ},
+  LatticeLimit.Exchangeable μ →
+    Measurable A →
+      (∀ᵐ (x : ι → X) ∂↑μ, T * LatticeLimit.atom (LatticeLimit.tourLaw A x) k ≤ U) →
+        T * LatticeLimit.atom (μ.map A) k ≤ U
+'LatticeLimit.Exchangeable.atom_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.Exchangeable.le_atom : ∀ {ι : Type u_1} {X : Type u_2} [inst : MeasurableSpace X] [inst_1 : Fintype ι]
+  [inst_2 : DecidableEq ι] {μ : ProbabilityMeasure (ι → X)} {A : (ι → X) → ℤ} {T L : ℝ} {k : ℤ},
+  LatticeLimit.Exchangeable μ →
+    Measurable A →
+      (∀ᵐ (x : ι → X) ∂↑μ, L ≤ T * LatticeLimit.atom (LatticeLimit.tourLaw A x) k) →
+        L ≤ T * LatticeLimit.atom (μ.map A) k
+'LatticeLimit.Exchangeable.le_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.Exchangeable.smoothed : ∀ {ι : Type u_1} {X : Type u_2} [inst : MeasurableSpace X] [inst_1 : Fintype ι]
+  [inst_2 : DecidableEq ι] {μ : ProbabilityMeasure (ι → X)} {A : (ι → X) → ℤ} {c C n : ℝ},
+  LatticeLimit.Exchangeable μ →
+    Measurable A →
+      (∀ᵐ (x : ι → X) ∂↑μ, LatticeLimit.Smoothed (LatticeLimit.tourLaw A x) n c C) →
+        LatticeLimit.Smoothed (μ.map A) n c C
+'LatticeLimit.Exchangeable.smoothed' depends on axioms: [propext, Classical.choice, Quot.sound]

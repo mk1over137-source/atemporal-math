@@ -1,0 +1,46 @@
+queued AdjacentEstimate
+queued AdjacentExpansion
+queued AdjacentFold
+queued AdjacentPhase
+queued AdjacentQuad
+queued AdjacentRank
+queued AdjacentTriangle
+queued FourAverage
+queued FourBase
+queued FourBlocks
+queued FourCapacity
+queued FourChange
+queued FourComplete
+queued FourChar
+queued FourCopies
+queued FourCos
+queued FourDecay
+queued FourDiagram
+queued FourExpansion
+queued FourExponent
+queued FourFailure
+queued FourGap
+queued FourIndependent
+queued FourLarge
+queued FourMissing
+Confirmed identical FourWalk.delta.eq_1 in FourMoments
+Confirmed identical FourWalk.walk.eq_1 in FourMoments
+queued FourMoments
+queued FourMultilinear
+queued FourPeriod
+Confirmed identical FourWalk.product.eq_1 in FourProduct
+queued FourProduct
+queued FourTour
+Confirmed identical FourWalk.delta.eq_1 in FourUnit
+Confirmed identical FourWalk.product.eq_1 in FourUnit
+Confirmed identical FourWalk.walk.eq_1 in FourUnit
+queued FourUnit
+queued FourWidth
+queued FourWindow
+queued ShuffleCS
+queued ShuffleCSLaw
+queued ShuffleCSStep
+queued TrigapFactor
+queued WindowsLimit
+Compiler auxiliary ShuffleCS.cube._unsafe_rec outside kernel replay
+Replayed 236 constants from 38 modules.

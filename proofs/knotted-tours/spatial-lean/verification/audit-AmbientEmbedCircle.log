@@ -1,0 +1,22 @@
+PetalAmbient.phase : (m : ℕ) → C(Fin (m + 1) × ↑unitInterval, AddCircle ↑(m + 1))
+'_private.AuditAmbientEmbedCircle.0.PetalAmbient.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PetalAmbient.phase_end : ∀ {m : ℕ} (i : Fin (m + 1)), (PetalAmbient.phase m) (i, 1) = (PetalAmbient.phase m) (i + 1, 0)
+'_private.AuditAmbientEmbedCircle.0.PetalAmbient.phase_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+PetalAmbient.phase_surj : ∀ (m : ℕ), Function.Surjective ⇑(PetalAmbient.phase m)
+'_private.AuditAmbientEmbedCircle.0.PetalAmbient.phase_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PetalAmbient.phase_inj : ∀ {m : ℕ} {x y : Fin (m + 1) × ↑unitInterval},
+  ↑x.2 < 1 → ↑y.2 < 1 → (PetalAmbient.phase m) x = (PetalAmbient.phase m) y → x = y
+'_private.AuditAmbientEmbedCircle.0.PetalAmbient.phase_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PetalAmbient.representative : ∀ {m : ℕ} {X : Type u_1} [inst : TopologicalSpace X]
+  {f : C(Fin (m + 1) × ↑unitInterval, X)},
+  (∀ (i : Fin (m + 1)), f (i, 1) = f (i + 1, 0)) →
+    ∀ (x : Fin (m + 1) × ↑unitInterval), ∃ y, ↑y.2 < 1 ∧ (PetalAmbient.phase m) x = (PetalAmbient.phase m) y ∧ f x = f y
+'_private.AuditAmbientEmbedCircle.0.PetalAmbient.representative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@PetalAmbient.circle_of_arcs : ∀ {m : ℕ} {X : Type u_1} [inst : TopologicalSpace X]
+  {f : C(Fin (m + 1) × ↑unitInterval, X)} [T2Space X],
+  (∀ (i : Fin (m + 1)), f (i, 1) = f (i + 1, 0)) →
+    (∀ (x y : Fin (m + 1) × ↑unitInterval), ↑x.2 < 1 → ↑y.2 < 1 → f x = f y → x = y) →
+      ∃ g, Topology.IsEmbedding g ∧ Set.range g = Set.range ⇑f
+'PetalAmbient.circle_of_arcs' depends on axioms: [propext, Classical.choice, Quot.sound]

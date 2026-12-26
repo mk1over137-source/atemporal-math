@@ -1,0 +1,11 @@
+@StraightTour.largest_upper : ∀ {n : ℕ} {x : Fin n → Point} {E : ℝ},
+  SharpTour.Upper E → 0 < n → GeneralPosition x → Projected x → largest (tourLaw arrows x) ≤ E / ↑n ^ 2
+'StraightTour.largest_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.coefficient_law : ∀ {n : ℕ} {x : Fin n → Point},
+  Projected x →
+    ∀ {S : List (Arrow (TourTime n)) → Prop} {K : List (Arrow (TourTime n)) → Polynomial ℤ}
+      {L : Arrow (TourTime n) → List (Arrow (TourTime n)) → Polynomial ℤ},
+      Conway S K L →
+        (∀ (ω : Perm (Fin n)), S (diagram (straight x) ω)) →
+          (finiteLaw fun ω => (K (diagram (straight x) ω)).coeff 2) = tourLaw arrows x
+'StraightTour.coefficient_law' depends on axioms: [propext, Classical.choice, Quot.sound]

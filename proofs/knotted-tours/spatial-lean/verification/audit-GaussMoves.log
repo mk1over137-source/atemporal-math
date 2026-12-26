@@ -1,0 +1,38 @@
+@GaussFormula.Outside : {α : Type u_1} → [LinearOrder α] → α → α → α → Prop
+'GaussFormula.Outside' does not depend on any axioms
+@GaussFormula.Clear : {α : Type u_1} → [LinearOrder α] → α → α → List (GaussFormula.Arrow α) → Prop
+'GaussFormula.Clear' does not depend on any axioms
+@GaussFormula.move_one : ∀ {α : Type u_1} [inst : LinearOrder α] (x : GaussFormula.Arrow α)
+  (d : List (GaussFormula.Arrow α)),
+  GaussFormula.Clear x.under x.over d → GaussFormula.value (x :: d) = GaussFormula.value d
+'GaussFormula.move_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.under_neighbors : ∀ {α : Type u_1} [inst : LinearOrder α] (x y : GaussFormula.Arrow α),
+  GaussFormula.Outside x.under y.under x.over → GaussFormula.Outside x.under y.under y.over → GaussFormula.joint x y = 0
+'GaussFormula.under_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.nearby : ∀ {α : Type u_1} [inst : LinearOrder α] (x y z : GaussFormula.Arrow α),
+  y.sign = x.sign →
+    GaussFormula.Outside x.under y.under z.under ∧ GaussFormula.Outside x.under y.under z.over →
+      GaussFormula.Outside x.over y.over z.under ∧ GaussFormula.Outside x.over y.over z.over →
+        GaussFormula.joint x z = GaussFormula.joint y z
+'_private.AuditGaussMoves.0.GaussFormula.nearby' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.external : ∀ {α : Type u_1} [inst : LinearOrder α] (x y : GaussFormula.Arrow α)
+  (d : List (GaussFormula.Arrow α)),
+  y.sign = x.sign →
+    GaussFormula.Clear x.under y.under d →
+      GaussFormula.Clear x.over y.over d →
+        (List.map (GaussFormula.joint x) d).sum = (List.map (GaussFormula.joint y) d).sum
+'GaussFormula.external' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.opposite : ∀ {α : Type u_1} [inst : LinearOrder α] (x y z : GaussFormula.Arrow α),
+  y.sign = -x.sign →
+    GaussFormula.Outside x.under y.under z.under ∧ GaussFormula.Outside x.under y.under z.over →
+      GaussFormula.Outside x.over y.over z.under ∧ GaussFormula.Outside x.over y.over z.over →
+        GaussFormula.joint x z + GaussFormula.joint y z = 0
+'_private.AuditGaussMoves.0.GaussFormula.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.move_two : ∀ {α : Type u_1} [inst : LinearOrder α] (x y : GaussFormula.Arrow α)
+  (d : List (GaussFormula.Arrow α)),
+  y.sign = -x.sign →
+    GaussFormula.Outside x.under y.under x.over →
+      GaussFormula.Outside x.under y.under y.over →
+        GaussFormula.Clear x.under y.under d →
+          GaussFormula.Clear x.over y.over d → GaussFormula.value (x :: y :: d) = GaussFormula.value d
+'GaussFormula.move_two' depends on axioms: [propext, Classical.choice, Quot.sound]

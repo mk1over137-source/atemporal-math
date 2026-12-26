@@ -1,0 +1,12 @@
+FourWalk.walk_step : ∀ (m : ℕ) (f : ℝ → ℝ),
+  (Finset.univ.expect fun w => f (FourWalk.walk w)) =
+    Finset.univ.expect fun w => Finset.univ.expect fun b => f (FourWalk.walk w + FourWalk.delta b)
+'FourWalk.walk_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourWalk.pair_two : ∀ (x : ℝ), (Finset.univ.expect fun b => (x + FourWalk.delta b) ^ 2) = x ^ 2 + 1 / 2
+'_private.AuditFourMoments.0.FourWalk.pair_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourWalk.pair_four : ∀ (x : ℝ), (Finset.univ.expect fun b => (x + FourWalk.delta b) ^ 4) = x ^ 4 + 3 * x ^ 2 + 1 / 2
+'_private.AuditFourMoments.0.FourWalk.pair_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourWalk.walk_two : ∀ (m : ℕ), (Finset.univ.expect fun w => FourWalk.walk w ^ 2) = ↑m / 2
+'FourWalk.walk_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourWalk.walk_four : ∀ (m : ℕ), (Finset.univ.expect fun w => FourWalk.walk w ^ 4) ≤ ↑m ^ 2
+'FourWalk.walk_four' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+SharpTour.Upper : ℝ → Prop
+'SharpTour.Upper' depends on axioms: [propext, Classical.choice, Quot.sound]

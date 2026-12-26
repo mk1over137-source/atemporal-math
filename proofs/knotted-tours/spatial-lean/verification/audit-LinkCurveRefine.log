@@ -1,0 +1,35 @@
+@LinkOriented.disjoint_pieces : ∀ {ι : Type u_1} {κ : Type u_2} {a : ι → Side} {b : κ → Side} {R : ι → List Side}
+  {T : κ → List Side},
+  (∀ (i : ι) (j : κ), Disjoint (a i).image (b j).image) →
+    (∀ (i : ι), LinkOriented.Cuts (a i) (R i)) →
+      (∀ (j : κ), LinkOriented.Cuts (b j) (T j)) →
+        ∀ (i : (k : ι) × Fin (R k).length) (j : (k : κ) × Fin (T k).length),
+          Disjoint (LinkOriented.pieces R i).image (LinkOriented.pieces T j).image
+'LinkOriented.disjoint_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.on_piece_left : ∀ {ι : Type u_1} {κ : Type u_2} (R : ι → List Side) (T : κ → List Side) (i : ι),
+  ∀ u ∈ R i, u.On (LinkOriented.ends (LinkOriented.pieces R) (LinkOriented.pieces T))
+'_private.AuditLinkCurveRefine.0.LinkOriented.on_piece_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.on_piece_right : ∀ {ι : Type u_1} {κ : Type u_2} (R : ι → List Side) (T : κ → List Side) (j : κ),
+  ∀ v ∈ T j, v.On (LinkOriented.ends (LinkOriented.pieces R) (LinkOriented.pieces T))
+'_private.AuditLinkCurveRefine.0.LinkOriented.on_piece_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.ends_pieces : ∀ {ι : Type u_1} {κ : Type u_2} {a : ι → Side} {b : κ → Side} {R : ι → List Side}
+  {T : κ → List Side},
+  (∀ (i : ι), LinkOriented.Cuts (a i) (R i)) →
+    (∀ (j : κ), LinkOriented.Cuts (b j) (T j)) →
+      LinkOriented.ends a b ⊆ LinkOriented.ends (LinkOriented.pieces R) (LinkOriented.pieces T)
+'LinkOriented.ends_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.linking_pieces : ∀ {ι : Type u_1} {κ : Type u_2} {a : ι → Side} {b : κ → Side} {R : ι → List Side}
+  {T : κ → List Side} [inst : Fintype ι] [inst_1 : Fintype κ],
+  LinkOriented.Cycle (LinkOriented.chain a fun x => 1) →
+    LinkOriented.Cycle (LinkOriented.chain b fun x => 1) →
+      (∀ (i : ι) (j : κ), Disjoint (a i).image (b j).image) →
+        (∀ (i : ι), LinkOriented.Cuts (a i) (R i)) →
+          (∀ (j : κ), LinkOriented.Cuts (b j) (T j)) →
+            (LinkOriented.linking a b (fun x => 1) fun x => 1) =
+              LinkOriented.linking (LinkOriented.pieces R) (LinkOriented.pieces T) (fun x => 1) fun x => 1
+'LinkOriented.linking_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.trace_chord : ∀ {ι : Type u_1} {a : ι → Side} {f : Point ↪ Point},
+  Continuous ⇑f →
+    (∀ (i : ι), LinkOriented.Straight f (a i)) →
+      LinkOriented.traceSet (LinkOriented.chord f ∘ a) = ⇑f '' LinkOriented.traceSet a
+'LinkOriented.trace_chord' depends on axioms: [propext, Classical.choice, Quot.sound]

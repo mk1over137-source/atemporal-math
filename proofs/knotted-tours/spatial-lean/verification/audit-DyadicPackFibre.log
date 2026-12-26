@@ -1,0 +1,23 @@
+@DyadicPack.cancel_det : ∀ {h k : ℕ} {d x : ℤ}, ¬2 ^ (h + 1) ∣ d → 2 ^ k ∣ d * x → 2 ^ k ∣ 2 ^ h * x
+'DyadicPack.cancel_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.residue : {r : ℕ} → (q : ℕ) → Matrix (Fin r) (Fin r) ℤ → (Fin r → ℤ) → Fin r → ZMod q
+'DyadicPack.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.scaled_collision : ∀ {h k r : ℕ} {A : Matrix (Fin r) (Fin r) ℤ} {x y : Fin r → ℤ},
+  ¬2 ^ (h + 1) ∣ A.det →
+    DyadicPack.residue (2 ^ k) A x = DyadicPack.residue (2 ^ k) A y → ∀ (i : Fin r), 2 ^ k ∣ 2 ^ h * (x i - y i)
+'DyadicPack.scaled_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicPack.bin : ℕ → ℕ → ℕ → ℤ → ℤ
+'DyadicPack.bin' depends on axioms: [propext]
+@DyadicPack.bin_bounds : ∀ {M q : ℕ} {a : ℤ},
+  |a| ≤ ↑M → 0 < q → ∀ (h : ℕ), DyadicPack.bin q h M a ∈ Finset.Icc 0 ↑(2 ^ h * (2 * M) / q)
+'DyadicPack.bin_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.bin_injective : ∀ {h M q : ℕ} {a b : ℤ},
+  ↑q ∣ 2 ^ h * (a - b) → DyadicPack.bin q h M a = DyadicPack.bin q h M b → a = b
+'DyadicPack.bin_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.box_bound : ∀ {h k r M : ℕ} {A : Matrix (Fin r) (Fin r) ℤ},
+  ¬2 ^ (h + 1) ∣ A.det →
+    ∀ (B : Finset (Fin r → ℤ)) (S : Finset (ZMod (2 ^ k))),
+      (∀ x ∈ B, ∀ (i : Fin r), |x i| ≤ ↑M) →
+        (∀ x ∈ B, ∀ (i : Fin r), DyadicPack.residue (2 ^ k) A x i ∈ S) →
+          B.card ≤ (S.card * (2 ^ h * (2 * M) / 2 ^ k + 1)) ^ r
+'DyadicPack.box_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

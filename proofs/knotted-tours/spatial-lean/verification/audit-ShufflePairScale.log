@@ -1,0 +1,33 @@
+ShuffleCS.cutoff : ℕ → ℝ
+'ShuffleCS.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ShuffleCS.cutoff_eq : ∀ (k : ℕ), ShuffleCS.cutoff k = ↑⌊↑k ^ (3 / 2)⌋₊
+'ShuffleCS.cutoff_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.cutoff_pos : ∀ {k : ℕ}, 0 < k → 0 < ShuffleCS.cutoff k
+'ShuffleCS.cutoff_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+ShuffleCS.cutoff_sq : ∀ (k : ℕ), ShuffleCS.cutoff k ^ 2 ≤ ↑(Fintype.card (Fin k × Fin k × Fin k))
+'ShuffleCS.cutoff_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ShuffleCS.slots_fit : ∀ (N L : ℕ), L * 3 * (N / L) ≤ 3 * N
+'ShuffleCS.slots_fit' depends on axioms: [propext]
+ShuffleCS.orderSlots : (N L : ℕ) → Fin 3 × Fin L × Fin (N / L) ↪ Fin (3 * N)
+'ShuffleCS.orderSlots' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.slots_cover : ∀ {N L : ℕ}, 0 < L → L ≤ N → 3 * N ≤ 6 * Fintype.card (Fin L) * Fintype.card (Fin (N / L))
+'ShuffleCS.slots_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.experiment_order : ∀ {N L : ℕ},
+  0 < L →
+    L ≤ N →
+      ∀ (F : ShuffleCS.Experiment (3 * N) (Fin N) → ℝ) (r : ℝ) (l : Fin (3 * N) → Fin (3 * N) → ℝ)
+        (m : Fin (3 * N) → Fin N → ℝ),
+        (∀ (i j : Fin (3 * N)), l i j = l j i) →
+          ∀ {η : ℝ},
+            0 < η →
+              (∀ (ω : Equiv.Perm (Fin (3 * N)) × ShuffleCS.Unused (ShuffleCS.orderSlots N L))
+                  (p :
+                    ShuffleCS.Copies (Fin L → Fin (N / L) → Bool) (Fin L → Fin (N / L) → Bool)
+                      (Fin L → Fin (N / L) → Bool) (Fin N → Bool) (Fin L → Bool) (Fin L → Bool))
+                  (s t : Fin L → Bool),
+                  ShuffleCS.four (fun x => F (ShuffleCS.experiment (ShuffleCS.orderSlots N L) ω x)) p s t =
+                    ShuffleCS.fourthSum (ShuffleCS.orderSlots N L) ω.1 l m p s t) →
+                ‖Finset.univ.expect fun y => Trigap.phase (r * F y)‖ ^ 64 ≤
+                  ↑(ShuffleCS.exceptional η (ShuffleCS.cutoff (N / L)) (ShuffleCS.pairTensor l m r)).dens +
+                    2 * Real.exp (-ShuffleCS.rate η (η ^ 2 / (8 * 36 ^ 2)) * ↑L)
+'ShuffleCS.experiment_order' depends on axioms: [propext, Classical.choice, Quot.sound]

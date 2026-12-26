@@ -1,0 +1,3 @@
+DensityEstimate.block_error : ∀ (x y : ℝ),
+  ‖↑(Real.cos x) * Complex.exp (↑y * Complex.I) - (1 - ↑x ^ 2 / 2 + ↑y * Complex.I)‖ ≤ x ^ 4 + y ^ 2
+'DensityEstimate.block_error' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,15 @@
+@ShuffleCS.front : {n N : ℕ} → N ≤ n / 16 → Fin (3 * N + N) ↪o Block n
+'ShuffleCS.front' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.reroute : {n N : ℕ} → N ≤ n / 16 → ShuffleCS.Experiment (3 * N) (Fin N) → Perm (Perm (Fin n))
+'ShuffleCS.reroute' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.scoreTour : {n N : ℕ} →
+  N ≤ n / 16 → Perm (Fin n) → Cross (Fin n) → Tie n → ShuffleCS.Experiment (3 * N) (Fin N) → ℝ
+'ShuffleCS.scoreTour' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.arrow_tour : ∀ {n N : ℕ} (h : N ≤ n / 16) (ω : Perm (Fin n)) (C : Cross (Fin n)) (tie : Tie n),
+  ShuffleCS.ArrowExpansion (ShuffleCS.front h) (ShuffleCS.scoreTour h ω C tie) (ShuffleCS.arrows ⋯ (transpose C) ω)
+    (ShuffleCS.arrows ⋯ C ω)
+'ShuffleCS.arrow_tour' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.uniform_tour : ∀ {n N : ℕ} (h : N ≤ n / 16) (C : Cross (Fin n)) (tie : Tie n)
+  (y : ShuffleCS.Experiment (3 * N) (Fin N)) (f : ℝ → ℂ),
+  𝔼 v, f (ShuffleCS.scoreTour h v C tie y) = 𝔼 v, f (tourSum C tie v)
+'ShuffleCS.uniform_tour' depends on axioms: [propext, Classical.choice, Quot.sound]

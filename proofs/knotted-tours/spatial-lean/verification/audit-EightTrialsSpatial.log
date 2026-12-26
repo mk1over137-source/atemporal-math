@@ -1,0 +1,25 @@
+@EightTrials.Realizes : {n : ℕ} →
+  (Fin n → Point) → (Finset (Fin n) → List Side) → Frame → (Fin n → Fin n → EightTrials.Eval) → Prop
+'EightTrials.Realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.spatial_input : ∀ {n : ℕ} (v : Fin n → Point) (g : Finset (Fin n) → List Side),
+  Function.Injective v →
+    (∀ (i j : Fin n), i ≠ j → Route (g {i, j}) (v i) (v j)) →
+      (∀ (i j k l : Fin n), [i, j, k, l].Nodup → ∀ e ∈ g {i, j}, ∀ f ∈ g {k, l}, Disjoint e.image f.image) →
+        ∃ F J D W C,
+          EightTrials.Realizes v g F J ∧
+            Diagram D W C ∧
+              EightTrials.Signed (EightTrials.pathCross J) C ∧ EightTrials.Reciprocal (EightTrials.pathCross J)
+'EightTrials.spatial_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.spatial_trials : ∀ {n : ℕ} (v : Fin n → Point) (g : Finset (Fin n) → List Side),
+  Function.Injective v →
+    (∀ (i j : Fin n), i ≠ j → Route (g {i, j}) (v i) (v j)) →
+      (∀ (i j k l : Fin n), [i, j, k, l].Nodup → ∀ e ∈ g {i, j}, ∀ f ∈ g {k, l}, Disjoint e.image f.image) →
+        ∃ F J,
+          EightTrials.Realizes v g F J ∧
+            EightTrials.Reciprocal (EightTrials.pathCross J) ∧
+              (∀ (e : Fin 8 ↪ Fin n),
+                  6400 ≤ #{σ | EightTrials.exchange (EightTrials.pathCross J) ((Equiv.toEmbedding σ).trans e) ≠ 0}) ∧
+                FiniteAtoms.Trials
+                  (EightTrials.count fun e => decide (EightTrials.exchange (EightTrials.pathCross J) e ≠ 0)) (n / 8)
+                  FiniteAtoms.rate
+'EightTrials.spatial_trials' depends on axioms: [propext, Classical.choice, Quot.sound]

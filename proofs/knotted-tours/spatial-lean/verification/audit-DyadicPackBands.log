@@ -1,0 +1,26 @@
+@DyadicPack.frequency : {k : ℕ} → ZMod (2 ^ k) → ℝ
+'DyadicPack.frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicPack.layer : (ℝ → Prop) → (k : ℕ) → Finset (ZMod (2 ^ k))
+'DyadicPack.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicPack.grid : (ℝ → Prop) → ℕ → Finset ℕ
+'DyadicPack.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.mem_layer : ∀ {bad : ℝ → Prop} {k : ℕ} {p : ZMod (2 ^ k)},
+  p ∈ DyadicPack.layer bad k ↔ IsUnit p ∧ bad (DyadicPack.frequency p)
+'DyadicPack.mem_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.reduced : ∀ {K a : ℕ}, a < 2 ^ K → ∃ k ≤ K, ∃ p, IsUnit p ∧ DyadicPack.frequency p = ↑a / 2 ^ K
+'_private.AuditDyadicPackBands.0.DyadicPack.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicPack.grid_card : ∀ (bad : ℝ → Prop) (K : ℕ),
+  (DyadicPack.grid bad K).card ≤ ∑ k ∈ Finset.range (K + 1), (DyadicPack.layer bad k).card
+'DyadicPack.grid_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicPack.geom_aux : ∀ (bad : ℝ → Prop) {K : ℕ} {A B : ℝ},
+  0 ≤ A →
+    0 ≤ B →
+      (∀ k ≤ K, 2 ^ k ≤ A ∨ ↑(DyadicPack.layer bad k).card ≤ B * (2 ^ k) ^ 2) →
+        ∑ k ∈ Finset.range (K + 1), ↑(DyadicPack.layer bad k).card ≤ 2 * min (2 ^ K) A + 2 * B * (2 ^ K) ^ 2
+'_private.AuditDyadicPackBands.0.DyadicPack.geom_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicPack.sum_layers : ∀ (bad : ℝ → Prop) {K : ℕ} {A B : ℝ},
+  0 ≤ A →
+    0 ≤ B →
+      (∀ k ≤ K, 2 ^ k ≤ A ∨ ↑(DyadicPack.layer bad k).card ≤ B * (2 ^ k) ^ 2) →
+        ↑(DyadicPack.grid bad K).card ≤ 2 * A + 2 * B * (2 ^ K) ^ 2
+'DyadicPack.sum_layers' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,21 @@
+@DyadicPack.Common : {k : ℕ} → Finset (ZMod (2 ^ k)) → ℕ → ℕ → ℕ → ℕ → ℕ → Prop
+'DyadicPack.Common' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.denominator_bound : ∀ {r h k M T W : ℕ} {P : Finset (ZMod (2 ^ k))},
+  (∀ p ∈ P, IsUnit p) →
+    DyadicPack.Common P r h M T W → P.Nonempty → W ≤ ((2 * T + 1) * (2 ^ h * (2 * M) / 2 ^ k + 1)) ^ r
+'DyadicPack.denominator_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.common_size : ∀ {r h k M T W L : ℕ} {P : Finset (ZMod (2 ^ k))},
+  0 < r →
+    M < 2 ^ k →
+      DyadicPack.Common P r h M T W →
+        ((4 * M + 1) * L * (4 * 2 ^ h)) ^ r ≤ W ^ 2 →
+          ∀ {p p' : ZMod (2 ^ k)}, p ∈ P → p' ∈ P → L ≤ (DyadicPack.joint p p' (2 * T)).card
+'DyadicPack.common_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.packing_bound : ∀ {r h k M T W L : ℕ} {P : Finset (ZMod (2 ^ k))},
+  0 < r →
+    M < 2 ^ k →
+      (∀ p ∈ P, IsUnit p) →
+        DyadicPack.Common P r h M T W →
+          ((4 * M + 1) * L * (4 * 2 ^ h)) ^ r ≤ W ^ 2 →
+            2 * (2 ^ k + 16 * (2 * T) ^ 2) ≤ L * 2 ^ k → P.card ≤ 3 * (4 * (2 * T) / L) ^ 2
+'DyadicPack.packing_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

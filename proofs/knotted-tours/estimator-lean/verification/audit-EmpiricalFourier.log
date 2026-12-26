@@ -1,0 +1,48 @@
+DensityEstimate.wave : ℝ → ℝ → ℂ
+'DensityEstimate.wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+DensityEstimate.wave_norm : ∀ (s x : ℝ), ‖DensityEstimate.wave s x‖ = 1
+'DensityEstimate.wave_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+DensityEstimate.wave_sub : ∀ (s x y : ℝ),
+  DensityEstimate.wave s (x - y) = DensityEstimate.wave s x * DensityEstimate.wave s (-y)
+'DensityEstimate.wave_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.emp : {N : ℕ} → (Fin N → ℝ) → ℝ → ℂ
+'DensityEstimate.emp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.emp_le : ∀ {N : ℕ} (w : Fin N → ℝ) (s : ℝ), ‖DensityEstimate.emp w s‖ ≤ 1
+'DensityEstimate.emp_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.estimate : {N : ℕ} → ℝ → (Fin N → ℝ) → ℝ → ℂ
+'DensityEstimate.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.estimate_eq : ∀ {N : ℕ} (B : ℝ) (w : Fin N → ℝ) (x : ℝ),
+  DensityEstimate.estimate B w x = ∫ (s : ℝ) in Icc (-B) B, DensityEstimate.emp w s * DensityEstimate.wave s (-x)
+'DensityEstimate.estimate_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.continuous_estimate : ∀ {N : ℕ} (B x : ℝ), Continuous fun w => DensityEstimate.estimate B w x
+'DensityEstimate.continuous_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+DensityEstimate.cut : ℝ → (ℝ → ℂ) → ℝ → ℂ
+'DensityEstimate.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.cut_bound : ∀ {φ ψ : ℝ → ℂ},
+  Continuous φ →
+    Continuous ψ →
+      ∀ (B x : ℝ), ‖DensityEstimate.cut B φ x - DensityEstimate.cut B ψ x‖ ≤ ∫ (s : ℝ) in Icc (-B) B, ‖φ s - ψ s‖
+'DensityEstimate.cut_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.discrepancy : {N : ℕ} → Measure ℝ → (Fin N → ℝ) → ℝ → ℝ
+'DensityEstimate.discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.discrepancy_integrable : ∀ {N : ℕ} (μ : Measure ℝ) [IsProbabilityMeasure μ] (B : ℝ),
+  Integrable (Function.uncurry (DensityEstimate.discrepancy μ))
+    ((Measure.pi fun x => μ).prod (volume.restrict (Icc (-B) B)))
+'DensityEstimate.discrepancy_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.supError : {N : ℕ} → ℝ → (ℝ → ℂ) → (Fin N → ℝ) → ℝ
+'DensityEstimate.supError' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.pointwise : ∀ {N : ℕ} (μ : Measure ℝ) [IsProbabilityMeasure μ] {B R : ℝ} {f : ℝ → ℂ},
+  (∀ (x : ℝ), ‖DensityEstimate.cut B (fun s => charFun μ (2 * π * s)) x - f x‖ ≤ R) →
+    ∀ (w : Fin N → ℝ) (x : ℝ),
+      ‖DensityEstimate.estimate B w x - f x‖ ≤ (∫ (s : ℝ) in Icc (-B) B, DensityEstimate.discrepancy μ w s) + R
+'_private.AuditEmpiricalFourier.0.DensityEstimate.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.uniform_error : ∀ {N : ℕ} (μ : Measure ℝ) [IsProbabilityMeasure μ] {B R : ℝ} {f : ℝ → ℂ},
+  (∀ (x : ℝ), ‖DensityEstimate.cut B (fun s => charFun μ (2 * π * s)) x - f x‖ ≤ R) →
+    ∀ (w : Fin N → ℝ),
+      (∀ (x : ℝ), ‖DensityEstimate.estimate B w x - f x‖ ≤ DensityEstimate.supError B f w) ∧
+        DensityEstimate.supError B f w ≤ (∫ (s : ℝ) in Icc (-B) B, DensityEstimate.discrepancy μ w s) + R
+'DensityEstimate.uniform_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.integrable_supError : ∀ {N : ℕ} (μ : Measure ℝ) [IsProbabilityMeasure μ] {B R : ℝ} {f : ℝ → ℂ},
+  (∀ (x : ℝ), ‖DensityEstimate.cut B (fun s => charFun μ (2 * π * s)) x - f x‖ ≤ R) →
+    Integrable (DensityEstimate.supError B f) (Measure.pi fun x => μ)
+'DensityEstimate.integrable_supError' depends on axioms: [propext, Classical.choice, Quot.sound]

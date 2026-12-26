@@ -1,0 +1,11 @@
+StraightTour.projected_headline : ∃ c C,
+  0 < c ∧
+    0 < C ∧
+      ∀ (n : ℕ),
+        0 < n →
+          ∀ (x : Fin n → Point),
+            GeneralPosition x →
+              ∃ a b t,
+                have y := view t (⇑(depth a b) ∘ x);
+                Regular y ∧ StraightTour.Bounds c C n (tourLaw arrows y)
+'StraightTour.projected_headline' depends on axioms: [propext, Classical.choice, Quot.sound]

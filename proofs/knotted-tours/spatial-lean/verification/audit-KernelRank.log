@@ -1,0 +1,146 @@
+@KernelRank.Acts : {X : Type u_1} →
+  [inst : MeasurableSpace X] →
+    {μ : MeasureTheory.Measure X} → (X → X → ℝ) → (↥(MeasureTheory.Lp ℝ 2 μ) →L[ℝ] ↥(MeasureTheory.Lp ℝ 2 μ)) → Prop
+'KernelRank.Acts' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KernelRank.finite_vectors : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  (T : ↥(MeasureTheory.Lp ℝ 2 μ) →L[ℝ] ↥(MeasureTheory.Lp ℝ 2 μ)),
+  FiniteDimensional ℝ ↥(↑T).range → ∃ g h, ∀ (f : ↥(MeasureTheory.Lp ℝ 2 μ)), T f = ∑ i, inner ℝ (h i) f • g i
+'_private.AuditKernelRank.0.KernelRank.finite_vectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KernelRank.sum_rep : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X} {n : ℕ}
+  (g : Fin n → ↥(MeasureTheory.Lp ℝ 2 μ)) (a : Fin n → ℝ), ∀ᵐ (x : X) ∂μ, ↑↑(∑ i, a i • g i) x = ∑ i, a i * ↑↑(g i) x
+'_private.AuditKernelRank.0.KernelRank.sum_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KernelRank.dense_ext : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [inst_1 : TopologicalSpace.SeparableSpace ↥(MeasureTheory.Lp ℝ 2 μ)] {u v : ↥(MeasureTheory.Lp ℝ 2 μ)},
+  (∀ (j : ℕ),
+      inner ℝ u (TopologicalSpace.denseSeq (↥(MeasureTheory.Lp ℝ 2 μ)) j) =
+        inner ℝ v (TopologicalSpace.denseSeq (↥(MeasureTheory.Lp ℝ 2 μ)) j)) →
+    u = v
+'_private.AuditKernelRank.0.KernelRank.dense_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KernelRank.row : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [inst_1 : TopologicalSpace.SeparableSpace ↥(MeasureTheory.Lp ℝ 2 μ)] (u : X → ℝ),
+  MeasureTheory.MemLp u 2 μ →
+    ∀ (v : ↥(MeasureTheory.Lp ℝ 2 μ)),
+      (∀ (j : ℕ),
+          ∫ (y : X), u y * ↑↑(TopologicalSpace.denseSeq (↥(MeasureTheory.Lp ℝ 2 μ)) j) y ∂μ =
+            inner ℝ v (TopologicalSpace.denseSeq (↥(MeasureTheory.Lp ℝ 2 μ)) j)) →
+        u =ᵐ[μ] ↑↑v
+'_private.AuditKernelRank.0.KernelRank.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KernelRank.tests : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X} {n : ℕ} (K : X → X → ℝ)
+  (T : ↥(MeasureTheory.Lp ℝ 2 μ) →L[ℝ] ↥(MeasureTheory.Lp ℝ 2 μ)),
+  KernelRank.Acts K T →
+    ∀ (g h : Fin n → ↥(MeasureTheory.Lp ℝ 2 μ)),
+      (∀ (f : ↥(MeasureTheory.Lp ℝ 2 μ)), T f = ∑ i, inner ℝ (h i) f • g i) →
+        ∀ (f : ↥(MeasureTheory.Lp ℝ 2 μ)), ∀ᵐ (x : X) ∂μ, ∫ (y : X), K x y * ↑↑f y ∂μ = inner ℝ (∑ i, ↑↑(g i) x • h i) f
+'_private.AuditKernelRank.0.KernelRank.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KernelRank.expansion : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.SFinite μ] [TopologicalSpace.SeparableSpace ↥(MeasureTheory.Lp ℝ 2 μ)] (K : X → X → ℝ),
+  Measurable (Function.uncurry K) →
+    (∀ᵐ (x : X) ∂μ, MeasureTheory.MemLp (K x) 2 μ) →
+      ∀ (T : ↥(MeasureTheory.Lp ℝ 2 μ) →L[ℝ] ↥(MeasureTheory.Lp ℝ 2 μ)),
+        KernelRank.Acts K T →
+          FiniteDimensional ℝ ↥(↑T).range → ∃ g h, ∀ᵐ (z : X × X) ∂μ.prod μ, K z.1 z.2 = ∑ i, ↑↑(g i) z.1 * ↑↑(h i) z.2
+'KernelRank.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KernelRank.infinite_range : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure μ] [MeasurableSpace.CountablyGenerated X] (K : X × X → X × X → ℝ),
+  Measurable (Function.uncurry K) →
+    (∀ᵐ (x : X × X) ∂μ.prod μ, MeasureTheory.MemLp (K x) 2 (μ.prod μ)) →
+      (∀ (n : ℕ), 0 < n → ∀ᵐ (x : Fin n → X) ∂MeasureTheory.Measure.pi fun x => μ, InfiniteRank.Sample K x) →
+        ∀ (T : ↥(MeasureTheory.Lp ℝ 2 (μ.prod μ)) →L[ℝ] ↥(MeasureTheory.Lp ℝ 2 (μ.prod μ))),
+          KernelRank.Acts K T → ¬FiniteDimensional ℝ ↥(↑T).range
+'KernelRank.infinite_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KernelRank.norm_bound : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure μ] {u : X → ℝ} {C : ℝ} (hu : MeasureTheory.MemLp u 2 μ),
+  (∀ᵐ (x : X) ∂μ, ‖u x‖ ≤ C) → ‖MeasureTheory.MemLp.toLp u hu‖ ≤ C
+'_private.AuditKernelRank.0.KernelRank.norm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KernelRank.integralFn : {X : Type u_1} →
+  [inst : MeasurableSpace X] → {μ : MeasureTheory.Measure X} → (X → X → ℝ) → ↥(MeasureTheory.Lp ℝ 2 μ) → X → ℝ
+'_private.AuditKernelRank.0.KernelRank.integralFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KernelRank.integral_inner : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X} (K : X → X → ℝ)
+  {x : X} (hu : MeasureTheory.MemLp (K x) 2 μ) (f : ↥(MeasureTheory.Lp ℝ 2 μ)),
+  KernelRank.integralFn K f x = inner ℝ (MeasureTheory.MemLp.toLp (K x) hu) f
+'_private.AuditKernelRank.0.KernelRank.integral_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KernelRank.integral_bounded : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure μ] (K : X → X → ℝ),
+  Measurable (Function.uncurry K) →
+    ∀ {C : ℝ},
+      (∀ᵐ (z : X × X) ∂μ.prod μ, ‖K z.1 z.2‖ ≤ C) →
+        ∀ (f : ↥(MeasureTheory.Lp ℝ 2 μ)), ∀ᵐ (x : X) ∂μ, ‖KernelRank.integralFn K f x‖ ≤ C * ‖f‖
+'_private.AuditKernelRank.0.KernelRank.integral_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KernelRank.integral_mem : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure μ] (K : X → X → ℝ),
+  Measurable (Function.uncurry K) →
+    ∀ {C : ℝ},
+      (∀ᵐ (z : X × X) ∂μ.prod μ, ‖K z.1 z.2‖ ≤ C) →
+        ∀ (f : ↥(MeasureTheory.Lp ℝ 2 μ)), MeasureTheory.MemLp (KernelRank.integralFn K f) 2 μ
+'_private.AuditKernelRank.0.KernelRank.integral_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KernelRank.rows_mem : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure μ] (K : X → X → ℝ),
+  Measurable (Function.uncurry K) →
+    ∀ {C : ℝ}, (∀ᵐ (z : X × X) ∂μ.prod μ, ‖K z.1 z.2‖ ≤ C) → ∀ᵐ (x : X) ∂μ, MeasureTheory.MemLp (K x) 2 μ
+'_private.AuditKernelRank.0.KernelRank.rows_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KernelRank.integralLinear : {X : Type u_1} →
+  [inst : MeasurableSpace X] →
+    {μ : MeasureTheory.Measure X} →
+      [MeasureTheory.IsProbabilityMeasure μ] →
+        (K : X → X → ℝ) →
+          Measurable (Function.uncurry K) →
+            {C : ℝ} →
+              (∀ᵐ (z : X × X) ∂μ.prod μ, ‖K z.1 z.2‖ ≤ C) → ↥(MeasureTheory.Lp ℝ 2 μ) →ₗ[ℝ] ↥(MeasureTheory.Lp ℝ 2 μ)
+'_private.AuditKernelRank.0.KernelRank.integralLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KernelRank.operator : {X : Type u_1} →
+  [inst : MeasurableSpace X] →
+    {μ : MeasureTheory.Measure X} →
+      [MeasureTheory.IsProbabilityMeasure μ] →
+        (K : X → X → ℝ) →
+          Measurable (Function.uncurry K) →
+            {C : ℝ} →
+              (∀ᵐ (z : X × X) ∂μ.prod μ, ‖K z.1 z.2‖ ≤ C) → ↥(MeasureTheory.Lp ℝ 2 μ) →L[ℝ] ↥(MeasureTheory.Lp ℝ 2 μ)
+'KernelRank.operator' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KernelRank.operator_acts : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [inst_1 : MeasureTheory.IsProbabilityMeasure μ] (K : X → X → ℝ) (hm : Measurable (Function.uncurry K)) {C : ℝ}
+  (hc : ∀ᵐ (z : X × X) ∂μ.prod μ, ‖K z.1 z.2‖ ≤ C), KernelRank.Acts K (KernelRank.operator K hm hc)
+'KernelRank.operator_acts' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KernelRank.kernel_infinite_rank : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [inst_1 : MeasureTheory.IsProbabilityMeasure μ] [MeasurableSpace.CountablyGenerated X] (K : X × X → X × X → ℝ)
+  (hm : Measurable (Function.uncurry K)) {C : ℝ}
+  (hc : ∀ᵐ (z : (X × X) × X × X) ∂(μ.prod μ).prod (μ.prod μ), ‖K z.1 z.2‖ ≤ C),
+  (∀ (n : ℕ), 0 < n → ∀ᵐ (x : Fin n → X) ∂MeasureTheory.Measure.pi fun x => μ, InfiniteRank.Sample K x) →
+    ¬FiniteDimensional ℝ ↥(↑(KernelRank.operator K hm hc)).range
+'KernelRank.kernel_infinite_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KernelRank.ChainSample : {X : Type u_1} →
+  [inst : MeasurableSpace X] → MeasureTheory.Measure X → (X × X → X × X → X × X → ℝ) → {m : ℕ} → (Fin m → X) → Prop
+'KernelRank.ChainSample' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KernelRank.average_measurable : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  (J : X × X → X × X → X × X → ℝ),
+  (Measurable fun p => J p.1.1 p.1.2 p.2) →
+    ∀ [MeasureTheory.SFinite μ], Measurable (Function.uncurry (InfiniteRank.average μ J))
+'_private.AuditKernelRank.0.KernelRank.average_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KernelRank.average_bound : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure μ] (J : X × X → X × X → X × X → ℝ) {C : ℝ},
+  (∀ (e f : X × X), ∀ᵐ (z : X × X) ∂μ.prod μ, ‖J e f z‖ ≤ C) →
+    ∀ᵐ (z : (X × X) × X × X) ∂(μ.prod μ).prod (μ.prod μ), ‖InfiniteRank.average μ J z.1 z.2‖ ≤ C
+'_private.AuditKernelRank.0.KernelRank.average_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KernelRank.from_chain : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure μ] (J : X × X → X × X → X × X → ℝ),
+  (Measurable fun p => J p.1.1 p.1.2 p.2) →
+    ∀ {C : ℝ},
+      (∀ (e f : X × X), ∀ᵐ (z : X × X) ∂μ.prod μ, ‖J e f z‖ ≤ C) →
+        ∀ {m : ℕ} {x : Fin m → X}, KernelRank.ChainSample μ J x → InfiniteRank.Sample (InfiniteRank.average μ J) x
+'_private.AuditKernelRank.0.KernelRank.from_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KernelRank.averageOperator : {X : Type u_1} →
+  [inst : MeasurableSpace X] →
+    {μ : MeasureTheory.Measure X} →
+      [MeasureTheory.IsProbabilityMeasure μ] →
+        (J : X × X → X × X → X × X → ℝ) →
+          (Measurable fun p => J p.1.1 p.1.2 p.2) →
+            {C : ℝ} →
+              (∀ (e f : X × X), ∀ᵐ (z : X × X) ∂μ.prod μ, ‖J e f z‖ ≤ C) →
+                ↥(MeasureTheory.Lp ℝ 2 (μ.prod μ)) →L[ℝ] ↥(MeasureTheory.Lp ℝ 2 (μ.prod μ))
+'KernelRank.averageOperator' depends on axioms: [propext, Classical.choice, Quot.sound]
+@KernelRank.average_infinite_rank : ∀ {X : Type u_1} [inst : MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [inst_1 : MeasureTheory.IsProbabilityMeasure μ] (J : X × X → X × X → X × X → ℝ)
+  (hm : Measurable fun p => J p.1.1 p.1.2 p.2) {C : ℝ} (hc : ∀ (e f : X × X), ∀ᵐ (z : X × X) ∂μ.prod μ, ‖J e f z‖ ≤ C)
+  [MeasurableSpace.CountablyGenerated X],
+  (∀ (m : ℕ), 0 < m → ∀ᵐ (x : Fin m → X) ∂MeasureTheory.Measure.pi fun x => μ, KernelRank.ChainSample μ J x) →
+    ¬FiniteDimensional ℝ ↥(↑(KernelRank.averageOperator J hm hc)).range
+'KernelRank.average_infinite_rank' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,28 @@
+@DensityEstimate.complex_variance : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+  {f : Ω → ℂ},
+  MemLp f 2 μ → ∫ (w : Ω), ‖f w - ∫ (x : Ω), f x ∂μ‖ ^ 2 ∂μ = Var[fun x => (f x).re; μ] + Var[fun x => (f x).im; μ]
+'_private.AuditEmpiricalMean.0.DensityEstimate.complex_variance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@DensityEstimate.unit_variance : ∀ {μ : Measure ℝ} [IsProbabilityMeasure μ] {f : ℝ → ℂ},
+  MemLp f 2 μ → (∀ (x : ℝ), ‖f x‖ ≤ 1) → Var[fun x => (f x).re; μ] + Var[fun x => (f x).im; μ] ≤ 1
+'_private.AuditEmpiricalMean.0.DensityEstimate.unit_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.variance_sum : ∀ {μ : Measure ℝ} [IsProbabilityMeasure μ] {f : ℝ → ℝ},
+  MemLp f 2 μ → ∀ (N : ℕ), Var[fun w => ∑ i, f (w i); Measure.pi fun x => μ] = ↑N * Var[f; μ]
+'_private.AuditEmpiricalMean.0.DensityEstimate.variance_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.norm_error : ∀ {Ω : Type u_1} [inst : MeasurableSpace Ω] {ν : Measure Ω} [IsProbabilityMeasure ν]
+  {S : Ω → ℂ},
+  MemLp S 2 ν → (∫ (w : Ω), ‖S w - ∫ (x : Ω), S x ∂ν‖ ∂ν) ^ 2 ≤ Var[fun w => (S w).re; ν] + Var[fun w => (S w).im; ν]
+'_private.AuditEmpiricalMean.0.DensityEstimate.norm_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.sum_bound : ∀ {μ : Measure ℝ} [IsProbabilityMeasure μ] {f : ℝ → ℂ},
+  MemLp f 2 μ →
+    (∀ (x : ℝ), ‖f x‖ ≤ 1) →
+      ∀ (N : ℕ), (∫ (w : Fin N → ℝ), ‖∑ i, f (w i) - ↑N * ∫ (x : ℝ), f x ∂μ‖ ∂Measure.pi fun x => μ) ≤ √↑N
+'_private.AuditEmpiricalMean.0.DensityEstimate.sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DensityEstimate.empirical_bound : ∀ (μ : Measure ℝ) [IsProbabilityMeasure μ] {N : ℕ},
+  0 < N →
+    ∀ (f : ℝ → ℂ),
+      Measurable f →
+        (∀ (x : ℝ), ‖f x‖ ≤ 1) →
+          (∫ (w : Fin N → ℝ), ‖(↑N)⁻¹ * ∑ i, f (w i) - ∫ (x : ℝ), f x ∂μ‖ ∂Measure.pi fun x => μ) ≤ 1 / √↑N
+'DensityEstimate.empirical_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

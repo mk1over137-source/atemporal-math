@@ -1,0 +1,14 @@
+@ShuffleCS.table : {I : Type u_1} →
+  {A : Type u_2} → {n : ℕ} → (Fin n → Fin n → Fin n → ℝ) → (Fin 3 × I × A ↪ Fin n) → Perm (Fin n) → I → A → A → A → ℝ
+'ShuffleCS.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.deficient_eq : ∀ {I : Type u_1} {A : Type u_2} [inst : Fintype I] [inst_1 : Fintype A] [Nonempty I]
+  [Nonempty A] {n : ℕ} {η M : ℝ} (t : Fin n → Fin n → Fin n → ℝ) (e : Fin 3 × I × A ↪ Fin n),
+  ↑(ShuffleCS.deficient η M (ShuffleCS.table t e)) = {x | ShuffleCS.fraction M t e x < η / 2}
+'ShuffleCS.deficient_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.deficient_bound : ∀ {I : Type u_1} {A : Type u_2} [inst : Fintype I] [inst_1 : Fintype A] [Nonempty I]
+  [Nonempty A] {n : ℕ} {η M : ℝ} (t : Fin n → Fin n → Fin n → ℝ) (e : Fin 3 × I × A ↪ Fin n),
+  n ≤ 6 * Fintype.card I * Fintype.card A →
+    0 < η →
+      η ≤ 𝔼 z, ShuffleCS.score M t ⇑z →
+        ↑(ShuffleCS.deficient η M (ShuffleCS.table t e)).dens ≤ Real.exp (-(η ^ 2 / (8 * 36 ^ 2)) * ↑(Fintype.card I))
+'ShuffleCS.deficient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

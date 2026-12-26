@@ -1,0 +1,16 @@
+@CassonGauss.independent : ∀ {ι : Type u_1} [inst : LinearOrder ι] (l : List ι) (f : Cube ι),
+  ∀ i ∈ l, ∀ (x : ι → Bool) (b : Bool), (diff l) f (update x i b) = (diff l) f x
+'_private.AuditShuffleBackground.0.CassonGauss.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.erase_choices : ∀ {ι : Type u_1} [inst : LinearOrder ι] (l : List ι) (f : Cube ι) (x : ι → Bool),
+  ((diff l) f fun i => if i ∈ l.toFinset then true else x i) = (diff l) f x
+'CassonGauss.erase_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.fourth_any : ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] {R : Cube ι}
+  {X Y : ι → ι → Bool → Bool → ℝ},
+  CassonGauss.Short R →
+    ∀ (q : CassonGauss.Quad ι) (l : List ι),
+      l.Nodup →
+        l.toFinset = CassonGauss.slots q →
+          ∀ (x : ι → Bool),
+            (diff l) (R + CassonGauss.ordered X Y) x =
+              CassonGauss.mixed (X (q 0) (q 2)) * CassonGauss.mixed (Y (q 1) (q 3))
+'CassonGauss.fourth_any' depends on axioms: [propext, Classical.choice, Quot.sound]

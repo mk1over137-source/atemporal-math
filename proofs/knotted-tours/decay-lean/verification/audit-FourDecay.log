@@ -1,0 +1,20 @@
+FourWalk.Bits : ℕ → ℕ → Type
+'FourWalk.Bits' does not depend on any axioms
+FourWalk.Input : ℕ → ℕ → Type
+'FourWalk.Input' does not depend on any axioms
+FourWalk.Both : ℕ → ℕ → Type
+'FourWalk.Both' does not depend on any axioms
+@FourWalk.Blocks : {g m : ℕ} → ℝ → (FourWalk.Input g m → ℝ) → Prop
+'FourWalk.Blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourWalk.Blocks.expectation : ∀ {g m : ℕ} {b : ℝ} {f : FourWalk.Input g m → ℝ},
+  FourWalk.Blocks b f → ∀ (t : ℝ), 𝔼 p, phase (t * ShuffleCS.cube f p) = ↑(FourWalk.T m (b * t)) ^ g
+'FourWalk.Blocks.expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourWalk.power_bound : ∀ {g m : ℕ} {b : ℝ} {Ω : Type} [inst : Fintype Ω] [Nonempty Ω] (f : Ω → FourWalk.Input g m → ℝ),
+  (∀ (ω : Ω), FourWalk.Blocks b (f ω)) → ∀ (t : ℝ), ‖𝔼 ω, 𝔼 x, phase (t * f ω x)‖ ^ 16 ≤ FourWalk.T m (b * t) ^ g
+'FourWalk.power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourWalk.block_decay : ∀ {g m : ℕ} {b : ℝ} {Ω : Type} [inst : Fintype Ω] [Nonempty Ω] {t : ℝ},
+  0 < |b * t - ↑(round (b * t))| →
+    m = FourWalk.width |b * t - ↑(round (b * t))| →
+      ∀ (f : Ω → FourWalk.Input g m → ℝ),
+        (∀ (ω : Ω), FourWalk.Blocks b (f ω)) → ‖𝔼 ω, 𝔼 x, phase (t * f ω x)‖ ≤ Real.exp (-↑g / 4294967296)
+'FourWalk.block_decay' depends on axioms: [propext, Classical.choice, Quot.sound]

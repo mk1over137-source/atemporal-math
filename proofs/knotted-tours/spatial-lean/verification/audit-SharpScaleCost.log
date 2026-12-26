@@ -1,0 +1,48 @@
+@SharpTour.first_cost : ∀ {A n L N x : ℝ},
+  0 < A → 1 ≤ L → 0 < N → x ≤ 1025 * L → n ≤ 32 * N → 32800 * A ^ 2 * L ^ 7 ≤ n → A * √(x / N) ≤ 1 / L
+'SharpTour.first_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SharpTour.scaled_log : ∀ {n L N Q x : ℝ},
+  0 < n → 1 ≤ L → 0 < N → 0 ≤ x → x ≤ 1025 * L → n ≤ 32 * N → Q ≤ 2 * n ^ 2 → Q * x / N ≤ 65600 * n * L
+'_private.AuditSharpScaleCost.0.SharpTour.scaled_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SharpTour.second_cost : ∀ {A n L N M Q x : ℝ},
+  0 < A →
+    1 ≤ L →
+      1 ≤ n →
+        0 < N →
+          0 ≤ M →
+            0 ≤ x →
+              x ≤ 1025 * L →
+                n ≤ 32 * N →
+                  Q ≤ 2 * n ^ 2 →
+                    n ^ 3 ≤ 1048576 * L ^ 3 * M ^ 2 →
+                      1048576 * (65601 * A) ^ 2 * L ^ 7 ≤ n → A * (1 + Q * x / N) ≤ 1 / L * M
+'SharpTour.second_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SharpTour.count_term : ∀ {n L N M Q x z : ℝ},
+  1 ≤ L →
+    0 < N →
+      0 < M →
+        0 ≤ x →
+          x ≤ 1025 * L →
+            z ≤ L →
+              0 ≤ n →
+                n ≤ 32 * N →
+                  0 ≤ Q →
+                    Q ≤ 2 * n ^ 2 →
+                      n ^ 3 ≤ 1048576 * L ^ 3 * M ^ 2 → z * Q ^ 2 * x / (N * M ^ 2) ≤ 131200 * 1048576 * L ^ 5
+'_private.AuditSharpScaleCost.0.SharpTour.count_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SharpTour.count_cost : ∀ {A n L N M Q x y z : ℝ},
+  0 < A →
+    1 ≤ L →
+      0 < N →
+        0 < M →
+          0 ≤ x →
+            x ≤ 1025 * L →
+              y ≤ L →
+                z ≤ L →
+                  0 ≤ n →
+                    n ≤ 32 * N →
+                      0 ≤ Q →
+                        Q ≤ 2 * n ^ 2 →
+                          n ^ 3 ≤ 1048576 * L ^ 3 * M ^ 2 →
+                            A * (y + z * Q ^ 2 * x / (N * M ^ 2)) ≤ A * (1 + 131200 * 1048576) * L ^ 5
+'SharpTour.count_cost' depends on axioms: [propext, Classical.choice, Quot.sound]

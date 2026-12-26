@@ -1,0 +1,68 @@
+@EightTrials.bit : {n : ℕ} → Link (Fin n) → (Fin 8 ↪ Fin n) → EightTrials.Triple × EightTrials.Triple → ZMod 2
+'EightTrials.bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.distinct_faces : ∀ (c : EightTrials.Cell),
+  have p := EightTrials.triangles c;
+  [p.1.1, p.1.2.1, p.1.2.2, p.2.1, p.2.2.1, p.2.2.2].Nodup
+'EightTrials.distinct_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.bit_eq : ∀ {n : ℕ} {C : Link (Fin n)} {D : Fin n → Fin n → ZMod 2} {W : Finset (Fin n) → Fin n → ZMod 2}
+  {e : Fin 8 ↪ Fin n},
+  Diagram D W C →
+    ∀ (c : EightTrials.Cell) (p : EightTrials.Triple × EightTrials.Triple),
+      EightTrials.samePair (EightTrials.triangles c) p →
+        EightTrials.bit C e (EightTrials.triangles c) = EightTrials.bit C e p
+'_private.AuditEightTrialsDiagram.0.EightTrials.bit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.nonzero_partition : ∀ {n : ℕ} {C : Link (Fin n)} {D : Fin n → Fin n → ZMod 2}
+  {W : Finset (Fin n) → Fin n → ZMod 2},
+  Diagram D W C → ∀ (e : Fin 8 ↪ Fin n) (t : Fin 28), ∃ i, EightTrials.bit C e (EightTrials.partitions t i) ≠ 0
+'_private.AuditEightTrialsDiagram.0.EightTrials.nonzero_partition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@EightTrials.Agrees : {n : ℕ} → Link (Fin n) → (Fin 8 ↪ Fin n) → (EightTrials.Split → EightTrials.Table) → Prop
+'EightTrials.Agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.preserve_odd : ∀ {n : ℕ} {C : Link (Fin n)} {D : Fin n → Fin n → ZMod 2}
+  {W : Finset (Fin n) → Fin n → ZMod 2} {e : Fin 8 ↪ Fin n} {M : EightTrials.Split → EightTrials.Table},
+  Diagram D W C →
+    EightTrials.Agrees C e M →
+      ∀ {c : EightTrials.Cell},
+        M c.1 c.2.1 c.2.2 % 2 = 1 →
+          M (EightTrials.other c).1 (EightTrials.other c).2.1 (EightTrials.other c).2.2 % 2 = 1
+'_private.AuditEightTrialsDiagram.0.EightTrials.preserve_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.find_witnesses : ∀ {n : ℕ} {C : Link (Fin n)} {D : Fin n → Fin n → ZMod 2}
+  {W : Finset (Fin n) → Fin n → ZMod 2} {e : Fin 8 ↪ Fin n} {M : EightTrials.Split → EightTrials.Table},
+  Diagram D W C →
+    EightTrials.Agrees C e M →
+      ∃ f,
+        ∀ (z : Fin 28 × Bool),
+          have c := EightTrials.witness f z;
+          M c.1 c.2.1 c.2.2 % 2 = 1
+'_private.AuditEightTrialsDiagram.0.EightTrials.find_witnesses' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EightTrials.oddSlots : EightTrials.Table → Finset (Fin 4 × Fin 4)
+'_private.AuditEightTrialsDiagram.0.EightTrials.oddSlots' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.card_slots : ∀ (T : EightTrials.Table), ↑(#(EightTrials.oddSlots T)) = EightTrials.odds T
+'_private.AuditEightTrialsDiagram.0.EightTrials.card_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.odd_active : ∀ {M : EightTrials.Split → EightTrials.Table} {s : EightTrials.Split} {i j : Fin 4},
+  M s i j % 2 = 1 → s ∈ EightTrials.active M
+'_private.AuditEightTrialsDiagram.0.EightTrials.odd_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.active_degree : ∀ {n : ℕ} {C : Link (Fin n)} {D : Fin n → Fin n → ZMod 2}
+  {W : Finset (Fin n) → Fin n → ZMod 2} {e : Fin 8 ↪ Fin n} {M : EightTrials.Split → EightTrials.Table},
+  Diagram D W C →
+    EightTrials.Agrees C e M →
+      ∀ s ∈ EightTrials.active M, EightTrials.odds (M s) + 1 ≤ ↑(#(EightTrials.active M ∩ EightTrials.neighbors s))
+'_private.AuditEightTrialsDiagram.0.EightTrials.active_degree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EightTrials.card_cells : ∀ (M : EightTrials.Split → EightTrials.Table),
+  ↑(#{c | M c.1 c.2.1 c.2.2 % 2 = 1}) = ∑ s ∈ EightTrials.active M, EightTrials.odds (M s)
+'_private.AuditEightTrialsDiagram.0.EightTrials.card_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.active_mass : ∀ {n : ℕ} {C : Link (Fin n)} {D : Fin n → Fin n → ZMod 2}
+  {W : Finset (Fin n) → Fin n → ZMod 2} {e : Fin 8 ↪ Fin n} {M : EightTrials.Split → EightTrials.Table},
+  Diagram D W C → EightTrials.Agrees C e M → 56 ≤ ∑ s ∈ EightTrials.active M, EightTrials.odds (M s)
+'_private.AuditEightTrialsDiagram.0.EightTrials.active_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.incidence : ∀ {n : ℕ} {C : Link (Fin n)} {D : Fin n → Fin n → ZMod 2} {W : Finset (Fin n) → Fin n → ZMod 2}
+  {e : Fin 8 ↪ Fin n} {M : EightTrials.Split → EightTrials.Table},
+  Diagram D W C →
+    EightTrials.Agrees C e M →
+      (∀ (s : EightTrials.Split), EightTrials.Balanced (M s)) → EightTrials.Incidence EightTrials.neighbors M
+'EightTrials.incidence' depends on axioms: [propext, Classical.choice, Quot.sound]

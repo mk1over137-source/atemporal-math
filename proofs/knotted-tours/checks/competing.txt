@@ -1,0 +1,6 @@
+Competing terms 1 2 [64, 18, 58, 4] -6
+Competing terms 1 1 [64, 8, 55, 4] 0
+Mixed groups 0 ([-6, 0, 0, 6], 0)
+Both groups contribute 0 ([0, -6, -6, 0], 12)
+Mixed groups 1 ([0, 0, 0, 0], 0)
+Both groups contribute 1 ([0, -6, -6, 0], 12)

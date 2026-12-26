@@ -1,0 +1,24 @@
+TourObservable.sideArea : Point → Point → Point → ℝ
+'TourObservable.sideArea' depends on axioms: [propext, Classical.choice, Quot.sound]
+TourObservable.tripleTest : Point → Point → Point → Point → Point → Point → ℝ
+'TourObservable.tripleTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.slope_ne : ∀ {n : ℕ} {x : Fin n → Point} {i j k l : Fin n},
+  Projected x → l ≠ i → l ≠ j → l ≠ k → PlaneNull.slope (x i, x j) ≠ PlaneNull.slope (x k, x l)
+'TourObservable.slope_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+TourObservable.area_cut : ∀ (a b c d z : Point),
+  PlaneNull.slope (a, b) ≠ PlaneNull.slope (c, d) →
+    d.ofLp 0 ≠ c.ofLp 0 →
+      z.ofLp 1 = PlaneNull.slope (a, b) * z.ofLp 0 + TourObservable.intercept (a, b) →
+        TourObservable.sideArea c d z =
+          (d.ofLp 0 - c.ofLp 0) * (PlaneNull.slope (a, b) - PlaneNull.slope (c, d)) *
+            (z.ofLp 0 - TourObservable.cut (a, b) (c, d))
+'_private.AuditCameraCollision.0.TourObservable.area_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.cut_collision : ∀ {a b c d e f : Point},
+  b.ofLp 0 ≠ a.ofLp 0 →
+    d.ofLp 0 ≠ c.ofLp 0 →
+      f.ofLp 0 ≠ e.ofLp 0 →
+        PlaneNull.slope (a, b) ≠ PlaneNull.slope (c, d) →
+          PlaneNull.slope (a, b) ≠ PlaneNull.slope (e, f) →
+            TourObservable.cut (a, b) (c, d) = TourObservable.cut (a, b) (e, f) →
+              TourObservable.tripleTest a b c d e f = 0
+'TourObservable.cut_collision' depends on axioms: [propext, Classical.choice, Quot.sound]

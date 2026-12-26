@@ -1,0 +1,20 @@
+LatticeLimit.card_upper : ∀ (a b : ℝ), a ≤ b → ↑(Finset.Icc ⌈a⌉ ⌊b⌋).card ≤ b - a + 1
+'_private.AuditLatticeBand.0.LatticeLimit.card_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.Gradient.band : ∀ {μ : ProbabilityMeasure ℤ} {T L δ : ℝ},
+  LatticeLimit.Gradient μ T L →
+    0 < T →
+      0 ≤ L →
+        0 ≤ δ →
+          ∀ (k : ℤ),
+            (↑μ).real {i | |↑i / T - ↑k / T| ≤ 2 * δ} ≤ (4 * δ + 1 / T) * (T * LatticeLimit.atom μ k + 2 * δ * L)
+'LatticeLimit.Gradient.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.Gradient.atom_lower : ∀ {μ : ProbabilityMeasure ℤ} {T L δ : ℝ},
+  LatticeLimit.Gradient μ T L →
+    0 < T →
+      0 ≤ L →
+        0 < δ →
+          1 / T ≤ δ →
+            ∀ (k : ℤ) (b err : ℝ),
+              δ * b - err ≤ (↑μ).real {i | |↑i / T - ↑k / T| ≤ 2 * δ} →
+                b / 5 - err / (5 * δ) - 2 * δ * L ≤ T * LatticeLimit.atom μ k
+'LatticeLimit.Gradient.atom_lower' depends on axioms: [propext, Classical.choice, Quot.sound]

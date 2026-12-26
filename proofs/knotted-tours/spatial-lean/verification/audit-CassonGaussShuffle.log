@@ -1,0 +1,26 @@
+CassonGauss.Block : ℕ → Type
+'CassonGauss.Block' does not depend on any axioms
+@CassonGauss.place : {n : ℕ} → CassonGauss.Block n → Fin 4 → Fin n
+'CassonGauss.place' depends on axioms: [propext, Classical.choice, Quot.sound]
+CassonGauss.order : Bool → Equiv.Perm (Fin 4)
+'CassonGauss.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.move : {n : ℕ} → Finset (CassonGauss.Block n) → Fin n → Fin n
+'_private.AuditCassonGaussShuffle.0.CassonGauss.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.move_place : ∀ {n : ℕ} (x : Finset (CassonGauss.Block n)) (i : CassonGauss.Block n) (j : Fin 4),
+  CassonGauss.move x (CassonGauss.place i j) = CassonGauss.place i ((CassonGauss.order (PassageAtoms.state x i)) j)
+'_private.AuditCassonGaussShuffle.0.CassonGauss.move_place' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.invol : ∀ {n : ℕ} (x : Finset (CassonGauss.Block n)), Function.Involutive (CassonGauss.move x)
+'_private.AuditCassonGaussShuffle.0.CassonGauss.invol' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.shuffle : {n : ℕ} → Finset (CassonGauss.Block n) → Equiv.Perm (Equiv.Perm (Fin n))
+'CassonGauss.shuffle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.read : ∀ {n : ℕ} (x : Finset (CassonGauss.Block n)) (ω : Equiv.Perm (Fin n)) (i : CassonGauss.Block n)
+  (j : Fin 4),
+  ((CassonGauss.shuffle x) ω) (CassonGauss.place i j) =
+    ω (CassonGauss.place i ((CassonGauss.order (PassageAtoms.state x i)) j))
+'CassonGauss.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.fixed : ∀ {n : ℕ} (x : Finset (CassonGauss.Block n)) (ω : Equiv.Perm (Fin n)) (p : Fin n),
+  2 * (n / 8) ≤ ↑p / 4 ∨ ↑p % 4 = 0 ∨ ↑p % 4 = 3 → ((CassonGauss.shuffle x) ω) p = ω p
+'CassonGauss.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.unchanged : ∀ {n : ℕ} (A : Equiv.Perm (Fin n) → ℝ) (u : ℝ),
+  FiniteAtoms.mass (Function.uncurry fun ω x => A ((CassonGauss.shuffle x) ω)) u = FiniteAtoms.mass A u
+'CassonGauss.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]

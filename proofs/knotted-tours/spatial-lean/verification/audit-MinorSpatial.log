@@ -1,0 +1,12 @@
+@ExchangeMinor.Witnesses : {n : ℕ} → EightTrials.Cross (Fin n) → Prop
+'ExchangeMinor.Witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.witnesses : ∀ {n : ℕ} {D : Fin n → Fin n → ZMod 2} {W : Finset (Fin n) → Fin n → ZMod 2}
+  {C : TriangleRank.Link (Fin n)} {B : EightTrials.Cross (Fin n)},
+  LinkParity.Diagram D W C → EightTrials.Signed B C → ExchangeMinor.Witnesses B
+'ExchangeMinor.witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.spatial_minor : ∀ {n : ℕ} (v : Fin n → PlaneNull.Point) (g : Finset (Fin n) → List LinkParity.Side),
+  Function.Injective v →
+    (∀ (i j : Fin n), i ≠ j → LinkParity.Route (g {i, j}) (v i) (v j)) →
+      (∀ (i j k l : Fin n), [i, j, k, l].Nodup → ∀ e ∈ g {i, j}, ∀ f ∈ g {k, l}, Disjoint e.image f.image) →
+        ∃ F J, EightTrials.Realizes v g F J ∧ ExchangeMinor.Witnesses (EightTrials.pathCross J)
+'ExchangeMinor.spatial_minor' depends on axioms: [propext, Classical.choice, Quot.sound]

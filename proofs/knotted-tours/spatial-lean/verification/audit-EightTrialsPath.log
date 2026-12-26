@@ -1,0 +1,69 @@
+EightTrials.Eval : Type
+'EightTrials.Eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.Orients : List Piece → Vertex → Vertex → EightTrials.Eval → Prop
+'EightTrials.Orients' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.orient : ∀ {es : List Piece} {a b : Vertex}, Joins es a b → ∃ T, EightTrials.Orients es a b T
+'_private.AuditEightTrialsPath.0.EightTrials.orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.evaluate_endpoints : ∀ {es : List Piece} {a b : Vertex} {T : EightTrials.Eval},
+  EightTrials.Orients es a b T → ∀ (F : Vertex → ℤ), (T fun e => F (e.atX e.l) - F (e.atX e.r)) = F a - F b
+'_private.AuditEightTrialsPath.0.EightTrials.evaluate_endpoints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@EightTrials.evaluate_mod : ∀ {es : List Piece} {a b : Vertex} {T : EightTrials.Eval},
+  EightTrials.Orients es a b T → ∀ (F : Piece → ℤ), ↑(T F) = (List.map (fun e => ↑(F e)) es).sum
+'_private.AuditEightTrialsPath.0.EightTrials.evaluate_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.evaluate_congr : ∀ {es : List Piece} {a b : Vertex} {T : EightTrials.Eval},
+  EightTrials.Orients es a b T → ∀ {F G : Piece → ℤ}, (∀ e ∈ es, F e = G e) → T F = T G
+'_private.AuditEightTrialsPath.0.EightTrials.evaluate_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.evaluate_comm : ∀ {es : List Piece} {a b : Vertex} {T : EightTrials.Eval},
+  EightTrials.Orients es a b T →
+    ∀ (U : EightTrials.Eval) (F : Piece → Piece → ℤ), (T fun e => U (F e)) = U fun f => T fun e => F e f
+'_private.AuditEightTrialsPath.0.EightTrials.evaluate_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.path_mod : ∀ {es fs : List Piece} {a b c d : Vertex} {T U : EightTrials.Eval},
+  EightTrials.Orients es a b T →
+    EightTrials.Orients fs c d U → ↑(T fun e => U (EightTrials.signedOver e)) = crossings es fs
+'_private.AuditEightTrialsPath.0.EightTrials.path_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.inner_endpoints : ∀ {fs : List Piece} {c d : Vertex} {U : EightTrials.Eval},
+  EightTrials.Orients fs c d U →
+    ∀ (e : Piece),
+      (∀ f ∈ fs, e.Regular f) →
+        (U (EightTrials.signedOver e) - U fun f => EightTrials.signedOver f e) =
+          EightTrials.abovePoint e c - EightTrials.abovePoint e d +
+            ((U fun f => EightTrials.belowPoint f (e.atX e.l)) - U fun f => EightTrials.belowPoint f (e.atX e.r))
+'_private.AuditEightTrialsPath.0.EightTrials.inner_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.path_endpoints : ∀ {es fs : List Piece} {a b c d : Vertex} {T U : EightTrials.Eval},
+  EightTrials.Orients es a b T →
+    EightTrials.Orients fs c d U →
+      (∀ e ∈ es, ∀ f ∈ fs, e.Regular f) →
+        ((T fun e => U (EightTrials.signedOver e)) - U fun f => T (EightTrials.signedOver f)) =
+          ((T fun e => EightTrials.abovePoint e c) - T fun e => EightTrials.abovePoint e d) +
+            ((U fun f => EightTrials.belowPoint f a) - U fun f => EightTrials.belowPoint f b)
+'_private.AuditEightTrialsPath.0.EightTrials.path_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.Network : {n : ℕ} →
+  (Fin n → Vertex) → (Finset (Fin n) → List Piece) → (Fin n → Fin n → EightTrials.Eval) → Prop
+'EightTrials.Network' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.network_exists : ∀ {n : ℕ} (v : Fin n → Vertex) (g : Finset (Fin n) → List Piece),
+  (∀ (i j : Fin n), i ≠ j → Joins (g {i, j}) (v i) (v j)) → ∃ T, EightTrials.Network v g T
+'EightTrials.network_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.pathCross : {n : ℕ} → (Fin n → Fin n → EightTrials.Eval) → EightTrials.Cross (Fin n)
+'EightTrials.pathCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.network_signed : ∀ {n : ℕ} {v : Fin n → Vertex} {g : Finset (Fin n) → List Piece}
+  {J : Fin n → Fin n → EightTrials.Eval},
+  EightTrials.Network v g J → EightTrials.Signed (EightTrials.pathCross J) fun T U => crossings (g T) (g U)
+'EightTrials.network_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.network_reciprocal : ∀ {n : ℕ} {v : Fin n → Vertex} {g : Finset (Fin n) → List Piece}
+  {J : Fin n → Fin n → EightTrials.Eval},
+  EightTrials.Network v g J →
+    (∀ (i j k l : Fin n), [i, j, k, l].Nodup → ∀ e ∈ g {i, j}, ∀ f ∈ g {k, l}, e.Regular f) →
+      EightTrials.Reciprocal (EightTrials.pathCross J)
+'EightTrials.network_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.polygon_input : ∀ {n : ℕ} (v : Fin n → Vertex) (g : Finset (Fin n) → List Piece),
+  (Function.Injective fun i => (v i).x) →
+    (∀ (i j : Fin n), i ≠ j → Joins (g {i, j}) (v i) (v j)) →
+      (∀ (i j k l : Fin n), [i, j, k, l].Nodup → ∀ e ∈ g {i, j}, ∀ f ∈ g {k, l}, e.Regular f) →
+        ∃ J D W,
+          EightTrials.Network v g J ∧
+            (Diagram D W fun T U => crossings (g T) (g U)) ∧
+              (EightTrials.Signed (EightTrials.pathCross J) fun T U => crossings (g T) (g U)) ∧
+                EightTrials.Reciprocal (EightTrials.pathCross J)
+'EightTrials.polygon_input' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,42 @@
+@TourObservable.Separate : {n : ℕ} → (Fin n → Point) → Prop
+'TourObservable.Separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.Regular : {n : ℕ} → (Fin n → Point) → Prop
+'TourObservable.Regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+TourObservable.through : TourObservable.Segment → TourObservable.Segment → Point → ℝ
+'_private.AuditObservableRegular.0.TourObservable.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.through_meas : ∀ {n : ℕ} (i j k l p : Fin n),
+  Measurable fun x => TourObservable.through (x i, x j) (x k, x l) (x p)
+'_private.AuditObservableRegular.0.TourObservable.through_meas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@TourObservable.miss_line : ∀ {μ : Measure Point},
+  PlanesNull μ → ∀ (m : ℝ) (p : Point), ∀ᵐ (q : Point) ∂μ, q.ofLp 1 - m * q.ofLp 0 ≠ p.ofLp 1 - m * p.ofLp 0
+'_private.AuditObservableRegular.0.TourObservable.miss_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.miss_random_line : ∀ {n : ℕ} {μ : Measure Point} [SigmaFinite μ],
+  PlanesNull μ →
+    ∀ (p : Fin n) {m : (Fin n → Point) → ℝ},
+      Measurable m →
+        ∀ᵐ (z : Point × (Fin n → Point)) ∂μ.prod (Measure.pi fun x => μ),
+          z.1.ofLp 1 - m z.2 * z.1.ofLp 0 ≠ (z.2 p).ofLp 1 - m z.2 * (z.2 p).ofLp 0
+'_private.AuditObservableRegular.0.TourObservable.miss_random_line' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@TourObservable.avoid_through : ∀ {μ : Measure Point} [SigmaFinite μ],
+  PlanesNull μ →
+    ∀ (n : ℕ),
+      ∀ᵐ (x : Fin n → Point) ∂Measure.pi fun x => μ,
+        ∀ (i j k l p q : Fin n),
+          [i, j, k, l, p, q].Nodup →
+            have m := TourObservable.through (x i, x j) (x k, x l) (x p);
+            (x q).ofLp 1 - m * (x q).ofLp 0 ≠ (x p).ofLp 1 - m * (x p).ofLp 0
+'_private.AuditObservableRegular.0.TourObservable.avoid_through' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@TourObservable.through_eq : ∀ {e f : TourObservable.Segment} {p q : Point},
+  PlaneNull.slope e ≠ PlaneNull.slope (p, q) →
+    p.ofLp 1 ≠ PlaneNull.slope e * (p.ofLp 0 - e.1.ofLp 0) + e.1.ofLp 1 →
+      TourObservable.cut e f = TourObservable.cut e (p, q) → TourObservable.through e f p = PlaneNull.slope (p, q)
+'_private.AuditObservableRegular.0.TourObservable.through_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.ae_regular : ∀ {μ : Measure Point} [IsProbabilityMeasure μ],
+  PlanesNull μ → ∀ (n : ℕ), ∀ᵐ (x : Fin n → Point) ∂Measure.pi fun x => μ, TourObservable.Regular x
+'TourObservable.ae_regular' depends on axioms: [propext, Classical.choice, Quot.sound]

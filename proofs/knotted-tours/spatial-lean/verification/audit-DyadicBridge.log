@@ -1,0 +1,37 @@
+@DyadicBridge.event : {n : ℕ} → EightTrials.Cross (Fin n) → Equiv.Perm (Fin n) → ℕ → ℝ → ℝ → ℝ → Prop
+'DyadicBridge.event' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicBridge.phase_eq : ∀ {n : ℕ} (B : EightTrials.Cross (Fin n)) (x : Equiv.Perm (Fin n)) (t : ℝ)
+  (d : Trigap.Bits (Fin (n / 16))) (z : DyadicBridge.Row (n / 16)),
+  Trigap.lin (fun j => t * ↑(DyadicBridge.entries B x z j)) d =
+    ShuffleCS.pairTensor (ShuffleCS.links B x) (ShuffleCS.linksV B x) t d (z 0) (z 1) (z 2)
+'DyadicBridge.phase_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicBridge.mark_eq : ∀ {n : ℕ} (B : EightTrials.Cross (Fin n)) (x : Equiv.Perm (Fin n)) (M : ℕ) (t : ℝ)
+  (d : Trigap.Bits (Fin (n / 16))) (z : DyadicBridge.Row (n / 16)),
+  (DyadicPack.flag ¬DyadicPack.test (DyadicBridge.entries B x) M t d z) =
+    ShuffleCS.score (↑M) (ShuffleCS.pairTensor (ShuffleCS.links B x) (ShuffleCS.linksV B x) t d) ⇑z
+'_private.AuditDyadicBridge.0.DyadicBridge.mark_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicBridge.event_eq : ∀ {n : ℕ} (B : EightTrials.Cross (Fin n)) (x : Equiv.Perm (Fin n)) (M : ℕ) (η δ t : ℝ)
+  (hn : 0 < n / 16),
+  DyadicPack.exceptional (DyadicBridge.rows (n / 16) hn) (DyadicBridge.entries B x) M η δ t ↔
+    DyadicBridge.event B x M η δ t
+'DyadicBridge.event_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+DyadicBridge.packing : ∀ (r : ℕ) (α : ℝ),
+  0 < r →
+    0 < α →
+      ∃ η A,
+        0 < η ∧
+          0 < A ∧
+            ∀ {n : ℕ} (B : EightTrials.Cross (Fin n)) (x : Equiv.Perm (Fin n)),
+              0 < n / 16 →
+                α ≤ ExchangeMinor.frequency B r x →
+                  ∀ (K M : ℕ) (δ : ℝ),
+                    2 ≤ M →
+                      0 < δ →
+                        δ ≤ 1 →
+                          A * √(Real.log (2 / δ) / ↑(n / 16)) ≤ δ ^ (1 / ↑r) →
+                            A * (1 + 2 ^ K * Real.log (2 / δ) / ↑(n / 16)) ≤ δ ^ (2 / ↑r) * ↑M →
+                              ↑(DyadicPack.grid (DyadicBridge.event B x M η δ) K).card ≤
+                                A *
+                                  (δ ^ (-1 / ↑r) +
+                                    δ ^ (-4 / ↑r) * (2 ^ K) ^ 2 * Real.log (2 / δ) / (↑(n / 16) * ↑M ^ 2))
+'DyadicBridge.packing' depends on axioms: [propext, Classical.choice, Quot.sound]

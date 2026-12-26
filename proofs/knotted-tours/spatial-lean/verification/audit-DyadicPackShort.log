@@ -1,0 +1,12 @@
+@DyadicPack.remove_floors : ∀ {q T b L : ℕ},
+  b ≤ 2 * T → L ≤ (4 * b * T / q + 1) * (2 * T / b + 1) → L * b * q ≤ b * q + 2 * T * q + 16 * b * T ^ 2
+'_private.AuditDyadicPackShort.0.DyadicPack.remove_floors' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.length_bound : ∀ {q T b L : ℕ},
+  0 < q → b ≤ 2 * T → L ≤ (4 * b * T / q + 1) * (2 * T / b + 1) → 2 * (q + 16 * T ^ 2) ≤ L * q → b * L ≤ 4 * T
+'_private.AuditDyadicPackShort.0.DyadicPack.length_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.congruent_points : ∀ {q : ℕ} [inst : NeZero q] (p p' : ZMod q) (T : ℕ),
+  ∃ w, ∀ z ∈ DyadicPack.joint p p' T, DyadicPack.height (w z) ≤ T ∧ ↑(w z).1 = p * z ∧ ↑(w z).2 = p' * z
+'_private.AuditDyadicPackShort.0.DyadicPack.congruent_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicPack.short_pair : ∀ {q T L : ℕ} [inst : NeZero q] {p p' : ZMod q},
+  IsUnit p → 2 * (q + 16 * T ^ 2) ≤ L * q → L ≤ (DyadicPack.joint p p' T).card → DyadicPack.Short p p' (4 * T / L)
+'DyadicPack.short_pair' depends on axioms: [propext, Classical.choice, Quot.sound]

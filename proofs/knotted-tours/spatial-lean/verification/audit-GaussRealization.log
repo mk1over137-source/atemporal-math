@@ -1,0 +1,24 @@
+@GaussFormula.quadratic : {α : Type u_1} → [LinearOrder α] → List (GaussFormula.Arrow α) → Polynomial ℤ
+'GaussFormula.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.linearPart : {α : Type u_1} →
+  [LinearOrder α] → GaussFormula.Arrow α → List (GaussFormula.Arrow α) → Polynomial ℤ
+'GaussFormula.linearPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.quadratic_coeff : ∀ {α : Type u_1} [inst : LinearOrder α] (d : List (GaussFormula.Arrow α)),
+  (GaussFormula.quadratic d).coeff 2 = GaussFormula.value d
+'GaussFormula.quadratic_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.quadratic_invariant : ∀ {α : Type u_1} [inst : LinearOrder α] {d e : List (GaussFormula.Arrow α)},
+  GaussFormula.Related d e → GaussFormula.quadratic d = GaussFormula.quadratic e
+'GaussFormula.quadratic_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.quadratic_skein : ∀ {α : Type u_1} [inst : LinearOrder α] (a b : List (GaussFormula.Arrow α))
+  (x : GaussFormula.Arrow α),
+  GaussFormula.quadratic (a ++ x :: b) - GaussFormula.quadratic (a ++ GaussFormula.switched x :: b) =
+    Polynomial.C x.sign * (Polynomial.X * GaussFormula.linearPart x (a ++ b))
+'_private.AuditGaussRealization.0.GaussFormula.quadratic_skein' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@GaussFormula.linear_zero : ∀ {α : Type u_1} [inst : LinearOrder α] (x : GaussFormula.Arrow α)
+  (d : List (GaussFormula.Arrow α)), (∀ y ∈ d, ¬GaussFormula.straddles x y) → GaussFormula.linearPart x d = 0
+'_private.AuditGaussRealization.0.GaussFormula.linear_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.quadratic_system : ∀ {α : Type u_1} [inst : LinearOrder α],
+  GaussFormula.Conway (fun x => True) GaussFormula.quadratic GaussFormula.linearPart
+'GaussFormula.quadratic_system' depends on axioms: [propext, Classical.choice, Quot.sound]

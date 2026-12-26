@@ -1,0 +1,12 @@
+@GaussFormula.DiagramMove : {α : Type u_1} →
+  [LinearOrder α] → List (GaussFormula.Arrow α) → List (GaussFormula.Arrow α) → Prop
+'GaussFormula.DiagramMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.Related : {α : Type u_1} →
+  [LinearOrder α] → List (GaussFormula.Arrow α) → List (GaussFormula.Arrow α) → Prop
+'GaussFormula.Related' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.one_move : ∀ {α : Type u_1} [inst : LinearOrder α] {d e : List (GaussFormula.Arrow α)},
+  GaussFormula.DiagramMove d e → GaussFormula.value d = GaussFormula.value e
+'GaussFormula.one_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.invariant : ∀ {α : Type u_1} [inst : LinearOrder α] {d e : List (GaussFormula.Arrow α)},
+  GaussFormula.Related d e → GaussFormula.value d = GaussFormula.value e
+'GaussFormula.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]

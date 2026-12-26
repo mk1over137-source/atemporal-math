@@ -1,0 +1,70 @@
+EightTrials.Split : Type
+'EightTrials.Split' does not depend on any axioms
+EightTrials.Common : (EightTrials.Split → Finset EightTrials.Split) → Prop
+'EightTrials.Common' depends on axioms: [propext, Quot.sound]
+EightTrials.height : Finset EightTrials.Split → ℤ
+'_private.AuditEightTrialsGraph.0.EightTrials.height' depends on axioms: [propext, Quot.sound]
+EightTrials.coverage : (EightTrials.Split → Finset EightTrials.Split) → Finset EightTrials.Split → EightTrials.Split → ℤ
+'_private.AuditEightTrialsGraph.0.EightTrials.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.degree : ∀ {N : EightTrials.Split → Finset EightTrials.Split},
+  EightTrials.Common N → ∀ (i : EightTrials.Split), ↑(#(N i)) = 17
+'_private.AuditEightTrialsGraph.0.EightTrials.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.first_moment : ∀ {N : EightTrials.Split → Finset EightTrials.Split},
+  EightTrials.Common N → ∀ (S : Finset EightTrials.Split), ∑ t, EightTrials.coverage N S t = 17 * EightTrials.height S
+'_private.AuditEightTrialsGraph.0.EightTrials.first_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.common_pair : ∀ {N : EightTrials.Split → Finset EightTrials.Split},
+  EightTrials.Common N →
+    ∀ (i j : EightTrials.Split),
+      (∑ t, (if t ∈ N i then 1 else 0) * if t ∈ N j then 1 else 0) = 8 + if i = j then 9 else 0
+'_private.AuditEightTrialsGraph.0.EightTrials.common_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.second_moment : ∀ {N : EightTrials.Split → Finset EightTrials.Split},
+  EightTrials.Common N →
+    ∀ (S : Finset EightTrials.Split),
+      ∑ t, EightTrials.coverage N S t ^ 2 = 9 * EightTrials.height S + 8 * EightTrials.height S ^ 2
+'_private.AuditEightTrialsGraph.0.EightTrials.second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.square_bound : ∀ {N : EightTrials.Split → Finset EightTrials.Split},
+  EightTrials.Common N →
+    ∀ (S : Finset EightTrials.Split),
+      5 * ∑ i ∈ S, EightTrials.coverage N S i ≤ 15 * EightTrials.height S + 2 * EightTrials.height S ^ 2
+'_private.AuditEightTrialsGraph.0.EightTrials.square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.spectral : ∀ {N : EightTrials.Split → Finset EightTrials.Split},
+  EightTrials.Common N → ∀ (S : Finset EightTrials.Split), 5 * ∑ i ∈ S, ↑(#(S ∩ N i)) ≤ 15 * ↑(#S) + 2 * ↑(#S) ^ 2
+'_private.AuditEightTrialsGraph.0.EightTrials.spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.active : (EightTrials.Split → EightTrials.Table) → Finset EightTrials.Split
+'EightTrials.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.degree_bound : ∀ {N : EightTrials.Split → Finset EightTrials.Split},
+  EightTrials.Common N →
+    ∀ {M : EightTrials.Split → EightTrials.Table},
+      (∀ i ∈ EightTrials.active M, EightTrials.odds (M i) + 1 ≤ ↑(#(EightTrials.active M ∩ N i))) →
+        5 * ∑ i ∈ EightTrials.active M, EightTrials.odds (M i) ≤
+          10 * ↑(#(EightTrials.active M)) + 2 * ↑(#(EightTrials.active M)) ^ 2
+'_private.AuditEightTrialsGraph.0.EightTrials.degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.numeric : ∀ (h d c : ℤ),
+  0 ≤ h → 56 ≤ d → 5 * d ≤ 10 * h + 2 * h ^ 2 → 9 * h ≤ c → 70 * h ≤ 2 * c + 5 * d → 84 * h ≤ 4 * c + 3 * d → 200 ≤ c
+'_private.AuditEightTrialsGraph.0.EightTrials.numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.aggregate : ∀ {N : EightTrials.Split → Finset EightTrials.Split},
+  EightTrials.Common N →
+    ∀ {M : EightTrials.Split → EightTrials.Table},
+      (∀ (i : EightTrials.Split), EightTrials.Balanced (M i)) →
+        (∀ i ∈ EightTrials.active M, EightTrials.odds (M i) + 1 ≤ ↑(#(EightTrials.active M ∩ N i))) →
+          56 ≤ ∑ i ∈ EightTrials.active M, EightTrials.odds (M i) →
+            200 ≤ ∑ i ∈ EightTrials.active M, ↑(EightTrials.successes (M i))
+'_private.AuditEightTrialsGraph.0.EightTrials.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.Choice : Type
+'EightTrials.Choice' does not depend on any axioms
+EightTrials.Incidence : (EightTrials.Split → Finset EightTrials.Split) → (EightTrials.Split → EightTrials.Table) → Prop
+'EightTrials.Incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.two_hundred : ∀ {N : EightTrials.Split → Finset EightTrials.Split},
+  EightTrials.Common N →
+    ∀ {M : EightTrials.Split → EightTrials.Table}, EightTrials.Incidence N M → 200 ≤ ∑ i, EightTrials.successes (M i)
+'EightTrials.two_hundred' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.of_incidence : ∀ {n : ℕ} {N : EightTrials.Split → Finset EightTrials.Split},
+  EightTrials.Common N →
+    ∀ (R : EightTrials.Choice → Equiv.Perm (Fin 8)) (good : (Fin 8 ↪ Fin n) → Bool),
+      (∀ (e : Fin 8 ↪ Fin n),
+          ∃ M,
+            EightTrials.Incidence N M ∧
+              ∀ (d : EightTrials.Choice),
+                good ((Equiv.toEmbedding (R d)).trans e) = true ↔ EightTrials.difference (M d.1) d.2.1 d.2.2 ≠ 0) →
+        FiniteAtoms.Trials (EightTrials.count good) (n / 8) FiniteAtoms.rate
+'EightTrials.of_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]

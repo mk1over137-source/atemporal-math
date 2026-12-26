@@ -1,0 +1,48 @@
+LinkOriented.Chain : Type
+'LinkOriented.Chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkOriented.Supported : LinkOriented.Chain → Set Side → Prop
+'LinkOriented.Supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkOriented.Cycle : LinkOriented.Chain → Prop
+'LinkOriented.Cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkOriented.pairing : Frame → LinkOriented.Chain → LinkOriented.Chain → ℤ
+'LinkOriented.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.compare_values : ∀ {F G : Frame} {S : Set Point} {X : Type u_1} (L : Frame → X),
+  (∀ (H : Frame) (r : ℝ), H.Good S → (H.raise r).Good S → L H = L (H.raise r)) →
+    (∀ (H : Frame) (r : ℝ), H.Good S → (H.shift r).Good S → L H = L (H.shift r)) →
+      S.Finite → F.Good S → G.Good S → L F = L G
+'_private.AuditLinkSignedFrame.0.LinkOriented.compare_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.raise_inner : ∀ {F : Frame} {S : Set Point} {U : LinkOriented.Chain} {B : Set Side},
+  LinkOriented.Supported U B →
+    LinkOriented.Cycle U →
+      ∀ (r : ℝ),
+        F.Good S →
+          (F.raise r).Good S →
+            ∀ {e : Side},
+              e.On S →
+                (∀ f ∈ B, f.On S) →
+                  (∀ f ∈ B, Disjoint e.image f.image) →
+                    U (LinkOriented.weight F e) - U (LinkOriented.weight (F.raise r) e) =
+                      (U fun f => LinkOriented.contribution F (LinkOriented.upper r) f e.p) -
+                        U fun f => LinkOriented.contribution F (LinkOriented.upper r) f e.q
+'_private.AuditLinkSignedFrame.0.LinkOriented.raise_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.independent : ∀ {F G : Frame} {S : Set Point} {T U : LinkOriented.Chain} {A B : Set Side},
+  S.Finite →
+    F.Good S →
+      G.Good S →
+        LinkOriented.Supported T A →
+          LinkOriented.Supported U B →
+            LinkOriented.Cycle T →
+              LinkOriented.Cycle U →
+                (∀ e ∈ A, e.On S) →
+                  (∀ f ∈ B, f.On S) →
+                    (∀ e ∈ A, ∀ f ∈ B, Disjoint e.image f.image) →
+                      LinkOriented.pairing F T U = LinkOriented.pairing G T U
+'LinkOriented.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkOriented.project : Frame → LinkOriented.Chain → Eval
+'LinkOriented.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkOriented.project_apply : ∀ (F : Frame) (T : LinkOriented.Chain) (g : Piece → ℤ),
+  (LinkOriented.project F T) g = T fun e => LinkOriented.direction F e * g (F.render e)
+'LinkOriented.project_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkOriented.pairing_project : ∀ (F : Frame) (T U : LinkOriented.Chain),
+  LinkOriented.pairing F T U = (LinkOriented.project F T) fun e => (LinkOriented.project F U) (signedOver e)
+'LinkOriented.pairing_project' depends on axioms: [propext, Classical.choice, Quot.sound]

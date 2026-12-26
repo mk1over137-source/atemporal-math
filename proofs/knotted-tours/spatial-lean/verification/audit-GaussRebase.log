@@ -1,0 +1,91 @@
+@GaussFormula.relabel : {α : Type u_1} → {β : Type u_2} → (α → β) → GaussFormula.Arrow α → GaussFormula.Arrow β
+'GaussFormula.relabel' does not depend on any axioms
+@GaussFormula.map_joint : ∀ {α : Type u_1} {β : Type u_2} [inst : LinearOrder α] [inst_1 : LinearOrder β]
+  (f : GaussFormula.Arrow α → GaussFormula.Arrow β),
+  (∀ (x y : GaussFormula.Arrow α), GaussFormula.joint (f x) (f y) = GaussFormula.joint x y) →
+    ∀ (d : List (GaussFormula.Arrow α)), GaussFormula.value (List.map f d) = GaussFormula.value d
+'_private.AuditGaussRebase.0.GaussFormula.map_joint' depends on axioms: [propext, Quot.sound]
+@GaussFormula.increasing : ∀ {α : Type u_1} {β : Type u_2} [inst : LinearOrder α] [inst_1 : LinearOrder β] (f : α → β),
+  StrictMono f →
+    ∀ (d : List (GaussFormula.Arrow α)), GaussFormula.value (List.map (GaussFormula.relabel f) d) = GaussFormula.value d
+'GaussFormula.increasing' depends on axioms: [propext, Quot.sound]
+@GaussFormula.reversal : ∀ {α : Type u_1} {β : Type u_2} [inst : LinearOrder α] [inst_1 : LinearOrder β] (f : α → β),
+  StrictAnti f →
+    ∀ (d : List (GaussFormula.Arrow α)), GaussFormula.value (List.map (GaussFormula.relabel f) d) = GaussFormula.value d
+'GaussFormula.reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.reverse_times : ∀ {α : Type u_1} [inst : LinearOrder α] (d : List (GaussFormula.Arrow α)),
+  GaussFormula.value (List.map (GaussFormula.relabel ⇑OrderDual.toDual) d) = GaussFormula.value d
+'GaussFormula.reverse_times' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.underTerm : {α : Type u_1} → [LinearOrder α] → GaussFormula.Arrow α → GaussFormula.Arrow α → ℤ
+'GaussFormula.underTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.Balanced : {α : Type u_1} → [LinearOrder α] → GaussFormula.Arrow α → List (GaussFormula.Arrow α) → Prop
+'GaussFormula.Balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.under_move : ∀ {α : Type u_1} [inst : LinearOrder α] (a b t : α) (z : ℤ),
+  a < b →
+    ∀ (y : GaussFormula.Arrow α),
+      a < y.under →
+        a < y.over →
+          y.over < t →
+            GaussFormula.joint { under := a, over := b, sign := z } y +
+                z * GaussFormula.underTerm { under := a, over := b, sign := z } y =
+              GaussFormula.joint { under := t, over := b, sign := z } y +
+                z * GaussFormula.linkTerm { under := a, over := b, sign := z } y
+'_private.AuditGaussRebase.0.GaussFormula.under_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.move_under : ∀ {α : Type u_1} [inst : LinearOrder α] (a b t : α) (z : ℤ)
+  (d : List (GaussFormula.Arrow α)),
+  a < b →
+    (∀ y ∈ d, a < y.under ∧ a < y.over) →
+      (∀ y ∈ d, y.over < t) →
+        GaussFormula.value ({ under := a, over := b, sign := z } :: d) -
+            GaussFormula.value ({ under := t, over := b, sign := z } :: d) =
+          z *
+            (GaussFormula.smoothing { under := a, over := b, sign := z } d -
+              (List.map (GaussFormula.underTerm { under := a, over := b, sign := z }) d).sum)
+'GaussFormula.move_under' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.move_over : ∀ {α : Type u_1} [inst : LinearOrder α] (a b t : α) (z : ℤ) (d : List (GaussFormula.Arrow α)),
+  (∀ y ∈ d, a < y.under ∧ a < y.over) →
+    (∀ y ∈ d, y.under < t ∧ y.over < t) →
+      GaussFormula.value ({ under := b, over := a, sign := z } :: d) =
+        GaussFormula.value ({ under := b, over := t, sign := z } :: d)
+'GaussFormula.move_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.basepoint : ∀ {α : Type u_1} [inst : LinearOrder α] (u v : List (GaussFormula.Arrow α))
+  (x : GaussFormula.Arrow α) (t : α),
+  x.under ≠ x.over →
+    (∀ y ∈ u ++ v, min x.under x.over < y.under ∧ min x.under x.over < y.over) →
+      (∀ y ∈ u ++ v, y.under < t ∧ y.over < t) →
+        GaussFormula.Balanced x (u ++ v) →
+          GaussFormula.value (u ++ x :: v) =
+            GaussFormula.value
+              (u ++
+                (if x.under < x.over then { under := t, over := x.over, sign := x.sign }
+                  else { under := x.under, over := t, sign := x.sign }) ::
+                  v)
+'GaussFormula.basepoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.SplitAbove : {α : Type u_1} →
+  [LinearOrder α] →
+    (List (GaussFormula.Arrow α) → Prop) → (GaussFormula.Arrow α → List (GaussFormula.Arrow α) → Polynomial ℤ) → Prop
+'GaussFormula.SplitAbove' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.directed_balance : ∀ {α : Type u_1} [inst : LinearOrder α] {S : List (GaussFormula.Arrow α) → Prop}
+  {K : List (GaussFormula.Arrow α) → Polynomial ℤ}
+  {L : GaussFormula.Arrow α → List (GaussFormula.Arrow α) → Polynomial ℤ},
+  GaussFormula.Conway S K L →
+    GaussFormula.SplitAbove S L →
+      ∀ {x : GaussFormula.Arrow α} {d : List (GaussFormula.Arrow α)}, S (x :: d) → GaussFormula.Balanced x d
+'GaussFormula.directed_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GaussFormula.conway_basepoint : ∀ {α : Type u_1} [inst : LinearOrder α] {S : List (GaussFormula.Arrow α) → Prop}
+  {K : List (GaussFormula.Arrow α) → Polynomial ℤ}
+  {L : GaussFormula.Arrow α → List (GaussFormula.Arrow α) → Polynomial ℤ},
+  GaussFormula.Conway S K L →
+    GaussFormula.SplitAbove S L →
+      ∀ (u v : List (GaussFormula.Arrow α)) (x : GaussFormula.Arrow α) (t : α),
+        S (u ++ x :: v) →
+          x.under ≠ x.over →
+            (∀ y ∈ u ++ v, min x.under x.over < y.under ∧ min x.under x.over < y.over) →
+              (∀ y ∈ u ++ v, y.under < t ∧ y.over < t) →
+                GaussFormula.value (u ++ x :: v) =
+                  GaussFormula.value
+                    (u ++
+                      (if x.under < x.over then { under := t, over := x.over, sign := x.sign }
+                        else { under := x.under, over := t, sign := x.sign }) ::
+                        v)
+'GaussFormula.conway_basepoint' depends on axioms: [propext, Classical.choice, Quot.sound]

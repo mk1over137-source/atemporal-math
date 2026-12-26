@@ -1,0 +1,17 @@
+@StraightTour.general_transport : ∀ {n : ℕ} {x : Fin n → Point},
+  2 ≤ n →
+    StraightTour.Embedded x →
+      ∀ {U : Set (Fin n → Point)}, U ∈ nhds x → ∃ y ∈ U, StraightTour.Transport x y ∧ GeneralPosition y
+'StraightTour.general_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.regularize : ∀ {n : ℕ} {x : Fin n → Point},
+  2 ≤ n → StraightTour.Embedded x → ∃ y, StraightTour.Transport x y ∧ Regular y
+'StraightTour.regularize' depends on axioms: [propext, Classical.choice, Quot.sound]
+StraightTour.embedded_headline : ∃ c C,
+  0 < c ∧
+    0 < C ∧
+      ∀ (n : ℕ),
+        2 ≤ n →
+          ∀ (x : Fin n → Point),
+            StraightTour.Embedded x →
+              ∃ y, StraightTour.Transport x y ∧ Regular y ∧ StraightTour.Bounds c C n (tourLaw arrows y)
+'StraightTour.embedded_headline' depends on axioms: [propext, Classical.choice, Quot.sound]

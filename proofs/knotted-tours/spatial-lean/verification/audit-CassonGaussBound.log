@@ -1,0 +1,58 @@
+@CassonGauss.path : {α : Type u_1} → {G : Type u_2} → [AddCommGroup G] → (α → α → G) → (Fin 4 → α) → Bool → G
+'CassonGauss.path' depends on axioms: [propext]
+@CassonGauss.cycle_sub : ∀ {α : Type u_1} {G : Type u_2} [inst : AddCommGroup G] (A B : α → α → G) (x : Fin 4 → α),
+  cycle A x - cycle B x = cycle (A - B) x
+'_private.AuditCassonGaussBound.0.CassonGauss.cycle_sub' depends on axioms: [propext]
+@CassonGauss.pair : {n : ℕ} → Cross (Fin n) → Perm (Fin n) → CassonGauss.Block n → CassonGauss.Block n → Bool → Bool → ℝ
+'CassonGauss.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.mixed_pair : ∀ {n : ℕ} (C : Cross (Fin n)) (ω : Perm (Fin n)) (i : Fin (n / 8)),
+  CassonGauss.mixed (CassonGauss.pair C ω (CassonGauss.lo i) (CassonGauss.hi i)) =
+    ↑(EightTrials.exchange C (labels i ω))
+'CassonGauss.mixed_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.Expansion : {n : ℕ} → Cross (Fin n) → (Perm (Fin n) → ℝ) → Prop
+'CassonGauss.Expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.successes : ∀ {n : ℕ} (C : Cross (Fin n)) (ω : Perm (Fin n)),
+  count (fun e => decide (EightTrials.exchange C e ≠ 0)) (n / 8) ω = #{i | EightTrials.exchange C (labels i ω) ≠ 0}
+'_private.AuditCassonGaussBound.0.CassonGauss.successes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.Expansion.faces : ∀ {n : ℕ} {C : Cross (Fin n)} {A : Perm (Fin n) → ℝ},
+  CassonGauss.Expansion C A →
+    Reciprocal C →
+      ∀ (ω : Perm (Fin n)),
+        MixedWalsh.Faces (fun x => A ((CassonGauss.shuffle x) ω))
+          (count (fun e => decide (EightTrials.exchange C e ≠ 0)) (n / 8) ω)
+'CassonGauss.Expansion.faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.Expansion.pointwise : ∀ {n : ℕ} {C : Cross (Fin n)} {D : Fin n → Fin n → ZMod 2}
+  {W : Finset (Fin n) → Fin n → ZMod 2} {P : TriangleRank.Link (Fin n)},
+  0 < n →
+    ∀ {A : Perm (Fin n) → ℝ},
+      LinkParity.Diagram D W P →
+        Signed C P →
+          Reciprocal C →
+            CassonGauss.Expansion C A → ∀ (u : ℝ), tail (n / 8) / 16 ≤ 1 - mass A u ∧ mass A u ^ 2 < 1032696 / (5 * ↑n)
+'CassonGauss.Expansion.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.Expansion.away : ∀ {n : ℕ} {C : Cross (Fin n)} {D : Fin n → Fin n → ZMod 2}
+  {W : Finset (Fin n) → Fin n → ZMod 2} {P : TriangleRank.Link (Fin n)},
+  16 ≤ n →
+    ∀ {A : Perm (Fin n) → ℝ},
+      LinkParity.Diagram D W P →
+        Signed C P → Reciprocal C → CassonGauss.Expansion C A → ∀ (u : ℝ), 1 / 840 < 1 - mass A u
+'CassonGauss.Expansion.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.Expansion.finite : ∀ {n : ℕ} {C : Cross (Fin n)} {D : Fin n → Fin n → ZMod 2}
+  {W : Finset (Fin n) → Fin n → ZMod 2} {P : TriangleRank.Link (Fin n)},
+  0 < n →
+    ∀ {A : Perm (Fin n) → ℝ},
+      LinkParity.Diagram D W P →
+        Signed C P →
+          Reciprocal C →
+            CassonGauss.Expansion C A →
+              tail (n / 8) / 16 ≤ 1 - MixedWalsh.pStar A ∧ MixedWalsh.pStar A ^ 2 ≤ 1032696 / (5 * ↑n)
+'CassonGauss.Expansion.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CassonGauss.Expansion.bounds : ∀ {n : ℕ},
+  0 < n →
+    ∀ {A : Perm (Fin n) → ℝ} {x : Fin n → PlaneNull.Point},
+      (Function.Injective fun i => (x i).ofLp 0) →
+        LinkParity.Projected x →
+          PlaneNull.GeneralPosition x →
+            CassonGauss.Expansion (oriented x) A →
+              tail (n / 8) / 16 ≤ 1 - MixedWalsh.pStar A ∧ MixedWalsh.pStar A ^ 2 ≤ 1032696 / (5 * ↑n)
+'CassonGauss.Expansion.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

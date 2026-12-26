@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added the Lean files and programs of the paper on knotted tours in spatial complete graphs in [proofs](proofs/knotted-tours/). They are the same files as in the release `knotted-tours-v1.0.0`. The benchmark is unchanged.
 - The project is now called **Atemporal Research**, at [atemporalresearch.org](https://atemporalresearch.org). The atlas, the releases and the citation keep the name Atemporal Math, and this repository keeps its address.
 - Added the Lean files and programs of the paper on cancellable petal permutations in [proofs](proofs/petal-count/). They are the same files as in the release `petal-count-v1.0.0`. The benchmark is unchanged.
 - Added the Lean files and programs of two papers on random knots and links in [proofs](proofs/). They are the same files as in the releases `writhe-v1.0.0` and `random-knots-v1.0.0`. The benchmark is unchanged.

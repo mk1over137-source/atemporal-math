@@ -1,0 +1,6 @@
+Proposition 11 crosses 1/16 at 880 vertices.
+Proposition 11 crosses 1/8 at 4048 vertices.
+Proposition 11 crosses 1/4 at 15752 vertices.
+Proposition 11 crosses 1/2 at 35312 vertices.
+Parity thresholds and dominance range 416 to 3671 confirmed.
+All 36 displayed percentages agree after rounding down.

@@ -1,0 +1,30 @@
+ShuffleCS.Law : Type u_1 → Type u_1
+'ShuffleCS.Law' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.joint : {A : Type u_1} →
+  {B : Type u_2} → [Fintype A] → [Fintype B] → ShuffleCS.Law A → ShuffleCS.Law B → ShuffleCS.Law (A × B)
+'ShuffleCS.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+ShuffleCS.uniform : (X : Type u_1) → [Fintype X] → [Nonempty X] → ShuffleCS.Law X
+'ShuffleCS.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.joint_uniform : ∀ {A : Type u_1} {B : Type u_2} [inst : Fintype A] [inst_1 : Fintype B] [inst_2 : Nonempty A]
+  [inst_3 : Nonempty B], ShuffleCS.joint (ShuffleCS.uniform A) (ShuffleCS.uniform B) = ShuffleCS.uniform (A × B)
+'ShuffleCS.joint_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.mean : {A : Type u_1} →
+  [Fintype A] → {E : Type u_2} → [inst : AddCommMonoid E] → [Module ℝ E] → ShuffleCS.Law A → (A → E) → E
+'ShuffleCS.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.mean_joint : ∀ {A : Type u_1} {B : Type u_2} [inst : Fintype A] [inst_1 : Fintype B] {E : Type u_3}
+  [inst_2 : AddCommMonoid E] [inst_3 : Module ℝ E] (P : ShuffleCS.Law A) (Q : ShuffleCS.Law B) (f : A × B → E),
+  ShuffleCS.mean (ShuffleCS.joint P Q) f = ShuffleCS.mean P fun a => ShuffleCS.mean Q fun b => f (a, b)
+'ShuffleCS.mean_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.mean_comm : ∀ {A : Type u_1} {B : Type u_2} [inst : Fintype A] [inst_1 : Fintype B] {E : Type u_3}
+  [inst_2 : AddCommMonoid E] [inst_3 : Module ℝ E] (P : ShuffleCS.Law A) (Q : ShuffleCS.Law B) (f : A → B → E),
+  (ShuffleCS.mean P fun a => ShuffleCS.mean Q (f a)) = ShuffleCS.mean Q fun b => ShuffleCS.mean P fun a => f a b
+'ShuffleCS.mean_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.uniform_mean : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : Nonempty A] (f : A → ℂ),
+  ShuffleCS.mean (ShuffleCS.uniform A) f = Finset.univ.expect fun a => f a
+'ShuffleCS.uniform_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.mean_mono : ∀ {A : Type u_1} [inst : Fintype A] (P : ShuffleCS.Law A) {f g : A → ℝ},
+  (∀ (a : A), f a ≤ g a) → ShuffleCS.mean P f ≤ ShuffleCS.mean P g
+'ShuffleCS.mean_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.jensen : ∀ {A : Type u_1} [inst : Fintype A] (P : ShuffleCS.Law A) (f : A → ℂ) (n : ℕ),
+  ‖ShuffleCS.mean P f‖ ^ n ≤ ShuffleCS.mean P fun a => ‖f a‖ ^ n
+'ShuffleCS.jensen' depends on axioms: [propext, Classical.choice, Quot.sound]

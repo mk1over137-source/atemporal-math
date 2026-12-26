@@ -1,0 +1,28 @@
+DensityEstimate.paired : ℝ → ℝ → ℝ → ℝ → ℝ → ℂ
+'DensityEstimate.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+DensityEstimate.leading : ℝ → ℝ → ℝ → ℝ → ℝ → ℂ
+'DensityEstimate.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+DensityEstimate.paired_eq : ∀ (t r z a d : ℝ),
+  DensityEstimate.paired t r z a d =
+    (cexp (↑(t * (z + r * a + r ^ 2 * d)) * I) + cexp (↑(t * (z - r * a + r ^ 2 * d)) * I)) / 2
+'DensityEstimate.paired_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+DensityEstimate.paired_error : ∀ (t r z a d : ℝ),
+  ‖DensityEstimate.paired t r z a d - DensityEstimate.leading t r z a d‖ ≤ r ^ 4 * (t ^ 4 * a ^ 4 + t ^ 2 * d ^ 2)
+'DensityEstimate.paired_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+DensityEstimate.Block : ℝ → ℝ → ℝ → ℂ → ℂ → Prop
+'DensityEstimate.Block' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.block_bound : ∀ {K t r : ℝ} {z e : ℂ},
+  DensityEstimate.Block K t r z e → ‖z - e‖ ≤ r ^ 4 * ((t ^ 4 + t ^ 2) * K)
+'DensityEstimate.block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.replace_finite : ∀ {K t U : ℝ},
+  0 ≤ K →
+    ∀ {m : ℕ} (z : ℕ → ℂ) (r : ℕ → ℝ),
+      ∑ i ∈ Finset.range m, r i ^ 4 ≤ U →
+        (∀ i < m, ∃ e, DensityEstimate.Block K t (r i) (z i) e ∧ DensityEstimate.Block K t (r i) (z (i + 1)) e) →
+          ‖z m - z 0‖ ≤ U * (2 * (t ^ 4 + t ^ 2) * K)
+'DensityEstimate.replace_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+DensityEstimate.Replacement : ℝ → ℝ → ℝ → ℂ → ℂ → Prop
+'DensityEstimate.Replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.replacement_bound : ∀ {K t U : ℝ} {x y : ℂ},
+  0 ≤ K → DensityEstimate.Replacement K t U x y → ‖y - x‖ ≤ U * (2 * (t ^ 4 + t ^ 2) * K)
+'DensityEstimate.replacement_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,36 @@
+@PassageAtoms.state : {ι : Type u_1} → [DecidableEq ι] → Finset ι → ι → Bool
+'PassageAtoms.state' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PassageAtoms.update_pos : ∀ {ι : Type u_1} [inst : DecidableEq ι] {x : Finset ι} {i : ι},
+  i ∉ x → Function.update (PassageAtoms.state x) i true = PassageAtoms.state x
+'_private.AuditPassageAtoms.0.PassageAtoms.update_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PassageAtoms.update_neg : ∀ {ι : Type u_1} [inst : DecidableEq ι] {x T : Finset ι} {i : ι},
+  i ∉ x → Function.update (PassageAtoms.state (x ∆ T)) i false = PassageAtoms.state (x ∆ insert i T)
+'_private.AuditPassageAtoms.0.PassageAtoms.update_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PassageAtoms.convert_diff : ∀ {ι : Type u_1} [inst : DecidableEq ι] (f : Exchange.Cube ι) (l : List ι),
+  l.Nodup →
+    ∀ (x : Finset ι),
+      Disjoint x l.toFinset →
+        (Exchange.diff l) f (PassageAtoms.state x) = MixedWalsh.diff (f ∘ PassageAtoms.state) l.toFinset x
+'PassageAtoms.convert_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PassageAtoms.Witness : {ι : Type u_1} → [DecidableEq ι] → Exchange.Cube ι → ℕ → Prop
+'PassageAtoms.Witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PassageAtoms.faces : ∀ {ι : Type u_1} [inst : DecidableEq ι] {f : Exchange.Cube ι} {m : ℕ},
+  PassageAtoms.Witness f m → MixedWalsh.Faces (f ∘ PassageAtoms.state) m
+'PassageAtoms.faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PassageAtoms.bounds : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] {Ω : Type u_2} [inst_2 : Fintype Ω]
+  [Nonempty Ω] {Z : ℕ → Ω → ℕ} {n : ℕ},
+  0 < n →
+    Trials Z (n / 8) rate →
+      ∀ (f : Ω → Exchange.Cube ι),
+        (∀ (ω : Ω), PassageAtoms.Witness (f ω) (Z (n / 8) ω)) →
+          have p := MixedWalsh.pStar (Function.uncurry fun ω => f ω ∘ PassageAtoms.state);
+          tail (n / 8) / 16 ≤ 1 - p ∧ p ^ 2 ≤ 1032696 / (5 * ↑n)
+'PassageAtoms.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PassageAtoms.away : ∀ {ι : Type u_1} [inst : DecidableEq ι] [inst_1 : Fintype ι] {Ω : Type u_2} [inst_2 : Fintype Ω]
+  [Nonempty Ω] {Z : ℕ → Ω → ℕ} {n : ℕ},
+  16 ≤ n →
+    Trials Z (n / 8) rate →
+      ∀ {K : Type u_3} [inst_4 : DecidableEq K] (knot : Ω → (ι → Bool) → K) (I : K → ℤ),
+        (∀ (ω : Ω), PassageAtoms.Witness (fun b => ↑(I (knot ω b))) (Z (n / 8) ω)) →
+          ∀ (k : K), 1 / 840 < ↑(#{z | knot z.1 (PassageAtoms.state z.2) ≠ k}) / ↑(Fintype.card (Ω × Finset ι))
+'PassageAtoms.away' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,42 @@
+ShuffleCS.PairData : ℕ → Type
+'ShuffleCS.PairData' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.relabel : {n N : ℕ} → Perm (Fin n) → Perm (Fin (n + N))
+'ShuffleCS.relabel' depends on axioms: [propext, Quot.sound]
+@ShuffleCS.relabel_left : ∀ {n N : ℕ} (π : Perm (Fin n)) (i : Fin n),
+  (ShuffleCS.relabel π) (Fin.castAdd N i) = Fin.castAdd N (π i)
+'ShuffleCS.relabel_left' depends on axioms: [propext, Quot.sound]
+@ShuffleCS.relabel_right : ∀ {n N : ℕ} (π : Perm (Fin n)) (i : Fin N),
+  (ShuffleCS.relabel π) (Fin.natAdd n i) = Fin.natAdd n i
+'ShuffleCS.relabel_right' depends on axioms: [propext, Quot.sound]
+@ShuffleCS.reindex : {n N : ℕ} → Perm (Fin n) → ShuffleCS.PairData (n + N) → ShuffleCS.PairData (n + N)
+'ShuffleCS.reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.active : {n N b : ℕ} → Fin (n + N) ↪o Fin b → ShuffleCS.PairData b → ShuffleCS.PairData (n + N)
+'ShuffleCS.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.spread : {n N b : ℕ} → Fin (n + N) ↪o Fin b → Perm (Fin n) → Perm (Fin b)
+'ShuffleCS.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.spread_apply : ∀ {n N b : ℕ} (u : Fin (n + N) ↪o Fin b) (π : Perm (Fin n)) (i : Fin (n + N)),
+  (ShuffleCS.spread u π) (u i) = u ((ShuffleCS.relabel π) i)
+'ShuffleCS.spread_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.ArrowExpansion : {n N b : ℕ} →
+  Fin (n + N) ↪o Fin b → (ShuffleCS.Experiment n (Fin N) → ℝ) → ShuffleCS.PairData b → ShuffleCS.PairData b → Prop
+'ShuffleCS.ArrowExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.across : {n N : ℕ} → ShuffleCS.PairData (n + N) → Fin n → Fin n → ℝ
+'ShuffleCS.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.finalPair : {n N : ℕ} → ShuffleCS.PairData (n + N) → Fin n → Fin N → ℝ
+'ShuffleCS.finalPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.firstSlot : {n N L k : ℕ} →
+  (Fin 3 × Fin L × Fin k ↪ Fin n) → (Fin L → Bool) → (Fin L → Bool) → Fin 3 → Fin L × Fin k → Fin (n + N)
+'ShuffleCS.firstSlot' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.relabel_first : ∀ {n N L k : ℕ} (e : Fin 3 × Fin L × Fin k ↪ Fin n) (s t : Fin L → Bool) (π : Perm (Fin n))
+  (r : Fin 3) (a : Fin L × Fin k),
+  (ShuffleCS.relabel (ShuffleCS.arrange e s t π)) (ShuffleCS.firstSlot e s t r a) = Fin.castAdd N (π (e (r, a)))
+'ShuffleCS.relabel_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.first_lt_last : ∀ {n N L k : ℕ} (e : Fin 3 × Fin L × Fin k ↪ Fin n) (s t : Fin L → Bool) (r : Fin 3)
+  (a : Fin L × Fin k) (d : Fin N), ShuffleCS.firstSlot e s t r a < Fin.natAdd n d
+'ShuffleCS.first_lt_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.first_lt : ∀ {n N L k : ℕ} (s t : Fin L → Bool) (h : L * 3 * k ≤ n) {r u : Fin 3},
+  r ≠ u →
+    ∀ (a b : Fin L × Fin k),
+      ShuffleCS.firstSlot (ShuffleCS.slots h) s t r a < ShuffleCS.firstSlot (ShuffleCS.slots h) s t u b ↔
+        ShuffleCS.earlier s t a.1 b.1 r u
+'ShuffleCS.first_lt' depends on axioms: [propext, Classical.choice, Quot.sound]

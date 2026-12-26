@@ -1,0 +1,48 @@
+@StraightTour.Embedded : {n : ℕ} → (Fin n → PlaneNull.Point) → Prop
+'StraightTour.Embedded' depends on axioms: [propext, Classical.choice, Quot.sound]
+StraightTour.reverse_seg : ∀ (a b : PlaneNull.Point) (s : ℝ), PolygonMotion.seg a b s = PolygonMotion.seg b a (1 - s)
+'_private.AuditGraphHat.0.StraightTour.reverse_seg' depends on axioms: [propext, Classical.choice, Quot.sound]
+StraightTour.reverse_image : ∀ (a b : PlaneNull.Point),
+  PolygonMotion.seg a b '' Set.Icc 0 1 = PolygonMotion.seg b a '' Set.Icc 0 1
+'_private.AuditGraphHat.0.StraightTour.reverse_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.two_rays : ∀ {n : ℕ} {x : Fin n → PlaneNull.Point},
+  StraightTour.Embedded x → ∀ {i j k : Fin n}, i ≠ j → i ≠ k → j ≠ k → PolygonMotion.Unfolded (x i) (x j) (x k)
+'_private.AuditGraphHat.0.StraightTour.two_rays' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.clear_edge : ∀ {n : ℕ} {x : Fin n → PlaneNull.Point},
+  StraightTour.Embedded x →
+    ∀ {i j k l : Fin n},
+      i ≠ j → i ≠ k → i ≠ l → k ≠ l → PolygonMotion.Clear (x i) (x j) (PolygonMotion.seg (x k) (x l) '' Set.Icc 0 1)
+'_private.AuditGraphHat.0.StraightTour.clear_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.stationary : {n : ℕ} → (Fin n → PlaneNull.Point) → Fin n → Set PlaneNull.Point
+'_private.AuditGraphHat.0.StraightTour.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.graph_field : ∀ {n : ℕ} {x : Fin n → PlaneNull.Point},
+  StraightTour.Embedded x →
+    ∀ (i : Fin n),
+      ∃ K g,
+        LipschitzWith K g ∧
+          (∀ p ∈ StraightTour.stationary x i, g p = 0) ∧
+            ∀ (j : Fin n), i ≠ j → ∀ s ∈ Set.Icc 0 1, g (PolygonMotion.seg (x i) (x j) s) = 1 - s
+'_private.AuditGraphHat.0.StraightTour.graph_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.hat_vertices : ∀ {n : ℕ} {x : Fin n → PlaneNull.Point},
+  2 ≤ n →
+    StraightTour.Embedded x →
+      ∀ (i : Fin n),
+        ∃ K g,
+          LipschitzWith K g ∧
+            (∀ (j : Fin n), g (x j) = if i = j then 1 else 0) ∧
+              ∀ (j k : Fin n),
+                j ≠ k →
+                  ∀ s ∈ Set.Icc 0 1,
+                    g (PolygonMotion.seg (x j) (x k) s) = (if i = j then 1 - s else 0) + if i = k then s else 0
+'StraightTour.hat_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StraightTour.hat : ∀ {n : ℕ} {x : Fin n → PlaneNull.Point},
+  2 ≤ n →
+    StraightTour.Embedded x →
+      ∀ (i : Fin n),
+        ∃ K g,
+          LipschitzWith K g ∧
+            ∀ (j k : Fin n),
+              j ≠ k →
+                ∀ s ∈ Set.Icc 0 1,
+                  g (PolygonMotion.seg (x j) (x k) s) = (if i = j then 1 - s else 0) + if i = k then s else 0
+'StraightTour.hat' depends on axioms: [propext, Classical.choice, Quot.sound]

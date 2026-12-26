@@ -1,0 +1,40 @@
+@ShuffleCS.links_comm : ∀ {n : ℕ} {C : Cross (Fin n)},
+  Reciprocal C → ∀ (ω : Perm (Fin n)) (i j : Fin (3 * (n / 16))), ShuffleCS.links C ω i j = ShuffleCS.links C ω j i
+'ShuffleCS.links_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.tour_opposites : ∀ {n : ℕ} {C : Cross (Fin n)},
+  Reciprocal C →
+    ∀ (ω : Perm (Fin n)) (tie : Tie n) (L : ℕ)
+      (z : Perm (Fin (3 * (n / 16))) × ShuffleCS.Unused (ShuffleCS.orderSlots (n / 16) L)),
+      ShuffleCS.Opposites (ShuffleCS.orderSlots (n / 16) L) z.1 (ShuffleCS.links C ω) (ShuffleCS.linksV C ω) fun x =>
+        ShuffleCS.scoreTour ⋯ ω C tie (ShuffleCS.experiment (ShuffleCS.orderSlots (n / 16) L) z x)
+'ShuffleCS.tour_opposites' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.two_arrow_order : ∀ {n : ℕ} {C : Cross (Fin n)},
+  Reciprocal C →
+    ∀ (ω : Perm (Fin n)) {L : ℕ},
+      0 < L →
+        L ≤ n / 16 →
+          ∀ (tie : Tie n) (r : ℝ) {η : ℝ},
+            0 < η →
+              ‖𝔼 y, phase (r * ShuffleCS.scoreTour ⋯ ω C tie y)‖ ^ 64 ≤
+                ↑(ShuffleCS.exceptional η (ShuffleCS.cutoff (n / 16 / L))
+                        (ShuffleCS.pairTensor (ShuffleCS.links C ω) (ShuffleCS.linksV C ω) r)).dens +
+                  2 * Real.exp (-ShuffleCS.rate η (η ^ 2 / (8 * 36 ^ 2)) * ↑L)
+'ShuffleCS.two_arrow_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ShuffleCS.tour_rows : ∀ {η : ℝ},
+  0 < η →
+    ∃ c,
+      0 < c ∧
+        ∀ {m L : ℕ},
+          0 < L →
+            L ≤ m / 16 →
+              ∀ {A : Cross (Fin m)},
+                Reciprocal A →
+                  ∀ (tie : Tie m) (v : Perm (Fin m)) (r : ℝ),
+                    ‖𝔼 y, phase (r * ShuffleCS.scoreTour ⋯ v A tie y)‖ ^ 64 ≤
+                      ↑{d |
+                              1 - η ≤
+                                ↑(ShuffleCS.smallRows (ShuffleCS.cutoff (m / 16 / L))
+                                      (ShuffleCS.pairTensor (ShuffleCS.links A v) (ShuffleCS.linksV A v) r
+                                        d)).dens}.dens +
+                        2 * Real.exp (-c * ↑L)
+'ShuffleCS.tour_rows' depends on axioms: [propext, Classical.choice, Quot.sound]

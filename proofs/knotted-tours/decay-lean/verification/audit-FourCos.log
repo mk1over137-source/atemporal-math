@@ -1,0 +1,2 @@
+FourWalk.cos_upper : ∀ (x : ℝ), Real.cos x ≤ 1 - x ^ 2 / 8 + x ^ 4 / 8
+'FourWalk.cos_upper' depends on axioms: [propext, Classical.choice, Quot.sound]

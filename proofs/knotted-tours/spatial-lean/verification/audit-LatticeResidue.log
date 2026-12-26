@@ -1,0 +1,26 @@
+@LatticeLimit.summable_residue : ∀ {a c : ℝ}, 0 < a → 0 < c → Summable fun j => rexp (-c * ‖↑j‖ ^ a)
+'LatticeLimit.summable_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.Decay.constant_nonneg : ∀ {a c C T : ℝ} {μ : ProbabilityMeasure ℤ},
+  LatticeLimit.Decay μ T a c C → 0 ≤ T → 0 ≤ C
+'LatticeLimit.Decay.constant_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.split_frequency : ∀ {a c d j : ℝ},
+  0 ≤ a → 0 ≤ c → 1 ≤ d → 1 ≤ |j| → rexp (-c * ‖j * d‖ ^ a) ≤ rexp (-(c / 2) * d ^ a) * rexp (-(c / 2) * ‖j‖ ^ a)
+'_private.AuditLatticeResidue.0.LatticeLimit.split_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeLimit.residueCost : ℝ → ℝ → ℝ → ℝ
+'LatticeLimit.residueCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.Decay.residue : ∀ {a c C T : ℝ} {q : ℕ} [NeZero q] {μ : ProbabilityMeasure ℤ},
+  LatticeLimit.Decay μ T a c C →
+    0 < a →
+      0 < c →
+        ↑q ≤ T →
+          ∀ (u : ℤ),
+            |↑q * (↑μ).real {k | u ≡ k [ZMOD ↑q]} - 1| ≤ LatticeLimit.residueCost a c C * rexp (-(c / 2) * (T / ↑q) ^ a)
+'LatticeLimit.Decay.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LatticeLimit.subcritical : ∀ {a c C : ℝ} {ι : Type u_1} {l : Filter ι} {μ : ι → ProbabilityMeasure ℤ} {T : ι → ℝ}
+  {q : ι → ℕ},
+  0 < a →
+    0 < c →
+      (∀ᶠ (i : ι) in l, LatticeLimit.Decay (μ i) (T i) a c C) →
+        Tendsto (fun i => ↑(q i) / T i) l (𝓝[>] 0) →
+          TendstoUniformly (fun i u => ↑(q i) * (↑(μ i)).real {k | u ≡ k [ZMOD ↑(q i)]}) (fun x => 1) l
+'LatticeLimit.subcritical' depends on axioms: [propext, Classical.choice, Quot.sound]

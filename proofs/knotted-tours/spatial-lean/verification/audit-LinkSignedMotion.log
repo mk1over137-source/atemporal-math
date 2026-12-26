@@ -1,0 +1,62 @@
+@LinkOriented.chain : {ι : Type u_1} → [Fintype ι] → (ι → Side) → (ι → ℤ) → LinkOriented.Chain
+'LinkOriented.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.chain_apply : ∀ {ι : Type u_1} [inst : Fintype ι] (a : ι → Side) (w : ι → ℤ) (P : Side → ℤ),
+  (LinkOriented.chain a w) P = ∑ i, w i * P (a i)
+'LinkOriented.chain_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.chain_support : ∀ {ι : Type u_1} [inst : Fintype ι] (a : ι → Side) (w : ι → ℤ),
+  LinkOriented.Supported (LinkOriented.chain a w) (Set.range a)
+'LinkOriented.chain_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.chain_closed : ∀ {ι : Type u_1} [inst : Fintype ι] (a : ι → Side) (σ : Equiv.Perm ι),
+  (∀ (i : ι), (a i).q = (a (σ i)).p) → LinkOriented.Cycle (LinkOriented.chain a fun x => 1)
+'LinkOriented.chain_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.ends : {ι : Type u_1} → {κ : Type u_2} → (ι → Side) → (κ → Side) → Set Point
+'LinkOriented.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.finite_ends : ∀ {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ] (a : ι → Side) (b : κ → Side),
+  (LinkOriented.ends a b).Finite
+'LinkOriented.finite_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.side_left : ∀ {ι : Type u_1} {κ : Type u_2} (a : ι → Side) (b : κ → Side) (i : ι),
+  (a i).On (LinkOriented.ends a b)
+'_private.AuditLinkSignedMotion.0.LinkOriented.side_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.side_right : ∀ {ι : Type u_1} {κ : Type u_2} (a : ι → Side) (b : κ → Side) (j : κ),
+  (b j).On (LinkOriented.ends a b)
+'_private.AuditLinkSignedMotion.0.LinkOriented.side_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.linking : {ι : Type u_1} →
+  {κ : Type u_2} → [Fintype ι] → [Fintype κ] → (ι → Side) → (κ → Side) → (ι → ℤ) → (κ → ℤ) → ℤ
+'LinkOriented.linking' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.linking_eq : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ] {a : ι → Side}
+  {b : κ → Side} {w : ι → ℤ} {z : κ → ℤ},
+  LinkOriented.Cycle (LinkOriented.chain a w) →
+    LinkOriented.Cycle (LinkOriented.chain b z) →
+      (∀ (i : ι) (j : κ), Disjoint (a i).image (b j).image) →
+        ∀ {F : Frame},
+          F.Good (LinkOriented.ends a b) →
+            LinkOriented.linking a b w z = ∑ i, w i * ∑ j, z j * LinkOriented.weight F (a i) (b j)
+'LinkOriented.linking_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.corners_mono : ∀ {S T : Set Point} {F : Frame}, F.Good S → T ⊆ S → F.Good T
+'_private.AuditLinkSignedMotion.0.LinkOriented.corners_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.side_mono : ∀ {S T : Set Point} {e : Side}, e.On T → T ⊆ S → e.On S
+'_private.AuditLinkSignedMotion.0.LinkOriented.side_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.Motion : {ι : Type u_1} → {X : Type u_2} → [TopologicalSpace X] → (X → ι → Side) → Prop
+'LinkOriented.Motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.linking_seq : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ] {w : ι → ℤ}
+  {z : κ → ℤ} {X : Type u_3} [inst_2 : TopologicalSpace X] {A : X → ι → Side} {B : X → κ → Side},
+  LinkOriented.Motion A →
+    LinkOriented.Motion B →
+      (∀ (t : X), LinkOriented.Cycle (LinkOriented.chain (A t) w)) →
+        (∀ (t : X), LinkOriented.Cycle (LinkOriented.chain (B t) z)) →
+          (∀ (t : X) (i : ι) (j : κ), Disjoint (A t i).image (B t j).image) →
+            SeqContinuous fun t => LinkOriented.linking (A t) (B t) w z
+'LinkOriented.linking_seq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.motion_invariant : ∀ {ι : Type u_1} {κ : Type u_2} [inst : Fintype ι] [inst_1 : Fintype κ] {X : Type u_3}
+  [inst_2 : TopologicalSpace X] {A : X → ι → Side} {B : X → κ → Side} [SequentialSpace X] [PreconnectedSpace X],
+  LinkOriented.Motion A →
+    LinkOriented.Motion B →
+      ∀ (σ : Equiv.Perm ι) (τ : Equiv.Perm κ),
+        (∀ (t : X) (i : ι), (A t i).q = (A t (σ i)).p) →
+          (∀ (t : X) (j : κ), (B t j).q = (B t (τ j)).p) →
+            (∀ (t : X) (i : ι) (j : κ), Disjoint (A t i).image (B t j).image) →
+              ∀ (s t : X) {F G : Frame},
+                F.Good (LinkOriented.ends (A s) (B s)) →
+                  G.Good (LinkOriented.ends (A t) (B t)) →
+                    ∑ i, ∑ j, LinkOriented.weight F (A s i) (B s j) = ∑ i, ∑ j, LinkOriented.weight G (A t i) (B t j)
+'LinkOriented.motion_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]

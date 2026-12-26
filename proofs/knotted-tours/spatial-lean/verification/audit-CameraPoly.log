@@ -1,0 +1,24 @@
+TourObservable.PolynomialView : (TourObservable.Parameters → ℝ) → Prop
+'TourObservable.PolynomialView' depends on axioms: [propext, Classical.choice, Quot.sound]
+TourObservable.PolynomialView.const : ∀ (a : ℝ), TourObservable.PolynomialView fun x => a
+'TourObservable.PolynomialView.const' depends on axioms: [propext, Classical.choice, Quot.sound]
+TourObservable.PolynomialView.coord : ∀ (i : Fin 3), TourObservable.PolynomialView fun x => x i
+'TourObservable.PolynomialView.coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.PolynomialView.add : ∀ {f g : TourObservable.Parameters → ℝ},
+  TourObservable.PolynomialView f → TourObservable.PolynomialView g → TourObservable.PolynomialView fun x => f x + g x
+'TourObservable.PolynomialView.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.PolynomialView.sub : ∀ {f g : TourObservable.Parameters → ℝ},
+  TourObservable.PolynomialView f → TourObservable.PolynomialView g → TourObservable.PolynomialView fun x => f x - g x
+'TourObservable.PolynomialView.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.PolynomialView.mul : ∀ {f g : TourObservable.Parameters → ℝ},
+  TourObservable.PolynomialView f → TourObservable.PolynomialView g → TourObservable.PolynomialView fun x => f x * g x
+'TourObservable.PolynomialView.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.PolynomialView.neg : ∀ {f : TourObservable.Parameters → ℝ},
+  TourObservable.PolynomialView f → TourObservable.PolynomialView fun x => -f x
+'TourObservable.PolynomialView.neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.PolynomialView.pow : ∀ {f : TourObservable.Parameters → ℝ},
+  TourObservable.PolynomialView f → ∀ (n : ℕ), TourObservable.PolynomialView fun x => f x ^ n
+'TourObservable.PolynomialView.pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TourObservable.dense_poly : ∀ {f : TourObservable.Parameters → ℝ},
+  TourObservable.PolynomialView f → (∃ y, f y ≠ 0) → Dense {x | f x ≠ 0}
+'TourObservable.dense_poly' depends on axioms: [propext, Classical.choice, Quot.sound]

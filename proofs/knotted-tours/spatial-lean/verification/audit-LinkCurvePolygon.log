@@ -1,0 +1,29 @@
+@LinkOriented.Follows : {ι : Type u_1} →
+  {ι' : Type u_2} → (Point ↪ Point) → (ι → Side) → (ι' → Side) → (ι → List Side) → Prop
+'LinkOriented.Follows' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.follows_of_image : ∀ {ι : Type u_1} {ι' : Type u_2} {f : Point ↪ Point} {a : ι → Side} {c : ι' → Side}
+  [Finite ι'],
+  Continuous ⇑f →
+    (Pairwise fun i j => ((c i).image ∩ (c j).image).Finite) →
+      ⇑f '' LinkOriented.traceSet a = LinkOriented.traceSet c → ∃ R, LinkOriented.Follows f a c R
+'LinkOriented.follows_of_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.ambient_polygons : ∀ {ι : Type u_1} {κ : Type u_2} {ι' : Type u_3} {κ' : Type u_4} {a : ι → Side}
+  {b : κ → Side} {c : ι' → Side} {d : κ' → Side} [inst : Fintype ι] [inst_1 : Fintype κ] [Finite ι'] [Finite κ']
+  (M : ↑unitInterval → Point ≃ₜ Point),
+  (Continuous fun z => (M z.1) z.2) →
+    (∀ (p : Point), (M 0) p = p) →
+      LinkOriented.Cycle (LinkOriented.chain a fun x => 1) →
+        LinkOriented.Cycle (LinkOriented.chain b fun x => 1) →
+          (∀ (i : ι) (j : κ), Disjoint (a i).image (b j).image) →
+            (Pairwise fun i j => ((c i).image ∩ (c j).image).Finite) →
+              (Pairwise fun i j => ((d i).image ∩ (d j).image).Finite) →
+                ⇑(M 1) '' LinkOriented.traceSet a = LinkOriented.traceSet c →
+                  ⇑(M 1) '' LinkOriented.traceSet b = LinkOriented.traceSet d →
+                    have f := (M 1).toEmbedding;
+                    ∃ R T,
+                      LinkOriented.Follows f a c R ∧
+                        LinkOriented.Follows f b d T ∧
+                          (LinkOriented.linking a b (fun x => 1) fun x => 1) =
+                            LinkOriented.linking (LinkOriented.chord f ∘ LinkOriented.pieces R)
+                              (LinkOriented.chord f ∘ LinkOriented.pieces T) (fun x => 1) fun x => 1
+'LinkOriented.ambient_polygons' depends on axioms: [propext, Classical.choice, Quot.sound]

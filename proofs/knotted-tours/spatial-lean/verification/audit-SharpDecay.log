@@ -1,0 +1,7 @@
+SharpTour.expCost : ℝ → ℕ → ℝ
+'SharpTour.expCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SharpTour.exp_weight : ∀ {c x : ℝ}, 0 < c → 0 ≤ x → ∀ (k : ℕ), Real.exp (-c * x) * x ^ k ≤ SharpTour.expCost c k
+'SharpTour.exp_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SharpTour.power_cutoff : ∀ {c : ℝ},
+  0 < c → ∃ D, 1 ≤ D ∧ ∀ {L x : ℝ}, 0 < L → 0 ≤ x → x ^ 64 ≤ 1 / L ^ 1024 + 2 * Real.exp (-c * L) → x ≤ D / L ^ 16
+'SharpTour.power_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]

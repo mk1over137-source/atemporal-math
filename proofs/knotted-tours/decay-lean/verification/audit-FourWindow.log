@@ -1,0 +1,17 @@
+@FourWalk.window_decay : ∀ {c : ℝ},
+  0 < c →
+    ∃ C d,
+      0 < C ∧
+        0 < d ∧
+          ∀ {Ω : Type} [inst : Fintype Ω] [Nonempty Ω] {g m n r : ℕ} {b t x : ℝ},
+            0 < |b * t - ↑(round (b * t))| →
+              m = FourWalk.width |b * t - ↑(round (b * t))| →
+                0 < g →
+                  g = ⌊x⌋₊ →
+                    g ^ (r + 1) ≤ n →
+                      ∀ (f : Ω → FourWalk.Input g m → ℝ) (bad : Ω → ℝ),
+                        (∀ (ω : Ω), 0 ≤ bad ω) →
+                          (∀ (ω : Ω), FourWalk.Expansion b (f ω) ∨ 1 ≤ bad ω) →
+                            𝔼 ω, bad ω ≤ 4 * ↑g * Real.exp (-c * ↑n / ↑g ^ r) →
+                              ‖𝔼 ω, 𝔼 v, phase (t * f ω v)‖ ≤ C * Real.exp (-d * x)
+'FourWalk.window_decay' depends on axioms: [propext, Classical.choice, Quot.sound]

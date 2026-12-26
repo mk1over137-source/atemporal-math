@@ -1,0 +1,77 @@
+LinkParity.Vertex : Type
+'LinkParity.Vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Piece : Type
+'LinkParity.Piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Piece.atX : LinkParity.Piece → ℝ → LinkParity.Vertex
+'LinkParity.Piece.atX' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Piece.Clear : LinkParity.Piece → LinkParity.Piece → ℝ → Prop
+'LinkParity.Piece.Clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Piece.overlap : LinkParity.Piece → LinkParity.Piece → Set ℝ
+'LinkParity.Piece.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Piece.Regular : LinkParity.Piece → LinkParity.Piece → Prop
+'LinkParity.Piece.Regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Piece.Over : LinkParity.Piece → LinkParity.Piece → Prop
+'LinkParity.Piece.Over' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Piece.cross : LinkParity.Piece → LinkParity.Piece → ZMod 2
+'LinkParity.Piece.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Piece.ray : LinkParity.Piece → LinkParity.Vertex → ZMod 2
+'LinkParity.Piece.ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Piece.before : ℝ → ℝ → ZMod 2
+'LinkParity.Piece.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Piece.above : LinkParity.Piece → LinkParity.Piece → ℝ → ZMod 2
+'LinkParity.Piece.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Piece.Regular.symm : ∀ {e f : LinkParity.Piece}, e.Regular f → f.Regular e
+'LinkParity.Piece.Regular.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Piece.slope_ne : ∀ {e f : LinkParity.Piece},
+  e.Regular f → ∀ {x : ℝ}, x ∈ e.overlap f → (e.atX x).y = (f.atX x).y → e.m ≠ f.m
+'LinkParity.Piece.slope_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Piece.over_exclusive : ∀ {e f : LinkParity.Piece}, e.Regular f → e.Over f → ¬f.Over e
+'LinkParity.Piece.over_exclusive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Piece.sign_change : ∀ {e f : LinkParity.Piece},
+  e.Regular f →
+    ∀ {x u v : ℝ}, x ∈ e.overlap f → u < x → x < v → (e.atX x).y = (f.atX x).y → e.above f u + e.above f v = 1
+'LinkParity.Piece.sign_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Piece.end_clear : ∀ {e f : LinkParity.Piece},
+  e.Regular f →
+    max e.l f.l < min e.r f.r →
+      (e.atX (max e.l f.l)).y ≠ (f.atX (max e.l f.l)).y ∧ (e.atX (min e.r f.r)).y ≠ (f.atX (min e.r f.r)).y
+'LinkParity.Piece.end_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Piece.no_change : ∀ {e f : LinkParity.Piece} {u v : ℝ},
+  u ≤ v →
+    (e.atX u).y ≠ (f.atX u).y →
+      (e.atX v).y ≠ (f.atX v).y →
+        0 ∉ (fun t => (e.atX t).y - (f.atX t).y) '' Set.Ioo u v → 0 = e.above f u + e.above f v
+'LinkParity.Piece.no_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Piece.crossing_sum : ∀ {e f : LinkParity.Piece},
+  e.Regular f → max e.l f.l < min e.r f.r → e.cross f + f.cross e = e.above f (max e.l f.l) + e.above f (min e.r f.r)
+'LinkParity.Piece.crossing_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Piece.select : LinkParity.Piece → ℝ → (ℝ → ZMod 2) → ZMod 2
+'LinkParity.Piece.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkParity.Piece.endpoints : ∀ (e f : LinkParity.Piece),
+  e.l ≠ f.l →
+    e.r ≠ f.r →
+      ∀ (F : ℝ → ZMod 2),
+        (if max e.l f.l < min e.r f.r then F (max e.l f.l) + F (min e.r f.r) else 0) =
+          f.select e.l F + f.select e.r F + e.select f.l F + e.select f.r F
+'LinkParity.Piece.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Piece.left_select : ∀ {e f : LinkParity.Piece} {x : ℝ},
+  e.Clear f x → f.select x (e.above f) = LinkParity.Piece.before x f.l + LinkParity.Piece.before x f.r + f.ray (e.atX x)
+'_private.AuditLinkParityPiece.0.LinkParity.Piece.left_select' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LinkParity.Piece.right_select : ∀ (e f : LinkParity.Piece) (x : ℝ), e.select x (e.above f) = e.ray (f.atX x)
+'_private.AuditLinkParityPiece.0.LinkParity.Piece.right_select' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+LinkParity.Piece.no_overlap : ∀ (e f : LinkParity.Piece), ¬max e.l f.l < min e.r f.r → e.cross f = 0
+'LinkParity.Piece.no_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkParity.Piece.Regular.local_rule : ∀ {e f : LinkParity.Piece},
+  e.Regular f →
+    e.cross f + f.cross e =
+      LinkParity.Piece.before e.l f.l + LinkParity.Piece.before e.l f.r + LinkParity.Piece.before e.r f.l +
+                LinkParity.Piece.before e.r f.r +
+              e.ray (f.atX f.l) +
+            e.ray (f.atX f.r) +
+          f.ray (e.atX e.l) +
+        f.ray (e.atX e.r)
+'LinkParity.Piece.Regular.local_rule' depends on axioms: [propext, Classical.choice, Quot.sound]

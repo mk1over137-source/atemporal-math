@@ -1,0 +1,14 @@
+@ShuffleCS.across_slots : ∀ {n N L k : ℕ} (h : L * 3 * k ≤ n) (s t : Fin L → Bool) (π : Perm (Fin n))
+  (X Y : ShuffleCS.PairData (n + N)) (a b c : Fin L × Fin k) (d : Fin N),
+  [ShuffleCS.firstSlot (ShuffleCS.slots h) s t 0 a, ShuffleCS.firstSlot (ShuffleCS.slots h) s t 1 b,
+        ShuffleCS.firstSlot (ShuffleCS.slots h) s t 2 c, Fin.natAdd n d].Nodup →
+    have e := ShuffleCS.slots h;
+    have ρ := ShuffleCS.arrange e s t π;
+    ∃ q,
+      [ShuffleCS.firstSlot e s t 0 a, ShuffleCS.firstSlot e s t 1 b, ShuffleCS.firstSlot e s t 2 c,
+              Fin.natAdd n d].toFinset =
+          CassonGauss.slots q ∧
+        CassonGauss.mixed (ShuffleCS.reindex ρ X (q 0) (q 2)) * CassonGauss.mixed (ShuffleCS.reindex ρ Y (q 1) (q 3)) =
+          ShuffleCS.opposite (ShuffleCS.across X) (ShuffleCS.finalPair Y) s t a.1 b.1 c.1 (π (e (0, a))) (π (e (1, b)))
+            (π (e (2, c))) d
+'ShuffleCS.across_slots' depends on axioms: [propext, Classical.choice, Quot.sound]

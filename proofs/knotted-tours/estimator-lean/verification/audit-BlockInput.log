@@ -1,0 +1,74 @@
+DensityEstimate.blockPhase : ℝ → ℝ → ℂ
+'DensityEstimate.blockPhase' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.integrable_phase : ∀ {Ω : Type} [inst : MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+  {Z : Ω → ℝ} (t : ℝ), Measurable Z → Integrable (fun w => DensityEstimate.blockPhase t (Z w)) μ
+'_private.AuditBlockInput.0.DensityEstimate.integrable_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.char_map : ∀ {Ω : Type} [inst : MeasurableSpace Ω] {μ : Measure Ω} {Z : Ω → ℝ} (t : ℝ),
+  Measurable Z → charFun (Measure.map Z μ) t = ∫ (w : Ω), DensityEstimate.blockPhase t (Z w) ∂μ
+'_private.AuditBlockInput.0.DensityEstimate.char_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.perturbation_law : ∀ {Ω : Type} [inst : MeasurableSpace Ω] {μ : Measure Ω} {Z A D : Ω → ℝ} (r : ℝ),
+  Measurable Z →
+    Measurable A →
+      Measurable D →
+        Measure.map (fun w => (Z w, A w, D w)) μ = Measure.map (fun w => (Z w, -A w, D w)) μ →
+          Measure.map (fun w => Z w + r * A w + r ^ 2 * D w) μ = Measure.map (fun w => Z w - r * A w + r ^ 2 * D w) μ
+'_private.AuditBlockInput.0.DensityEstimate.perturbation_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.paired_char : ∀ {Ω : Type} [inst : MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+  {Z A D : Ω → ℝ} (t r : ℝ),
+  Measurable Z →
+    Measurable A →
+      Measurable D →
+        Measure.map (fun w => (Z w, A w, D w)) μ = Measure.map (fun w => (Z w, -A w, D w)) μ →
+          Integrable (fun w => DensityEstimate.paired t r (Z w) (A w) (D w)) μ ∧
+            charFun (Measure.map (fun w => Z w + r * A w + r ^ 2 * D w) μ) t =
+              ∫ (w : Ω), DensityEstimate.paired t r (Z w) (A w) (D w) ∂μ
+'_private.AuditBlockInput.0.DensityEstimate.paired_char' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.weighted_integrable : ∀ {Ω : Type} [inst : MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+  {Z : Ω → ℝ} (t : ℝ),
+  Measurable Z →
+    ∀ {G : Ω → ℝ},
+      Measurable G →
+        Integrable (fun w => G w ^ 2) μ → Integrable (fun w => DensityEstimate.blockPhase t (Z w) * ↑(G w)) μ
+'_private.AuditBlockInput.0.DensityEstimate.weighted_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DensityEstimate.expand_leading : ∀ (t r z a d : ℝ),
+  DensityEstimate.leading t r z a d =
+    DensityEstimate.blockPhase t z - ↑(t * r) ^ 2 / 2 * (DensityEstimate.blockPhase t z * ↑(a ^ 2)) +
+      ↑(t * r ^ 2) * I * (DensityEstimate.blockPhase t z * ↑d)
+'_private.AuditBlockInput.0.DensityEstimate.expand_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.leading_integral : ∀ {Ω : Type} [inst : MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+  {Z A D : Ω → ℝ} (t r : ℝ),
+  Measurable Z →
+    Measurable A →
+      Measurable D →
+        Integrable (fun w => A w ^ 4) μ →
+          Integrable (fun w => D w ^ 2) μ →
+            Integrable (fun w => DensityEstimate.leading t r (Z w) (A w) (D w)) μ ∧
+              ∫ (w : Ω), DensityEstimate.leading t r (Z w) (A w) (D w) ∂μ =
+                charFun (Measure.map Z μ) t -
+                    ↑(t * r) ^ 2 / 2 * ∫ (w : Ω), DensityEstimate.blockPhase t (Z w) * ↑(A w ^ 2) ∂μ +
+                  ↑(t * r ^ 2) * I * ∫ (w : Ω), DensityEstimate.blockPhase t (Z w) * ↑(D w) ∂μ
+'DensityEstimate.leading_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.block_input : ∀ {Ω : Type} [inst : MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+  {Z A D : Ω → ℝ} {K : ℝ} (t r : ℝ),
+  Measurable Z →
+    Measurable A →
+      Measurable D →
+        Measure.map (fun w => (Z w, A w, D w)) μ = Measure.map (fun w => (Z w, -A w, D w)) μ →
+          Integrable (fun w => A w ^ 4) μ →
+            Integrable (fun w => D w ^ 2) μ →
+              ∫ (w : Ω), A w ^ 4 ∂μ ≤ K →
+                ∫ (w : Ω), D w ^ 2 ∂μ ≤ K →
+                  DensityEstimate.Block K t r (charFun (Measure.map (fun w => Z w + r * A w + r ^ 2 * D w) μ) t)
+                    (∫ (w : Ω), DensityEstimate.leading t r (Z w) (A w) (D w) ∂μ)
+'DensityEstimate.block_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DensityEstimate.joint_flip_of_preserving : ∀ {Ω : Type} [inst : MeasurableSpace Ω] {μ : Measure Ω} {Z A D : Ω → ℝ}
+  {S : Ω → Ω},
+  MeasurePreserving S μ μ →
+    Measurable Z →
+      Measurable A →
+        Measurable D →
+          (∀ᵐ (w : Ω) ∂μ, Z (S w) = Z w ∧ A (S w) = -A w ∧ D (S w) = D w) →
+            Measure.map (fun w => (Z w, A w, D w)) μ = Measure.map (fun w => (Z w, -A w, D w)) μ
+'DensityEstimate.joint_flip_of_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]

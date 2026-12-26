@@ -1,0 +1,23 @@
+DyadicBridge.Row : ℕ → Type
+'DyadicBridge.Row' does not depend on any axioms
+DyadicBridge.rows : (N : ℕ) → 0 < N → DyadicPack.Law (DyadicBridge.Row N)
+'DyadicBridge.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicBridge.rows_avg : ∀ {N : ℕ} (hN : 0 < N) (f : DyadicBridge.Row N → ℝ),
+  (DyadicBridge.rows N hN).avg f = Finset.univ.expect fun z => f z
+'DyadicBridge.rows_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicBridge.rows_iid : ∀ {N r : ℕ} (hN : 0 < N) (f : (Fin r → DyadicBridge.Row N) → ℝ),
+  ((DyadicBridge.rows N hN).iid r).avg f = Finset.univ.expect fun z => f z
+'_private.AuditDyadicBridgeRows.0.DyadicBridge.rows_iid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicBridge.entries : {n : ℕ} →
+  EightTrials.Cross (Fin n) → Equiv.Perm (Fin n) → DyadicBridge.Row (n / 16) → Fin (n / 16) → ℤ
+'DyadicBridge.entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicBridge.sampled : ∀ {n r : ℕ} (B : EightTrials.Cross (Fin n)) (x : Equiv.Perm (Fin n))
+  (s : Fin r → DyadicBridge.Row (n / 16)) (b : Fin r → Fin (n / 16)),
+  DyadicPack.submatrix (DyadicBridge.entries B x) s b =
+    ExchangeMinor.exchangeMatrix B fun i j k => x (ExchangeMinor.position n (s, b) (i, j, k))
+'DyadicBridge.sampled' depends on axioms: [propext, Classical.choice, Quot.sound]
+@DyadicBridge.frequency_eq : ∀ {n : ℕ} (B : EightTrials.Cross (Fin n)) (x : Equiv.Perm (Fin n)) (r : ℕ)
+  (hn : 0 < n / 16),
+  ((DyadicBridge.rows (n / 16) hn).iid r).avg (DyadicPack.score (DyadicBridge.entries B x) (9 * r)) =
+    ExchangeMinor.frequency B r x
+'DyadicBridge.frequency_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

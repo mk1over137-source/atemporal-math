@@ -1,0 +1,51 @@
+LinkOriented.Converges : (ℕ → Piece) → Piece → Prop
+'LinkOriented.Converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.over_open : ∀ {e f : ℕ → Piece} {p q : Piece},
+  LinkOriented.Converges e p →
+    LinkOriented.Converges f q →
+      p.Regular q → p.Over q → ∀ᶠ (k : ℕ) in atTop, (e k).Over (f k) ∧ signedOver (e k) (f k) = signedOver p q
+'_private.AuditLinkSignedStable.0.LinkOriented.over_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.above_stable : ∀ {e f : ℕ → Piece} {p q : Piece},
+  LinkOriented.Converges e p →
+    LinkOriented.Converges f q →
+      ∀ {X : ℕ → ℝ} {x : ℝ},
+        Tendsto X atTop (𝓝 x) → (p.atX x).y ≠ (q.atX x).y → ∀ᶠ (k : ℕ) in atTop, (e k).above (f k) (X k) = p.above q x
+'_private.AuditLinkSignedStable.0.LinkOriented.above_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.no_over : ∀ {a b : Piece}, ¬max a.l b.l < min a.r b.r → ¬a.Over b
+'_private.AuditLinkSignedStable.0.LinkOriented.no_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.no_over_open : ∀ {e f : ℕ → Piece} {p q : Piece},
+  LinkOriented.Converges e p →
+    LinkOriented.Converges f q →
+      p.Regular q → (∀ (k : ℕ), (e k).Regular (f k)) → ¬p.Over q → ∀ᶠ (k : ℕ) in atTop, ¬(e k).Over (f k)
+'_private.AuditLinkSignedStable.0.LinkOriented.no_over_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.signed_stable : ∀ {e f : ℕ → Piece} {p q : Piece},
+  LinkOriented.Converges e p →
+    LinkOriented.Converges f q →
+      p.Regular q → (∀ (k : ℕ), (e k).Regular (f k)) → ∀ᶠ (k : ℕ) in atTop, signedOver (e k) (f k) = signedOver p q
+'LinkOriented.signed_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+LinkOriented.coord : ∀ (F : Frame) {p : ℕ → Point} {z : Point},
+  Tendsto p atTop (𝓝 z) → ∀ (i : Fin 3), Tendsto (fun k => (F.apply (p k)).ofLp i) atTop (𝓝 ((F.apply z).ofLp i))
+'_private.AuditLinkSignedStable.0.LinkOriented.coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.segment_stable : ∀ {F : Frame} {S : Set Point} {a : ℕ → Side} {u : Side},
+  F.Good S →
+    (∀ (k : ℕ), (a k).On S) →
+      u.On S →
+        Tendsto (fun k => (a k).p) atTop (𝓝 u.p) →
+          Tendsto (fun k => (a k).q) atTop (𝓝 u.q) →
+            LinkOriented.Converges (fun k => F.render (a k)) (F.render u) ∧
+              ∀ᶠ (k : ℕ) in atTop, LinkOriented.direction F (a k) = LinkOriented.direction F u
+'LinkOriented.segment_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LinkOriented.weight_stable : ∀ {F : Frame} {S : Set Point} {a b : ℕ → Side} {u v : Side},
+  F.Good S →
+    (∀ (k : ℕ), (a k).On S) →
+      (∀ (k : ℕ), (b k).On S) →
+        u.On S →
+          v.On S →
+            Disjoint u.image v.image →
+              (∀ (k : ℕ), Disjoint (a k).image (b k).image) →
+                Tendsto (fun k => (a k).p) atTop (𝓝 u.p) →
+                  Tendsto (fun k => (a k).q) atTop (𝓝 u.q) →
+                    Tendsto (fun k => (b k).p) atTop (𝓝 v.p) →
+                      Tendsto (fun k => (b k).q) atTop (𝓝 v.q) →
+                        ∀ᶠ (k : ℕ) in atTop, LinkOriented.weight F (a k) (b k) = LinkOriented.weight F u v
+'LinkOriented.weight_stable' depends on axioms: [propext, Classical.choice, Quot.sound]

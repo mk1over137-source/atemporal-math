@@ -1,0 +1,80 @@
+EightTrials.high : Piece → Piece → ℝ → ℤ
+'_private.AuditEightTrialsEuclid.0.EightTrials.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.signedOver : Piece → Piece → ℤ
+'EightTrials.signedOver' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.signed_mod : ∀ (e f : Piece), ↑(EightTrials.signedOver e f) = e.cross f
+'EightTrials.signed_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.drops : ∀ (e f : Piece),
+  ∀ x ∈ e.overlap f,
+    (e.atX x).y = (f.atX x).y →
+      e.Regular f →
+        have L := EightTrials.high e f (max e.l f.l);
+        have R := EightTrials.high e f (min e.r f.r);
+        (if e.m < f.m then 1 else -1) = L - R ∧ (if f.m < e.m then 1 else -1) = R - L
+'_private.AuditEightTrialsEuclid.0.EightTrials.drops' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.signed_diff : ∀ (e f : Piece),
+  e.Regular f →
+    EightTrials.signedOver e f - EightTrials.signedOver f e =
+      if max e.l f.l < min e.r f.r then EightTrials.high e f (max e.l f.l) - EightTrials.high e f (min e.r f.r) else 0
+'_private.AuditEightTrialsEuclid.0.EightTrials.signed_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.interior : Piece → ℝ → (ℝ → ℤ) → ℤ
+'_private.AuditEightTrialsEuclid.0.EightTrials.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.ends : ∀ (e f : Piece),
+  e.Regular f →
+    ∀ (H : ℝ → ℤ),
+      (if max e.l f.l < min e.r f.r then H (max e.l f.l) - H (min e.r f.r) else 0) =
+        EightTrials.interior e f.l H - EightTrials.interior e f.r H +
+          (EightTrials.interior f e.l H - EightTrials.interior f e.r H)
+'_private.AuditEightTrialsEuclid.0.EightTrials.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.abovePoint : Piece → Vertex → ℤ
+'EightTrials.abovePoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.belowPoint : Piece → Vertex → ℤ
+'EightTrials.belowPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.end_diff : ∀ (e f : Piece),
+  e.Regular f →
+    EightTrials.signedOver e f - EightTrials.signedOver f e =
+      EightTrials.abovePoint e (f.atX f.l) - EightTrials.abovePoint e (f.atX f.r) +
+        (EightTrials.belowPoint f (e.atX e.l) - EightTrials.belowPoint f (e.atX e.r))
+'EightTrials.end_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.direction : ℝ → ℝ → ℤ
+'_private.AuditEightTrialsEuclid.0.EightTrials.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.reverse : ∀ {x y : ℝ}, x ≠ y → EightTrials.direction x y = -EightTrials.direction y x
+'_private.AuditEightTrialsEuclid.0.EightTrials.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.read_ends : ∀ (p q : Point) (h : p.ofLp 0 ≠ q.ofLp 0) (F : Vertex → ℤ),
+  have e := piece (p, q) h;
+  EightTrials.direction (p.ofLp 0) (q.ofLp 0) * (F (e.atX e.l) - F (e.atX e.r)) = F (vertex p) - F (vertex q)
+'_private.AuditEightTrialsEuclid.0.EightTrials.read_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.oriented : {n : ℕ} → (Fin n → Point) → EightTrials.Cross (Fin n)
+'EightTrials.oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.oriented_left : ∀ {n : ℕ} (x : Fin n → Point) (a b c d : Fin n),
+  EightTrials.oriented x a b c d = -EightTrials.oriented x b a c d
+'_private.AuditEightTrialsEuclid.0.EightTrials.oriented_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.oriented_right : ∀ {n : ℕ} (x : Fin n → Point) (a b c d : Fin n),
+  EightTrials.oriented x a b c d = -EightTrials.oriented x a b d c
+'_private.AuditEightTrialsEuclid.0.EightTrials.oriented_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@EightTrials.oriented_mod : ∀ {n : ℕ} (x : Fin n → Point) (a b c d : Fin n) (h : (x a).ofLp 0 ≠ (x b).ofLp 0)
+  (k : (x c).ofLp 0 ≠ (x d).ofLp 0), ↑(EightTrials.oriented x a b c d) = (piece (x a, x b) h).cross (piece (x c, x d) k)
+'_private.AuditEightTrialsEuclid.0.EightTrials.oriented_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.potential : {n : ℕ} → (Fin n → Point) → (Piece → Vertex → ℤ) → Fin n → Fin n → Fin n → ℤ
+'_private.AuditEightTrialsEuclid.0.EightTrials.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.oriented_rule : ∀ {n : ℕ} (x : Fin n → Point),
+  (Function.Injective fun i => (x i).ofLp 0) →
+    Projected x → GeneralPosition x → EightTrials.EndpointRule (EightTrials.oriented x)
+'EightTrials.oriented_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.euclidean : ∀ {n : ℕ} (x : Fin n → Point),
+  (Function.Injective fun i => (x i).ofLp 0) →
+    Projected x →
+      GeneralPosition x →
+        ∃ D W C,
+          Diagram D W C ∧
+            EightTrials.Signed (EightTrials.oriented x) C ∧ EightTrials.Reciprocal (EightTrials.oriented x)
+'EightTrials.euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.euclidean_facebound : ∀ {n : ℕ} (x : Fin n → Point),
+  (Function.Injective fun i => (x i).ofLp 0) →
+    Projected x →
+      GeneralPosition x →
+        ∀ (e : Fin 8 ↪ Fin n),
+          6400 ≤ #{σ | EightTrials.exchange (EightTrials.oriented x) ((Equiv.toEmbedding σ).trans e) ≠ 0}
+'EightTrials.euclidean_facebound' depends on axioms: [propext, Classical.choice, Quot.sound]

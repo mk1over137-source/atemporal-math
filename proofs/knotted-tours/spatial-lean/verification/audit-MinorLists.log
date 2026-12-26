@@ -1,0 +1,28 @@
+ExchangeMinor.Sample : ℕ → ℕ → Type
+'ExchangeMinor.Sample' does not depend on any axioms
+ExchangeMinor.Separated : ℕ → ℕ → Type
+'ExchangeMinor.Separated' does not depend on any axioms
+@ExchangeMinor.includeSample : {N r : ℕ} → ExchangeMinor.Separated N r → ExchangeMinor.Sample N r
+'ExchangeMinor.includeSample' does not depend on any axioms
+@ExchangeMinor.include_injective : ∀ {N r : ℕ}, Function.Injective ExchangeMinor.includeSample
+'ExchangeMinor.include_injective' depends on axioms: [Quot.sound]
+@ExchangeMinor.enough : ∀ {N r : ℕ}, 2 * r ≤ N → Nonempty (ExchangeMinor.Separated N r)
+'ExchangeMinor.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.sample_nonempty : ∀ {N r : ℕ}, 2 * r ≤ N → Nonempty (ExchangeMinor.Sample N r)
+'ExchangeMinor.sample_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangeMinor.ratio : ∀ (m k : ℕ), 2 * k ≤ m → m ^ k ≤ 2 ^ k * m.descFactorial k
+'_private.AuditMinorLists.0.ExchangeMinor.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.sample_size : ∀ {N r : ℕ},
+  2 * r ≤ N → Fintype.card (ExchangeMinor.Sample N r) ≤ 2 ^ (4 * r) * Fintype.card (ExchangeMinor.Separated N r)
+'ExchangeMinor.sample_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangeMinor.uSlot : (n : ℕ) → Fin (3 * (n / 16)) → Fin 4 → Fin n
+'ExchangeMinor.uSlot' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangeMinor.vSlot : (n : ℕ) → Fin (n / 16) → Fin 4 → Fin n
+'ExchangeMinor.vSlot' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.position : {r : ℕ} → (n : ℕ) → ExchangeMinor.Sample (n / 16) r → ExchangeMinor.Index r → Fin n
+'ExchangeMinor.position' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.position_injective : ∀ {n r : ℕ} (z : ExchangeMinor.Separated (n / 16) r),
+  Function.Injective (ExchangeMinor.position n (ExchangeMinor.includeSample z))
+'ExchangeMinor.position_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.frequency : {n : ℕ} → EightTrials.Cross (Fin n) → ℕ → Equiv.Perm (Fin n) → ℝ
+'ExchangeMinor.frequency' depends on axioms: [propext, Classical.choice, Quot.sound]

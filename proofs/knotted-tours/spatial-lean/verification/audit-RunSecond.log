@@ -1,0 +1,2 @@
+StraightTour.second_moment : ∃ B, 0 < B ∧ StraightTour.Second B
+'StraightTour.second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]

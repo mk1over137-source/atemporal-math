@@ -1,0 +1,29 @@
+ExchangeMinor.threshold : ℕ → ℝ
+'ExchangeMinor.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangeMinor.rate : ℕ → ℝ
+'ExchangeMinor.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangeMinor.threshold_pos : ∀ (r : ℕ), 0 < ExchangeMinor.threshold r
+'ExchangeMinor.threshold_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.rate_pos : ∀ {r : ℕ}, 0 < r → 0 < ExchangeMinor.rate r
+'ExchangeMinor.rate_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.sampled_minors : ∀ {n r : ℕ} {B : EightTrials.Cross (Fin n)},
+  ExchangeMinor.Witnesses B →
+    0 < r →
+      32 * r ≤ n →
+        BlockSampling.uniform {x | ExchangeMinor.frequency B r x < ExchangeMinor.threshold r} ≤
+          Real.exp (-ExchangeMinor.rate r * ↑n)
+'ExchangeMinor.sampled_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.spatial_probability : ∀ {n : ℕ} (v : Fin n → PlaneNull.Point)
+  (g : Finset (Fin n) → List LinkParity.Side),
+  Function.Injective v →
+    (∀ (i j : Fin n), i ≠ j → LinkParity.Route (g {i, j}) (v i) (v j)) →
+      (∀ (i j k l : Fin n), [i, j, k, l].Nodup → ∀ e ∈ g {i, j}, ∀ f ∈ g {k, l}, Disjoint e.image f.image) →
+        ∃ F J,
+          EightTrials.Realizes v g F J ∧
+            ∀ (r : ℕ),
+              0 < r →
+                32 * r ≤ n →
+                  BlockSampling.uniform
+                      {x | ExchangeMinor.frequency (EightTrials.pathCross J) r x < ExchangeMinor.threshold r} ≤
+                    Real.exp (-ExchangeMinor.rate r * ↑n)
+'ExchangeMinor.spatial_probability' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,103 @@
+@InfiniteRank.cols : ∀ {ι : Type u_1} {κ : Type u_2} {K : Type u_3} [inst : Field K] [Finite κ] (M : Matrix ι κ K)
+  (n : ℕ), n = M.rank → ∃ c, (M.submatrix id c).rank = n
+'_private.AuditInfiniteRank.0.InfiniteRank.cols' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InfiniteRank.rows : ∀ {ι : Type u_1} {K : Type u_2} [inst : Field K] [Finite ι] {n : ℕ} (M : Matrix ι (Fin n) K),
+  M.rank = n → ∃ r, (M.submatrix r id).det ≠ 0
+'_private.AuditInfiniteRank.0.InfiniteRank.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InfiniteRank.rank_mod_two : ∀ {ι : Type u_1} {κ : Type u_2} [Finite ι] [Finite κ] (M : Matrix ι κ ℤ),
+  (M.map ⇑(Int.castRingHom (ZMod 2))).rank ≤ (M.map ⇑(Int.castRingHom ℝ)).rank
+'InfiniteRank.rank_mod_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InfiniteRank.reduced : {α : Type u_1} → (Finset α → Finset α → ℤ) → TriangleRank.Link α
+'InfiniteRank.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InfiniteRank.factor_rank : ∀ {α : Type u_1} {r : ℕ} (L : Finset α → Finset α → ℤ) (g h : Finset α → Fin r → ℝ),
+  (∀ (T U : Finset α), T.card = 3 → U.card = 3 → Disjoint T U → ↑(L T U) = ∑ i, g T i * h U i) →
+    ∀ {U V : Finset α}, Disjoint U V → (Matrix.of fun a b => ↑(L ↑a ↑b)).rank ≤ r
+'InfiniteRank.factor_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InfiniteRank.factor_bound : ∀ {α : Type u_1} {r : ℕ} [inst : DecidableEq α] [inst_1 : Fintype α]
+  (L : Finset α → Finset α → ℤ) (g h : Finset α → Fin r → ℝ),
+  (∀ (T U : Finset α), T.card = 3 → U.card = 3 → Disjoint T U → ↑(L T U) = ∑ i, g T i * h U i) →
+    TriangleRank.Tetra (InfiniteRank.reduced L) →
+      TriangleRank.Tetra (flip (InfiniteRank.reduced L)) →
+        TriangleRank.Parity (InfiniteRank.reduced L) → Fintype.card α ≤ 12 * r + 8
+'InfiniteRank.factor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InfiniteRank.Endpoints : {α : Type u_1} → (Finset α → Fin 3 → α × α) → Prop
+'InfiniteRank.Endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InfiniteRank.distinct_ends : ∀ {α : Type u_1} {edge : Finset α → Fin 3 → α × α},
+  InfiniteRank.Endpoints edge →
+    ∀ {T U : Finset α},
+      T.card = 3 →
+        U.card = 3 → Disjoint T U → ∀ (j k : Fin 3), [(edge T j).1, (edge T j).2, (edge U k).1, (edge U k).2].Nodup
+'_private.AuditInfiniteRank.0.InfiniteRank.distinct_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InfiniteRank.collect : ∀ {r : ℕ} (g h : Fin 3 → Fin r → ℝ),
+  ∑ j, ∑ k, ∑ i, g j i * h k i = ∑ i, (∑ j, g j i) * ∑ k, h k i
+'_private.AuditInfiniteRank.0.InfiniteRank.collect' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InfiniteRank.edge_bound : ∀ {α : Type u_1} {r : ℕ} [inst : DecidableEq α] [inst_1 : Fintype α]
+  (L : Finset α → Finset α → ℤ),
+  TriangleRank.Tetra (InfiniteRank.reduced L) →
+    TriangleRank.Tetra (flip (InfiniteRank.reduced L)) →
+      TriangleRank.Parity (InfiniteRank.reduced L) →
+        ∀ (edge : Finset α → Fin 3 → α × α),
+          InfiniteRank.Endpoints edge →
+            ∀ (K : α × α → α × α → ℝ),
+              (∀ (T U : Finset α),
+                  T.card = 3 → U.card = 3 → Disjoint T U → ↑(L T U) = ∑ j, ∑ k, K (edge T j) (edge U k)) →
+                ∀ (g h : α × α → Fin r → ℝ),
+                  (∀ (e f : α × α), [e.1, e.2, f.1, f.2].Nodup → K e f = ∑ i, g e i * h f i) →
+                    Fintype.card α ≤ 12 * r + 8
+'InfiniteRank.edge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InfiniteRank.restrict_reorder : ∀ {α : Type u_1} {X : Type u_2} [inst : MeasurableSpace X]
+  (μ : MeasureTheory.Measure X) [MeasureTheory.IsProbabilityMeasure μ] [inst_2 : Fintype α] {ι : Type u_3}
+  [inst_3 : Fintype ι] (s : α → Prop) [DecidablePred s] (u : ι ≃ Subtype s),
+  MeasureTheory.MeasurePreserving (fun x j => x ↑(u j)) (MeasureTheory.Measure.pi fun x => μ)
+    (MeasureTheory.Measure.pi fun x => μ)
+'_private.AuditInfiniteRank.0.InfiniteRank.restrict_reorder' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InfiniteRank.select : ∀ {α : Type u_1} {X : Type u_2} [inst : MeasurableSpace X] (μ : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure μ] [inst_2 : Fintype α] {ι : Type u_3} [inst_3 : Fintype ι] (e : ι → α),
+  Function.Injective e →
+    MeasureTheory.MeasurePreserving (fun x => x ∘ e) (MeasureTheory.Measure.pi fun x => μ)
+      (MeasureTheory.Measure.pi fun x => μ)
+'InfiniteRank.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InfiniteRank.quad : ∀ {α : Type u_1} {X : Type u_2} [inst : MeasurableSpace X] (μ : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure μ] [inst_2 : Fintype α] (e f : α × α),
+  [e.1, e.2, f.1, f.2].Nodup →
+    MeasureTheory.MeasurePreserving (fun x => ((x e.1, x e.2), x f.1, x f.2)) (MeasureTheory.Measure.pi fun x => μ)
+      ((μ.prod μ).prod (μ.prod μ))
+'_private.AuditInfiniteRank.0.InfiniteRank.quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InfiniteRank.simultaneous : ∀ {α : Type u_1} {X : Type u_2} [inst : MeasurableSpace X] (μ : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure μ] [inst_2 : Fintype α] (P : X × X → X × X → Prop),
+  (∀ᵐ (z : (X × X) × X × X) ∂(μ.prod μ).prod (μ.prod μ), P z.1 z.2) →
+    ∀ᵐ (x : α → X) ∂MeasureTheory.Measure.pi fun x => μ,
+      ∀ (e f : α × α), [e.1, e.2, f.1, f.2].Nodup → P (x e.1, x e.2) (x f.1, x f.2)
+'_private.AuditInfiniteRank.0.InfiniteRank.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InfiniteRank.Sample : {X : Type u_1} → {n : ℕ} → (X × X → X × X → ℝ) → (Fin n → X) → Prop
+'InfiniteRank.Sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InfiniteRank.no_expansion : ∀ {r : ℕ} {X : Type u_1} [inst : MeasurableSpace X] (μ : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure μ] (K : X × X → X × X → ℝ),
+  (∀ᵐ (x : Fin (12 * r + 9) → X) ∂MeasureTheory.Measure.pi fun x => μ, InfiniteRank.Sample K x) →
+    ∀ (g h : X × X → Fin r → ℝ),
+      ¬∀ᵐ (z : (X × X) × X × X) ∂(μ.prod μ).prod (μ.prod μ), K z.1 z.2 = ∑ i, g z.1 i * h z.2 i
+'InfiniteRank.no_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InfiniteRank.average : {X : Type u_1} →
+  [inst : MeasurableSpace X] → MeasureTheory.Measure X → (X × X → X × X → X × X → ℝ) → X × X → X × X → ℝ
+'InfiniteRank.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InfiniteRank.average_nine : ∀ {X : Type u_1} [inst : MeasurableSpace X] (μ : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure μ] (F : Fin 3 → Fin 3 → X × X → ℝ) (v : ℝ),
+  (∀ (j k : Fin 3), MeasureTheory.Integrable (F j k) (μ.prod μ)) →
+    (∀ᵐ (z : X × X) ∂μ.prod μ, ∑ j, ∑ k, F j k z = v) → v = ∑ j, ∑ k, ∫ (z : X × X), F j k z ∂μ.prod μ
+'_private.AuditInfiniteRank.0.InfiniteRank.average_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InfiniteRank.sample_of_chain : ∀ {X : Type u_1} [inst : MeasurableSpace X] (μ : MeasureTheory.Measure X)
+  [MeasureTheory.IsProbabilityMeasure μ] {n : ℕ} (J : X × X → X × X → X × X → ℝ) (x : Fin n → X)
+  (L : Finset (Fin n) → Finset (Fin n) → ℤ) (edge : Finset (Fin n) → Fin 3 → Fin n × Fin n),
+  TriangleRank.Tetra (InfiniteRank.reduced L) →
+    TriangleRank.Tetra (flip (InfiniteRank.reduced L)) →
+      TriangleRank.Parity (InfiniteRank.reduced L) →
+        InfiniteRank.Endpoints edge →
+          (∀ (T U : Finset (Fin n)),
+              T.card = 3 →
+                U.card = 3 →
+                  Disjoint T U →
+                    have F := fun j k => J (x (edge T j).1, x (edge T j).2) (x (edge U k).1, x (edge U k).2);
+                    (∀ (j k : Fin 3), MeasureTheory.Integrable (F j k) (μ.prod μ)) ∧
+                      ∀ᵐ (z : X × X) ∂μ.prod μ, ∑ j, ∑ k, F j k z = ↑(L T U)) →
+            InfiniteRank.Sample (InfiniteRank.average μ J) x
+'InfiniteRank.sample_of_chain' depends on axioms: [propext, Classical.choice, Quot.sound]

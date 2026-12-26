@@ -1,0 +1,22 @@
+@FourWalk.tour_capacity : ∀ {n g : ℕ} {t : ℝ},
+  0 < n →
+    0 < |t - ↑(round t)| → g = ⌊(↑n ^ 2 * |t - ↑(round t)|) ^ (1 / 22)⌋₊ → FourWalk.width |t - ↑(round t)| * g ^ 11 ≤ n
+'FourWalk.tour_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FourWalk.tour_decay : ∀ {c : ℝ},
+  0 < c →
+    ∃ C d,
+      0 < C ∧
+        0 < d ∧
+          ∀ {Ω : Type} [inst : Fintype Ω] [Nonempty Ω] {g m n : ℕ} {t : ℝ},
+            0 < n →
+              0 < |t - ↑(round t)| →
+                m = FourWalk.width |t - ↑(round t)| →
+                  0 < g →
+                    g = ⌊(↑n ^ 2 * |t - ↑(round t)|) ^ (1 / 22)⌋₊ →
+                      ∀ (f : Ω → FourWalk.Input g m → ℝ) (bad : Ω → ℝ),
+                        (∀ (ω : Ω), 0 ≤ bad ω) →
+                          (∀ (ω : Ω), FourWalk.Expansion 1 (f ω) ∨ 1 ≤ bad ω) →
+                            (Finset.univ.expect fun ω => bad ω) ≤ 4 * ↑g * Real.exp (-c * ↑n / ↑g ^ 10) →
+                              ‖Finset.univ.expect fun ω => Finset.univ.expect fun v => Trigap.phase (t * f ω v)‖ ≤
+                                C * Real.exp (-d * (↑n ^ 2 * |t - ↑(round t)|) ^ (1 / 22))
+'FourWalk.tour_decay' depends on axioms: [propext, Classical.choice, Quot.sound]

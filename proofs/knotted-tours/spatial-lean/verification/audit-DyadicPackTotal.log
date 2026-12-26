@@ -1,0 +1,15 @@
+@DyadicPack.total_bound : ∀ {bad : ℝ → Prop} {r h M K : ℕ} {D X : ℝ},
+  0 < r →
+    0 < M →
+      0 < D →
+        D ≤ 1 →
+          4 * (2 * 2 ^ h + 1) * X ≤ D →
+            2 * (1 + 64 * 2 ^ K * X ^ 2) * (20 * 2 ^ h) ≤ D ^ 2 * ↑M →
+              (∀ (k : ℕ),
+                  0 < k →
+                    k ≤ K →
+                      ∃ T W,
+                        (D * ↑M) ^ r ≤ ↑W ∧ ↑T ≤ 2 ^ k * X ∧ DyadicPack.Common (DyadicPack.layer bad k) r h M T W) →
+                ↑(DyadicPack.grid bad K).card ≤
+                  2 * (2 * (2 * 2 ^ h + 1) / D) + 2 * (3 * (160 * 2 ^ h * X / (D ^ 2 * ↑M)) ^ 2) * (2 ^ K) ^ 2
+'DyadicPack.total_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

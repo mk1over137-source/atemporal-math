@@ -1,0 +1,163 @@
+EightTrials.Row : Type
+'EightTrials.Row' does not depend on any axioms
+EightTrials.Table : Type
+'EightTrials.Table' does not depend on any axioms
+EightTrials.lo : Fin 6 → Fin 4
+'EightTrials.lo' depends on axioms: [propext]
+EightTrials.hi : Fin 6 → Fin 4
+'EightTrials.hi' depends on axioms: [propext]
+EightTrials.cut : ℤ → ℤ → ℕ
+'_private.AuditEightTrialsFaces.0.EightTrials.cut' does not depend on any axioms
+EightTrials.spread : EightTrials.Row → ℕ
+'_private.AuditEightTrialsFaces.0.EightTrials.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.spread_formula : ∀ (v : EightTrials.Row),
+  EightTrials.spread v =
+    EightTrials.cut (v 0) (v 1) + EightTrials.cut (v 0) (v 2) + EightTrials.cut (v 0) (v 3) +
+          EightTrials.cut (v 1) (v 2) +
+        EightTrials.cut (v 1) (v 3) +
+      EightTrials.cut (v 2) (v 3)
+'_private.AuditEightTrialsFaces.0.EightTrials.spread_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.spread_min : ∀ (v : EightTrials.Row), v 0 + v 1 + v 2 + v 3 = 0 → v ≠ 0 → 3 ≤ EightTrials.spread v
+'_private.AuditEightTrialsFaces.0.EightTrials.spread_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.spread_odd : ∀ (v : EightTrials.Row),
+  v 0 + v 1 + v 2 + v 3 = 0 → ∀ (j k : Fin 4), v j % 2 = 1 → v k % 2 = 0 → 5 ≤ EightTrials.spread v
+'_private.AuditEightTrialsFaces.0.EightTrials.spread_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.zeroSum : EightTrials.Row → Prop
+'_private.AuditEightTrialsFaces.0.EightTrials.zeroSum' depends on axioms: [propext]
+@EightTrials.sub_zeroSum : ∀ {A B : EightTrials.Row},
+  EightTrials.zeroSum A → EightTrials.zeroSum B → EightTrials.zeroSum (A - B)
+'_private.AuditEightTrialsFaces.0.EightTrials.sub_zeroSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.dist : EightTrials.Row → EightTrials.Row → ℕ
+'_private.AuditEightTrialsFaces.0.EightTrials.dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.dist_comm : ∀ (A B : EightTrials.Row), EightTrials.dist A B = EightTrials.dist B A
+'_private.AuditEightTrialsFaces.0.EightTrials.dist_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.dist_min : ∀ {A B : EightTrials.Row},
+  EightTrials.zeroSum A → EightTrials.zeroSum B → A ≠ B → 3 ≤ EightTrials.dist A B
+'_private.AuditEightTrialsFaces.0.EightTrials.dist_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.weight : EightTrials.Row → ℤ
+'_private.AuditEightTrialsFaces.0.EightTrials.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.has_even : ∀ {A B C D : EightTrials.Row},
+  A + B + C + D = 0 →
+    EightTrials.weight A + EightTrials.weight B + EightTrials.weight C + EightTrials.weight D < 8 →
+      ∃ k, (A k - B k) % 2 = 0
+'_private.AuditEightTrialsFaces.0.EightTrials.has_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.cross : ∀ {A B C D : EightTrials.Row} {j : Fin 4},
+  A + B + C + D = 0 →
+    EightTrials.zeroSum A →
+      EightTrials.zeroSum B →
+        A j % 2 ≠ B j % 2 →
+          ∀ {small : Bool},
+            (small = true →
+                EightTrials.weight A + EightTrials.weight B + EightTrials.weight C + EightTrials.weight D < 8) →
+              (if small = true then 5 else 3) ≤ EightTrials.dist A B
+'_private.AuditEightTrialsFaces.0.EightTrials.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.equal_side : ∀ {A C D : EightTrials.Row} {j : Fin 4},
+  A + A + C + D = 0 →
+    EightTrials.zeroSum A →
+      EightTrials.zeroSum C →
+        A j % 2 ≠ C j % 2 →
+          ∀ {small : Bool},
+            (small = true →
+                EightTrials.weight A + EightTrials.weight A + EightTrials.weight C + EightTrials.weight D < 8) →
+              (if small = true then 5 else 3) ≤ EightTrials.dist C D
+'_private.AuditEightTrialsFaces.0.EightTrials.equal_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.sides : ∀ {A B C D : EightTrials.Row} {j : Fin 4},
+  A + B + C + D = 0 →
+    EightTrials.zeroSum A →
+      EightTrials.zeroSum B →
+        EightTrials.zeroSum C →
+          EightTrials.zeroSum D →
+            A j % 2 ≠ C j % 2 →
+              ∀ {small : Bool},
+                (small = true →
+                    EightTrials.weight A + EightTrials.weight B + EightTrials.weight C + EightTrials.weight D < 8) →
+                  (if small = true then 5 else 3) ≤ EightTrials.dist A B + EightTrials.dist C D
+'_private.AuditEightTrialsFaces.0.EightTrials.sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.total : EightTrials.Row → EightTrials.Row → EightTrials.Row → EightTrials.Row → ℕ
+'_private.AuditEightTrialsFaces.0.EightTrials.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.two_groups : ∀ {A B C D : EightTrials.Row} {j : Fin 4},
+  A + B + C + D = 0 →
+    EightTrials.zeroSum A →
+      EightTrials.zeroSum B →
+        EightTrials.zeroSum C →
+          EightTrials.zeroSum D →
+            A j % 2 ≠ C j % 2 →
+              A j % 2 = B j % 2 →
+                C j % 2 = D j % 2 →
+                  ∀ {small : Bool},
+                    (small = true →
+                        EightTrials.weight A + EightTrials.weight B + EightTrials.weight C + EightTrials.weight D < 8) →
+                      (5 * if small = true then 5 else 3) ≤ EightTrials.total A B C D
+'_private.AuditEightTrialsFaces.0.EightTrials.two_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.mixed : ∀ {A B C D : EightTrials.Row} {j : Fin 4},
+  A + B + C + D = 0 →
+    EightTrials.zeroSum A →
+      EightTrials.zeroSum B →
+        EightTrials.zeroSum C →
+          EightTrials.zeroSum D →
+            ¬(A j % 2 = B j % 2 ∧ A j % 2 = C j % 2 ∧ A j % 2 = D j % 2) →
+              ∀ {small : Bool},
+                (small = true →
+                    EightTrials.weight A + EightTrials.weight B + EightTrials.weight C + EightTrials.weight D < 8) →
+                  (5 * if small = true then 5 else 3) ≤ EightTrials.total A B C D
+'_private.AuditEightTrialsFaces.0.EightTrials.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.Balanced : EightTrials.Table → Prop
+'EightTrials.Balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.odds : EightTrials.Table → ℤ
+'EightTrials.odds' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.difference : EightTrials.Table → Fin 6 → Fin 6 → ℤ
+'EightTrials.difference' depends on axioms: [propext]
+EightTrials.successes : EightTrials.Table → ℕ
+'EightTrials.successes' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightTrials.successes_formula : ∀ (M : EightTrials.Table),
+  EightTrials.successes M = EightTrials.total (M 0) (M 1) (M 2) (M 3)
+'_private.AuditEightTrialsFaces.0.EightTrials.successes_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EightTrials.successes_flip : ∀ (M : EightTrials.Table), EightTrials.successes (flip M) = EightTrials.successes M
+'_private.AuditEightTrialsFaces.0.EightTrials.successes_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.balanced_rows : ∀ {M : EightTrials.Table},
+  EightTrials.Balanced M → ∀ (i : Fin 4), EightTrials.zeroSum (M i)
+'_private.AuditEightTrialsFaces.0.EightTrials.balanced_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.balanced_cols : ∀ {M : EightTrials.Table}, EightTrials.Balanced M → M 0 + M 1 + M 2 + M 3 = 0
+'_private.AuditEightTrialsFaces.0.EightTrials.balanced_cols' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.column_bound : ∀ {M : EightTrials.Table},
+  EightTrials.Balanced M →
+    ∀ {j i i' : Fin 4},
+      M i j % 2 ≠ M i' j % 2 →
+        ∀ {small : Bool},
+          (small = true → EightTrials.odds M < 8) → (5 * if small = true then 5 else 3) ≤ EightTrials.successes M
+'_private.AuditEightTrialsFaces.0.EightTrials.column_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.successes_mixed : ∀ {M : EightTrials.Table},
+  EightTrials.Balanced M →
+    ∀ {i j k l : Fin 4},
+      M i j % 2 ≠ M k l % 2 →
+        ∀ {small : Bool},
+          (small = true → EightTrials.odds M < 8) → (5 * if small = true then 5 else 3) ≤ EightTrials.successes M
+'EightTrials.successes_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.at_least_three : ∀ {A B : EightTrials.Row},
+  EightTrials.zeroSum A → EightTrials.zeroSum B → ∀ (j : Fin 4), 3 * EightTrials.cut (A j) (B j) ≤ EightTrials.dist A B
+'_private.AuditEightTrialsFaces.0.EightTrials.at_least_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.successes_active : ∀ {M : EightTrials.Table},
+  EightTrials.Balanced M → ∀ {i j : Fin 4}, M i j ≠ 0 → 9 ≤ EightTrials.successes M
+'EightTrials.successes_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.some_odd : ∀ {M : EightTrials.Table}, 0 < EightTrials.odds M → ∃ i j, M i j % 2 = 1
+'_private.AuditEightTrialsFaces.0.EightTrials.some_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.some_even : ∀ {M : EightTrials.Table}, EightTrials.odds M < 16 → ∃ i j, M i j % 2 = 0
+'_private.AuditEightTrialsFaces.0.EightTrials.some_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.weight_bound : ∀ {v : EightTrials.Row},
+  EightTrials.zeroSum v → ∀ {j : Fin 4}, v j % 2 = 1 → 2 ≤ EightTrials.weight v
+'_private.AuditEightTrialsFaces.0.EightTrials.weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.another : ∀ {v : EightTrials.Row},
+  EightTrials.zeroSum v → ∀ {j : Fin 4}, v j % 2 = 1 → ∃ k, k ≠ j ∧ v k % 2 = 1
+'_private.AuditEightTrialsFaces.0.EightTrials.another' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.odds_min : ∀ {M : EightTrials.Table},
+  EightTrials.Balanced M → 0 < EightTrials.odds M → 4 ≤ EightTrials.odds M
+'EightTrials.odds_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+@EightTrials.successes_bounds : ∀ {M : EightTrials.Table},
+  EightTrials.Balanced M →
+    0 < EightTrials.odds M →
+      9 ≤ ↑(EightTrials.successes M) ∧
+        70 ≤ 2 * ↑(EightTrials.successes M) + 5 * EightTrials.odds M ∧
+          84 ≤ 4 * ↑(EightTrials.successes M) + 3 * EightTrials.odds M
+'EightTrials.successes_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

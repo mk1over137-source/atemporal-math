@@ -1,0 +1,12 @@
+@ExchangeMinor.sum_bound : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : Fintype β] (f : β → ℝ)
+  (t : α ↪ β) {a : ℝ}, (∀ (i : α), a ≤ f (t i)) → (∀ (j : β), 0 ≤ f j) → ↑(Fintype.card α) * a ≤ ∑ j, f j
+'_private.AuditMinorFraction.0.ExchangeMinor.sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangeMinor.floorRate : ℕ → ℝ
+'ExchangeMinor.floorRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ExchangeMinor.floorRate_pos : ∀ (r : ℕ), 0 < ExchangeMinor.floorRate r
+'ExchangeMinor.floorRate_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ExchangeMinor.frequency_mean : ∀ {n r : ℕ} {B : EightTrials.Cross (Fin n)},
+  ExchangeMinor.Witnesses B →
+    28 * r + 3 ≤ n →
+      2 * r ≤ n / 16 → ExchangeMinor.floorRate r ≤ Finset.univ.expect fun x => ExchangeMinor.frequency B r x
+'ExchangeMinor.frequency_mean' depends on axioms: [propext, Classical.choice, Quot.sound]

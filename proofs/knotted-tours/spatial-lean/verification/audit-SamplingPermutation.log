@@ -1,0 +1,39 @@
+@BlockSampling.uniform : {n : ℕ} → Set (Equiv.Perm (Fin n)) → ℝ
+'BlockSampling.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BlockSampling.uniform_count : ∀ {n : ℕ} (A : Set (Equiv.Perm (Fin n))),
+  BlockSampling.uniform A = ↑{σ | σ ∈ A}.card / ↑n.factorial
+'BlockSampling.uniform_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+BlockSampling.uniform_probability : ∀ (n : ℕ) [inst : MeasurableSpace (Equiv.Perm (Fin n))]
+  [MeasurableSingletonClass (Equiv.Perm (Fin n))],
+  MeasureTheory.IsProbabilityMeasure (MeasureTheory.Measure.uniformOfFinset Finset.univ)
+'_private.AuditSamplingPermutation.0.BlockSampling.uniform_probability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@BlockSampling.uniform_real : ∀ {n : ℕ} [inst : MeasurableSpace (Equiv.Perm (Fin n))]
+  [MeasurableSingletonClass (Equiv.Perm (Fin n))] (A : Set (Equiv.Perm (Fin n))),
+  (MeasureTheory.Measure.uniformOfFinset Finset.univ).real A = BlockSampling.uniform A
+'_private.AuditSamplingPermutation.0.BlockSampling.uniform_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@BlockSampling.unit_interval : ∀ {n : ℕ} (E : Set (Equiv.Perm (Fin n))) (σ : Equiv.Perm (Fin n)),
+  E.indicator 1 σ ∈ Set.Icc 0 1
+'_private.AuditSamplingPermutation.0.BlockSampling.unit_interval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@BlockSampling.uniform_covariance : ∀ {n : ℕ} {s t : Finset (Fin n)} {A B : Set (Equiv.Perm (Fin n))},
+  BlockSampling.Reads s (A.indicator 1) →
+    BlockSampling.Reads t (B.indicator 1) →
+      Disjoint s t →
+        BlockSampling.uniform (A ∩ B) - BlockSampling.uniform A * BlockSampling.uniform B ≤ ↑s.card * ↑t.card / ↑n
+'BlockSampling.uniform_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BlockSampling.permutation_sampling : ∀ {N d n : ℕ} (E : Finset (Fin N) → Set (Equiv.Perm (Fin n)))
+  (I : Finset (Fin N) → Finset (Fin n)) {k : ℕ},
+  (∀ s ∈ BlockSampling.choices N d, (I s).card ≤ k) →
+    (∀ s ∈ BlockSampling.choices N d, ∀ t ∈ BlockSampling.choices N d, Disjoint s t → Disjoint (I s) (I t)) →
+      (∀ s ∈ BlockSampling.choices N d, BlockSampling.Reads (I s) ((E s).indicator 1)) →
+        ∀ {ρ : ℝ},
+          0 < ρ →
+            (∀ s ∈ BlockSampling.choices N d, ρ ≤ BlockSampling.uniform (E s)) →
+              BlockSampling.uniform {ω | BlockSampling.successes d E ω < ρ / 2 * ↑(N.choose d)} ≤
+                4 * (↑k ^ 2 / ↑n + ↑d ^ 2 / ↑N) / ρ ^ 2
+'BlockSampling.permutation_sampling' depends on axioms: [propext, Classical.choice, Quot.sound]
