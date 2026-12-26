@@ -7,7 +7,7 @@ What would mathematics look like if we forgot the order of discovery?
 
 Atemporal Math maps the connections between theorems in Lean. Each arrow leads from a theorem to a result it uses. Hide the names and dates, and you can explore the structure of a proof on its own.
 
-Explore [ten recent proofs](#explore-recent-proofs) or try the [ten-node example](#try-it-locally).
+Explore [eleven recent proofs](#explore-recent-proofs) or try the [ten-node example](#try-it-locally).
 
 ## Predict which theorems a proof uses
 
@@ -35,6 +35,8 @@ python3 -m mathatlas trace 2
 The ten-node sample contains three zeta theorems that share a dependency. Compare the two views. Can you tell which node they share before seeing its name?
 
 ## Explore recent proofs
+
+[The number of cancellable petal permutations](https://hexagonmath.org/2612.08439v1) answers a question that Even-Zohar, Hass, Linial and Nowik asked in 2018. A petal diagram describes a knot by a permutation of $2n+1$ heights. Some of these permutations shrink to a single petal by repeatedly deleting two neighbours at neighbouring heights, which shows that the knot is trivial. Their number is $27^n n!\,e^{-cn^{1/3}+O(\log n)}$, where $c\approx4.0147$ comes from the largest zero of the Airy function. Lean 4.37.1 proves an exact recurrence, explicit bounds for every $n$ and the constant $c$ as a limit. The error term $O(\log n)$ is proved in the paper. Read [the proof files](proofs/petal-count/README.md), download [the archive from Zenodo](https://doi.org/10.5281/zenodo.25658572) or choose `petal-count-lean-v1.0.0.zip` from the [GitHub release](https://github.com/mk1over137-source/atemporal-math/releases/tag/petal-count-v1.0.0). Start with `lean/PetalRecurrence.lean` for the recurrence and `lean/StretchAiry.lean` for the constant.
 
 [Limit laws for finite type invariants of random knots](https://hexagonmath.org/2612.08006v1) proves a conjecture of Even-Zohar, Hass, Linial and Nowik. On random petal diagrams every knot invariant of finite type converges in distribution after scaling. The same holds for random grid diagrams and random polygons, so a long random polygon with independent vertices is almost always knotted. Lean 4.33.1 proves the petal case for one invariant from three known facts about knots, which are assumptions there. Read [the proof files](proofs/random-knots/README.md), download [the archive from Zenodo](https://doi.org/10.5281/zenodo.25642618) or choose `random-knots-lean-v1.0.0.zip` from the [GitHub release](https://github.com/mk1over137-source/atemporal-math/releases/tag/random-knots-v1.0.0). Start with `lean/PetalTheorem.lean`.
 
