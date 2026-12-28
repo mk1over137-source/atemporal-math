@@ -1,0 +1,55 @@
+Pairwise FCC crystallization for localized radial interactions: Lean 4 companion
+Copyright 2026 Mohan Kolli
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This companion incorporates adapted Apache-2.0 Lean 4 formalizations from four
+upstream developments. Retain the corresponding copyright notices, license
+texts, and modification records listed below and in PROVENANCE.md:
+
+1. Four-neighbours spherical certificates and geometric reduction (352 modules
+   plus the FccShellReduction adaptation, with the 352 comprising
+   ContactCount, CoverAnnulus, GeometricReduction, SphereCells, Counting,
+   Covering, Small1..4, PieceB1_000..PieceB4_099, ExcludesB1..4, RootB1..4,
+   BitGrid, Spec, Validate, Cycle, Rank, Revisit, Split, Tree, TableB,
+   TableSmall):
+   Copyright 2026 Guillaume Baud and the Left to Solve contributors
+   (https://github.com/bigdog69-lab/open-math-agents/tree/14d5320024ad869589bf68b3d46ccf25826f0949/research/chemistry/four-neighbours-lean
+   and https://github.com/lefttosolve2/open-math-agents/pull/355617).
+   Formulation and definition credited to @nlhoahiep, both intermediate
+   statements and the geometric reduction to @drdedge,
+   and Lean certificate proofs to @bigdog69-lab (with OpenAI Codex).
+   See third-party/four-neighbours/LICENSE, third-party/four-neighbours/NOTICE,
+   and ../pinned/NOTICE.
+
+2. Geometric rigidity and Sobolev spaces (93 modules under Rigidity/ and
+   Sobolev/):
+   Geometric rigidity and Korn's inequality in elasticity: Lean formalization
+   (https://github.com/sergioconti/rigidity/tree/c67183651842cb267e2e4c786532ad6e18a03543),
+   Copyright 2026 Sergio Conti, licensed under the Apache License, Version 2.0.
+   Includes software derived from the Lean project DeGiorgi
+   (https://github.com/scottnarmstrong/DeGiorgi, arXiv:2604.05984),
+   Copyright 2026 Scott Armstrong and Julia Kempe, licensed under the Apache
+   License, Version 2.0.
+   See third-party/conti/LICENSE, third-party/conti/NOTICE,
+   third-party/conti/PROVENANCE.md, Sobolev/DeGiorgi/LICENSE, and
+   Sobolev/DeGiorgi/NOTICE.
+
+3. Close-packed star-to-layer stacking completion (5 modules: FccGoelSites,
+   FccGoelStars, FccGoelHex, FccGoelLayer, FccGoelStack):
+   Adapted from paper_3d-steep-lennard-jones-crystallization (`lean/` directory,
+   https://github.com/david44hello/paper_3d-steep-lennard-jones-crystallization/tree/88417dd9481d309e49e7894b95a5f721a6781aad),
+   Copyright (C) 2026 Dave Goel, licensed under the Apache License, Version 2.0.
+   (Note: Goel's Dual-Scope License covers `lean/` under Apache 2.0 while
+   reserving manuscript rights on upstream `paper/`; only Apache-2.0 `lean/`
+   code is adapted here.)
+   See third-party/goel/LICENSE, third-party/goel/LICENSE-APACHE, and
+   third-party/goel/NOTICE.
+
+4. Three-dimensional kissing number bound via Musin's method (adapted in
+   FccKissingBasic and FccKissingCore, with polynomial majorant interface used
+   in FccCap* and FccKissing):
+   Adapted from kissing-number-lean
+   (https://github.com/Pendzoncymisio/kissing-number-lean/tree/2e403b0d1afe84f41a90cb77d926bc31666a8972),
+   Copyright Marek Wrzos, licensed under the Apache License, Version 2.0.
+   See third-party/wrzos/LICENSE and third-party/wrzos/NOTICE.

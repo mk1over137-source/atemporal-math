@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it using the metadata below."
+title: "Geometric rigidity and Korn's inequality in elasticity: Lean formalization"
+type: software
+authors:
+  - family-names: Conti
+    given-names: Sergio
+    affiliation: "Universität Bonn"
+    orcid: "https://orcid.org/0000-0001-7987-9174"
+# TODO: commit and release date
+repository-code: "https://github.com/sergioconti/rigidity"
+license: Apache-2.0
+# commit: TODO
+# date-released: "TODO"
+keywords:
+  - geometric rigidity
+  - Korn's inequality
+  - Friesecke–James–Müller
+  - Liouville theorem
+  - Calderón–Zygmund
+  - elasticity
+  - calculus of variations
+  - Lean 4
+  - Mathlib

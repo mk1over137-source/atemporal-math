@@ -1,0 +1,31 @@
+The files in this directory are derived from the Lean 4 project "DeGiorgi"
+by Scott Armstrong and Julia Kempe,
+  https://github.com/scottnarmstrong/DeGiorgi
+(arXiv:2604.05984, see CITATION.cff), licensed under the Apache License 2.0
+(see LICENSE in this directory).
+
+Modifications: only the Sobolev-space part of the project was kept (the
+elliptic/De Giorgi-Nash-Moser files were removed), module names were changed
+from `DeGiorgi.*` to `Sobolev.DeGiorgi.*`, and the proofs were ported from
+Mathlib v4.29.0-rc6 to Mathlib v4.34.1 and then to Mathlib v4.36.0. A few
+lemmas gained measurability hypotheses as a result.
+
+Each .lean file in this directory starts (after its imports) with a comment
+listing its modifications. Summary:
+* 2026-10-02 (port to Mathlib v4.34.1): module renaming; tactic fixes;
+  measurability hypotheses added to lintegral_rpow_norm_eq_eLpNorm_pow(')
+  eLpNorm_le_of_lintegral_rpow_ofReal_le_generic, eLpNorm_positivePart_sub_le,
+  tendsto_eLpNorm_positivePart_sub, eLpNorm_indicator_le_of_norm_le; new helper
+  lemmas aestronglyMeasurable_unitBallExtension_of_aesm, continuous_smoothGradNorm,
+  unitBallDilate_eq.
+* 2026-10-03: hypotheses 1 < p relaxed to 1 <= p in SobolevSpace/Approximation.lean
+  and in HasWeakPartialDeriv.of_eLpNormApprox_p (SobolevSpace/WeakDerivatives.lean);
+  several private lemmas of SobolevSpace/Approximation.lean and
+  exists_smooth_trunc (StampacchiaTruncation.lean) made public; callers adapted.
+* 2026-11-28 (port to Mathlib v4.36.0): proof-only changes in 13 files
+  (NullMeasurableSet arguments, renamed lemmas, tactic fixes); no statement
+  changed.
+
+Code adapted from DeGiorgi outside this directory is marked in the docstrings of
+Sobolev/Scaling.lean and Sobolev/ZeroSetP.lean; see PROVENANCE.md at the top level of
+the repository.
