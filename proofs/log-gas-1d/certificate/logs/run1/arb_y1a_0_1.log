@@ -1,0 +1,3 @@
+BOX arb y1a topv+ 0x0.0p+0 0x1.999999999999ap-5 0x1.f5c28f5c28f5cp-1 0x1.0000000000000p+0 0x1.f5c28f5c28f5cp-1 accepted=2 splits=1 undecided=0 OK
+END arb y1a 0 1 boxes=1 nodes=3 undecided=0 seconds=0.8 OK
+EXIT 0

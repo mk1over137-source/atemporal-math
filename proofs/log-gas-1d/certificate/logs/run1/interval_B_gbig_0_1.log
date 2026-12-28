@@ -1,0 +1,37 @@
+BOX interval B_gbig B0gbig 0x1p-1 0x1.3333333333333p-1 0x1.3333333333333p-2 0x1.9999999999999p-2 none accepted=22 splits=21 undecided=0 OK
+BOX interval B_gbig B0gbig 0x1.3333333333333p-1 0x1.6666666666666p-1 0x1.3333333333333p-2 0x1.9999999999999p-2 none accepted=14 splits=13 undecided=0 OK
+BOX interval B_gbig B0gbig 0x1.6666666666666p-1 0x1.999999999999ap-1 0x1.3333333333333p-2 0x1.9999999999999p-2 none accepted=8 splits=7 undecided=0 OK
+BOX interval B_gbig B0gbig 0x1.999999999999ap-1 0x1.ccccccccccccdp-1 0x1.3333333333333p-2 0x1.9999999999999p-2 none accepted=12 splits=11 undecided=0 OK
+BOX interval B_gbig B0gbig 0x1.ccccccccccccdp-1 0x1p+0 0x1.3333333333333p-2 0x1.9999999999999p-2 none accepted=12 splits=11 undecided=0 OK
+BOX interval B_gbig B0gbig 0x1p-1 0x1.3333333333333p-1 0x1.9999999999999p-2 0x1p-1 none accepted=12 splits=11 undecided=0 OK
+BOX interval B_gbig B0gbig 0x1.3333333333333p-1 0x1.6666666666666p-1 0x1.9999999999999p-2 0x1p-1 none accepted=12 splits=11 undecided=0 OK
+BOX interval B_gbig B0gbig 0x1.6666666666666p-1 0x1.999999999999ap-1 0x1.9999999999999p-2 0x1p-1 none accepted=8 splits=7 undecided=0 OK
+BOX interval B_gbig B0gbig 0x1.999999999999ap-1 0x1.ccccccccccccdp-1 0x1.9999999999999p-2 0x1p-1 none accepted=12 splits=11 undecided=0 OK
+BOX interval B_gbig B0gbig 0x1.ccccccccccccdp-1 0x1p+0 0x1.9999999999999p-2 0x1p-1 none accepted=12 splits=11 undecided=0 OK
+BOX interval B_gbig B0gbig 0x1p-1 0x1.3333333333333p-1 0x1p-1 0x1.3333333333332p-1 none accepted=8 splits=7 undecided=0 OK
+BOX interval B_gbig B0gbig 0x1.3333333333333p-1 0x1.6666666666666p-1 0x1p-1 0x1.3333333333332p-1 none accepted=8 splits=7 undecided=0 OK
+BOX interval B_gbig B0gbig 0x1.6666666666666p-1 0x1.999999999999ap-1 0x1p-1 0x1.3333333333332p-1 none accepted=8 splits=7 undecided=0 OK
+BOX interval B_gbig B0gbig 0x1.999999999999ap-1 0x1.ccccccccccccdp-1 0x1p-1 0x1.3333333333332p-1 none accepted=8 splits=7 undecided=0 OK
+BOX interval B_gbig B0gbig 0x1.ccccccccccccdp-1 0x1p+0 0x1p-1 0x1.3333333333332p-1 none accepted=8 splits=7 undecided=0 OK
+BOX interval B_gbig B0gbig 0x1p-1 0x1.3333333333333p-1 0x1.3333333333332p-1 0x1.6666666666666p-1 none accepted=8 splits=7 undecided=0 OK
+BOX interval B_gbig B0gbig 0x1.3333333333333p-1 0x1.6666666666666p-1 0x1.3333333333332p-1 0x1.6666666666666p-1 none accepted=11 splits=10 undecided=0 OK
+BOX interval B_gbig B0gbig 0x1.6666666666666p-1 0x1.999999999999ap-1 0x1.3333333333332p-1 0x1.6666666666666p-1 none accepted=8 splits=7 undecided=0 OK
+BOX interval B_gbig B0gbig 0x1.999999999999ap-1 0x1.ccccccccccccdp-1 0x1.3333333333332p-1 0x1.6666666666666p-1 none accepted=12 splits=11 undecided=0 OK
+BOX interval B_gbig B0gbig 0x1.ccccccccccccdp-1 0x1p+0 0x1.3333333333332p-1 0x1.6666666666666p-1 none accepted=12 splits=11 undecided=0 OK
+BOX interval B_gbig B0gbig 0x1p-1 0x1.3333333333333p-1 0x1.6666666666666p-1 0x1.999999999999ap-1 none accepted=4 splits=3 undecided=0 OK
+BOX interval B_gbig B0gbig 0x1.3333333333333p-1 0x1.6666666666666p-1 0x1.6666666666666p-1 0x1.999999999999ap-1 none accepted=5 splits=4 undecided=0 OK
+BOX interval B_gbig B0gbig 0x1.6666666666666p-1 0x1.999999999999ap-1 0x1.6666666666666p-1 0x1.999999999999ap-1 none accepted=8 splits=7 undecided=0 OK
+BOX interval B_gbig B0gbig 0x1.999999999999ap-1 0x1.ccccccccccccdp-1 0x1.6666666666666p-1 0x1.999999999999ap-1 none accepted=12 splits=11 undecided=0 OK
+BOX interval B_gbig B0gbig 0x1.ccccccccccccdp-1 0x1p+0 0x1.6666666666666p-1 0x1.999999999999ap-1 none accepted=12 splits=11 undecided=0 OK
+BOX interval B_gbig B0gbig 0x1p-1 0x1.3333333333333p-1 0x1.999999999999ap-1 0x1.cccccccccccccp-1 none accepted=2 splits=1 undecided=0 OK
+BOX interval B_gbig B0gbig 0x1.3333333333333p-1 0x1.6666666666666p-1 0x1.999999999999ap-1 0x1.cccccccccccccp-1 none accepted=2 splits=1 undecided=0 OK
+BOX interval B_gbig B0gbig 0x1.6666666666666p-1 0x1.999999999999ap-1 0x1.999999999999ap-1 0x1.cccccccccccccp-1 none accepted=5 splits=4 undecided=0 OK
+BOX interval B_gbig B0gbig 0x1.999999999999ap-1 0x1.ccccccccccccdp-1 0x1.999999999999ap-1 0x1.cccccccccccccp-1 none accepted=8 splits=7 undecided=0 OK
+BOX interval B_gbig B0gbig 0x1.ccccccccccccdp-1 0x1p+0 0x1.999999999999ap-1 0x1.cccccccccccccp-1 none accepted=8 splits=7 undecided=0 OK
+BOX interval B_gbig B0gbig 0x1p-1 0x1.3333333333333p-1 0x1.cccccccccccccp-1 0x1p+0 none accepted=4 splits=3 undecided=0 OK
+BOX interval B_gbig B0gbig 0x1.3333333333333p-1 0x1.6666666666666p-1 0x1.cccccccccccccp-1 0x1p+0 none accepted=4 splits=3 undecided=0 OK
+BOX interval B_gbig B0gbig 0x1.6666666666666p-1 0x1.999999999999ap-1 0x1.cccccccccccccp-1 0x1p+0 none accepted=4 splits=3 undecided=0 OK
+BOX interval B_gbig B0gbig 0x1.999999999999ap-1 0x1.ccccccccccccdp-1 0x1.cccccccccccccp-1 0x1p+0 none accepted=11 splits=10 undecided=0 OK
+BOX interval B_gbig B0gbig 0x1.ccccccccccccdp-1 0x1p+0 0x1.cccccccccccccp-1 0x1p+0 none accepted=12 splits=11 undecided=0 OK
+END interval B_gbig 0 1 boxes=35 nodes=597 undecided=0 seconds=0.0 OK
+EXIT 0

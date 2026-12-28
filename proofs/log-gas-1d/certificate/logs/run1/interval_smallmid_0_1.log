@@ -1,0 +1,13 @@
+BOX interval smallmid yy 0x1.eb851eb851eb8p-5 0x1.1eb851eb851ebp-3 0x0p+0 0x1.1eb851eb851ecp-4 none accepted=4 splits=3 undecided=0 OK
+BOX interval smallmid yy 0x1.1eb851eb851ebp-3 0x1.c28f5c28f5c28p-3 0x0p+0 0x1.1eb851eb851ecp-4 none accepted=4 splits=3 undecided=0 OK
+BOX interval smallmid yy 0x1.c28f5c28f5c28p-3 0x1.3333333333332p-2 0x0p+0 0x1.1eb851eb851ecp-4 none accepted=4 splits=3 undecided=0 OK
+BOX interval smallmid yy 0x1.3333333333332p-2 0x1.851eb851eb851p-2 0x0p+0 0x1.1eb851eb851ecp-4 none accepted=4 splits=3 undecided=0 OK
+BOX interval smallmid yy 0x1.851eb851eb851p-2 0x1.d70a3d70a3d7p-2 0x0p+0 0x1.1eb851eb851ecp-4 none accepted=6 splits=5 undecided=0 OK
+BOX interval smallmid yy 0x1.d70a3d70a3d7p-2 0x1.147ae147ae147p-1 0x0p+0 0x1.1eb851eb851ecp-4 none accepted=8 splits=7 undecided=0 OK
+BOX interval smallmid yy 0x1.147ae147ae147p-1 0x1.3d70a3d70a3d6p-1 0x0p+0 0x1.1eb851eb851ecp-4 none accepted=16 splits=15 undecided=0 OK
+BOX interval smallmid yy 0x1.3d70a3d70a3d6p-1 0x1.6666666666666p-1 0x0p+0 0x1.1eb851eb851ecp-4 none accepted=31 splits=30 undecided=0 OK
+BOX interval smallmid yy 0x1.6666666666666p-1 0x1.8f5c28f5c28f4p-1 0x0p+0 0x1.1eb851eb851ecp-4 none accepted=58 splits=57 undecided=0 OK
+BOX interval smallmid yy 0x1.8f5c28f5c28f4p-1 0x1.b851eb851eb84p-1 0x0p+0 0x1.1eb851eb851ecp-4 none accepted=139 splits=138 undecided=0 OK
+BOX interval smallmid yy 0x1.b851eb851eb84p-1 0x1.e147ae147ae14p-1 0x0p+0 0x1.1eb851eb851ecp-4 none accepted=406 splits=405 undecided=0 OK
+END interval smallmid 0 1 boxes=11 nodes=1349 undecided=0 seconds=0.8 OK
+EXIT 0

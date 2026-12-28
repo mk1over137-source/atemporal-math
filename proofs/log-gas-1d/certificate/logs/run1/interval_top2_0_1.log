@@ -1,0 +1,4 @@
+BOX interval top2 topt- 0x1.e147ae147ae14p-1 0x1.f0a3d70a3d70ap-1 0x1.fd70a3d70a3d7p-1 0x1p+0 none accepted=512 splits=511 undecided=0 OK
+BOX interval top2 topt- 0x1.f0a3d70a3d70ap-1 0x1p+0 0x1.fd70a3d70a3d7p-1 0x1p+0 none accepted=836 splits=835 undecided=0 OK
+END interval top2 0 1 boxes=2 nodes=2694 undecided=0 seconds=0.9 OK
+EXIT 0

@@ -1,0 +1,14 @@
+BOX arb y1b topv 0x1.999999999999ap-5 0x1.999999999999ap-4 0x1.f5c28f5c28f5cp-1 0x1.0000000000000p+0 none accepted=2 splits=1 undecided=0 OK
+BOX arb y1b topv 0x1.999999999999ap-4 0x1.3333333333333p-3 0x1.f5c28f5c28f5cp-1 0x1.0000000000000p+0 none accepted=1 splits=0 undecided=0 OK
+BOX arb y1b topv 0x1.3333333333333p-3 0x1.999999999999ap-3 0x1.f5c28f5c28f5cp-1 0x1.0000000000000p+0 none accepted=1 splits=0 undecided=0 OK
+BOX arb y1b topv 0x1.999999999999ap-3 0x1.0000000000000p-2 0x1.f5c28f5c28f5cp-1 0x1.0000000000000p+0 none accepted=1 splits=0 undecided=0 OK
+BOX arb y1b topv 0x1.0000000000000p-2 0x1.3333333333333p-2 0x1.f5c28f5c28f5cp-1 0x1.0000000000000p+0 none accepted=2 splits=1 undecided=0 OK
+BOX arb y1b topv 0x1.3333333333333p-2 0x1.6666666666666p-2 0x1.f5c28f5c28f5cp-1 0x1.0000000000000p+0 none accepted=2 splits=1 undecided=0 OK
+BOX arb y1b topv 0x1.6666666666666p-2 0x1.999999999999ap-2 0x1.f5c28f5c28f5cp-1 0x1.0000000000000p+0 none accepted=2 splits=1 undecided=0 OK
+BOX arb y1b topv 0x1.999999999999ap-2 0x1.cccccccccccccp-2 0x1.f5c28f5c28f5cp-1 0x1.0000000000000p+0 none accepted=4 splits=3 undecided=0 OK
+BOX arb y1b topv 0x1.cccccccccccccp-2 0x1.fffffffffffffp-2 0x1.f5c28f5c28f5cp-1 0x1.0000000000000p+0 none accepted=4 splits=3 undecided=0 OK
+BOX arb y1b topv 0x1.fffffffffffffp-2 0x1.199999999999ap-1 0x1.f5c28f5c28f5cp-1 0x1.0000000000000p+0 none accepted=8 splits=7 undecided=0 OK
+BOX arb y1b topv 0x1.199999999999ap-1 0x1.3333333333333p-1 0x1.f5c28f5c28f5cp-1 0x1.0000000000000p+0 none accepted=16 splits=15 undecided=0 OK
+BOX arb y1b topv 0x1.3333333333333p-1 0x1.4cccccccccccdp-1 0x1.f5c28f5c28f5cp-1 0x1.0000000000000p+0 none accepted=32 splits=31 undecided=0 OK
+END arb y1b 0 1 boxes=12 nodes=138 undecided=0 seconds=24.7 OK
+EXIT 0

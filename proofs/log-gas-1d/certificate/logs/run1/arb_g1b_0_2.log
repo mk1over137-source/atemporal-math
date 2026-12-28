@@ -1,0 +1,8 @@
+BOX arb g1b dg- 0x1.e666666666666p-1 0x1.f333333333333p-1 0x1.ccccccccccccdp-1 0x1.dc28f5c28f5c3p-1 none accepted=16 splits=15 undecided=0 OK
+BOX arb g1b dg- 0x1.e666666666666p-1 0x1.f333333333333p-1 0x1.dc28f5c28f5c3p-1 0x1.e666666666666p-1 none accepted=10 splits=9 undecided=0 OK
+BOX arb g1b dg- 0x1.e666666666666p-1 0x1.f333333333333p-1 0x1.e666666666666p-1 0x1.f0a3d70a3d70ap-1 none accepted=10 splits=9 undecided=0 OK
+BOX arb g1b dg- 0x1.e666666666666p-1 0x1.f333333333333p-1 0x1.f0a3d70a3d70ap-1 0x1.f5c28f5c28f5cp-1 none accepted=5 splits=4 undecided=0 OK
+BOX arb g1b dg- 0x1.e666666666666p-1 0x1.f333333333333p-1 0x1.f5c28f5c28f5cp-1 0x1.fae147ae147aep-1 none accepted=6 splits=5 undecided=0 OK
+BOX arb g1b dg- 0x1.e666666666666p-1 0x1.f333333333333p-1 0x1.fae147ae147aep-1 0x1.fd70a3d70a3d7p-1 none accepted=4 splits=3 undecided=0 OK
+END arb g1b 0 2 boxes=6 nodes=96 undecided=0 seconds=40.3 OK
+EXIT 0

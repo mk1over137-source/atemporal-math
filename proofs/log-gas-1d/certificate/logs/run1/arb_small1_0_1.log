@@ -1,0 +1,4 @@
+BOX arb small1 dgyy- 0x1.e666666666666p-1 0x1.f333333333333p-1 0x0.0p+0 0x1.0000000000000p-4 none accepted=68 splits=67 undecided=0 OK
+BOX arb small1 dgyy- 0x1.f333333333333p-1 0x1.0000000000000p+0 0x0.0p+0 0x1.0000000000000p-4 none accepted=89 splits=88 undecided=0 OK
+END arb small1 0 1 boxes=2 nodes=312 undecided=0 seconds=17.6 OK
+EXIT 0

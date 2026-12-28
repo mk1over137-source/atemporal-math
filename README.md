@@ -7,7 +7,7 @@
 
 It also holds Atemporal Math, our atlas of the connections between theorems in Lean. Each arrow leads from a theorem to a result it uses. Hide the names and dates, and you can explore the structure of a proof on its own.
 
-Explore [thirteen recent proofs](#explore-recent-proofs) or try the [ten-node example](#try-it-locally).
+Explore [fourteen recent proofs](#explore-recent-proofs) or try the [ten-node example](#try-it-locally).
 
 ## Predict which theorems a proof uses
 
@@ -35,6 +35,8 @@ python3 -m mathatlas trace 2
 The ten-node sample contains three zeta theorems that share a dependency. Compare the two views. Can you tell which node they share before seeing its name?
 
 ## Explore recent proofs
+
+[Sharp Lieb–Oxford and free-energy bounds for the one-dimensional log gas](https://hexagonmath.org/2612.09804v1) proves the sharp Lieb–Oxford inequality for $N$ particles on a line or a circle that repel through the logarithm of their distance. If $\rho$ is their summed density, the mean interaction energy is at least $\tfrac12\iint\log\frac1{|x-y|} \rho(x)\rho(y) dx dy-\tfrac12\int\rho\log(2\pi\rho) dx$ on the line. The paper finds every case of equality, and it proves the sharp bound for the free energy at every inverse temperature $\beta>0$. A [supplement](https://hexagonmath.org/2612.09489v1) treats stability below $\beta=2$ and related determinant bounds. Lean 4.37.1 proves the bound for the energy, the bounds for the free energy with their cases of equality in the circle chart, and one stability theorem of the supplement. The cases of equality for the energy and the critical deficit of the supplement are proved only on paper. Read [the proof files](proofs/log-gas-1d/README.md), download [the archive from Zenodo](https://doi.org/10.5281/zenodo.25693577) or choose `log-gas-1d-lean-v1.0.0.zip` from the [GitHub release](https://github.com/mk1over137-source/atemporal-math/releases/tag/log-gas-1d-v1.0.0). Start with `lean/LogGas.lean` for the energy and `lean/Thermal.lean` for the free energy.
 
 [The sharp constant for reducing quantum state discrimination to pairs](https://hexagonmath.org/2612.08558v1) answers a question that Lee and Lami asked in 2026. One of $N$ known quantum states is given. Let $E$ be the least error in identifying it and $p$ the sum of the least errors for all pairs of states. Then $E\le C_Np$ with $C_N=(1+\sqrt{1-2/N})^2$, and no smaller constant is possible for any $N\ge2$. For three states the paper finds all pairs $(p,E)$. Lean 4.37.1 proves these statements and a bound for the pretty good measurement. The full characterization of equality in that bound is proved only in the paper. Read [the proof files](proofs/pairwise-errors/README.md), download [the archive from Zenodo](https://doi.org/10.5281/zenodo.25661201) or choose `pairwise-errors-lean-v1.0.0.zip` from the [GitHub release](https://github.com/mk1over137-source/atemporal-math/releases/tag/pairwise-errors-v1.0.0). Start with `lean/PairAll.lean`.
 

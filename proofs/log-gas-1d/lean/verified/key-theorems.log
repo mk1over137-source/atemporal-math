@@ -1,0 +1,389 @@
+@Thermal.line_optimal : ∀ {n : ℕ} {β : ℝ},
+  0 < β → 0 < n → IsLeast (Thermal.LineConstants n β) (Thermal.Cayley.cost n (β / 2))
+'Thermal.line_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+@Thermal.circle_optimal : ∀ {n : ℕ} {β : ℝ},
+  0 < β → 0 < n → IsLeast (Thermal.CircleConstants n β) (Thermal.Cayley.cost n (β / 2))
+'Thermal.circle_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+@Thermal.line_free_energy : ∀ {n : ℕ} {β : ℝ},
+  0 < β →
+    0 < n →
+      ∀ {ρ : ℝ → ℝ} {P : (Fin n → ℝ) → ℝ},
+        Measurable P →
+          (∀ (x : Fin n → ℝ), 0 ≤ P x) →
+            (∫ (x : Fin n → ℝ), P x ∂Measure.pi fun x => volume) = 1 →
+              Measurable ρ →
+                (∀ (x : ℝ), 0 ≤ ρ x) →
+                  Thermal.HasSummedMarginal (Measure.pi fun x => volume) volume P ρ →
+                    Integrable (fun x => ρ x * log (1 + |x|)) volume →
+                      Integrable (fun x => ρ x * log⁺ (ρ x)) volume →
+                        have μ := Measure.pi fun x => volume;
+                        ↑(((β / 2 * ∫ (x : ℝ) (y : ℝ), ρ x * ρ y * -log |x - y|) +
+                                (1 - β / 2) * ∫ (x : ℝ), ρ x * log (ρ x)) -
+                              Thermal.Cayley.cost n (β / 2)) ≤
+                          (↑β * Thermal.Extended.integral μ fun x => P x * Thermal.pairSum x) +
+                            Thermal.Extended.integral μ fun x => P x * log (P x)
+'Thermal.line_free_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Thermal.circle_free_energy : ∀ (ν : Measure Circle) [ν.IsHaarMeasure],
+  ν.real univ = 2 * π →
+    ∀ {n : ℕ} {β : ℝ},
+      0 < β →
+        0 < n →
+          ∀ {ρ : Circle → ℝ} {P : (Fin n → Circle) → ℝ},
+            Measurable ρ →
+              (∀ (x : Circle), 0 ≤ ρ x) →
+                Measurable P →
+                  (∀ (x : Fin n → Circle), 0 ≤ P x) →
+                    Thermal.HasSummedMarginal (Measure.pi fun x => ν) ν P ρ →
+                      (∫ (x : Fin n → Circle), P x ∂Measure.pi fun x => ν) = 1 →
+                        Integrable (fun x => ρ x * log⁺ (ρ x)) ν →
+                          have μ := Measure.pi fun x => ν;
+                          ↑(β / 2 * ∫ (y : Circle), ρ y * Thermal.circlePotential ν ρ y ∂ν +
+                                  (1 - β / 2) * ∫ (y : Circle), ρ y * log (ρ y) ∂ν -
+                                Thermal.Cayley.cost n (β / 2)) ≤
+                            (↑β * Thermal.Extended.integral μ fun x => P x * Thermal.pairSum x) +
+                              Thermal.Extended.integral μ fun x => P x * log (P x)
+'Thermal.circle_free_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+@Thermal.Angle.angular_adjoint : ∀ {n : ℕ} (ν : Measure Circle) [ν.IsHaarMeasure] {γ : ℝ},
+  0 < γ →
+    ∀ (i : Fin n) (p q : MvPolynomial (Fin n) ℂ),
+      Thermal.Weighted.pairing ν γ ((Thermal.Polynomial.angular (↑γ) i) p) q =
+        Thermal.Weighted.pairing ν γ p ((Thermal.Polynomial.angular (↑γ) i) q)
+'Thermal.Angle.angular_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+@Thermal.Angle.score_estimate : ∀ {n : ℕ} {t : ℕ → ℂ} {s γ : ℝ} (ν : Measure Circle) [ν.IsHaarMeasure],
+  0 < γ →
+    γ ≤ 1 →
+      0 < n →
+        (Summable fun k => (↑k + 1) * ‖t k‖ ^ 2) →
+          0 < s →
+            ∀ (B : Thermal.Outer.Factor (Thermal.Poisson.p n t s)) {f H : Thermal.Angle.Boundary n},
+              Thermal.Angle.Graph f (f * H) →
+                (∀ (x : Fin n → Circle), H x = Thermal.Angle.slope γ B x) →
+                  ∫ (x : Fin n → Circle),
+                      -Thermal.score γ (Thermal.Poisson.V' t) (Thermal.Poisson.p n t) (Thermal.Poisson.p' n t) s x / 2 -
+                        γ * ∑' (k : ℕ), ‖Thermal.radialMode t s k‖ ^ 2 ∂Thermal.Angle.law ν γ f ≤
+                    0
+'Thermal.Angle.score_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+@Thermal.poisson_sign : ∀ {n : ℕ} {γ : ℝ} (ν : Measure Circle) [ν.IsHaarMeasure],
+  0 < γ → γ ≤ 1 → 0 < n → Thermal.Poisson.Sign ν n γ
+'Thermal.poisson_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+@Thermal.Sharp.line_attains : ∀ {n : ℕ},
+  0 < n →
+    ∀ {γ : ℝ},
+      0 < γ →
+        γ ≤ 1 →
+          have μ := Measure.pi fun x => volume;
+          have q := Thermal.Cayley.lineJoint (Thermal.Sharp.P n γ);
+          have r := Thermal.Cayley.lineDensity (Thermal.Sharp.ρ n);
+          Thermal.Cayley.LineData q r ∧
+            ((γ * ∫ (x : ℝ) (y : ℝ), r x * r y * -log |x - y|) + (1 - γ) * ∫ (x : ℝ), r x * log (r x)) -
+                Thermal.Cayley.cost n γ =
+              2 * γ * ∫ (x : Fin n → ℝ), q x * Thermal.pairSum x ∂μ + ∫ (x : Fin n → ℝ), q x * log (q x) ∂μ
+'Thermal.Sharp.line_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+@Thermal.Packet.counterexample : ∀ {n : ℕ} {γ c : ℝ},
+  0 < γ →
+    0 < n →
+      c < Thermal.Cayley.cost n γ →
+        ∃ P ρ,
+          Thermal.Cayley.LineData P ρ ∧
+            have μ := Measure.pi fun x => volume;
+            2 * γ * ∫ (x : Fin n → ℝ), P x * Thermal.pairSum x ∂μ + ∫ (x : Fin n → ℝ), P x * log (P x) ∂μ <
+              ((γ * ∫ (x : ℝ) (y : ℝ), ρ x * ρ y * -log |x - y|) + (1 - γ) * ∫ (x : ℝ), ρ x * log (ρ x)) - c
+'Thermal.Packet.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Thermal.circle_free_energy_eq_iff : ∀ (ν : Measure Circle) [ν.IsHaarMeasure],
+  ν.real univ = 2 * π →
+    ∀ {n : ℕ} {β : ℝ},
+      0 < β →
+        0 < n →
+          ∀ {ρ : Circle → ℝ} {P : (Fin n → Circle) → ℝ},
+            Measurable ρ →
+              (∀ (x : Circle), 0 ≤ ρ x) →
+                Measurable P →
+                  (∀ (x : Fin n → Circle), 0 ≤ P x) →
+                    Thermal.HasSummedMarginal (Measure.pi fun x => ν) ν P ρ →
+                      (∫ (x : Fin n → Circle), P x ∂Measure.pi fun x => ν) = 1 →
+                        Integrable (fun x => ρ x * log⁺ (ρ x)) ν →
+                          have μ := Measure.pi fun x => ν;
+                          have γ := β / 2;
+                          have r := min γ 1;
+                          have W := Thermal.gibbsWeight r Thermal.chordProduct ρ (Thermal.circlePotential ν ρ);
+                          (↑(β / 2 * ∫ (y : Circle), ρ y * Thermal.circlePotential ν ρ y ∂ν +
+                                    (1 - β / 2) * ∫ (y : Circle), ρ y * log (ρ y) ∂ν -
+                                  Thermal.Cayley.cost n (β / 2)) =
+                              (↑β * Thermal.Extended.integral μ fun x => P x * Thermal.pairSum x) +
+                                Thermal.Extended.integral μ fun x => P x * log (P x)) ↔
+                            (γ ≤ 1 ∨ n = 1) ∧
+                              Thermal.Profiles ν n r ρ ∧ P =ᵐ[μ] fun x => W x / ∫ (y : Fin n → Circle), W y ∂μ
+'Thermal.circle_free_energy_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+@Thermal.line_free_energy_eq_iff : ∀ {n : ℕ} {β : ℝ},
+  0 < β →
+    0 < n →
+      ∀ {ρ : ℝ → ℝ} {P : (Fin n → ℝ) → ℝ},
+        Measurable P →
+          (∀ (x : Fin n → ℝ), 0 ≤ P x) →
+            (∫ (x : Fin n → ℝ), P x ∂Measure.pi fun x => volume) = 1 →
+              Measurable ρ →
+                (∀ (x : ℝ), 0 ≤ ρ x) →
+                  Thermal.HasSummedMarginal (Measure.pi fun x => volume) volume P ρ →
+                    Integrable (fun x => ρ x * log (1 + |x|)) volume →
+                      Integrable (fun x => ρ x * log⁺ (ρ x)) volume →
+                        have μ := Measure.pi fun x => volume;
+                        have γ := β / 2;
+                        have ν := Measure.pi fun x => Thermal.Cayley.angle;
+                        have r := min γ 1;
+                        have W :=
+                          Thermal.gibbsWeight r Thermal.chordProduct (Thermal.Cayley.density ρ)
+                            (Thermal.circlePotential Thermal.Cayley.angle (Thermal.Cayley.density ρ));
+                        (↑(((β / 2 * ∫ (x : ℝ) (y : ℝ), ρ x * ρ y * -log |x - y|) +
+                                  (1 - β / 2) * ∫ (x : ℝ), ρ x * log (ρ x)) -
+                                Thermal.Cayley.cost n (β / 2)) =
+                            (↑β * Thermal.Extended.integral μ fun x => P x * Thermal.pairSum x) +
+                              Thermal.Extended.integral μ fun x => P x * log (P x)) ↔
+                          (γ ≤ 1 ∨ n = 1) ∧
+                            Thermal.Profiles Thermal.Cayley.angle n r (Thermal.Cayley.density ρ) ∧
+                              Thermal.Cayley.joint P =ᵐ[ν] fun x => W x / ∫ (y : Fin n → Circle), W y ∂ν
+'Thermal.line_free_energy_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+@Thermal.realize_profiles : ∀ {n : ℕ} {γ : ℝ},
+  0 < γ →
+    γ ≤ 1 ∨ n = 1 →
+      0 < n →
+        ∀ {a : Fin n → ℂ},
+          (∀ (i : Fin n), ‖a i‖ < 1) →
+            (γ < 1 → ∀ (i j : Fin n), a i = a j) →
+              have μ := Measure.pi fun x => Thermal.Cayley.angle;
+              have ρ := Thermal.Rational.profile a;
+              have W :=
+                Thermal.gibbsWeight (min γ 1) Thermal.chordProduct ρ (Thermal.circlePotential Thermal.Cayley.angle ρ);
+              have P := fun x => W x / ∫ (y : Fin n → Circle), W y ∂μ;
+              Thermal.HasSummedMarginal μ Thermal.Cayley.angle P ρ ∧
+                ∫ (x : Fin n → Circle), P x ∂μ = 1 ∧ Thermal.AttainsBoth γ ρ P
+'Thermal.realize_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+@Thermal.Angle.saturated_modes : ∀ {n : ℕ} (ν : Measure Circle) [ν.IsHaarMeasure] {γ s : ℝ} {t : ℕ → ℂ},
+  0 < γ →
+    γ ≤ 1 →
+      0 < n →
+        (Summable fun k => (↑k + 1) * ‖t k‖ ^ 2) →
+          0 < s →
+            (∀ (z : Circle), 0 < Thermal.Poisson.p n t s z) →
+              Thermal.Poisson.ZeroRate ν n γ t →
+                ∃ b, (γ < 1 → ∀ (i j : Fin n), b i = b j) ∧ ∀ (k : ℕ), Thermal.radialMode t s k = ∑ i, b i ^ (k + 1)
+'Thermal.Angle.saturated_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+@Thermal.Mobius.of_gap : ∀ {n : ℕ} {ν : Measure Circle} [ν.IsHaarMeasure] {ρ : Circle → ℝ},
+  ν.real Set.univ = 2 * Real.pi →
+    ∀ {γ : ℝ},
+      0 < γ →
+        γ ≤ 1 →
+          0 < n →
+            Measurable ρ →
+              (∀ (z : Circle), 0 ≤ ρ z) →
+                ∫ (z : Circle), ρ z ∂ν = ↑n →
+                  Integrable (fun z => ρ z * Real.log (ρ z)) ν →
+                    Thermal.Poisson.ZeroGap ν n γ (Thermal.circleModes ν ρ) → Thermal.Profiles ν n γ ρ
+'Thermal.Mobius.of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+@Thermal.Mobius.one_pushforward : ∀ {a : ℂ} {n : ℕ} {γ : ℝ} {ν : Measure Circle} [ν.IsHaarMeasure] {ρ : Circle → ℝ},
+  ν.real univ = 2 * π →
+    0 < n →
+      ∀ (ha : ‖a‖ < 1),
+        (ρ =ᵐ[ν] fun z => ↑n * Thermal.Mobius.K a z / (2 * π)) →
+          0 ≤ γ →
+            have μ := Measure.pi fun x => ν;
+            have W := Thermal.gibbsWeight γ Thermal.chordProduct ρ (Thermal.circlePotential ν ρ);
+            (μ.withDensity fun x => ENNReal.ofReal (W x / ∫ (y : Fin n → Circle), W y ∂μ)) =
+              Measure.map (Thermal.Mobius.shifts ⋯) (Thermal.ensemble ν Thermal.chordProduct γ (Thermal.angleCost n γ))
+'Thermal.Mobius.one_pushforward' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Thermal.Rational.gibbs_marginal : ∀ (ν : Measure Circle) [ν.IsHaarMeasure],
+  ν.real Set.univ = 2 * π →
+    ∀ {n : ℕ} {a : Fin n → ℂ},
+      (∀ (i : Fin n), ‖a i‖ < 1) →
+        have μ := Measure.pi fun x => ν;
+        have ρ := Thermal.Rational.profile a;
+        have W := Thermal.gibbsWeight 1 Thermal.chordProduct ρ (Thermal.circlePotential ν ρ);
+        Thermal.HasSummedMarginal μ ν (fun x => W x / ∫ (y : Fin n → Circle), W y ∂μ) ρ ∧
+          ∫ (x : Fin n → Circle), W x / ∫ (y : Fin n → Circle), W y ∂μ ∂μ = 1
+'Thermal.Rational.gibbs_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+@Thermal.profile_attains : ∀ {n : ℕ} {γ : ℝ} {ρ : Circle → ℝ},
+  0 < γ →
+    γ ≤ 1 ∨ n = 1 →
+      0 < n →
+        Measurable ρ →
+          (∀ (z : Circle), 0 ≤ ρ z) →
+            Thermal.Profiles Thermal.Cayley.angle n (min γ 1) ρ →
+              (have μ := Measure.pi fun x => Thermal.Cayley.angle;
+                have W :=
+                  Thermal.gibbsWeight (min γ 1) Thermal.chordProduct ρ (Thermal.circlePotential Thermal.Cayley.angle ρ);
+                Thermal.HasSummedMarginal μ Thermal.Cayley.angle (fun x => W x / ∫ (y : Fin n → Circle), W y ∂μ) ρ) →
+                (have μ := Measure.pi fun x => Thermal.Cayley.angle;
+                  have W :=
+                    Thermal.gibbsWeight (min γ 1) Thermal.chordProduct ρ
+                      (Thermal.circlePotential Thermal.Cayley.angle ρ);
+                  ∫ (x : Fin n → Circle), W x / ∫ (y : Fin n → Circle), W y ∂μ ∂μ = 1) →
+                  have μ := Measure.pi fun x => Thermal.Cayley.angle;
+                  have W :=
+                    Thermal.gibbsWeight (min γ 1) Thermal.chordProduct ρ
+                      (Thermal.circlePotential Thermal.Cayley.angle ρ);
+                  Thermal.AttainsBoth γ ρ fun x => W x / ∫ (y : Fin n → Circle), W y ∂μ
+'Thermal.profile_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Thermal.Stability.joint_eq_integral : ∀ (ν : Measure Circle) [ν.IsHaarMeasure] {n : ℕ} (γ : ℝ)
+  {P : (Fin n → Circle) → ℝ},
+  (∫ (x : Fin n → Circle), P x ∂Measure.pi fun x => ν) = 1 →
+    Integrable (fun x => P x * log (P x)) (Measure.pi fun x => ν) →
+      Integrable (fun x => P x * Thermal.pairSum x) (Measure.pi fun x => ν) →
+        have μ := Measure.pi fun x => ν;
+        have f := fun x => P x * log (P x / Thermal.Sharp.P n γ x);
+        Integrable f μ ∧ Thermal.Stability.joint ν γ P = ∫ (x : Fin n → Circle), f x ∂μ
+'Thermal.Stability.joint_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+@Thermal.Stability.mode_bound : ∀ {n : ℕ} {γ : ℝ} {ν : Measure Circle} [ν.IsHaarMeasure],
+  ν.real Set.univ = 2 * π →
+    0 < γ →
+      γ < 1 →
+        0 < n →
+          ∀ (k : ℕ),
+            ∃ C,
+              0 < C ∧
+                ∀ (P : (Fin n → Circle) → ℝ) (ρ : Circle → ℝ),
+                  Thermal.Stability.CircleData ν P ρ →
+                    Thermal.circleModes ν ρ 0 = 0 →
+                      ‖Thermal.circleModes ν ρ k‖ ^ 2 ≤ C * Thermal.Stability.deficit ν γ P ρ
+'Thermal.Stability.mode_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Thermal.Stability.energy_over_entropy : ∀ (ν : Measure Circle) [ν.IsHaarMeasure],
+  ν.real univ = 2 * π →
+    ∀ {n : ℕ},
+      0 < n →
+        ∀ {ρ : ℕ → Circle → ℝ},
+          (∀ (j : ℕ), Measurable (ρ j)) →
+            (∀ (j : ℕ) (x : Circle), 0 ≤ ρ j x) →
+              (∀ (j : ℕ), ∫ (x : Circle), ρ j x ∂ν = ↑n) →
+                (∀ (j : ℕ), Integrable (fun y => ρ j y * log (ρ j y)) ν) →
+                  ∀ {T : ℕ → ℝ},
+                    (∀ (j : ℕ), 0 < T j) →
+                      (∀ (j : ℕ), Thermal.Stability.marginal ν n (ρ j) ≤ T j) →
+                        (∀ (k : ℕ), Tendsto (fun j => Thermal.circleModes ν (ρ j) k) atTop (𝓝 0)) →
+                          (∀ (k : ℕ), Tendsto (fun j => Thermal.circleModes ν (ρ j) k / ↑√(T j)) atTop (𝓝 0)) →
+                            Tendsto (fun j => (∫ (x : Circle), ρ j x * Thermal.circlePotential ν (ρ j) x ∂ν) / T j)
+                              atTop (𝓝 0)
+'Thermal.Stability.energy_over_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Thermal.Stability.marginal_comparison_limit : ∀ (ν : Measure Circle) [ν.IsHaarMeasure],
+  ν.real univ = 2 * π →
+    ∀ {γ : ℝ},
+      0 ≤ γ →
+        ∀ {n : ℕ},
+          0 < n →
+            ∀ {ρ : ℕ → Circle → ℝ},
+              (∀ (j : ℕ), Measurable (ρ j)) →
+                (∀ (j : ℕ) (z : Circle), 0 ≤ ρ j z) →
+                  (∀ (j : ℕ), ∫ (z : Circle), ρ j z ∂ν = ↑n) →
+                    (∀ (j : ℕ), Integrable (fun y => ρ j y * log (ρ j y)) ν) →
+                      ∀ {T : ℕ → ℝ},
+                        (∀ (j : ℕ), Thermal.Stability.marginal ν n (ρ j) ≤ T j) →
+                          (∀ (k : ℕ), Tendsto (fun j => Thermal.circleModes ν (ρ j) k / ↑√(T j)) atTop (𝓝 0)) →
+                            Tendsto
+                              (fun j =>
+                                ((∫ (x : Fin n → Circle),
+                                      Thermal.Stability.comparison n γ (ρ j) x ∂Measure.pi fun x => ν) -
+                                    1) /
+                                  T j)
+                              atTop (𝓝 0)
+'Thermal.Stability.marginal_comparison_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+@Thermal.Stability.coercive : ∀ {n : ℕ} {γ : ℝ} {ν : Measure Circle} [ν.IsHaarMeasure],
+  ν.real Set.univ = 2 * π →
+    0 < γ →
+      γ < 1 →
+        0 < n →
+          ∃ c,
+            0 < c ∧
+              ∀ (P : (Fin n → Circle) → ℝ) (ρ : Circle → ℝ),
+                Thermal.Stability.CircleData ν P ρ →
+                  Thermal.circleModes ν ρ 0 = 0 →
+                    Thermal.Stability.deficit ν γ P ρ < c →
+                      c * Thermal.Stability.size ν γ P ρ ≤ Thermal.Stability.deficit ν γ P ρ
+'Thermal.Stability.coercive' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+@Thermal.Stability.centred : ∀ {n : ℕ} {γ : ℝ} {ν : Measure Circle} [ν.IsHaarMeasure],
+  ν.real Set.univ = 2 * π →
+    0 < γ →
+      γ < 1 →
+        0 < n →
+          ∃ c,
+            0 < c ∧
+              ∀ (P : (Fin n → Circle) → ℝ) (ρ : Circle → ℝ),
+                Thermal.Stability.CircleData ν P ρ →
+                  ∫ (z : Circle), ρ z • ↑z ∂ν = 0 →
+                    Thermal.Stability.deficit ν γ P ρ < c →
+                      c * (Thermal.Stability.joint ν γ P + Thermal.Stability.marginal ν n ρ) ≤
+                          Thermal.Stability.deficit ν γ P ρ ∧
+                        c * Thermal.Stability.joint ν γ P ≤ Thermal.Stability.deficit ν γ P ρ ∧
+                          Thermal.Stability.deficit ν γ P ρ ≤ Thermal.Stability.joint ν γ P ∧
+                            (∫ (x : Fin n → Circle), |P x - Thermal.Sharp.P n γ x| ∂Measure.pi fun x => ν) ≤
+                              √(2 * Thermal.Stability.deficit ν γ P ρ / c)
+'Thermal.Stability.centred' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+@Thermal.Stability.circle_stability : ∀ {n : ℕ} {γ : ℝ} {ν : Measure Circle} [ν.IsHaarMeasure],
+  ν.real Set.univ = 2 * π →
+    0 < γ →
+      γ < 1 →
+        0 < n →
+          ∃ c,
+            0 < c ∧
+              ∀ (P : (Fin n → Circle) → ℝ) (ρ : Circle → ℝ),
+                Thermal.Stability.CircleData ν P ρ →
+                  Thermal.Stability.deficit ν γ P ρ < c →
+                    ∃ a,
+                      ∃ (ha : ‖a‖ < 1),
+                        ∫ (z : Circle), Thermal.Mobius.movedDensity ha ρ z • ↑z ∂ν = 0 ∧
+                          c * Thermal.Stability.joint ν γ (Thermal.Mobius.movedJoint ha P) ≤
+                              Thermal.Stability.deficit ν γ P ρ ∧
+                            Thermal.Stability.deficit ν γ P ρ ≤
+                                Thermal.Stability.joint ν γ (Thermal.Mobius.movedJoint ha P) ∧
+                              (∫ (x : Fin n → Circle),
+                                  |P x - Thermal.Stability.reference ha γ x| ∂Measure.pi fun x => ν) ≤
+                                √(2 * Thermal.Stability.deficit ν γ P ρ / c)
+'Thermal.Stability.circle_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+@Thermal.Stability.line_stability : ∀ {n : ℕ} {γ : ℝ},
+  0 < γ →
+    γ < 1 →
+      0 < n →
+        ∃ c,
+          0 < c ∧
+            ∀ (P : (Fin n → ℝ) → ℝ) (ρ : ℝ → ℝ),
+              Thermal.Cayley.LineData P ρ →
+                Thermal.Stability.lineDeficit γ P ρ < c →
+                  ∃ a,
+                    ∃ (ha : ‖a‖ < 1),
+                      ∫ (z : Circle),
+                            Thermal.Mobius.movedDensity ha (Thermal.Cayley.density ρ) z • ↑z ∂Thermal.Cayley.angle =
+                          0 ∧
+                        c *
+                              Thermal.Stability.joint Thermal.Cayley.angle γ
+                                (Thermal.Mobius.movedJoint ha (Thermal.Cayley.joint P)) ≤
+                            Thermal.Stability.lineDeficit γ P ρ ∧
+                          Thermal.Stability.lineDeficit γ P ρ ≤
+                              Thermal.Stability.joint Thermal.Cayley.angle γ
+                                (Thermal.Mobius.movedJoint ha (Thermal.Cayley.joint P)) ∧
+                            (∫ (x : Fin n → ℝ),
+                                |P x -
+                                    Thermal.Cayley.det x *
+                                      Thermal.Stability.reference ha γ
+                                        (Thermal.Cayley.points x)| ∂Measure.pi fun x => volume) ≤
+                              √(2 * Thermal.Stability.lineDeficit γ P ρ / c)
+'Thermal.Stability.line_stability' depends on axioms: [propext, Classical.choice, Quot.sound]

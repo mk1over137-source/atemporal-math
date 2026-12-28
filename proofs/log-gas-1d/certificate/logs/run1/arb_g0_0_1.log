@@ -1,0 +1,24 @@
+BOX arb g0 dg+ 0x0.0p+0 0x1.999999999999ap-6 0x1.0000000000000p-4 0x1.999999999999ap-4 none accepted=40 splits=39 undecided=0 OK
+BOX arb g0 dg+ 0x1.999999999999ap-6 0x1.999999999999ap-5 0x1.0000000000000p-4 0x1.999999999999ap-4 none accepted=40 splits=39 undecided=0 OK
+BOX arb g0 dg+ 0x0.0p+0 0x1.999999999999ap-6 0x1.999999999999ap-4 0x1.999999999999ap-3 none accepted=36 splits=35 undecided=0 OK
+BOX arb g0 dg+ 0x1.999999999999ap-6 0x1.999999999999ap-5 0x1.999999999999ap-4 0x1.999999999999ap-3 none accepted=36 splits=35 undecided=0 OK
+BOX arb g0 dg+ 0x0.0p+0 0x1.999999999999ap-6 0x1.999999999999ap-3 0x1.3333333333333p-2 none accepted=12 splits=11 undecided=0 OK
+BOX arb g0 dg+ 0x1.999999999999ap-6 0x1.999999999999ap-5 0x1.999999999999ap-3 0x1.3333333333333p-2 none accepted=12 splits=11 undecided=0 OK
+BOX arb g0 dg+ 0x0.0p+0 0x1.999999999999ap-6 0x1.3333333333333p-2 0x1.999999999999ap-2 none accepted=8 splits=7 undecided=0 OK
+BOX arb g0 dg+ 0x1.999999999999ap-6 0x1.999999999999ap-5 0x1.3333333333333p-2 0x1.999999999999ap-2 none accepted=8 splits=7 undecided=0 OK
+BOX arb g0 dg+ 0x0.0p+0 0x1.999999999999ap-6 0x1.999999999999ap-2 0x1.0000000000000p-1 none accepted=4 splits=3 undecided=0 OK
+BOX arb g0 dg+ 0x1.999999999999ap-6 0x1.999999999999ap-5 0x1.999999999999ap-2 0x1.0000000000000p-1 none accepted=4 splits=3 undecided=0 OK
+BOX arb g0 dg+ 0x0.0p+0 0x1.999999999999ap-6 0x1.0000000000000p-1 0x1.3333333333333p-1 none accepted=4 splits=3 undecided=0 OK
+BOX arb g0 dg+ 0x1.999999999999ap-6 0x1.999999999999ap-5 0x1.0000000000000p-1 0x1.3333333333333p-1 none accepted=4 splits=3 undecided=0 OK
+BOX arb g0 dg+ 0x0.0p+0 0x1.999999999999ap-6 0x1.3333333333333p-1 0x1.6666666666666p-1 none accepted=4 splits=3 undecided=0 OK
+BOX arb g0 dg+ 0x1.999999999999ap-6 0x1.999999999999ap-5 0x1.3333333333333p-1 0x1.6666666666666p-1 none accepted=4 splits=3 undecided=0 OK
+BOX arb g0 dg+ 0x0.0p+0 0x1.999999999999ap-6 0x1.6666666666666p-1 0x1.999999999999ap-1 none accepted=4 splits=3 undecided=0 OK
+BOX arb g0 dg+ 0x1.999999999999ap-6 0x1.999999999999ap-5 0x1.6666666666666p-1 0x1.999999999999ap-1 none accepted=4 splits=3 undecided=0 OK
+BOX arb g0 dg+ 0x0.0p+0 0x1.999999999999ap-6 0x1.999999999999ap-1 0x1.ccccccccccccdp-1 none accepted=4 splits=3 undecided=0 OK
+BOX arb g0 dg+ 0x1.999999999999ap-6 0x1.999999999999ap-5 0x1.999999999999ap-1 0x1.ccccccccccccdp-1 none accepted=4 splits=3 undecided=0 OK
+BOX arb g0 dg+ 0x0.0p+0 0x1.999999999999ap-6 0x1.ccccccccccccdp-1 0x1.e666666666666p-1 none accepted=3 splits=2 undecided=0 OK
+BOX arb g0 dg+ 0x1.999999999999ap-6 0x1.999999999999ap-5 0x1.ccccccccccccdp-1 0x1.e666666666666p-1 none accepted=3 splits=2 undecided=0 OK
+BOX arb g0 dg+ 0x0.0p+0 0x1.999999999999ap-6 0x1.e666666666666p-1 0x1.f5c28f5c28f5cp-1 none accepted=3 splits=2 undecided=0 OK
+BOX arb g0 dg+ 0x1.999999999999ap-6 0x1.999999999999ap-5 0x1.e666666666666p-1 0x1.f5c28f5c28f5cp-1 none accepted=4 splits=3 undecided=0 OK
+END arb g0 0 1 boxes=22 nodes=468 undecided=0 seconds=31.4 OK
+EXIT 0

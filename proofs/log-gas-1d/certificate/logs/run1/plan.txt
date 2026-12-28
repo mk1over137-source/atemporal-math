@@ -1,0 +1,103 @@
+interval small0 0 1 bin/partA small0 dgyy+ 0 .06 0 .07 1 1 0 1
+interval smallmid 0 1 bin/partA smallmid yy .06 .94 0 .07 11 1 0 1
+interval small1 0 1 bin/partA small1 dgyy- .94 1 0 .07 2 1 0 1
+interval mid1 0 1 bin/partA mid1 val .06 .94 .07 .5 11 4 0 1
+interval mid2 0 1 bin/partA mid2 val .06 .94 .5 .98 11 4 0 1
+interval mid3 0 1 bin/partA mid3 val .65 .94 .98 .995 3 1 0 1
+interval g0 0 1 bin/partA g0 dg+ 0 .06 .07 .98 1 7 0 1
+interval g1 0 1 bin/partA g1 dg- .94 1 .07 .995 1 7 0 1
+interval top0 0 1 bin/partA top0 topv+ 0 .06 .98 1 1 1 0 1
+interval topmid 0 1 bin/partA topmid topv .06 .65 .98 1 6 1 0 1
+interval top1 0 1 bin/partA top1 topt .65 .94 .995 1 3 1 0 1
+interval top2 0 1 bin/partA top2 topt- .94 1 .995 1 2 1 0 1
+interval slack 0 1 bin/partA slack slack .1 .55 0 .3 5 3 0 1
+interval B_small0 0 1 bin/partB B_small0 B0small 0 .1 0 .3 2 1 0 1
+interval B_small1 0 1 bin/partB B_small1 B1small .1 .5 0 .3 4 1 0 1
+interval B_gbig1 0 1 bin/partB B_gbig1 B1gbig .5 .55 0 .3 1 1 0 1
+interval B_gbig0 0 1 bin/partB B_gbig0 B0gbig .55 1 0 .3 5 1 0 1
+interval B_gbig 0 1 bin/partB B_gbig B0gbig .5 1 .3 1 5 7 0 1
+interval B_closed 0 1 bin/partB B_closed B0closed 0 .5 .3 .8 5 5 0 1
+interval B_closed1 0 1 bin/partB B_closed1 B0closed 0 .5 .8 1 5 2 0 1
+interval B_R5 0 1 bin/partB B_R5 R5 .5 1 0 1 100 1 0 1
+interval B_final 0 1 bin/partB B_final final .1 .55 0 .3 9 6 0 1
+arb small0 0 1 python3 arb/run_slice.py small0 0 1
+arb smallmid 0 1 python3 arb/run_slice.py smallmid 0 1
+arb small1 0 1 python3 arb/run_slice.py small1 0 1
+arb int 0 35 python3 arb/run_slice.py int 0 35
+arb int 1 35 python3 arb/run_slice.py int 1 35
+arb int 2 35 python3 arb/run_slice.py int 2 35
+arb int 3 35 python3 arb/run_slice.py int 3 35
+arb int 4 35 python3 arb/run_slice.py int 4 35
+arb int 5 35 python3 arb/run_slice.py int 5 35
+arb int 6 35 python3 arb/run_slice.py int 6 35
+arb int 7 35 python3 arb/run_slice.py int 7 35
+arb int 8 35 python3 arb/run_slice.py int 8 35
+arb int 9 35 python3 arb/run_slice.py int 9 35
+arb int 10 35 python3 arb/run_slice.py int 10 35
+arb int 11 35 python3 arb/run_slice.py int 11 35
+arb int 12 35 python3 arb/run_slice.py int 12 35
+arb int 13 35 python3 arb/run_slice.py int 13 35
+arb int 14 35 python3 arb/run_slice.py int 14 35
+arb int 15 35 python3 arb/run_slice.py int 15 35
+arb int 16 35 python3 arb/run_slice.py int 16 35
+arb int 17 35 python3 arb/run_slice.py int 17 35
+arb int 18 35 python3 arb/run_slice.py int 18 35
+arb int 19 35 python3 arb/run_slice.py int 19 35
+arb int 20 35 python3 arb/run_slice.py int 20 35
+arb int 21 35 python3 arb/run_slice.py int 21 35
+arb int 22 35 python3 arb/run_slice.py int 22 35
+arb int 23 35 python3 arb/run_slice.py int 23 35
+arb int 24 35 python3 arb/run_slice.py int 24 35
+arb int 25 35 python3 arb/run_slice.py int 25 35
+arb int 26 35 python3 arb/run_slice.py int 26 35
+arb int 27 35 python3 arb/run_slice.py int 27 35
+arb int 28 35 python3 arb/run_slice.py int 28 35
+arb int 29 35 python3 arb/run_slice.py int 29 35
+arb int 30 35 python3 arb/run_slice.py int 30 35
+arb int 31 35 python3 arb/run_slice.py int 31 35
+arb int 32 35 python3 arb/run_slice.py int 32 35
+arb int 33 35 python3 arb/run_slice.py int 33 35
+arb int 34 35 python3 arb/run_slice.py int 34 35
+arb int2 0 4 python3 arb/run_slice.py int2 0 4
+arb int2 1 4 python3 arb/run_slice.py int2 1 4
+arb int2 2 4 python3 arb/run_slice.py int2 2 4
+arb int2 3 4 python3 arb/run_slice.py int2 3 4
+arb int3 0 1 python3 arb/run_slice.py int3 0 1
+arb g0 0 1 python3 arb/run_slice.py g0 0 1
+arb g1 0 7 python3 arb/run_slice.py g1 0 7
+arb g1 1 7 python3 arb/run_slice.py g1 1 7
+arb g1 2 7 python3 arb/run_slice.py g1 2 7
+arb g1 3 7 python3 arb/run_slice.py g1 3 7
+arb g1 4 7 python3 arb/run_slice.py g1 4 7
+arb g1 5 7 python3 arb/run_slice.py g1 5 7
+arb g1 6 7 python3 arb/run_slice.py g1 6 7
+arb g1b 0 2 python3 arb/run_slice.py g1b 0 2
+arb g1b 1 2 python3 arb/run_slice.py g1b 1 2
+arb y1a 0 1 python3 arb/run_slice.py y1a 0 1
+arb y1b 0 1 python3 arb/run_slice.py y1b 0 1
+arb y1c 0 12 python3 arb/run_slice.py y1c 0 12
+arb y1c 1 12 python3 arb/run_slice.py y1c 1 12
+arb y1c 2 12 python3 arb/run_slice.py y1c 2 12
+arb y1c 3 12 python3 arb/run_slice.py y1c 3 12
+arb y1c 4 12 python3 arb/run_slice.py y1c 4 12
+arb y1c 5 12 python3 arb/run_slice.py y1c 5 12
+arb y1c 6 12 python3 arb/run_slice.py y1c 6 12
+arb y1c 7 12 python3 arb/run_slice.py y1c 7 12
+arb y1c 8 12 python3 arb/run_slice.py y1c 8 12
+arb y1c 9 12 python3 arb/run_slice.py y1c 9 12
+arb y1c 10 12 python3 arb/run_slice.py y1c 10 12
+arb y1c 11 12 python3 arb/run_slice.py y1c 11 12
+arb y1d 0 4 python3 arb/run_slice.py y1d 0 4
+arb y1d 1 4 python3 arb/run_slice.py y1d 1 4
+arb y1d 2 4 python3 arb/run_slice.py y1d 2 4
+arb y1d 3 4 python3 arb/run_slice.py y1d 3 4
+arb slack 0 1 python3 arb/run_slice.py slack 0 1
+arb B_small0 0 1 python3 arb/run_slice.py B_small0 0 1
+arb B_small1 0 1 python3 arb/run_slice.py B_small1 0 1
+arb B_gbig1 0 1 python3 arb/run_slice.py B_gbig1 0 1
+arb B_gbig0 0 1 python3 arb/run_slice.py B_gbig0 0 1
+arb B_gbig 0 1 python3 arb/run_slice.py B_gbig 0 1
+arb B_closed 0 1 python3 arb/run_slice.py B_closed 0 1
+arb B_closed1 0 1 python3 arb/run_slice.py B_closed1 0 1
+arb B_R5 0 1 python3 arb/run_slice.py B_R5 0 1
+arb B_final 0 1 python3 arb/run_slice.py B_final 0 1

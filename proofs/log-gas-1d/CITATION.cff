@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite this software version when using the formal proofs or the programs."
+title: "Sharp Lieb–Oxford and free-energy bounds for the one-dimensional log gas: Lean 4 formalization and programs"
+type: software
+authors:
+  - family-names: "Kolli"
+    given-names: "Mohan"
+    orcid: "https://orcid.org/0009-0008-0270-2045"
+version: "1.0.0"
+date-released: "2026-12-27"
+license: Apache-2.0
+doi: 10.5281/zenodo.25693577
+keywords:
+  - Lean 4
+  - formal verification
+  - Lieb–Oxford inequality
+  - log gas
+  - circular beta ensemble
+  - free energy
+  - interval arithmetic

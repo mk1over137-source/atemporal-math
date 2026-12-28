@@ -1,0 +1,17 @@
+BOX interval slack slack 0x1.999999999999ap-4 0x1.851eb851eb852p-3 0x0p+0 0x1.9999999999999p-4 none accepted=15 splits=14 undecided=0 OK
+BOX interval slack slack 0x1.851eb851eb852p-3 0x1.1eb851eb851ecp-2 0x0p+0 0x1.9999999999999p-4 none accepted=9 splits=8 undecided=0 OK
+BOX interval slack slack 0x1.1eb851eb851ecp-2 0x1.7ae147ae147aep-2 0x0p+0 0x1.9999999999999p-4 none accepted=15 splits=14 undecided=0 OK
+BOX interval slack slack 0x1.7ae147ae147aep-2 0x1.d70a3d70a3d72p-2 0x0p+0 0x1.9999999999999p-4 none accepted=17 splits=16 undecided=0 OK
+BOX interval slack slack 0x1.d70a3d70a3d72p-2 0x1.199999999999ap-1 0x0p+0 0x1.9999999999999p-4 none accepted=32 splits=31 undecided=0 OK
+BOX interval slack slack 0x1.999999999999ap-4 0x1.851eb851eb852p-3 0x1.9999999999999p-4 0x1.9999999999999p-3 none accepted=11 splits=10 undecided=0 OK
+BOX interval slack slack 0x1.851eb851eb852p-3 0x1.1eb851eb851ecp-2 0x1.9999999999999p-4 0x1.9999999999999p-3 none accepted=8 splits=7 undecided=0 OK
+BOX interval slack slack 0x1.1eb851eb851ecp-2 0x1.7ae147ae147aep-2 0x1.9999999999999p-4 0x1.9999999999999p-3 none accepted=12 splits=11 undecided=0 OK
+BOX interval slack slack 0x1.7ae147ae147aep-2 0x1.d70a3d70a3d72p-2 0x1.9999999999999p-4 0x1.9999999999999p-3 none accepted=21 splits=20 undecided=0 OK
+BOX interval slack slack 0x1.d70a3d70a3d72p-2 0x1.199999999999ap-1 0x1.9999999999999p-4 0x1.9999999999999p-3 none accepted=42 splits=41 undecided=0 OK
+BOX interval slack slack 0x1.999999999999ap-4 0x1.851eb851eb852p-3 0x1.9999999999999p-3 0x1.3333333333333p-2 none accepted=9 splits=8 undecided=0 OK
+BOX interval slack slack 0x1.851eb851eb852p-3 0x1.1eb851eb851ecp-2 0x1.9999999999999p-3 0x1.3333333333333p-2 none accepted=8 splits=7 undecided=0 OK
+BOX interval slack slack 0x1.1eb851eb851ecp-2 0x1.7ae147ae147aep-2 0x1.9999999999999p-3 0x1.3333333333333p-2 none accepted=13 splits=12 undecided=0 OK
+BOX interval slack slack 0x1.7ae147ae147aep-2 0x1.d70a3d70a3d72p-2 0x1.9999999999999p-3 0x1.3333333333333p-2 none accepted=25 splits=24 undecided=0 OK
+BOX interval slack slack 0x1.d70a3d70a3d72p-2 0x1.199999999999ap-1 0x1.9999999999999p-3 0x1.3333333333333p-2 none accepted=76 splits=75 undecided=0 OK
+END interval slack 0 1 boxes=15 nodes=611 undecided=0 seconds=0.4 OK
+EXIT 0

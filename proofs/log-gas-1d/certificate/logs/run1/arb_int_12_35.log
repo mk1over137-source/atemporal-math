@@ -1,0 +1,8 @@
+BOX arb int val 0x1.4cccccccccccdp-1 0x1.6666666666666p-1 0x1.0000000000000p-4 0x1.999999999999ap-4 none accepted=228 splits=227 undecided=0 OK
+BOX arb int val 0x1.3333333333333p-1 0x1.4cccccccccccdp-1 0x1.3333333333333p-3 0x1.999999999999ap-3 none accepted=64 splits=63 undecided=0 OK
+BOX arb int val 0x1.199999999999ap-1 0x1.3333333333333p-1 0x1.3333333333333p-2 0x1.999999999999ap-2 none accepted=32 splits=31 undecided=0 OK
+BOX arb int val 0x1.fffffffffffffp-2 0x1.199999999999ap-1 0x1.0000000000000p-1 0x1.3333333333333p-1 none accepted=16 splits=15 undecided=0 OK
+BOX arb int val 0x1.cccccccccccccp-2 0x1.fffffffffffffp-2 0x1.6666666666666p-1 0x1.999999999999ap-1 none accepted=8 splits=7 undecided=0 OK
+BOX arb int val 0x1.9999999999998p-2 0x1.cccccccccccccp-2 0x1.b333333333333p-1 0x1.ccccccccccccdp-1 none accepted=4 splits=3 undecided=0 OK
+END arb int 12 35 boxes=6 nodes=698 undecided=0 seconds=17.4 OK
+EXIT 0
