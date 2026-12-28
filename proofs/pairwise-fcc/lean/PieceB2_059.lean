@@ -1,0 +1,13 @@
+-- Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+-- Apache License 2.0. See ../pinned/LICENSE and ../pinned/NOTICE.
+-- Adapted 27 December 2026 from @bigdog69-lab's generator output.
+-- Default resources and small table batches. Same data and conclusions.
+import RootB2
+
+namespace RingsCheck.GroupB2
+
+theorem p59_0 : safe 12 sphereTable cfg 0x24d8a4d4d02 :=
+  checked (by decide) validData 1 0x2042 (by decide +kernel)
+
+
+end RingsCheck.GroupB2

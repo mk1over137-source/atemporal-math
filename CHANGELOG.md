@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added the [pairwise FCC crystallization proof](proofs/pairwise-fcc/) with 645 Lean modules, provenance, verification instructions and a complete replay transcript. The files match the release `pairwise-fcc-v1.0.0`.
 - Added the Lean files and programs of the paper on the one-dimensional log gas in [proofs](proofs/log-gas-1d/). They are the same files as in the release `log-gas-1d-v1.0.0`. The benchmark is unchanged.
 - Added the Lean files and programs of the paper on the sharp constant for quantum state discrimination in [proofs](proofs/pairwise-errors/). They are the same files as in the release `pairwise-errors-v1.0.0`. The benchmark is unchanged.
 - Added the Lean files and programs of the paper on knotted tours in spatial complete graphs in [proofs](proofs/knotted-tours/). They are the same files as in the release `knotted-tours-v1.0.0`. The benchmark is unchanged.

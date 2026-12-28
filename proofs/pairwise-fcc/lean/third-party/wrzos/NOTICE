@@ -1,0 +1,31 @@
+kissing-number-lean
+Marek Wrzos
+https://github.com/Pendzoncymisio/kissing-number-lean/tree/2e403b0d1afe84f41a90cb77d926bc31666a8972
+
+Apache License, Version 2.0. Retain the accompanying LICENSE.
+
+Changes in the FCC adaptation on 27 December 2026
+
+FccKissingBasic.lean adapts KissingNumber/Basic.lean. It uses the module
+system, a revised introduction and default resource limits, and renames
+the degree-nine basis without changing its values.
+
+FccKissingCore.lean adapts KissingNumber/Musin.lean, principally lines
+45–469, 535–660 and 869–893. It replaces the two-point calculation by
+separately checked polynomial identities using the same coefficients.
+It corrects the distance, angle and example comments, drops the original settings
+and exports the reduction to the two final cap inequalities. Explanatory
+remarks inherited from upstream concerning sharpness or optimality of
+auxiliary polynomials and example configurations are not verified claims.
+In particular, an explicit four-point example is (±.8,0,.6), (0,±.8,.6)
+with pole (0,0,1). We rely only on the proved upper bound.
+
+The FccCap modules use Wrzos's polynomial majorant and exact hypotheses.
+For arities three and four the proof replaces the original certificates
+with bounds on two moments, an interpolation in their sum and exact
+univariate certificates. FccKissing assembles these proofs and
+FccWithKissing specializes the earlier FCC implication.
+
+Mathematical source for the method
+O. R. Musin, The kissing problem in three dimensions, Discrete and
+Computational Geometry 35 (2006), 375–384, arXiv:math/0410324.

@@ -1,0 +1,17 @@
+import Sobolev.DeGiorgi.SobolevSpace.WeakDerivatives
+import Sobolev.DeGiorgi.SobolevSpace.Witnesses
+import Sobolev.DeGiorgi.SobolevSpace.Approximation
+import Sobolev.DeGiorgi.SobolevSpace.PositivePartPrelude
+
+/- This file is derived from the Lean project DeGiorgi by S. Armstrong and J. Kempe
+(Apache License 2.0, see `Sobolev/DeGiorgi/NOTICE` and `LICENSE`).
+Modified for the rigidity project:
+* 2026-10-02 (port to Mathlib v4.34.1): module names `DeGiorgi.*` -> `Sobolev.DeGiorgi.*`.
+-/
+
+/-!
+# Chapter 02: Sobolev Infrastructure
+
+Public facade for the Sobolev weak-derivative, witness, and approximation
+layers.
+-/

@@ -1,0 +1,13 @@
+-- Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+-- Apache License 2.0. See ../pinned/LICENSE and ../pinned/NOTICE.
+-- Adapted 27 December 2026 from @bigdog69-lab's generator output.
+-- Default resources and small table batches. Same data and conclusions.
+import RootB4
+
+namespace RingsCheck.GroupB4
+
+theorem p60_0 : safe 12 sphereTable cfg 0x8a1d8a4d8a1d4d8a1d4d1d :=
+  checked (by decide) validData 20 0xee6b729b94dca1f73c31bf761bba3eed36f5bacddb6eeb6f49de52c25ddf6ebb75dbce2952358f7e9becdb56fb372dbce1ee59bbca09565dfa1f7dc31efa9294eaeb569ab4d5a3757c31a7569ab46eab36edb7adb56de8a90eadb55db76da76d28abdbb6b3b59daca2956fd5b1ca9db56d2b694f5ed2a3b4a2eb335983d5a6ab06dd666b307ab4d560db3da5475945da545e159757daaedbf6de83b4eda51759daca2ed3a2fd670d65d5f0c231edab529b6cd4a6a53768d6edd23b6adb53d3b743947b6cdb76d9b69db4a2acbb6ada51425d776bbb5ddaeed6514baee1ebb861aedba3b6e4edb9231af529aecd4a6a53569af4d7a252daedd23b6adb53d3af43947aecdbb6bbb6edb6a0eb3b59455ebd8e55eba93b668ebab5d5aea2976d51d75275d490975ddaee2b76bbb5ddaea284baee1ebb861d77275dc9aedba231bd297be7fbaff7 (by decide +kernel)
+
+
+end RingsCheck.GroupB4
