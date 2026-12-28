@@ -1,0 +1,15 @@
+Sharp Lieb–Oxford and free-energy bounds for the one-dimensional log gas: Lean 4 formalization and programs
+Version 1.0.0
+Copyright 2026 Mohan Kolli
+https://orcid.org/0009-0008-0270-2045
+
+Original software is distributed under the Apache License 2.0.
+The manuscript and its supplement are separate works.
+
+Lean, Mathlib, FLINT with Arb and python-flint are external dependencies with their own licenses.
+https://github.com/leanprover/lean4/tree/v4.37.1
+https://github.com/leanprover-community/mathlib4/tree/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+
+Anthropic's Claude generated the LogGas library, the script verify.sh,
+the interval programs and their tests. OpenAI Codex generated the Thermal
+library and its verification scripts. Mohan Kolli directed the work.

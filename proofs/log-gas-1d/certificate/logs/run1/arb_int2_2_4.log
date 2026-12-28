@@ -1,0 +1,15 @@
+BOX arb int2 val 0x1.3333333333333p-3 0x1.999999999999ap-3 0x1.dc28f5c28f5c3p-1 0x1.e666666666666p-1 none accepted=2 splits=1 undecided=0 OK
+BOX arb int2 val 0x1.6666666666666p-2 0x1.9999999999998p-2 0x1.dc28f5c28f5c3p-1 0x1.e666666666666p-1 none accepted=2 splits=1 undecided=0 OK
+BOX arb int2 val 0x1.199999999999ap-1 0x1.3333333333333p-1 0x1.dc28f5c28f5c3p-1 0x1.e666666666666p-1 none accepted=3 splits=2 undecided=0 OK
+BOX arb int2 val 0x1.7ffffffffffffp-1 0x1.9999999999999p-1 0x1.dc28f5c28f5c3p-1 0x1.e666666666666p-1 none accepted=8 splits=7 undecided=0 OK
+BOX arb int2 val 0x1.999999999999ap-5 0x1.999999999999ap-4 0x1.e666666666666p-1 0x1.f0a3d70a3d70ap-1 none accepted=4 splits=3 undecided=0 OK
+BOX arb int2 val 0x1.0000000000000p-2 0x1.3333333333333p-2 0x1.e666666666666p-1 0x1.f0a3d70a3d70ap-1 none accepted=2 splits=1 undecided=0 OK
+BOX arb int2 val 0x1.cccccccccccccp-2 0x1.fffffffffffffp-2 0x1.e666666666666p-1 0x1.f0a3d70a3d70ap-1 none accepted=2 splits=1 undecided=0 OK
+BOX arb int2 val 0x1.4cccccccccccdp-1 0x1.6666666666666p-1 0x1.e666666666666p-1 0x1.f0a3d70a3d70ap-1 none accepted=4 splits=3 undecided=0 OK
+BOX arb int2 val 0x1.b333333333333p-1 0x1.ccccccccccccdp-1 0x1.e666666666666p-1 0x1.f0a3d70a3d70ap-1 none accepted=22 splits=21 undecided=0 OK
+BOX arb int2 val 0x1.3333333333333p-3 0x1.999999999999ap-3 0x1.f0a3d70a3d70ap-1 0x1.f5c28f5c28f5cp-1 none accepted=2 splits=1 undecided=0 OK
+BOX arb int2 val 0x1.6666666666666p-2 0x1.9999999999998p-2 0x1.f0a3d70a3d70ap-1 0x1.f5c28f5c28f5cp-1 none accepted=2 splits=1 undecided=0 OK
+BOX arb int2 val 0x1.199999999999ap-1 0x1.3333333333333p-1 0x1.f0a3d70a3d70ap-1 0x1.f5c28f5c28f5cp-1 none accepted=2 splits=1 undecided=0 OK
+BOX arb int2 val 0x1.7ffffffffffffp-1 0x1.9999999999999p-1 0x1.f0a3d70a3d70ap-1 0x1.f5c28f5c28f5cp-1 none accepted=5 splits=4 undecided=0 OK
+END arb int2 2 4 boxes=13 nodes=107 undecided=0 seconds=24.6 OK
+EXIT 0

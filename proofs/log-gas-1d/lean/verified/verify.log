@@ -1,0 +1,8 @@
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release) 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+176 Lean sources, 0 separate inputs, 0 Q5 review candidates, 0 source violations.
+Build completed successfully (18837 jobs).
+Thermal 176 modules accepted by leanchecker
+LogGas 18 modules accepted by leanchecker
+1357 type and axiom checks passed across 175 source modules
+176 of 176 modules fully clean
+Verification passed for the sources in SOURCES.sha256

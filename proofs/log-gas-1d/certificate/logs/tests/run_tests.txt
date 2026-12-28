@@ -1,0 +1,71 @@
+
+--- interval.h: + - * / sqrt exp log contain the exact values
+operations 220001 flagged (overflow or division by zero) 1789 bad 0 largest relative width {'l': 2.1680347222993878e-14, 'e': 9.325165323178668e-12, 's': 6.133008642650934e-16, '2': 7.367880958774311e-15}
+
+--- enclosures of both programs contain 50-digit values
+seed 11 {'arbA': 330, 'arbTop': 165, 'intA': 330, 'both': 330, 'arbB': 165, 'skipped': 0} bad 0
+
+--- the same, other random numbers
+seed 12 {'arbA': 330, 'arbTop': 165, 'intA': 330, 'both': 330, 'arbB': 165, 'skipped': 0} bad 0
+
+--- false statements are not certified
+UNDECIDED 0.30009374999999994 0.3001 8.125000000000001e-05 8.750000000000001e-05 y
+G>0 on a box that touches y=0 (G=0 there)            Arb: not certified   interval: not certified
+UNDECIDED 0.0 7.8125e-06 0.40099218750000004 0.401 g
+G>0 on a box that touches g=0 (G=0 there)            Arb: not certified   interval: not certified
+UNDECIDED 0.9999921875 1.0 0.40099218750000004 0.401 g
+G>0 on a box that touches g=1 (G=0 there)            Arb: not certified   interval: not certified
+UNDECIDED 0.7999908447265626 0.8 0.499993896484375 0.5 g
+dG/dg>0 in the middle, where it changes sign         Arb: not certified   interval: not certified
+UNDECIDED 0.09999389648437501 0.1 0.499993896484375 0.5 y
+dG/dg<0 near g=0                                     Arb: not certified   interval: not certified
+UNDECIDED 0.0 7.8125e-06 0.0009921875 0.001 g
+G_yy>0 on a box that touches g=0                     Arb: not certified   interval: not certified
+UNDECIDED 0.9199902343749999 0.92 0.29999084472656246 0.3 y
+G_yy/2>(8/100)g(1-g) at g=.9 (false)                 Arb: not certified   interval: not certified
+UNDECIDED 0.354990234375 0.355 0.019990234375 0.02 y
+X<0 at g=.35, small y (false, X is about .02)        Arb: not certified   interval: not certified
+UNDECIDED 0.5 0.500009765625 9.765625e-05 0.000107421875 y
+X<0 on [.5,.55]x[0,.3], bound 0 instead of 1/10      Arb: not certified   interval: not certified
+test of false statements: OK
+
+--- damaged logs give FAILED
+nothing changed (must pass)                   PASSED  as expected
+a slice is missing                            FAILED  as expected
+a slice stopped early                         FAILED  as expected
+exit code 1                                   FAILED  as expected
+killed by the time limit                      FAILED  as expected
+a box is undecided                            FAILED  as expected
+incomplete tree                               FAILED  as expected
+a box line is deleted                         FAILED  as expected
+an end point moved by one ulp                 FAILED  as expected
+edge g=1 not reached                          FAILED  as expected
+region int removed from plan and logs         FAILED  as expected
+region small1 removed                         FAILED  as expected
+region slack removed                          FAILED  as expected
+region final removed                          FAILED  as expected
+R_5 removed                                   FAILED  as expected
+region B_closed removed                       FAILED  as expected
+one slice removed from plan and logs          FAILED  as expected
+yref missing                                  FAILED  as expected
+yref above the region                         FAILED  as expected
+a wrong kind                                  FAILED  as expected
+one program missing                           FAILED  as expected
+empty log                                     FAILED  as expected
+a warning in a log                            FAILED  as expected
+checker test: OK
+
+--- second program without optimisation
+all regions certified, same boxes as in the log
+
+--- second program with another compiler
+all regions certified, same boxes as in the log
+
+--- second program with a 400 times larger rounding margin
+all regions certified, same boxes as in the log
+
+TESTS OK
+
+real	5m56.447s
+user	5m53.505s
+sys	0m1.305s

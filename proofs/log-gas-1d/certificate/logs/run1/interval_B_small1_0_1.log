@@ -1,0 +1,6 @@
+BOX interval B_small1 B1small 0x1.999999999999ap-4 0x1.999999999999ap-3 0x0p+0 0x1.3333333333333p-2 none accepted=32 splits=31 undecided=0 OK
+BOX interval B_small1 B1small 0x1.999999999999ap-3 0x1.3333333333334p-2 0x0p+0 0x1.3333333333333p-2 none accepted=44 splits=43 undecided=0 OK
+BOX interval B_small1 B1small 0x1.3333333333334p-2 0x1.999999999999ap-2 0x0p+0 0x1.3333333333333p-2 none accepted=95 splits=94 undecided=0 OK
+BOX interval B_small1 B1small 0x1.999999999999ap-2 0x1p-1 0x0p+0 0x1.3333333333333p-2 none accepted=146 splits=145 undecided=0 OK
+END interval B_small1 0 1 boxes=4 nodes=630 undecided=0 seconds=0.0 OK
+EXIT 0

@@ -1,0 +1,11 @@
+BOX arb B_gbig0 B0gbig 0x1.199999999999ap-1 0x1.3333333333334p-1 0x0.0p+0 0x1.3333333333333p-2 none accepted=190 splits=189 undecided=0 OK
+BOX arb B_gbig0 B0gbig 0x1.3333333333334p-1 0x1.4cccccccccccdp-1 0x0.0p+0 0x1.3333333333333p-2 none accepted=110 splits=109 undecided=0 OK
+BOX arb B_gbig0 B0gbig 0x1.4cccccccccccdp-1 0x1.6666666666667p-1 0x0.0p+0 0x1.3333333333333p-2 none accepted=80 splits=79 undecided=0 OK
+BOX arb B_gbig0 B0gbig 0x1.6666666666667p-1 0x1.8000000000000p-1 0x0.0p+0 0x1.3333333333333p-2 none accepted=59 splits=58 undecided=0 OK
+BOX arb B_gbig0 B0gbig 0x1.8000000000000p-1 0x1.999999999999ap-1 0x0.0p+0 0x1.3333333333333p-2 none accepted=50 splits=49 undecided=0 OK
+BOX arb B_gbig0 B0gbig 0x1.999999999999ap-1 0x1.b333333333334p-1 0x0.0p+0 0x1.3333333333333p-2 none accepted=41 splits=40 undecided=0 OK
+BOX arb B_gbig0 B0gbig 0x1.b333333333334p-1 0x1.cccccccccccccp-1 0x0.0p+0 0x1.3333333333333p-2 none accepted=36 splits=35 undecided=0 OK
+BOX arb B_gbig0 B0gbig 0x1.cccccccccccccp-1 0x1.e666666666666p-1 0x0.0p+0 0x1.3333333333333p-2 none accepted=28 splits=27 undecided=0 OK
+BOX arb B_gbig0 B0gbig 0x1.e666666666666p-1 0x1.0000000000000p+0 0x0.0p+0 0x1.3333333333333p-2 none accepted=22 splits=21 undecided=0 OK
+END arb B_gbig0 0 1 boxes=9 nodes=1223 undecided=0 seconds=0.7 OK
+EXIT 0

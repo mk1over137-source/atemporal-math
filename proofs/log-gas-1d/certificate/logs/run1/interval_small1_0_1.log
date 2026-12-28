@@ -1,0 +1,4 @@
+BOX interval small1 dgyy- 0x1.e147ae147ae14p-1 0x1.f0a3d70a3d70ap-1 0x0p+0 0x1.1eb851eb851ecp-4 none accepted=93 splits=92 undecided=0 OK
+BOX interval small1 dgyy- 0x1.f0a3d70a3d70ap-1 0x1p+0 0x0p+0 0x1.1eb851eb851ecp-4 none accepted=117 splits=116 undecided=0 OK
+END interval small1 0 1 boxes=2 nodes=418 undecided=0 seconds=0.5 OK
+EXIT 0

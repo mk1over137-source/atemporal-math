@@ -1,0 +1,9 @@
+BOX interval g1 dg- 0x1.e147ae147ae14p-1 0x1p+0 0x1.1eb851eb851ecp-4 0x1.9dfd130463797p-3 none accepted=666 splits=665 undecided=0 OK
+BOX interval g1 dg- 0x1.e147ae147ae14p-1 0x1p+0 0x1.9dfd130463797p-3 0x1.564efe898231cp-2 none accepted=337 splits=336 undecided=0 OK
+BOX interval g1 dg- 0x1.e147ae147ae14p-1 0x1p+0 0x1.564efe898231cp-2 0x1.dd9f7390d2a6dp-2 none accepted=253 splits=252 undecided=0 OK
+BOX interval g1 dg- 0x1.e147ae147ae14p-1 0x1p+0 0x1.dd9f7390d2a6dp-2 0x1.3277f44c118dep-1 none accepted=214 splits=213 undecided=0 OK
+BOX interval g1 dg- 0x1.e147ae147ae14p-1 0x1p+0 0x1.3277f44c118dep-1 0x1.76202ecfb9c86p-1 none accepted=192 splits=191 undecided=0 OK
+BOX interval g1 dg- 0x1.e147ae147ae14p-1 0x1p+0 0x1.76202ecfb9c86p-1 0x1.b9c869536203p-1 none accepted=192 splits=191 undecided=0 OK
+BOX interval g1 dg- 0x1.e147ae147ae14p-1 0x1p+0 0x1.b9c869536203p-1 0x1.fd70a3d70a3d7p-1 none accepted=194 splits=193 undecided=0 OK
+END interval g1 0 1 boxes=7 nodes=4089 undecided=0 seconds=1.6 OK
+EXIT 0
