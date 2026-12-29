@@ -13,7 +13,11 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "sources" / "manifest.json"
-MANIFESTS = (MANIFEST, MANIFEST.parent / "2026-12-20" / "manifest.json")
+MANIFESTS = (
+    MANIFEST,
+    MANIFEST.parent / "2026-12-20" / "manifest.json",
+    MANIFEST.parent / "2026-12-29" / "manifest.json",
+)
 CACHE = ROOT / ".cache" / "sources"
 KINDS = ("archive", "revision", "statement", "paper", "registry")
 TREE = re.compile(r"https://github\.com/([\w-]+/[\w.-]+)/tree/([0-9a-f]{40})", re.ASCII)

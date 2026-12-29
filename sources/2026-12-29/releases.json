@@ -1,0 +1,2465 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-29",
+  "papers": {
+    "artin": {
+      "title": "Artin holomorphy and positive interpolation",
+      "date": "2026-12-25",
+      "provider": "OpenAI",
+      "evidence": "Manuscript",
+      "source": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/paper.pdf",
+      "scope": "The paper proposes an argument for Artin holomorphy and RH for finite-image representations. Its interpolation result matches derivatives at zeros while imposing positivity and one-sided support. The interpolation theorem treats finite Galois extensions of ℚ. The guide gives no dedicated comparison target for this statement.",
+      "project": "openai-387",
+      "authors": [
+        "OpenAI"
+      ],
+      "pages": 34,
+      "license": "Apache-2.0",
+      "pdf": {
+        "url": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/paper.pdf",
+        "bytes": 604810,
+        "sha256": "3e1c369c635ffd3428b690c7afb231ba6f17d754a9d49a4ccdcbccd12d303d99"
+      },
+      "tex": {
+        "url": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/build/main.tex",
+        "bytes": 131875,
+        "sha256": "f4d02dab3453c2117a96893d53a7611135639bfeb517d52cd08cc77df62c273f"
+      },
+      "targets": []
+    },
+    "sac-i": {
+      "title": "Synthetic arithmetic cohomology I. Construction and Riemann–Roch",
+      "date": "2026-12-25",
+      "provider": "OpenAI",
+      "evidence": "Manuscript",
+      "source": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/paper.pdf",
+      "scope": "Part I constructs synthetic arithmetic cohomology. A Riemann–Roch identity relates the lengths of cohomology groups to sums over zeros. The reconstruction argument invokes the companion Artin paper. No individual target in the guide certifies all of Part I.",
+      "project": "openai-387",
+      "authors": [
+        "OpenAI"
+      ],
+      "pages": 441,
+      "license": "Apache-2.0",
+      "pdf": {
+        "url": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/paper.pdf",
+        "bytes": 2860743,
+        "sha256": "21323c3f3258581e5b81f430eeedfbe57edfb272678686cc890a12df74741ac7"
+      },
+      "tex": {
+        "url": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex",
+        "bytes": 1781985,
+        "sha256": "4451ae992822dce548aab3df5862002a4883bafec0f4478838a4e368aac8f36f"
+      },
+      "targets": []
+    },
+    "sac-ii": {
+      "title": "Synthetic arithmetic cohomology II. Comparison to Galois cohomology",
+      "date": "2026-12-25",
+      "provider": "OpenAI",
+      "evidence": "Manuscript",
+      "source": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/paper.pdf",
+      "scope": "Part II compares localization diagrams and applies Selmer groups to a finite test for spanning the Mordell–Weil group over ℚ. The test requires exact quotient lengths. A finite string of increases is inconclusive. Rational spanning can leave a nontrivial lattice index. The guide lists no separate target for Theorem 52.21.",
+      "project": "openai-387",
+      "authors": [
+        "OpenAI"
+      ],
+      "pages": 546,
+      "license": "Apache-2.0",
+      "pdf": {
+        "url": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/paper.pdf",
+        "bytes": 3409581,
+        "sha256": "6b16b23b1b0b6a2754e4a0d36f05fbaa5a86b98e646d6eafcab4006a206b5fc7"
+      },
+      "tex": {
+        "url": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/build/main.tex",
+        "bytes": 2184474,
+        "sha256": "1365ce044c69c6e21c1a6bf1f04b5b98850cac75a5b281a5fb5262a23d38b27a"
+      },
+      "targets": []
+    },
+    "sac-iii": {
+      "title": "Synthetic arithmetic cohomology III. Periods, heights and regulators",
+      "date": "2026-12-25",
+      "provider": "OpenAI",
+      "evidence": "Manuscript",
+      "source": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026/paper.pdf",
+      "scope": "Part III connects periods, heights and regulators to relative arithmetic volumes via determinants at the real and finite places. Theorem 1.1 compares products over ℚ of equal rank that are geometrically isogenous. A single arbitrary curve needs additional input for an absolute value.",
+      "project": "openai-387",
+      "authors": [
+        "OpenAI"
+      ],
+      "pages": 641,
+      "license": "Apache-2.0",
+      "pdf": {
+        "url": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026/paper.pdf",
+        "bytes": 3903783,
+        "sha256": "7aafcdcb865bf740f43ac0350369b9ae04b6d8720c0a382fa5f5ffc1e0a05aad"
+      },
+      "tex": {
+        "url": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026/build/main.tex",
+        "bytes": 2638060,
+        "sha256": "48befb921e0e809fb6eb6ee05bafb896bf20847ce1a5fceab903a799ed10f9b3"
+      },
+      "targets": []
+    },
+    "strong-bsd": {
+      "title": "The strong Birch and Swinnerton-Dyer conjecture for elliptic curves over ℚ",
+      "date": "2026-12-25",
+      "provider": "OpenAI",
+      "evidence": "Manuscript",
+      "source": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/paper.pdf",
+      "scope": "The strong BSD paper claims the leading Taylor coefficient for every elliptic curve over ℚ. It uses the December 19 rank and finiteness results. The period includes every real component. The height pairing for 2[0] uses an integral basis modulo torsion. StrongBSD supplies finite generation. FCStrongBSD assumes it for rational points. The separate elliptic RH target gives a sign in {±1} without identifying its value or covering higher symmetric powers. The conjugate eigenform comparison concerns analytic ranks of weight-two forms.",
+      "project": "openai-387",
+      "authors": [
+        "OpenAI"
+      ],
+      "pages": 192,
+      "license": "Apache-2.0",
+      "pdf": {
+        "url": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/paper.pdf",
+        "bytes": 1551508,
+        "sha256": "c63f7ec6b9640ba064c35c20f07a91d25abeb2c61378a792e7b7571e34164a30"
+      },
+      "tex": {
+        "url": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/build/main.tex",
+        "bytes": 792292,
+        "sha256": "aed04b659489a61b29f60468dd783f064006a3be8a8d4d2bfd4723ada09a34dd"
+      },
+      "targets": [
+        "StrongBSD",
+        "FCStrongBSD",
+        "EllipticCurveRiemannHypothesis",
+        "ConjugateEigenformRanks"
+      ]
+    },
+    "sac-iv": {
+      "title": "Synthetic arithmetic cohomology IV. L-functions of abelian varieties",
+      "date": "2026-12-25",
+      "provider": "OpenAI",
+      "evidence": "Manuscript",
+      "source": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026/paper.pdf",
+      "scope": "Part IV studies continuation along paths towards the center. It claims the rank as the order and determines the magnitude of the leading coefficient on each branch under consideration. The general sign argument relies on a zero-free continuation in a separate paper. A branchwise magnitude alone leaves a choice of phase.",
+      "project": "openai-387",
+      "authors": [
+        "OpenAI"
+      ],
+      "pages": 315,
+      "license": "Apache-2.0",
+      "pdf": {
+        "url": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026/paper.pdf",
+        "bytes": 2344925,
+        "sha256": "17902720d960885cfbbc030cdcfc591b33c1ad3f1a65ef50dca17a8475caadb6"
+      },
+      "tex": {
+        "url": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026/build/main.tex",
+        "bytes": 1257120,
+        "sha256": "b16e68addb25aa6f264e064f3fcb8b9ae0110fb1ffc1ad444e615012be8e8d88"
+      },
+      "targets": []
+    },
+    "number-field-bsd": {
+      "title": "The Birch and Swinnerton-Dyer conjecture for abelian varieties over number fields",
+      "date": "2026-12-25",
+      "provider": "OpenAI",
+      "evidence": "Manuscript",
+      "source": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/paper.pdf",
+      "scope": "The authors claim the strong BSD formula for abelian varieties over number fields. The positive coefficient involves the period, regulator, Tate–Shafarevich group, Tamagawa factors and torsion orders for the variety and its dual. The stated continuation covers Re(s) > 1 and a neighborhood of 1. The Sato–Tate and monodromy comparison targets have their own hypotheses. Equidistribution over primes for a fixed variety cannot by itself establish correlations across a family of curves.",
+      "project": "openai-387",
+      "authors": [
+        "OpenAI"
+      ],
+      "pages": 99,
+      "license": "Apache-2.0",
+      "pdf": {
+        "url": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/paper.pdf",
+        "bytes": 1075386,
+        "sha256": "b761ec6c8cb361117e186a701ca1816325b7d13f9411d490afa85f0268181311"
+      },
+      "tex": {
+        "url": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/build/main.tex",
+        "bytes": 405285,
+        "sha256": "a662cbbd56ad64324d16bd596c1aefd145dbedad208b189cec1fde0b36736ee4"
+      },
+      "targets": [
+        "NumberFieldBSD",
+        "AbelianVarietyLFunctionNonvanishing",
+        "SatoTate",
+        "MonodromyIndependence"
+      ]
+    },
+    "artin-twists": {
+      "title": "Artin twists and the equivariant Birch and Swinnerton-Dyer conjecture",
+      "date": "2026-12-25",
+      "provider": "OpenAI",
+      "evidence": "Manuscript",
+      "source": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/paper.pdf",
+      "scope": "The equivariant paper relates central orders of Artin twists to representation multiplicities. It also discusses prescribed p-primary Tate–Shafarevich groups and a cyclotomic length formula. EquivariantBSDRank gives the order only. The paper leaves the general phase open. PrescribedSha allows an abelian variety chosen for the group. The Kato comparison excludes primes containing 2 and identification with the original classes requires work outside Lean.",
+      "project": "openai-387",
+      "authors": [
+        "OpenAI"
+      ],
+      "pages": 210,
+      "license": "Apache-2.0",
+      "pdf": {
+        "url": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/paper.pdf",
+        "bytes": 1795474,
+        "sha256": "f0d6e32c0660d6b2723ce2e2db02dc5d00b71ce5018c33767a3fd34531c0ed97"
+      },
+      "tex": {
+        "url": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/build/main.tex",
+        "bytes": 877649,
+        "sha256": "889a1afc9872aa783b6d3a0b364709e44f27f34dfe6f414ed85879bacedcd347"
+      },
+      "targets": [
+        "EquivariantBSDRank",
+        "PrescribedSha",
+        "KatoMainConjecture"
+      ]
+    },
+    "sha-correction": {
+      "title": "Correction to Proposition 18.3 · Finiteness of Tate–Shafarevich groups of abelian varieties over number fields",
+      "date": "2026-12-25",
+      "provider": "OpenAI",
+      "evidence": "Corrected edition",
+      "source": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf",
+      "scope": "The December 25 correction changes the query count in the proof of Proposition 18.3 of the December 19 finiteness paper. The theorem statement is unchanged. Only the station list receives the moderateness bound at S. The logarithm of the generator count fits the Mid budget. The input bound per added operation is at High. The old edition remains available.",
+      "project": "openai-387",
+      "authors": [
+        "OpenAI"
+      ],
+      "pages": 606,
+      "license": "Apache-2.0",
+      "pdf": {
+        "url": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf",
+        "bytes": 3337746,
+        "sha256": "c974e7961c3599d06bff4dc3f678e13b8e0edfd7b1917304dd6587dad2268852"
+      },
+      "tex": {
+        "url": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/build/main.tex",
+        "bytes": 2450902,
+        "sha256": "967198eb8db8fb800745d8d26c255756c6c6dc9e2b500753aba9bf1a8891552e"
+      },
+      "targets": []
+    },
+    "hex-2612-06332v1": {
+      "title": "Most monic hyperelliptic curves are absolutely pointless",
+      "date": "2026-12-23",
+      "provider": "Ashvin A. Swaminathan",
+      "evidence": "Preprint",
+      "source": "https://hexagonmath.org/2612.06332v1",
+      "scope": "Swaminathan reports that for most monic hyperelliptic curves over the rationals at large genus, low-degree points up to a genus-dependent threshold come only from infinity or specified double-cover fibres.",
+      "authors": [
+        "Ashvin A. Swaminathan"
+      ],
+      "license": "CC BY 4.0",
+      "pdf": {
+        "url": "https://hexagonmath.org/pdf/2612.06332v1",
+        "bytes": 635286,
+        "sha256": "3c30d05afe452dd0369aefb4f8199a23825654ef88c8c423390195a33801d57e"
+      },
+      "companion": null
+    },
+    "hex-2612-06642v2": {
+      "title": "Lenstra's sieve for finite flat algebras and divisors",
+      "date": "2026-12-23",
+      "provider": "Ashvin A. Swaminathan",
+      "evidence": "Preprint",
+      "source": "https://hexagonmath.org/2612.06642v2",
+      "scope": "Swaminathan uses reduction modulo the square of the maximal ideal to detect regularity in finite flat algebras over a discrete valuation ring and derives density formulas for certain families of lifts.",
+      "authors": [
+        "Ashvin A. Swaminathan"
+      ],
+      "license": "CC BY 4.0",
+      "pdf": {
+        "url": "https://hexagonmath.org/pdf/2612.06642v2",
+        "bytes": 731541,
+        "sha256": "62ea527cec8e10704df0e5dcb00447e5284eca8a52e04eff3cc272af92d537d3"
+      },
+      "companion": null
+    },
+    "hex-2612-07055v1": {
+      "title": "The second moment of 2-torsion in class groups of cubic fields",
+      "date": "2026-12-24",
+      "provider": "Manjul Bhargava, Arul Shankar, Ashvin Swaminathan",
+      "evidence": "Preprint",
+      "source": "https://hexagonmath.org/2612.07055v1",
+      "scope": "The authors report second moments of class-group 2-torsion in cubic fields ordered by absolute discriminant, using a rational-point case of Vojta’s height inequality.",
+      "authors": [
+        "Manjul Bhargava",
+        "Arul Shankar",
+        "Ashvin Swaminathan"
+      ],
+      "license": "CC BY 4.0",
+      "pdf": {
+        "url": "https://hexagonmath.org/pdf/2612.07055v1",
+        "bytes": 741740,
+        "sha256": "3651ab52ba87b394fc113a0f2b953a052e84a1e6ae96eb523e757619a894a55a"
+      },
+      "companion": null
+    },
+    "hex-2612-07644v1": {
+      "title": "Permutations destroying arithmetic progressions in finite abelian groups",
+      "date": "2026-12-25",
+      "provider": "Axiom Math",
+      "evidence": "Preprint",
+      "source": "https://hexagonmath.org/2612.07644v1",
+      "scope": "Axiom gives a criterion in terms of 2-torsion for even-order finite abelian groups to admit permutations destroying all nontrivial three-term progressions, with finite checks supplied separately.",
+      "authors": [
+        "Axiom Math"
+      ],
+      "license": "CC BY 4.0",
+      "pdf": {
+        "url": "https://hexagonmath.org/pdf/2612.07644v1",
+        "bytes": 876536,
+        "sha256": "7d6b157ab19ce88a56afb68b8fcb37f1fe529ef1d9a7c9bc61d98860e0aab769"
+      },
+      "companion": "https://github.com/AxiomMath/progression-destroying-permutations/tree/4674e8bdceebe0fdc22133a78465ca63f34730a7"
+    },
+    "hex-2612-07688v1": {
+      "title": "Cyclotomic orthomorphisms and the spectrum of maximally nonassociative quasigroups",
+      "date": "2026-12-25",
+      "provider": "Axiom Math",
+      "evidence": "Preprint",
+      "source": "https://hexagonmath.org/2612.07688v1",
+      "scope": "The paper claims maximally nonassociative quasigroups exist at every order above 77, leaving thirteen possible exceptions among orders of at least nine and supplying programs for finite cases.",
+      "authors": [
+        "Axiom Math"
+      ],
+      "license": "CC BY 4.0",
+      "pdf": {
+        "url": "https://hexagonmath.org/pdf/2612.07688v1",
+        "bytes": 522502,
+        "sha256": "a206f97c649e313350addf479c46acf9fe2cfdf61736e4034fe716cbdd2db13e"
+      },
+      "companion": "https://github.com/AxiomMath/progression-destroying-permutations/tree/4674e8bdceebe0fdc22133a78465ca63f34730a7"
+    },
+    "hex-2612-07689v1": {
+      "title": "The achromatic number of cubic residue graphs",
+      "date": "2026-12-25",
+      "provider": "Axiom Math",
+      "evidence": "Preprint",
+      "source": "https://hexagonmath.org/2612.07689v1",
+      "scope": "The paper claims counterexamples to Timmons’ conjectured achromatic number for cubic residue graphs on an infinite family of square-order finite fields.",
+      "authors": [
+        "Axiom Math"
+      ],
+      "license": "CC BY 4.0",
+      "pdf": {
+        "url": "https://hexagonmath.org/pdf/2612.07689v1",
+        "bytes": 452944,
+        "sha256": "84a62a26617e96e05738fa50506ccbb10961d2b76b69eb8b72cb7d0d295f3795"
+      },
+      "companion": null
+    },
+    "hex-2612-08564v1": {
+      "title": "The second moment of $2$-torsion in class groups of $n$-monogenized cubic fields",
+      "date": "2026-12-26",
+      "provider": "Manjul Bhargava, Arul Shankar, Ashvin A. Swaminathan",
+      "evidence": "Preprint",
+      "source": "https://hexagonmath.org/2612.08564v1",
+      "scope": "The authors report second moments of class-group 2-torsion for n-monogenized cubic fields under two orderings, with a correction factor depending on the prime divisors of n.",
+      "authors": [
+        "Manjul Bhargava",
+        "Arul Shankar",
+        "Ashvin A. Swaminathan"
+      ],
+      "license": "CC BY 4.0",
+      "pdf": {
+        "url": "https://hexagonmath.org/pdf/2612.08564v1",
+        "bytes": 853788,
+        "sha256": "cb7baa53a58e02209d80e3f91be5137bc7dd474296b2590c339294a1886cdc61"
+      },
+      "companion": null
+    },
+    "hex-2612-08636v2": {
+      "title": "Models, twists, and Frobenius distributions over finite fields",
+      "date": "2026-12-26",
+      "provider": "Axiom Math",
+      "evidence": "Preprint",
+      "source": "https://hexagonmath.org/2612.08636v2",
+      "scope": "The paper compares two ways to average rational-point counts across twists over finite fields and finds distinct limiting distributions for quartic del Pezzo surfaces.",
+      "authors": [
+        "Axiom Math"
+      ],
+      "license": "CC BY 4.0",
+      "pdf": {
+        "url": "https://hexagonmath.org/pdf/2612.08636v2",
+        "bytes": 539860,
+        "sha256": "86b3933f355344d0f2717a4177f67fa00e81ab9a384a6afbe6de89f3291f895d"
+      },
+      "companion": null
+    },
+    "hex-2612-09885v1": {
+      "title": "Limits of diagonal tensors on genus-one curves and finite generation",
+      "date": "2026-12-28",
+      "provider": "Axiom Math",
+      "evidence": "Preprint",
+      "source": "https://hexagonmath.org/2612.09885v1",
+      "scope": "The paper exhibits smoothings of genus-one curves whose limiting section rings fail finite generation and gives a criterion involving torsion and descent of sections.",
+      "authors": [
+        "Axiom Math"
+      ],
+      "license": "CC BY 4.0",
+      "pdf": {
+        "url": "https://hexagonmath.org/pdf/2612.09885v1",
+        "bytes": 853823,
+        "sha256": "d868e1cbea10d08a15c4639b95bdf4f5b99b0e5ae02bcb946e377bb28a08b3b7"
+      },
+      "companion": null
+    },
+    "hex-2612-10975v1": {
+      "title": "Logarithmic Taylor coefficients and ramification groups",
+      "date": "2026-12-29",
+      "provider": "Axiom Math",
+      "evidence": "Preprint",
+      "source": "https://hexagonmath.org/2612.10975v1",
+      "scope": "The paper characterizes fixed fields of upper ramification groups via Taylor coefficients for totally ramified Galois extensions of prime-power degree in equal characteristic.",
+      "authors": [
+        "Axiom Math"
+      ],
+      "license": "CC BY 4.0",
+      "pdf": {
+        "url": "https://hexagonmath.org/pdf/2612.10975v1",
+        "bytes": 371846,
+        "sha256": "860c69b1a799ce7d794e64135771161be0207cae961322d8a289238f6a8b78cd"
+      },
+      "companion": null
+    },
+    "hex-2612-10984v1": {
+      "title": "Deciding finiteness of point classes of curve correspondences",
+      "date": "2026-12-29",
+      "provider": "Axiom Math",
+      "evidence": "Preprint",
+      "source": "https://hexagonmath.org/2612.10984v1",
+      "scope": "The paper reports a decision procedure for uniform boundedness of point classes generated by finitely many separable correspondences of projective curves over a finitely generated field.",
+      "authors": [
+        "Axiom Math"
+      ],
+      "license": "CC BY 4.0",
+      "pdf": {
+        "url": "https://hexagonmath.org/pdf/2612.10984v1",
+        "bytes": 608523,
+        "sha256": "06adb91d3367a7d6fe1bc7437502d6be6607d02c94045552923fb6ae02a853f4"
+      },
+      "companion": null
+    },
+    "hex-2612-10987v1": {
+      "title": "Higher ramification and the least genus of one-point covers",
+      "date": "2026-12-29",
+      "provider": "Axiom Math",
+      "evidence": "Preprint",
+      "source": "https://hexagonmath.org/2612.10987v1",
+      "scope": "Under a representation hypothesis the paper bounds higher ramification for one-point covers with p-group inertia and describes least-genus results for selected group families.",
+      "authors": [
+        "Axiom Math"
+      ],
+      "license": "CC BY 4.0",
+      "pdf": {
+        "url": "https://hexagonmath.org/pdf/2612.10987v1",
+        "bytes": 360881,
+        "sha256": "c2e358ed05e9c3ea09ecd635da0e90e27a4c9762509938d18952d0fb032d8f20"
+      },
+      "companion": null
+    },
+    "hex-2612-06917v2": {
+      "title": "The $abc\\ldots d$-conjecture and beyond",
+      "date": "2026-12-24",
+      "provider": "Andrew Granville",
+      "evidence": "Preprint",
+      "source": "https://hexagonmath.org/2612.06917v2",
+      "scope": "Granville derives multi-term abc estimates and finiteness applications from the reported Vojta result, with the Lean companion retaining an additional bound as a hypothesis in Remark 8.4.",
+      "authors": [
+        "Andrew Granville"
+      ],
+      "license": "CC BY 4.0",
+      "pdf": {
+        "url": "https://hexagonmath.org/pdf/2612.06917v2",
+        "bytes": 485264,
+        "sha256": "ccc824c0c626116f1b1f46be0d912230b30819ef55f262cd5c2080efd4fd6ee6"
+      },
+      "companion": "https://github.com/AxiomMath/AbcDConjecture/tree/35b7a7ecc3f7e076346507253a627d2649932cc0"
+    },
+    "hex-2612-09714v2": {
+      "title": "Odd-order and simple critical zeros of $\\mathrm{GL}_2$ $L$-functions",
+      "date": "2026-12-27",
+      "provider": "Axiom Math",
+      "evidence": "Preprint",
+      "source": "https://hexagonmath.org/2612.09714v2",
+      "scope": "The authors report positive lower proportions of odd-order and simple critical-line zeros for each fixed unitary cuspidal GL(2) representation over the rationals.",
+      "authors": [
+        "Axiom Math"
+      ],
+      "license": "CC BY 4.0",
+      "pdf": {
+        "url": "https://hexagonmath.org/pdf/2612.09714v2",
+        "bytes": 626402,
+        "sha256": "f8c01de8dcd61c9cfa7223d25ac26211f0ecdda7413d65e40e37f5bb5b42fd6c"
+      },
+      "companion": null
+    },
+    "hex-2612-09715v2": {
+      "title": "Simple critical zeros for families of $L$-functions of $\\mathrm{SL}_n(\\mathbb Z)$ Hecke--Maass cusp forms: $n=2,3$",
+      "date": "2026-12-27",
+      "provider": "Axiom Math",
+      "evidence": "Preprint",
+      "source": "https://hexagonmath.org/2612.09715v2",
+      "scope": "The authors report lower limiting proportions above 86.688% and 81.530% for simple critical-line zeros in level-one Hecke–Maass families of degrees two and three respectively.",
+      "authors": [
+        "Axiom Math"
+      ],
+      "license": "CC BY 4.0",
+      "pdf": {
+        "url": "https://hexagonmath.org/pdf/2612.09715v2",
+        "bytes": 1811207,
+        "sha256": "3d52ed7d0366ab44dc8ad71283d13e1681fc1dcb07c1edc88825f9e226059ddc"
+      },
+      "companion": null
+    },
+    "hex-2612-09718v2": {
+      "title": "Simple critical zeros for families of $L$-functions of $\\mathrm{SL}_n(\\mathbb Z)$ Hecke--Maass cusp forms: $n\\geq 4$",
+      "date": "2026-12-27",
+      "provider": "Axiom Math",
+      "evidence": "Preprint",
+      "source": "https://hexagonmath.org/2612.09718v2",
+      "scope": "For each fixed degree of at least four the authors report a positive proportion of simple critical-line zeros in level-one Hecke–Maass families, with weighted and unweighted bounds.",
+      "authors": [
+        "Axiom Math"
+      ],
+      "license": "CC BY 4.0",
+      "pdf": {
+        "url": "https://hexagonmath.org/pdf/2612.09718v2",
+        "bytes": 733589,
+        "sha256": "59ae02039d23576db16534a86f2fe14bf9098fcf949e844823923c3f2b9a8e1e"
+      },
+      "companion": null
+    },
+    "hex-2612-09728v1": {
+      "title": "Holomorphy of twisted adjoint $L$-functions and the generalized Ramanujan conjecture for $\\mathrm{GL}_n$",
+      "date": "2026-12-28",
+      "provider": "Axiom Math",
+      "evidence": "Preprint",
+      "source": "https://hexagonmath.org/2612.09728v1",
+      "scope": "The authors report holomorphy for finite-order twists of adjoint L-functions apart from a specified self-twist pole and improved bounds toward Ramanujan in degrees at least five.",
+      "authors": [
+        "Axiom Math"
+      ],
+      "license": "CC BY 4.0",
+      "pdf": {
+        "url": "https://hexagonmath.org/pdf/2612.09728v1",
+        "bytes": 795593,
+        "sha256": "eaa8f97ca518dae080f03534118e5a41b582ff37e526a5b9832d969a8533b242"
+      },
+      "companion": null
+    },
+    "hex-2612-10077v1": {
+      "title": "Moments and value distribution of elliptic curve central $L$-values and Tate--Shafarevich group orders",
+      "date": "2026-12-28",
+      "provider": "Axiom Math",
+      "evidence": "Preprint",
+      "source": "https://hexagonmath.org/2612.10077v1",
+      "scope": "The authors bound moments of central L-values and Tate–Shafarevich orders for rational elliptic curves using strong BSD and GRH for Hasse–Weil L-functions, with Dirichlet GRH also used for the lower moments.",
+      "authors": [
+        "Axiom Math"
+      ],
+      "license": "CC BY 4.0",
+      "pdf": {
+        "url": "https://hexagonmath.org/pdf/2612.10077v1",
+        "bytes": 732581,
+        "sha256": "210b976ee2a13998a070a32de46b82445513e2e94b85e5c1b3c4ec8111fcb4f8"
+      },
+      "companion": null
+    },
+    "burton": {
+      "title": "The Interior Problem and the Union Problem for sets of uniqueness",
+      "date": "2026-12-29",
+      "provider": "Peter Burton",
+      "evidence": "Preprint and Lean source",
+      "source": "https://hexagonmath.org/2612.10825v1",
+      "scope": "The contributor credits Claude Opus 5.6. Lean covers the two main claims, concerning sets whose closed subsets are all uniqueness sets and countable unions of Borel uniqueness sets. Four further applications remain on paper.",
+      "authors": [
+        "Peter Burton"
+      ],
+      "license": "CC BY 4.0",
+      "pdf": {
+        "url": "https://hexagonmath.org/pdf/2612.10825v1",
+        "bytes": 357127,
+        "sha256": "9194b18dc07a7b6bd2f5aa4a098e58b301d8428092ca55b80873423136a8eed4"
+      },
+      "source_id": "burton-202612",
+      "package": {
+        "lean_files": 72,
+        "files_sha256": "b233eed255c934cccaebb64eafec4dc3f7d6ca0e470ce822668dae99a9dc1036",
+        "metadata": {
+          "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "NOTICE": "2f1c4aba3a80f3bcee6cbf3cd896903fbf2b5d3a86f1b03c404f22dab4baf809",
+          "README.md": "3084c8371b3498abd9b16e12de9b16b2d1609a730dbbe2d872a1896ab9023616",
+          "lake-manifest.json": "a48e503218140d60965fd38c49d0fb0fafe3fde6e12eab9d46551067f41c61e9",
+          "lakefile.toml": "cc42d21884f0fa8065972419f07e4d89a83d764669dc538345fe8d0efc22b581",
+          "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205"
+        },
+        "pins": [
+          {
+            "name": "mathlib",
+            "url": "https://github.com/leanprover-community/mathlib4.git",
+            "rev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
+          },
+          {
+            "name": "plausible",
+            "url": "https://github.com/leanprover-community/plausible",
+            "rev": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9"
+          },
+          {
+            "name": "LeanSearchClient",
+            "url": "https://github.com/leanprover-community/LeanSearchClient",
+            "rev": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c"
+          },
+          {
+            "name": "importGraph",
+            "url": "https://github.com/leanprover-community/import-graph",
+            "rev": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4"
+          },
+          {
+            "name": "proofwidgets",
+            "url": "https://github.com/leanprover-community/ProofWidgets4",
+            "rev": "b73b2425e20b658d63cd5ae2ed30be6348834470"
+          },
+          {
+            "name": "aesop",
+            "url": "https://github.com/leanprover-community/aesop",
+            "rev": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2"
+          },
+          {
+            "name": "Qq",
+            "url": "https://github.com/leanprover-community/quote4",
+            "rev": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e"
+          },
+          {
+            "name": "batteries",
+            "url": "https://github.com/leanprover-community/batteries",
+            "rev": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1"
+          },
+          {
+            "name": "Cli",
+            "url": "https://github.com/leanprover/lean4-cli",
+            "rev": "34f029c3662d55f9d83b8231c636030769aaa555"
+          }
+        ],
+        "toolchain": "leanprover/lean4:v4.37.1"
+      },
+      "repository": "https://github.com/peterburton1728/sets-of-uniqueness/tree/762cddb5aaeb65099762cb79339ad09fcd1a2565"
+    },
+    "dehn": {
+      "title": "Finitely presented subgroups of direct products of free groups have polynomially bounded Dehn functions",
+      "date": "2026-12-29",
+      "provider": "Hang Lu Su",
+      "evidence": "Preprint and Lean source",
+      "source": "https://hexagonmath.org/2612.11063v1",
+      "scope": "The contributor credits Claude Opus 5.6 and GPT-6.3 Astra. The formal statement gives a polynomial bound for finite products without specifying a degree. The residually free extension is outside Lean.",
+      "authors": [
+        "Hang Lu Su"
+      ],
+      "license": "HEX1.0",
+      "pdf": {
+        "url": "https://hexagonmath.org/pdf/2612.11063v1",
+        "bytes": 517839,
+        "sha256": "bcff9917a06dd55b32e6d2862e0611494606bd30fef42ff1a2e320198d0572d9"
+      },
+      "source_id": "dehn-202612",
+      "package": {
+        "lean_files": 32,
+        "files_sha256": "985e1d1dc75e465a25be65460f2a010856a6b28eb467eee3a2ddc0efce85ae00",
+        "metadata": {
+          "Challenge.lean": "ca95c5119836fd6862568ad722e390d33a3296da25a295f40de281965b9c8892",
+          "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "README.md": "9b88e47faa8f97d517d533fbade4f4ea60449e51315820202097b60840f5aa1b",
+          "comparator.json": "9f2c54d573e67d93a0067d99c9f8118c2aaec808d0bcfe80f57da1b6eafd9ac7",
+          "lake-manifest.json": "fc8846c3fbf6ecb1b316d6c4c18e9e29695324130b72e65570eb42a61142d671",
+          "lakefile.toml": "d2737d08bd6c41767476d8355dd2061d77c373e4a0fabe1b185b1abb0a5390c4",
+          "lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e"
+        },
+        "pins": [
+          {
+            "name": "mathlib",
+            "url": "https://github.com/leanprover-community/mathlib4",
+            "rev": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+          },
+          {
+            "name": "TauCeti",
+            "url": "https://github.com/TauCetiProject/TauCeti",
+            "rev": "8da081f38942c3b2b4930ac863f772106d6ef9d8"
+          },
+          {
+            "name": "plausible",
+            "url": "https://github.com/leanprover-community/plausible",
+            "rev": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9"
+          },
+          {
+            "name": "LeanSearchClient",
+            "url": "https://github.com/leanprover-community/LeanSearchClient",
+            "rev": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c"
+          },
+          {
+            "name": "importGraph",
+            "url": "https://github.com/leanprover-community/import-graph",
+            "rev": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4"
+          },
+          {
+            "name": "proofwidgets",
+            "url": "https://github.com/leanprover-community/ProofWidgets4",
+            "rev": "b73b2425e20b658d63cd5ae2ed30be6348834470"
+          },
+          {
+            "name": "aesop",
+            "url": "https://github.com/leanprover-community/aesop",
+            "rev": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2"
+          },
+          {
+            "name": "Qq",
+            "url": "https://github.com/leanprover-community/quote4",
+            "rev": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e"
+          },
+          {
+            "name": "batteries",
+            "url": "https://github.com/leanprover-community/batteries",
+            "rev": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1"
+          },
+          {
+            "name": "Cli",
+            "url": "https://github.com/leanprover/lean4-cli",
+            "rev": "34f029c3662d55f9d83b8231c636030769aaa555"
+          }
+        ],
+        "toolchain": "leanprover/lean4:v4.37.0"
+      },
+      "repository": "https://github.com/automeowmorphism/dehn-functions-products-free-groups/tree/93dd50bf7a7b87d3805ee28cb958ee4d1b03bfe7"
+    },
+    "frattini": {
+      "title": "On the Frattini subgroup of locally free groups",
+      "date": "2026-12-28",
+      "provider": "Hang Lu Su",
+      "evidence": "Preprint and Lean source",
+      "source": "https://hexagonmath.org/2612.09704v2",
+      "scope": "The contributor credits Claude with the proof and GPT with statement work. The theorem concerns nonabelian locally free groups. The revision acknowledges earlier work by Henriksson (doi.org/10.5281/zenodo.24878978).",
+      "authors": [
+        "Hang Lu Su"
+      ],
+      "license": "HEX1.0",
+      "pdf": {
+        "url": "https://hexagonmath.org/pdf/2612.09704v2",
+        "bytes": 368627,
+        "sha256": "7bad4144bd36d0673812bebf9959771be4118b38fcd5589759cca0edbb360dff"
+      },
+      "source_id": "frattini-202612",
+      "package": {
+        "lean_files": 10,
+        "files_sha256": "4472cf69b9ae20f0b05b561eda73f8fdb4db3f7df69f4abebc2be0fa4857324b",
+        "metadata": {
+          "LICENSE": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+          "README.md": "9970455e3dc8a304dc569ad3fbb557c0353bb290c2d00b97ccc0ada906cefe0c",
+          "comparator.json": "a00cb8150c97559638c95ae2dc9f5c5228cfab44f0216154e69a8324dade1341",
+          "lake-manifest.json": "a52a4eb7bd106b39b401fd2d0d9b855c4ba2ed133d1033d2adc9027b6d383171",
+          "lakefile.toml": "35680647bdde6942060ecade21f12da95caf5bbc8e76e5ca90e9fa6990d72d69",
+          "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+        },
+        "pins": [
+          {
+            "name": "mathlib",
+            "url": "https://github.com/leanprover-community/mathlib4",
+            "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+          },
+          {
+            "name": "plausible",
+            "url": "https://github.com/leanprover-community/plausible",
+            "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+          },
+          {
+            "name": "LeanSearchClient",
+            "url": "https://github.com/leanprover-community/LeanSearchClient",
+            "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+          },
+          {
+            "name": "importGraph",
+            "url": "https://github.com/leanprover-community/import-graph",
+            "rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+          },
+          {
+            "name": "proofwidgets",
+            "url": "https://github.com/leanprover-community/ProofWidgets4",
+            "rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+          },
+          {
+            "name": "aesop",
+            "url": "https://github.com/leanprover-community/aesop",
+            "rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+          },
+          {
+            "name": "Qq",
+            "url": "https://github.com/leanprover-community/quote4",
+            "rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+          },
+          {
+            "name": "batteries",
+            "url": "https://github.com/leanprover-community/batteries",
+            "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+          },
+          {
+            "name": "Cli",
+            "url": "https://github.com/leanprover/lean4-cli",
+            "rev": "50810f72af7618bee62fe9800dc26e806c188703"
+          }
+        ],
+        "toolchain": "leanprover/lean4:v4.36.0"
+      },
+      "repository": "https://github.com/automeowmorphism/non-abelian-locally-free-groups-have-trivial-frattini-subgroup-lean/tree/e902db779d277c42b2a85c40ecb2a360149c2723"
+    }
+  },
+  "updates": {
+    "bsd-checks-387": {
+      "title": "Strong BSD and related challenges · 88 checks",
+      "date": "2026-12-29",
+      "provider": "Andrew Sutherland",
+      "evidence": "External report",
+      "source": "https://math.mit.edu/~drew/full-bsd/",
+      "scope": "Two of eleven challenges passed on the published commit. Nine needed two author patches after memory failures. Eight checks per challenge passed on the indicated versions. Earlier checker versions declined the exports. The checks concern the encoded statements and their assumptions.",
+      "project": "openai-387",
+      "report": {
+        "url": "https://math.mit.edu/~drew/full-bsd/",
+        "bytes": 120648,
+        "sha256": "7c12aa5cfb1e99f08de0ede917c5b694b12af66f2dc1807fe009f11c7b5c7fd1"
+      },
+      "updated_utc": "06:46",
+      "patches": [
+        {
+          "url": "https://math.mit.edu/~drew/full-bsd/patches/0001-support-opacity.patch",
+          "bytes": 4297,
+          "sha256": "82170036f8a19cd85025bfcc0669139f3e8d12dac473dedbc6b648b3717d2478"
+        },
+        {
+          "url": "https://math.mit.edu/~drew/full-bsd/patches/0002-local-field-conversions.patch",
+          "bytes": 3703,
+          "sha256": "1f21c2a67928c8eccf4231e4a370ec22980a878a3c613189b2784284248c67ee"
+        }
+      ]
+    },
+    "bsd-checks-386": {
+      "title": "Earlier BSD release · 48 checks",
+      "date": "2026-12-24",
+      "provider": "Andrew Sutherland",
+      "evidence": "External report",
+      "source": "https://math.mit.edu/~drew/openai-bsd/",
+      "scope": "The report records 48 successful checks across five published challenges and a separately extracted elliptic curve Riemann hypothesis statement. This result applies to the December 19 release.",
+      "source_id": "oai-math-20261219",
+      "report": {
+        "url": "https://math.mit.edu/~drew/openai-bsd/",
+        "bytes": 71628,
+        "sha256": "f9ce4aae2dbb9b7570d1e5ed391908942c955cd105300e1be448dc69cd6fa698"
+      },
+      "updated_utc": "04:33"
+    },
+    "gdm-1007-2701": {
+      "title": "Additional symmetries of constrained CKP and BKP hierarchies",
+      "date": "2026-12-23",
+      "provider": "Google DeepMind",
+      "evidence": "Formalization updated",
+      "source": "https://github.com/google-deepmind/formal-papers-2010/tree/3f3292762be59d2ba011ce286c8d0d01e907214c/arxiv/1007.2701",
+      "scope": "Source v1. Documents sign corrections in Theorem 4.1 and the additional symmetry calculations. Upstream reports Lean 4.36.0, agent review and zero sorry. No local replay.",
+      "source_id": "gdm-formal-papers-2010",
+      "package": {
+        "lean_files": 12,
+        "files_sha256": "615787c4e75d559aaead5fbe5bc11e5c4dfc15dd742b2f9cb947db4a7df02472",
+        "metadata": {
+          "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "README.md": "d156782fd7ead1deaa6e8319c340a8d48473257fda08f5d114c5f1aa6568905d",
+          "formalization.yaml": "bfd8eb28e81617887a33450bedb4295abd64d5921ad4c06c7b75774baef019ff",
+          "lake-manifest.json": "c1b4b49ee21b9482b4152c68207f6ee72e74b614ad953fe9874b6422d5b33a7a",
+          "lakefile.toml": "71496acdd34e8d02b606fed25a39bc08c9d13fff8436d88e004ac164babe71d2",
+          "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+        },
+        "pins": [
+          {
+            "name": "PaperLib",
+            "url": "https://github.com/google-deepmind/formal-papers.git",
+            "rev": "73c76b4ba5589d4214cc55baeacc7d3984d29c86"
+          },
+          {
+            "name": "TauCeti",
+            "url": "https://github.com/TauCetiProject/TauCeti",
+            "rev": "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+          },
+          {
+            "name": "«cslib-frontier»",
+            "url": "https://github.com/cslib-community/cslib-frontier.git",
+            "rev": "3edaa3ebf95cb6efbcf06b44c874b0aa74d90b6c"
+          },
+          {
+            "name": "cslib",
+            "url": "https://github.com/leanprover/cslib",
+            "rev": "22b39634cb3dc80d829683ad1f65c5680b722309"
+          },
+          {
+            "name": "mathlib",
+            "url": "https://github.com/leanprover-community/mathlib4",
+            "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+          },
+          {
+            "name": "plausible",
+            "url": "https://github.com/leanprover-community/plausible",
+            "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+          },
+          {
+            "name": "LeanSearchClient",
+            "url": "https://github.com/leanprover-community/LeanSearchClient",
+            "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+          },
+          {
+            "name": "importGraph",
+            "url": "https://github.com/leanprover-community/import-graph",
+            "rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+          },
+          {
+            "name": "proofwidgets",
+            "url": "https://github.com/leanprover-community/ProofWidgets4",
+            "rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+          },
+          {
+            "name": "aesop",
+            "url": "https://github.com/leanprover-community/aesop",
+            "rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+          },
+          {
+            "name": "Qq",
+            "url": "https://github.com/leanprover-community/quote4",
+            "rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+          },
+          {
+            "name": "batteries",
+            "url": "https://github.com/leanprover-community/batteries",
+            "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+          },
+          {
+            "name": "Cli",
+            "url": "https://github.com/leanprover/lean4-cli",
+            "rev": "50810f72af7618bee62fe9800dc26e806c188703"
+          }
+        ],
+        "toolchain": "leanprover/lean4:v4.36.0"
+      },
+      "path": "arxiv/1007.2701"
+    },
+    "gdm-1106-4745": {
+      "title": "Pattern polynomial graphs",
+      "date": "2026-12-23",
+      "provider": "Google DeepMind",
+      "evidence": "Formalization updated",
+      "source": "https://github.com/google-deepmind/formal-papers-2011/tree/0be6033647551315504e54331d0f229f6e59d24b/arxiv/1106.4745",
+      "scope": "Source v1. Covers pattern matrices and graph structure with explicit edge-case hypotheses and counterexamples. Upstream reports Lean 4.36.0, agent review and zero sorry. No local replay.",
+      "source_id": "gdm-formal-papers-2011",
+      "package": {
+        "lean_files": 15,
+        "files_sha256": "0f2a6bb6a22a3d6d12f83351659b1dbc7195f8152b1b72178c4f109b8ee0b217",
+        "metadata": {
+          "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "README.md": "6b66f9745f16cec26aa0ed89871d8b1cd9ed5de44b61d045fa0a80e638738bcf",
+          "formalization.yaml": "02c54d1777fb76e9e4086cc9a3899ba0a3797445e34a070bfcddc35641c9b91c",
+          "lake-manifest.json": "bacf1bef5d7f086b89711295b72fc8c9f7bf0172bd45901bb86061e595793dcf",
+          "lakefile.toml": "af9223ba9cf15c92b69af99bc12b4c6ace27ab62aa92a2949229456104a01187",
+          "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+        },
+        "pins": [
+          {
+            "name": "PaperLib",
+            "url": "https://github.com/google-deepmind/formal-papers.git",
+            "rev": "73c76b4ba5589d4214cc55baeacc7d3984d29c86"
+          },
+          {
+            "name": "TauCeti",
+            "url": "https://github.com/TauCetiProject/TauCeti",
+            "rev": "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+          },
+          {
+            "name": "«cslib-frontier»",
+            "url": "https://github.com/cslib-community/cslib-frontier.git",
+            "rev": "3edaa3ebf95cb6efbcf06b44c874b0aa74d90b6c"
+          },
+          {
+            "name": "cslib",
+            "url": "https://github.com/leanprover/cslib",
+            "rev": "22b39634cb3dc80d829683ad1f65c5680b722309"
+          },
+          {
+            "name": "mathlib",
+            "url": "https://github.com/leanprover-community/mathlib4",
+            "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+          },
+          {
+            "name": "plausible",
+            "url": "https://github.com/leanprover-community/plausible",
+            "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+          },
+          {
+            "name": "LeanSearchClient",
+            "url": "https://github.com/leanprover-community/LeanSearchClient",
+            "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+          },
+          {
+            "name": "importGraph",
+            "url": "https://github.com/leanprover-community/import-graph",
+            "rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+          },
+          {
+            "name": "proofwidgets",
+            "url": "https://github.com/leanprover-community/ProofWidgets4",
+            "rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+          },
+          {
+            "name": "aesop",
+            "url": "https://github.com/leanprover-community/aesop",
+            "rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+          },
+          {
+            "name": "Qq",
+            "url": "https://github.com/leanprover-community/quote4",
+            "rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+          },
+          {
+            "name": "batteries",
+            "url": "https://github.com/leanprover-community/batteries",
+            "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+          },
+          {
+            "name": "Cli",
+            "url": "https://github.com/leanprover/lean4-cli",
+            "rev": "50810f72af7618bee62fe9800dc26e806c188703"
+          }
+        ],
+        "toolchain": "leanprover/lean4:v4.36.0"
+      },
+      "path": "arxiv/1106.4745"
+    },
+    "gdm-1309-2191": {
+      "title": "The Cardinality of Sumsets: Different Summands",
+      "date": "2026-12-23",
+      "provider": "Google DeepMind",
+      "evidence": "Formalization updated",
+      "source": "https://github.com/google-deepmind/formal-papers-2013/tree/6b60e80b298aef2db83865b8c3d1d138ea6e2d18/arxiv/1309.2191",
+      "scope": "Source v3. Records the parameter restrictions for the dense-subset bound in Section 2. Upstream reports Lean 4.36.0, agent review and zero sorry. No local replay.",
+      "source_id": "gdm-formal-papers-2013",
+      "package": {
+        "lean_files": 15,
+        "files_sha256": "21eba944021f3dd39ef7e530b58a80f353778368e13b5654336fef274b64b2aa",
+        "metadata": {
+          "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "README.md": "9219fe13bd05a54361cde72e1b119579dc359ea7fb0cd83c7bce13df9fbf3b55",
+          "formalization.yaml": "ca50450c4063c228fae7ea68462a545677f72f778e74af0df9e594c5920830e4",
+          "lake-manifest.json": "45f4bb416e4507a3a129c68c72c126a9a27f01b40caf19b2cee2763ae300e8e8",
+          "lakefile.toml": "98828c18e18cf4a6b1c371c07cc57b9b84d44b00ba411eabc3659a85edcfecb7",
+          "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+        },
+        "pins": [
+          {
+            "name": "PaperLib",
+            "url": "https://github.com/google-deepmind/formal-papers.git",
+            "rev": "73c76b4ba5589d4214cc55baeacc7d3984d29c86"
+          },
+          {
+            "name": "TauCeti",
+            "url": "https://github.com/TauCetiProject/TauCeti",
+            "rev": "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+          },
+          {
+            "name": "«cslib-frontier»",
+            "url": "https://github.com/cslib-community/cslib-frontier.git",
+            "rev": "3edaa3ebf95cb6efbcf06b44c874b0aa74d90b6c"
+          },
+          {
+            "name": "cslib",
+            "url": "https://github.com/leanprover/cslib",
+            "rev": "22b39634cb3dc80d829683ad1f65c5680b722309"
+          },
+          {
+            "name": "mathlib",
+            "url": "https://github.com/leanprover-community/mathlib4",
+            "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+          },
+          {
+            "name": "plausible",
+            "url": "https://github.com/leanprover-community/plausible",
+            "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+          },
+          {
+            "name": "LeanSearchClient",
+            "url": "https://github.com/leanprover-community/LeanSearchClient",
+            "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+          },
+          {
+            "name": "importGraph",
+            "url": "https://github.com/leanprover-community/import-graph",
+            "rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+          },
+          {
+            "name": "proofwidgets",
+            "url": "https://github.com/leanprover-community/ProofWidgets4",
+            "rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+          },
+          {
+            "name": "aesop",
+            "url": "https://github.com/leanprover-community/aesop",
+            "rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+          },
+          {
+            "name": "Qq",
+            "url": "https://github.com/leanprover-community/quote4",
+            "rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+          },
+          {
+            "name": "batteries",
+            "url": "https://github.com/leanprover-community/batteries",
+            "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+          },
+          {
+            "name": "Cli",
+            "url": "https://github.com/leanprover/lean4-cli",
+            "rev": "50810f72af7618bee62fe9800dc26e806c188703"
+          }
+        ],
+        "toolchain": "leanprover/lean4:v4.36.0"
+      },
+      "path": "arxiv/1309.2191"
+    },
+    "gdm-1612-01929": {
+      "title": "Sumsets as unions of sumsets of subsets",
+      "date": "2026-12-23",
+      "provider": "Google DeepMind",
+      "evidence": "Formalization updated",
+      "source": "https://github.com/google-deepmind/formal-papers-2016/tree/1a5285d6be970374c1dd5793e8e055ebb1c1dc9a/arxiv/1612.01929",
+      "scope": "Source v2. Includes corrected small-dimension bounds and a characteristic-two boundary case with formal counterexamples. Upstream reports Lean 4.36.0, agent review and zero sorry. No local replay.",
+      "source_id": "gdm-formal-papers-2016",
+      "package": {
+        "lean_files": 5,
+        "files_sha256": "d6c4bd9af777002737bfffdf650924cab1f83609d8bfe899edaec873afd4ee78",
+        "metadata": {
+          "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "README.md": "f092bbab19e4b86ad8ab328da77568aea75a150270bf1a258bd8d1ee606a0892",
+          "formalization.yaml": "5eba950a39dbc57f5639f2681fd31b9bfa837fae73573bf7d27d2dfcf46e7ab7",
+          "lake-manifest.json": "eccc100b40add6f4e06ca92e2ee11d81cd151f42d8de825f40f1935dbc676bb6",
+          "lakefile.toml": "153edb5cc5eb03bd811a53590d365207feae1137b20dcebcd61bfe689b78e73b",
+          "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+        },
+        "pins": [
+          {
+            "name": "PaperLib",
+            "url": "https://github.com/google-deepmind/formal-papers.git",
+            "rev": "73c76b4ba5589d4214cc55baeacc7d3984d29c86"
+          },
+          {
+            "name": "TauCeti",
+            "url": "https://github.com/TauCetiProject/TauCeti",
+            "rev": "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+          },
+          {
+            "name": "«cslib-frontier»",
+            "url": "https://github.com/cslib-community/cslib-frontier.git",
+            "rev": "3edaa3ebf95cb6efbcf06b44c874b0aa74d90b6c"
+          },
+          {
+            "name": "cslib",
+            "url": "https://github.com/leanprover/cslib",
+            "rev": "22b39634cb3dc80d829683ad1f65c5680b722309"
+          },
+          {
+            "name": "mathlib",
+            "url": "https://github.com/leanprover-community/mathlib4",
+            "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+          },
+          {
+            "name": "plausible",
+            "url": "https://github.com/leanprover-community/plausible",
+            "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+          },
+          {
+            "name": "LeanSearchClient",
+            "url": "https://github.com/leanprover-community/LeanSearchClient",
+            "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+          },
+          {
+            "name": "importGraph",
+            "url": "https://github.com/leanprover-community/import-graph",
+            "rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+          },
+          {
+            "name": "proofwidgets",
+            "url": "https://github.com/leanprover-community/ProofWidgets4",
+            "rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+          },
+          {
+            "name": "aesop",
+            "url": "https://github.com/leanprover-community/aesop",
+            "rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+          },
+          {
+            "name": "Qq",
+            "url": "https://github.com/leanprover-community/quote4",
+            "rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+          },
+          {
+            "name": "batteries",
+            "url": "https://github.com/leanprover-community/batteries",
+            "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+          },
+          {
+            "name": "Cli",
+            "url": "https://github.com/leanprover/lean4-cli",
+            "rev": "50810f72af7618bee62fe9800dc26e806c188703"
+          }
+        ],
+        "toolchain": "leanprover/lean4:v4.36.0"
+      },
+      "path": "arxiv/1612.01929"
+    },
+    "gdm-1707-04697": {
+      "title": "More on the Annihilator-Ideal Graph of a Commutative Ring",
+      "date": "2026-12-23",
+      "provider": "Google DeepMind",
+      "evidence": "Formalization updated",
+      "source": "https://github.com/google-deepmind/formal-papers-2017/tree/f2ea15bd7a5e4f40186ef8364c5c769b11fde89c/arxiv/1707.04697",
+      "scope": "Source v1. Gives counterexamples and amended statements for girth and nilpotent clique results. Upstream reports Lean 4.36.0, agent review and zero sorry. No local replay.",
+      "source_id": "gdm-formal-papers-2017",
+      "package": {
+        "lean_files": 10,
+        "files_sha256": "6b52772d643fb8fd74e86bfa35a542d95045e2b326d13ea9972023faf431191b",
+        "metadata": {
+          "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "README.md": "6faf56f204039a46c0f74079bc9e8c36767be0df22b62ede05d17cca8c55862f",
+          "formalization.yaml": "8a5c5d0a88f0bc8418ed610f95f0d7fd1e08aa3d13f273d3e4fca66bf9ad574a",
+          "lake-manifest.json": "9327cb4c34cc34b7c73a6384a9aa70a0a849e0192b072a5356fe6d559a48c67f",
+          "lakefile.toml": "607b189293688b29d8206db4a84e1defe59501d43c27e3b8de33b692deff3263",
+          "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+        },
+        "pins": [
+          {
+            "name": "PaperLib",
+            "url": "https://github.com/google-deepmind/formal-papers.git",
+            "rev": "73c76b4ba5589d4214cc55baeacc7d3984d29c86"
+          },
+          {
+            "name": "TauCeti",
+            "url": "https://github.com/TauCetiProject/TauCeti",
+            "rev": "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+          },
+          {
+            "name": "«cslib-frontier»",
+            "url": "https://github.com/cslib-community/cslib-frontier.git",
+            "rev": "3edaa3ebf95cb6efbcf06b44c874b0aa74d90b6c"
+          },
+          {
+            "name": "cslib",
+            "url": "https://github.com/leanprover/cslib",
+            "rev": "22b39634cb3dc80d829683ad1f65c5680b722309"
+          },
+          {
+            "name": "mathlib",
+            "url": "https://github.com/leanprover-community/mathlib4",
+            "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+          },
+          {
+            "name": "plausible",
+            "url": "https://github.com/leanprover-community/plausible",
+            "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+          },
+          {
+            "name": "LeanSearchClient",
+            "url": "https://github.com/leanprover-community/LeanSearchClient",
+            "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+          },
+          {
+            "name": "importGraph",
+            "url": "https://github.com/leanprover-community/import-graph",
+            "rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+          },
+          {
+            "name": "proofwidgets",
+            "url": "https://github.com/leanprover-community/ProofWidgets4",
+            "rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+          },
+          {
+            "name": "aesop",
+            "url": "https://github.com/leanprover-community/aesop",
+            "rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+          },
+          {
+            "name": "Qq",
+            "url": "https://github.com/leanprover-community/quote4",
+            "rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+          },
+          {
+            "name": "batteries",
+            "url": "https://github.com/leanprover-community/batteries",
+            "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+          },
+          {
+            "name": "Cli",
+            "url": "https://github.com/leanprover/lean4-cli",
+            "rev": "50810f72af7618bee62fe9800dc26e806c188703"
+          }
+        ],
+        "toolchain": "leanprover/lean4:v4.36.0"
+      },
+      "path": "arxiv/1707.04697"
+    },
+    "gdm-1807-07159": {
+      "title": "Circuits via topoi",
+      "date": "2026-12-23",
+      "provider": "Google DeepMind",
+      "evidence": "Formalization updated",
+      "source": "https://github.com/google-deepmind/formal-papers-2018/tree/9bd417229e86b65fdf501fbb6dc82333920e7cb1/arxiv/1807.07159",
+      "scope": "Source v1. Models sequential circuits in a traced Cartesian category using causal sets. Upstream reports Lean 4.36.0, agent review and zero sorry. No local replay.",
+      "source_id": "gdm-formal-papers-2018",
+      "package": {
+        "lean_files": 6,
+        "files_sha256": "637ffb43bc46c1b553bdcf76bd5851cf6f46a6758d2effec16e4f698c76b7e4b",
+        "metadata": {
+          "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "README.md": "da9ccfb466e3721df78da6229f96c583e7074d7e66a597e9d06d52f0f2c7088b",
+          "formalization.yaml": "87dc0fd29e2cca571f3f111b0bccb350a6de1724d300fa510c1c04cb7171f3e9",
+          "lake-manifest.json": "010ebbe13c01489056abb16178a3f3fbab44fb6d751f35d70dead4017ebd88eb",
+          "lakefile.toml": "5e220f7c50b2948cce49011decb42523aa902821bea47129cda996321614d51c",
+          "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+        },
+        "pins": [
+          {
+            "name": "PaperLib",
+            "url": "https://github.com/google-deepmind/formal-papers.git",
+            "rev": "73c76b4ba5589d4214cc55baeacc7d3984d29c86"
+          },
+          {
+            "name": "TauCeti",
+            "url": "https://github.com/TauCetiProject/TauCeti",
+            "rev": "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+          },
+          {
+            "name": "«cslib-frontier»",
+            "url": "https://github.com/cslib-community/cslib-frontier.git",
+            "rev": "3edaa3ebf95cb6efbcf06b44c874b0aa74d90b6c"
+          },
+          {
+            "name": "cslib",
+            "url": "https://github.com/leanprover/cslib",
+            "rev": "22b39634cb3dc80d829683ad1f65c5680b722309"
+          },
+          {
+            "name": "mathlib",
+            "url": "https://github.com/leanprover-community/mathlib4",
+            "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+          },
+          {
+            "name": "plausible",
+            "url": "https://github.com/leanprover-community/plausible",
+            "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+          },
+          {
+            "name": "LeanSearchClient",
+            "url": "https://github.com/leanprover-community/LeanSearchClient",
+            "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+          },
+          {
+            "name": "importGraph",
+            "url": "https://github.com/leanprover-community/import-graph",
+            "rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+          },
+          {
+            "name": "proofwidgets",
+            "url": "https://github.com/leanprover-community/ProofWidgets4",
+            "rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+          },
+          {
+            "name": "aesop",
+            "url": "https://github.com/leanprover-community/aesop",
+            "rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+          },
+          {
+            "name": "Qq",
+            "url": "https://github.com/leanprover-community/quote4",
+            "rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+          },
+          {
+            "name": "batteries",
+            "url": "https://github.com/leanprover-community/batteries",
+            "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+          },
+          {
+            "name": "Cli",
+            "url": "https://github.com/leanprover/lean4-cli",
+            "rev": "50810f72af7618bee62fe9800dc26e806c188703"
+          }
+        ],
+        "toolchain": "leanprover/lean4:v4.36.0"
+      },
+      "path": "arxiv/1807.07159"
+    },
+    "gdm-1808-07370": {
+      "title": "The UP-Isomorphism Theorems for UP-algebras",
+      "date": "2026-12-23",
+      "provider": "Google DeepMind",
+      "evidence": "Formalization updated",
+      "source": "https://github.com/google-deepmind/formal-papers-2018/tree/9bd417229e86b65fdf501fbb6dc82333920e7cb1/arxiv/1808.07370",
+      "scope": "Source v1. Covers UP-algebra isomorphism theorems and finite Cayley table examples. Upstream reports Lean 4.36.0, agent review and zero sorry. No local replay.",
+      "source_id": "gdm-formal-papers-2018",
+      "package": {
+        "lean_files": 5,
+        "files_sha256": "6f5731c4e0fd22efc2febafaeadf5110afb5df5d8ed7977502a3d0413668e5be",
+        "metadata": {
+          "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "README.md": "55e1c83633e6a08009b4cddd3c8758e292a4f470c9cce793f76fb14cde9337c8",
+          "formalization.yaml": "10523d7a3d7d2dc6714d2d8048e34bc14a89069a486d2d30e474b3b963759bbd",
+          "lake-manifest.json": "aba5a18b2afc398dcfc9dd61a93fcb281d7dae6da83dc1aee1327dfee5fc7a86",
+          "lakefile.toml": "614dc7bdefb5f5a356d0df04373a4db62be5cc60da872fc0764760eb21627ee9",
+          "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+        },
+        "pins": [
+          {
+            "name": "PaperLib",
+            "url": "https://github.com/google-deepmind/formal-papers.git",
+            "rev": "73c76b4ba5589d4214cc55baeacc7d3984d29c86"
+          },
+          {
+            "name": "TauCeti",
+            "url": "https://github.com/TauCetiProject/TauCeti",
+            "rev": "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+          },
+          {
+            "name": "«cslib-frontier»",
+            "url": "https://github.com/cslib-community/cslib-frontier.git",
+            "rev": "3edaa3ebf95cb6efbcf06b44c874b0aa74d90b6c"
+          },
+          {
+            "name": "cslib",
+            "url": "https://github.com/leanprover/cslib",
+            "rev": "22b39634cb3dc80d829683ad1f65c5680b722309"
+          },
+          {
+            "name": "mathlib",
+            "url": "https://github.com/leanprover-community/mathlib4",
+            "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+          },
+          {
+            "name": "plausible",
+            "url": "https://github.com/leanprover-community/plausible",
+            "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+          },
+          {
+            "name": "LeanSearchClient",
+            "url": "https://github.com/leanprover-community/LeanSearchClient",
+            "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+          },
+          {
+            "name": "importGraph",
+            "url": "https://github.com/leanprover-community/import-graph",
+            "rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+          },
+          {
+            "name": "proofwidgets",
+            "url": "https://github.com/leanprover-community/ProofWidgets4",
+            "rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+          },
+          {
+            "name": "aesop",
+            "url": "https://github.com/leanprover-community/aesop",
+            "rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+          },
+          {
+            "name": "Qq",
+            "url": "https://github.com/leanprover-community/quote4",
+            "rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+          },
+          {
+            "name": "batteries",
+            "url": "https://github.com/leanprover-community/batteries",
+            "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+          },
+          {
+            "name": "Cli",
+            "url": "https://github.com/leanprover/lean4-cli",
+            "rev": "50810f72af7618bee62fe9800dc26e806c188703"
+          }
+        ],
+        "toolchain": "leanprover/lean4:v4.36.0"
+      },
+      "path": "arxiv/1808.07370"
+    },
+    "gdm-1902-03223": {
+      "title": "Robust Streaming PCA",
+      "date": "2026-12-23",
+      "provider": "Google DeepMind",
+      "evidence": "Formalization added",
+      "source": "https://github.com/google-deepmind/formal-papers-2019/tree/c355da9aa41c46063d25a186bc813de4b7fa5f8a/arxiv/1902.03223",
+      "scope": "Source v4. Gives finite probability bounds for NPM and Oja, repairs the integer window and records counterexamples and corrections for Lemmas 7 and 12. Upstream reports Lean 4.36.0, agent review and zero sorry. No local replay.",
+      "source_id": "gdm-formal-papers-2019",
+      "package": {
+        "lean_files": 88,
+        "files_sha256": "7388a0016421bed8a596fdc8d4d56f0d7590186573eaf7f48c21e06e0278ccfb",
+        "metadata": {
+          "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "README.md": "d0c414c969c0363d10a7da5011cfdc07cf72507bdf295473b7533c07e9b6ea25",
+          "formalization.yaml": "5e4bf2387a83c258135af75dea5e375d7ba55c51f837879d45b9206678294e73",
+          "lake-manifest.json": "9288c2d2445c3c4589f32ce111fbeb1f05e78c137b869f57b9f1d63b8857683e",
+          "lakefile.toml": "abc2fab664a9cc740cbb27e78e7637c0107a624b92d3315b94ee352ccd71596f",
+          "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+        },
+        "pins": [
+          {
+            "name": "PaperLib",
+            "url": "https://github.com/google-deepmind/formal-papers.git",
+            "rev": "73c76b4ba5589d4214cc55baeacc7d3984d29c86"
+          },
+          {
+            "name": "«cslib-frontier»",
+            "url": "https://github.com/cslib-community/cslib-frontier.git",
+            "rev": "3edaa3ebf95cb6efbcf06b44c874b0aa74d90b6c"
+          },
+          {
+            "name": "cslib",
+            "url": "https://github.com/leanprover/cslib",
+            "rev": "22b39634cb3dc80d829683ad1f65c5680b722309"
+          },
+          {
+            "name": "TauCeti",
+            "url": "https://github.com/TauCetiProject/TauCeti",
+            "rev": "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+          },
+          {
+            "name": "mathlib",
+            "url": "https://github.com/leanprover-community/mathlib4",
+            "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+          },
+          {
+            "name": "plausible",
+            "url": "https://github.com/leanprover-community/plausible",
+            "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+          },
+          {
+            "name": "LeanSearchClient",
+            "url": "https://github.com/leanprover-community/LeanSearchClient",
+            "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+          },
+          {
+            "name": "importGraph",
+            "url": "https://github.com/leanprover-community/import-graph",
+            "rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+          },
+          {
+            "name": "proofwidgets",
+            "url": "https://github.com/leanprover-community/ProofWidgets4",
+            "rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+          },
+          {
+            "name": "aesop",
+            "url": "https://github.com/leanprover-community/aesop",
+            "rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+          },
+          {
+            "name": "Qq",
+            "url": "https://github.com/leanprover-community/quote4",
+            "rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+          },
+          {
+            "name": "batteries",
+            "url": "https://github.com/leanprover-community/batteries",
+            "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+          },
+          {
+            "name": "Cli",
+            "url": "https://github.com/leanprover/lean4-cli",
+            "rev": "50810f72af7618bee62fe9800dc26e806c188703"
+          }
+        ],
+        "toolchain": "leanprover/lean4:v4.36.0"
+      },
+      "path": "arxiv/1902.03223"
+    },
+    "gdm-2301-08462": {
+      "title": "The structure of simply colored coalgebras",
+      "date": "2026-12-23",
+      "provider": "Google DeepMind",
+      "evidence": "Formalization updated",
+      "source": "https://github.com/google-deepmind/formal-papers-2023/tree/b88130070ffb844bc77a5c0ce553e87c8954dea7/arxiv/2301.08462",
+      "scope": "Source v2. The notes restrict claims over general commutative rings and give counterexamples to some original statements. Upstream reports Lean 4.36.0, agent review and zero sorry. No local replay.",
+      "source_id": "gdm-formal-papers-2023",
+      "package": {
+        "lean_files": 11,
+        "files_sha256": "2e078ca9edf9878eaefd6c802116283df4a698ed574359622b7bd49adf5aee26",
+        "metadata": {
+          "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "README.md": "35908766159c096a19d408b8d90843514e482879c27e5d726861421fb7b84e63",
+          "formalization.yaml": "bffbfb16138ee71a24fcf43b53ed77aec233d93959e88da792abe85cc9e89fd7",
+          "lake-manifest.json": "0540c0ed7f9d160534b18ab610b04455e75e6189fdabbc0b5bc882c76b8db561",
+          "lakefile.toml": "d0a426f70af2e642c888d5ef2b02b440e1df2f12de2bab86201b8a4367c89ddf",
+          "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+        },
+        "pins": [
+          {
+            "name": "PaperLib",
+            "url": "https://github.com/google-deepmind/formal-papers.git",
+            "rev": "73c76b4ba5589d4214cc55baeacc7d3984d29c86"
+          },
+          {
+            "name": "TauCeti",
+            "url": "https://github.com/TauCetiProject/TauCeti",
+            "rev": "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+          },
+          {
+            "name": "«cslib-frontier»",
+            "url": "https://github.com/cslib-community/cslib-frontier.git",
+            "rev": "3edaa3ebf95cb6efbcf06b44c874b0aa74d90b6c"
+          },
+          {
+            "name": "cslib",
+            "url": "https://github.com/leanprover/cslib",
+            "rev": "22b39634cb3dc80d829683ad1f65c5680b722309"
+          },
+          {
+            "name": "mathlib",
+            "url": "https://github.com/leanprover-community/mathlib4",
+            "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+          },
+          {
+            "name": "plausible",
+            "url": "https://github.com/leanprover-community/plausible",
+            "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+          },
+          {
+            "name": "LeanSearchClient",
+            "url": "https://github.com/leanprover-community/LeanSearchClient",
+            "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+          },
+          {
+            "name": "importGraph",
+            "url": "https://github.com/leanprover-community/import-graph",
+            "rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+          },
+          {
+            "name": "proofwidgets",
+            "url": "https://github.com/leanprover-community/ProofWidgets4",
+            "rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+          },
+          {
+            "name": "aesop",
+            "url": "https://github.com/leanprover-community/aesop",
+            "rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+          },
+          {
+            "name": "Qq",
+            "url": "https://github.com/leanprover-community/quote4",
+            "rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+          },
+          {
+            "name": "batteries",
+            "url": "https://github.com/leanprover-community/batteries",
+            "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+          },
+          {
+            "name": "Cli",
+            "url": "https://github.com/leanprover/lean4-cli",
+            "rev": "50810f72af7618bee62fe9800dc26e806c188703"
+          }
+        ],
+        "toolchain": "leanprover/lean4:v4.36.0"
+      },
+      "path": "arxiv/2301.08462"
+    },
+    "gdm-2608-15558": {
+      "title": "A Counterexample to the Tang Zhang Schatten Norm Conjecture and Sharp Positive Results",
+      "date": "2026-12-23",
+      "provider": "Google DeepMind",
+      "evidence": "Formalization updated",
+      "source": "https://github.com/google-deepmind/formal-papers-2026/tree/f9d1bd914e884d4f49573abc7aa3f2ba82fec413/arxiv/2608.15558",
+      "scope": "Source v1. Covers the Schatten norm counterexample and positive cases using matrix operators. Upstream reports Lean 4.36.0, agent review and zero sorry. No local replay.",
+      "source_id": "gdm-formal-papers-2026",
+      "package": {
+        "lean_files": 9,
+        "files_sha256": "fd81a4a5f5583b649cb60a0ef2c159d8898227634af209eef50c58db6126557b",
+        "metadata": {
+          "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "README.md": "335a2925ded12db68aca3e49b9ea8b240e78c21d0b61378d5ca6ea9303fdee74",
+          "formalization.yaml": "380ea775f8dc7e4f236c4b6d2be239e6da28ee09c8c9ff3b245d2151c7088767",
+          "lake-manifest.json": "d1b625b559081e9af4e329d623370c97b2bd8c03c25c5c90337d7b6176fb00ae",
+          "lakefile.toml": "ab7a9277da57ed76236216f7ef9ca73c79d356e91b6a5dfe083c029b0f3a8aab",
+          "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+        },
+        "pins": [
+          {
+            "name": "PaperLib",
+            "url": "https://github.com/google-deepmind/formal-papers.git",
+            "rev": "73c76b4ba5589d4214cc55baeacc7d3984d29c86"
+          },
+          {
+            "name": "TauCeti",
+            "url": "https://github.com/TauCetiProject/TauCeti",
+            "rev": "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+          },
+          {
+            "name": "«cslib-frontier»",
+            "url": "https://github.com/cslib-community/cslib-frontier.git",
+            "rev": "3edaa3ebf95cb6efbcf06b44c874b0aa74d90b6c"
+          },
+          {
+            "name": "cslib",
+            "url": "https://github.com/leanprover/cslib",
+            "rev": "22b39634cb3dc80d829683ad1f65c5680b722309"
+          },
+          {
+            "name": "mathlib",
+            "url": "https://github.com/leanprover-community/mathlib4",
+            "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+          },
+          {
+            "name": "plausible",
+            "url": "https://github.com/leanprover-community/plausible",
+            "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+          },
+          {
+            "name": "LeanSearchClient",
+            "url": "https://github.com/leanprover-community/LeanSearchClient",
+            "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+          },
+          {
+            "name": "importGraph",
+            "url": "https://github.com/leanprover-community/import-graph",
+            "rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+          },
+          {
+            "name": "proofwidgets",
+            "url": "https://github.com/leanprover-community/ProofWidgets4",
+            "rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+          },
+          {
+            "name": "aesop",
+            "url": "https://github.com/leanprover-community/aesop",
+            "rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+          },
+          {
+            "name": "Qq",
+            "url": "https://github.com/leanprover-community/quote4",
+            "rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+          },
+          {
+            "name": "batteries",
+            "url": "https://github.com/leanprover-community/batteries",
+            "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+          },
+          {
+            "name": "Cli",
+            "url": "https://github.com/leanprover/lean4-cli",
+            "rev": "50810f72af7618bee62fe9800dc26e806c188703"
+          }
+        ],
+        "toolchain": "leanprover/lean4:v4.36.0"
+      },
+      "path": "arxiv/2608.15558"
+    },
+    "gdm-2609-06428": {
+      "title": "A two-categorical Snake Lemma",
+      "date": "2026-12-23",
+      "provider": "Google DeepMind",
+      "evidence": "Formalization updated",
+      "source": "https://github.com/google-deepmind/formal-papers-2026/tree/f9d1bd914e884d4f49573abc7aa3f2ba82fec413/arxiv/2609.06428",
+      "scope": "Source v1. Covers bicategorical exactness and the two-categorical snake lemma. Upstream reports Lean 4.36.0, agent review and zero sorry. No local replay.",
+      "source_id": "gdm-formal-papers-2026",
+      "package": {
+        "lean_files": 17,
+        "files_sha256": "f4448e861c1d73905292f238c86e8a71fc9c50f1eba16abbc621e14c2a101510",
+        "metadata": {
+          "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "README.md": "9cd57c47b7fafbc906ce51a32f5aee763d221a98effd1794889590c53119abe2",
+          "formalization.yaml": "12d0a7bbbb732a54a19dc0b233ec1e2cda7d187c9cb6a64b85c2f453e10f4028",
+          "lake-manifest.json": "a518fdbf6c03d76f4292a76b3b9c29ca9aadf98a6baf9b9f700c99355659b5b1",
+          "lakefile.toml": "d5c55634695100b6b643a907be29d306b0e2013d1bc84357b224f763e5e97151",
+          "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+        },
+        "pins": [
+          {
+            "name": "PaperLib",
+            "url": "https://github.com/google-deepmind/formal-papers.git",
+            "rev": "73c76b4ba5589d4214cc55baeacc7d3984d29c86"
+          },
+          {
+            "name": "TauCeti",
+            "url": "https://github.com/TauCetiProject/TauCeti",
+            "rev": "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+          },
+          {
+            "name": "«cslib-frontier»",
+            "url": "https://github.com/cslib-community/cslib-frontier.git",
+            "rev": "3edaa3ebf95cb6efbcf06b44c874b0aa74d90b6c"
+          },
+          {
+            "name": "cslib",
+            "url": "https://github.com/leanprover/cslib",
+            "rev": "22b39634cb3dc80d829683ad1f65c5680b722309"
+          },
+          {
+            "name": "mathlib",
+            "url": "https://github.com/leanprover-community/mathlib4",
+            "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+          },
+          {
+            "name": "plausible",
+            "url": "https://github.com/leanprover-community/plausible",
+            "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+          },
+          {
+            "name": "LeanSearchClient",
+            "url": "https://github.com/leanprover-community/LeanSearchClient",
+            "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+          },
+          {
+            "name": "importGraph",
+            "url": "https://github.com/leanprover-community/import-graph",
+            "rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+          },
+          {
+            "name": "proofwidgets",
+            "url": "https://github.com/leanprover-community/ProofWidgets4",
+            "rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+          },
+          {
+            "name": "aesop",
+            "url": "https://github.com/leanprover-community/aesop",
+            "rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+          },
+          {
+            "name": "Qq",
+            "url": "https://github.com/leanprover-community/quote4",
+            "rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+          },
+          {
+            "name": "batteries",
+            "url": "https://github.com/leanprover-community/batteries",
+            "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+          },
+          {
+            "name": "Cli",
+            "url": "https://github.com/leanprover/lean4-cli",
+            "rev": "50810f72af7618bee62fe9800dc26e806c188703"
+          }
+        ],
+        "toolchain": "leanprover/lean4:v4.36.0"
+      },
+      "path": "arxiv/2609.06428"
+    },
+    "gdm-2609-09431": {
+      "title": "Finite Configurations Cannot Generate a Constant Trace in Rule 30",
+      "date": "2026-12-23",
+      "provider": "Google DeepMind",
+      "evidence": "Formalization updated",
+      "source": "https://github.com/google-deepmind/formal-papers-2026/tree/f9d1bd914e884d4f49573abc7aa3f2ba82fec413/arxiv/2609.09431",
+      "scope": "Source v1. Covers Rule 30 traces from finite configurations, including triangular uniqueness. Upstream reports Lean 4.36.0, agent review and zero sorry. No local replay.",
+      "source_id": "gdm-formal-papers-2026",
+      "package": {
+        "lean_files": 5,
+        "files_sha256": "719e21a04ce574a02f123665c6ad5649c76473ba3126edd179e10f4d56a748f0",
+        "metadata": {
+          "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "README.md": "6ec6120886e44cf75425b3e82304d8a836c781ead58b8c55c7a07d433c683206",
+          "formalization.yaml": "dbccd573ffe89f75761a51f5a3cb13517b16118f94d2e8c903c7025cefcb3d8e",
+          "lake-manifest.json": "e4ade10396dedb118a5198aae730f85542891c8d02b88272faf2292da3deb7fc",
+          "lakefile.toml": "8a64aeb9c2baf13ec0c2693cd949d746744dee4fc225715191e67ebc836d25de",
+          "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+        },
+        "pins": [
+          {
+            "name": "PaperLib",
+            "url": "https://github.com/google-deepmind/formal-papers.git",
+            "rev": "73c76b4ba5589d4214cc55baeacc7d3984d29c86"
+          },
+          {
+            "name": "TauCeti",
+            "url": "https://github.com/TauCetiProject/TauCeti",
+            "rev": "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+          },
+          {
+            "name": "«cslib-frontier»",
+            "url": "https://github.com/cslib-community/cslib-frontier.git",
+            "rev": "3edaa3ebf95cb6efbcf06b44c874b0aa74d90b6c"
+          },
+          {
+            "name": "cslib",
+            "url": "https://github.com/leanprover/cslib",
+            "rev": "22b39634cb3dc80d829683ad1f65c5680b722309"
+          },
+          {
+            "name": "mathlib",
+            "url": "https://github.com/leanprover-community/mathlib4",
+            "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+          },
+          {
+            "name": "plausible",
+            "url": "https://github.com/leanprover-community/plausible",
+            "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+          },
+          {
+            "name": "LeanSearchClient",
+            "url": "https://github.com/leanprover-community/LeanSearchClient",
+            "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+          },
+          {
+            "name": "importGraph",
+            "url": "https://github.com/leanprover-community/import-graph",
+            "rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+          },
+          {
+            "name": "proofwidgets",
+            "url": "https://github.com/leanprover-community/ProofWidgets4",
+            "rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+          },
+          {
+            "name": "aesop",
+            "url": "https://github.com/leanprover-community/aesop",
+            "rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+          },
+          {
+            "name": "Qq",
+            "url": "https://github.com/leanprover-community/quote4",
+            "rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+          },
+          {
+            "name": "batteries",
+            "url": "https://github.com/leanprover-community/batteries",
+            "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+          },
+          {
+            "name": "Cli",
+            "url": "https://github.com/leanprover/lean4-cli",
+            "rev": "50810f72af7618bee62fe9800dc26e806c188703"
+          }
+        ],
+        "toolchain": "leanprover/lean4:v4.36.0"
+      },
+      "path": "arxiv/2609.09431"
+    },
+    "gdm-0803-0929": {
+      "title": "Graph Sparsification by Effective Resistances",
+      "date": "2026-12-24",
+      "provider": "Google DeepMind",
+      "evidence": "Formalization added",
+      "source": "https://github.com/google-deepmind/formal-papers-2008/tree/fccc872ec03febdc118c79bbf900afb300682070/arxiv/0803.0929",
+      "scope": "Source v4. Proves spectral sparsification via matrix Chernoff, bypassing the quoted Lemma 5, and treats approximate resistance estimates. Upstream reports Lean 4.36.0, agent review and zero sorry. No local replay.",
+      "source_id": "gdm-formal-papers-2008",
+      "package": {
+        "lean_files": 9,
+        "files_sha256": "0eb77bf8960045435ceae2a5a7e6dc6b79505f298d9fc133f9365f8d5ff77690",
+        "metadata": {
+          "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "README.md": "56dee92eaf25fdce3cda4c4a6a58f8888438f9a82e098a118f189b2ab1c2f100",
+          "formalization.yaml": "480827aa3d824f268d023221a4e9d1af38a7c9d60233bc660fec7ceb1f1735b5",
+          "lake-manifest.json": "a4e72bdeaee12e6b733a2b0c0072534e2dd4f4c81319f081250548ac74edce7f",
+          "lakefile.toml": "c64cd6a136390ea20a6a42c1948527312ba599f031ec544b01738bc7dcf540ba",
+          "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+        },
+        "pins": [
+          {
+            "name": "PaperLib",
+            "url": "https://github.com/google-deepmind/formal-papers.git",
+            "rev": "73c76b4ba5589d4214cc55baeacc7d3984d29c86"
+          },
+          {
+            "name": "«cslib-frontier»",
+            "url": "https://github.com/cslib-community/cslib-frontier.git",
+            "rev": "3edaa3ebf95cb6efbcf06b44c874b0aa74d90b6c"
+          },
+          {
+            "name": "cslib",
+            "url": "https://github.com/leanprover/cslib",
+            "rev": "22b39634cb3dc80d829683ad1f65c5680b722309"
+          },
+          {
+            "name": "TauCeti",
+            "url": "https://github.com/TauCetiProject/TauCeti",
+            "rev": "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+          },
+          {
+            "name": "mathlib",
+            "url": "https://github.com/leanprover-community/mathlib4",
+            "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+          },
+          {
+            "name": "plausible",
+            "url": "https://github.com/leanprover-community/plausible",
+            "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+          },
+          {
+            "name": "LeanSearchClient",
+            "url": "https://github.com/leanprover-community/LeanSearchClient",
+            "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+          },
+          {
+            "name": "importGraph",
+            "url": "https://github.com/leanprover-community/import-graph",
+            "rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+          },
+          {
+            "name": "proofwidgets",
+            "url": "https://github.com/leanprover-community/ProofWidgets4",
+            "rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+          },
+          {
+            "name": "aesop",
+            "url": "https://github.com/leanprover-community/aesop",
+            "rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+          },
+          {
+            "name": "Qq",
+            "url": "https://github.com/leanprover-community/quote4",
+            "rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+          },
+          {
+            "name": "batteries",
+            "url": "https://github.com/leanprover-community/batteries",
+            "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+          },
+          {
+            "name": "Cli",
+            "url": "https://github.com/leanprover/lean4-cli",
+            "rev": "50810f72af7618bee62fe9800dc26e806c188703"
+          }
+        ],
+        "toolchain": "leanprover/lean4:v4.36.0"
+      },
+      "path": "arxiv/0803.0929"
+    },
+    "gdm-2504-19874": {
+      "title": "TurboQuant: Online Vector Quantization with Near-optimal Distortion Rate",
+      "date": "2026-12-24",
+      "provider": "Google DeepMind",
+      "evidence": "Formalization added",
+      "source": "https://github.com/google-deepmind/formal-papers-2025/tree/2b76adaaed316373e74e4d8467083fc1f8d8b6c7/arxiv/2504.19874",
+      "scope": "Source v1. Covers the distortion guarantees and documents finite-dimensional counterexamples and repairs to Lemma 3 and Theorem 3. Upstream reports Lean 4.36.0, agent review and zero sorry. No local replay.",
+      "source_id": "gdm-formal-papers-2025",
+      "package": {
+        "lean_files": 7,
+        "files_sha256": "54012b0e1dd4877134684a6bcf52518ce34f16463c16a0bb82ecbb8a8db2c6d9",
+        "metadata": {
+          "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "README.md": "e374f3bedabcc3889dc8d74bb7b9f64159919d9a227f39ad10cdd57659342b21",
+          "formalization.yaml": "93e801defd4ab46169158f22a36cdd0c125db690363463a31db3c3f53b0734f5",
+          "lake-manifest.json": "f0021071fe9b8170df769224e82e020cc87df1464e3a2575f45be40f273fd9e3",
+          "lakefile.toml": "de159558f1954af6716bd2c6948cb2dd8dfcfdfa988523d3ee482cddbc9bdf7c",
+          "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+        },
+        "pins": [
+          {
+            "name": "PaperLib",
+            "url": "https://github.com/google-deepmind/formal-papers.git",
+            "rev": "73c76b4ba5589d4214cc55baeacc7d3984d29c86"
+          },
+          {
+            "name": "TauCeti",
+            "url": "https://github.com/TauCetiProject/TauCeti",
+            "rev": "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+          },
+          {
+            "name": "«cslib-frontier»",
+            "url": "https://github.com/cslib-community/cslib-frontier.git",
+            "rev": "3edaa3ebf95cb6efbcf06b44c874b0aa74d90b6c"
+          },
+          {
+            "name": "cslib",
+            "url": "https://github.com/leanprover/cslib",
+            "rev": "22b39634cb3dc80d829683ad1f65c5680b722309"
+          },
+          {
+            "name": "mathlib",
+            "url": "https://github.com/leanprover-community/mathlib4",
+            "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+          },
+          {
+            "name": "plausible",
+            "url": "https://github.com/leanprover-community/plausible",
+            "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72"
+          },
+          {
+            "name": "LeanSearchClient",
+            "url": "https://github.com/leanprover-community/LeanSearchClient",
+            "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9"
+          },
+          {
+            "name": "importGraph",
+            "url": "https://github.com/leanprover-community/import-graph",
+            "rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0"
+          },
+          {
+            "name": "proofwidgets",
+            "url": "https://github.com/leanprover-community/ProofWidgets4",
+            "rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+          },
+          {
+            "name": "aesop",
+            "url": "https://github.com/leanprover-community/aesop",
+            "rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"
+          },
+          {
+            "name": "Qq",
+            "url": "https://github.com/leanprover-community/quote4",
+            "rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b"
+          },
+          {
+            "name": "batteries",
+            "url": "https://github.com/leanprover-community/batteries",
+            "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458"
+          },
+          {
+            "name": "Cli",
+            "url": "https://github.com/leanprover/lean4-cli",
+            "rev": "50810f72af7618bee62fe9800dc26e806c188703"
+          }
+        ],
+        "toolchain": "leanprover/lean4:v4.36.0"
+      },
+      "path": "arxiv/2504.19874"
+    },
+    "pinnacle-wiki": {
+      "title": "Quantum topology · library and Pinnacle Wiki",
+      "date": "2026-12-28",
+      "provider": "David Jordan, Shayne Longpre and collaborators",
+      "evidence": "Website update",
+      "source": "https://github.com/formal-math-library/quantum-topology/commit/650d67a3ea484c279e568a7a2cb9931f2122419e",
+      "scope": "The December 23 guest article reports 385 landmarks. The pinned library counts 380 fully proved among 421 and 1,819 results marked proved among 1,883. The December 28 change affects the website and Pages workflow only. Keep the two counts with their respective sources.",
+      "source_id": "quantum-topology-20261223",
+      "announcement": "https://www.anthropic.com/research/tools-for-a-golden-library",
+      "library": "https://github.com/formal-math-library/quantum-topology/tree/4934c65b02a1a91fbdcd7ddc4a69bfd1e335ccbf",
+      "site": {
+        "url": "https://formal-math-library.github.io/quantum-topology/site/",
+        "bytes": 56466,
+        "sha256": "31ead823b30d91ca5395d551415d5749f40a69f7b99f012554d038a40eba560c"
+      }
+    },
+    "abc-d": {
+      "title": "Granville’s multi-term abc conjecture and applications",
+      "date": "2026-12-23",
+      "provider": "Axiom Math with Claude",
+      "evidence": "Lean source",
+      "source": "https://github.com/AxiomMath/AbcDConjecture/tree/35b7a7ecc3f7e076346507253a627d2649932cc0",
+      "scope": "The project formalizes results from Andrew Granville’s paper. Remark 8.4 retains Alpöge’s bound as an assumption. See the separate December 24 paper and its revised edition.",
+      "source_id": "abcd-202612",
+      "package": {
+        "lean_files": 2112,
+        "files_sha256": "a5e31085ebbde4ce2ee3655c42442aa9c69b4dc1abf06fe5dfd09adcfe37c250",
+        "metadata": {
+          "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "NOTICE": "872f1bdcf56047c328cd71cf6a384f8be64625dcd57cdc8f47d1c1fac02418ee",
+          "README.md": "b69eef8f319ae95b4d87e0a30c636daa29d94be9217430c10e43983513f5eaee",
+          "lake-manifest.json": "cd2fd7e6dc36ab6009424c56b1d40510d7ce9dd0a06f3b67a8f2cd3f845d2811",
+          "lakefile.toml": "fa25facd56ef9b72de644ceade44d9ed020fc814a1b14ccac78c38dac1144d55",
+          "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+        },
+        "pins": [
+          {
+            "name": "mathlib",
+            "url": "https://github.com/leanprover-community/mathlib4",
+            "rev": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+          },
+          {
+            "name": "plausible",
+            "url": "https://github.com/leanprover-community/plausible",
+            "rev": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+          },
+          {
+            "name": "LeanSearchClient",
+            "url": "https://github.com/leanprover-community/LeanSearchClient",
+            "rev": "d6b4c7be5be75ec4917c873ac50c756dc1436372"
+          },
+          {
+            "name": "importGraph",
+            "url": "https://github.com/leanprover-community/import-graph",
+            "rev": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93"
+          },
+          {
+            "name": "proofwidgets",
+            "url": "https://github.com/leanprover-community/ProofWidgets4",
+            "rev": "df72b022e558978a1c50264cfc4d7fec86fa8e04"
+          },
+          {
+            "name": "aesop",
+            "url": "https://github.com/leanprover-community/aesop",
+            "rev": "4a174c490d8707121c4a9290800489f105d85e07"
+          },
+          {
+            "name": "Qq",
+            "url": "https://github.com/leanprover-community/quote4",
+            "rev": "dce0ad79c486cb1fb504af04f953c3466b0c6db8"
+          },
+          {
+            "name": "batteries",
+            "url": "https://github.com/leanprover-community/batteries",
+            "rev": "66e469188fe07963e5cf666c7d4433f45b8131c5"
+          },
+          {
+            "name": "Cli",
+            "url": "https://github.com/leanprover/lean4-cli",
+            "rev": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+          }
+        ],
+        "toolchain": "leanprover/lean4:v4.35.0"
+      },
+      "repository": "https://github.com/AxiomMath/AbcDConjecture/tree/35b7a7ecc3f7e076346507253a627d2649932cc0"
+    },
+    "gln": {
+      "title": "Langlands reciprocity for GL(n) · partial verification",
+      "date": "2026-12-29",
+      "provider": "Anonymous project",
+      "evidence": "External report in progress",
+      "source": "https://math.mit.edu/~drew/gln/",
+      "scope": "No confirmed lab attribution. Four of eight checks had passed at 06:34 UTC. Comparator and Lean paranoid were running. Two con-ron checks gave no verdict due to size. The build removed five documentation commands and ran without LEAN_ABORT_ON_PANIC. The report used the initial code revision. The archive includes a subsequent README edit.",
+      "report": {
+        "url": "https://math.mit.edu/~drew/gln/",
+        "bytes": 25696,
+        "sha256": "7cfa169ac92a43e403f2feed979a3bcbf15d118feadf5bd6b38e2dda66fef515"
+      },
+      "checked_revision": "2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474",
+      "patch": {
+        "url": "https://math.mit.edu/~drew/gln/record/build-gln3/final/patch/patch.diff",
+        "bytes": 2390,
+        "sha256": "4138d1873468988411e2552de8611be188ee36fc1279856037753cd3b4934312"
+      },
+      "source_id": "gln-202612",
+      "package": {
+        "lean_files": 129497,
+        "files_sha256": "b7697cf38f7f82a842cd8e828bfe6326cd69807355182df12b99de04de52b734",
+        "metadata": {
+          "Challenge.lean": "7192667d9446d5714487fb3907e57df3184e74b949f0810ab0477fc7f0b54e1d",
+          "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "README.md": "0e1abc4f3392a4b10ed7b8b01df46e6684c8d9984da8eb653d363f20d11c55be",
+          "comparator.json": "ed38cb3f4b485b1110c11b77529d609d00f75b31283bc1e75ced2452e8e7b18e",
+          "lake-manifest.json": "204a869a4f504fc120c8a0a5d3634062f7e1f058826c0095786987bf63ad762e",
+          "lakefile.toml": "e9a33c946218844c0e298d9003b24b16bc49a1dce4712fbdc1ddfb83f10ebb62",
+          "lean-toolchain": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b"
+        },
+        "pins": [
+          {
+            "name": "mathlib",
+            "url": "https://github.com/leanprover-community/mathlib4",
+            "rev": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+          },
+          {
+            "name": "plausible",
+            "url": "https://github.com/leanprover-community/plausible",
+            "rev": "118aa17ee84656b8bd727fef7c458ee8c833385c"
+          },
+          {
+            "name": "LeanSearchClient",
+            "url": "https://github.com/leanprover-community/LeanSearchClient",
+            "rev": "ddf04cf3949fa556442341e87d47f9f6e6074707"
+          },
+          {
+            "name": "importGraph",
+            "url": "https://github.com/leanprover-community/import-graph",
+            "rev": "e928b72544873815af278d38681b31c0293588e3"
+          },
+          {
+            "name": "proofwidgets",
+            "url": "https://github.com/leanprover-community/ProofWidgets4",
+            "rev": "106ff4fafc74ef4ac99d81dbf3ab399118f497a5"
+          },
+          {
+            "name": "aesop",
+            "url": "https://github.com/leanprover-community/aesop",
+            "rev": "355695d523e41d0554926416cba2a2b3544fbbc9"
+          },
+          {
+            "name": "Qq",
+            "url": "https://github.com/leanprover-community/quote4",
+            "rev": "6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259"
+          },
+          {
+            "name": "batteries",
+            "url": "https://github.com/leanprover-community/batteries",
+            "rev": "f2effa3d803fda822b1f97b806c47cf2adfbcbc2"
+          },
+          {
+            "name": "Cli",
+            "url": "https://github.com/leanprover/lean4-cli",
+            "rev": "e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204"
+          }
+        ],
+        "toolchain": "leanprover/lean4:v4.34.1"
+      },
+      "repository": "https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451"
+    },
+    "fc-dec29": {
+      "title": "Formal Conjectures · December 25 to 29",
+      "date": "2026-12-29",
+      "provider": "Google DeepMind and contributors",
+      "evidence": "Statement registry",
+      "source": "https://github.com/google-deepmind/formal-conjectures/tree/c8b869aeaa24002d8dc79ffdaab3165a7212cf40",
+      "scope": "The registry grew from 6,508 to 6,721 statements. There were 213 additions, 83 revisions and no removals. Of 25 entries relabeled from open to solved, 24 still contain an inline placeholder. The 111 Palomar citations in changed records point to 63 registration versions. Thirty-one names need manual comparison.",
+      "source_id": "fc-20261229"
+    },
+    "hyra-dec28": {
+      "title": "Hyra · FFDist announcement",
+      "date": "2026-12-28",
+      "provider": "Tencent Hunyuan",
+      "evidence": "Announcement only",
+      "source": "https://github.com/Tencent-Hunyuan/Hyra-results/blob/96a91727cc1923a74b68ab0e82793d06b68e2605/docs/NEWS.md",
+      "scope": "The project lists FFDist in its December 28 news. This entry records the announcement only. No proof assessment."
+    }
+  },
+  "projects": {
+    "openai-387": {
+      "source_id": "oai-math-20261225",
+      "dependency_ids": [
+        "conjectures-mathlib",
+        "dep-absorptioncutoff-41c45c6d72e9",
+        "dep-aintlib-160e446617a2",
+        "dep-belyi-9ce4d3f793d3",
+        "dep-bibtexquery-4d8616fd4870",
+        "dep-carleson-306ae5b29300",
+        "dep-checkdecls-3d425859e73f",
+        "dep-classfieldtheory-2eb22d6485af",
+        "dep-complexitylib-242879e6913c",
+        "dep-cslib-254e30e6d429",
+        "dep-doc-gen4-953c8992d174",
+        "dep-elliptic-curves-bebec3fc9f26",
+        "dep-fixed-point-theorems-lean4-770940ddf987",
+        "dep-formal-schemes-51aa93507953",
+        "dep-genl-ea2846c877d1",
+        "dep-gromov-8db79f13cf21",
+        "dep-heights-721496ca4c15",
+        "dep-hex-arith-28ee623fae98",
+        "dep-hex-bareiss-fea7d537c145",
+        "dep-hex-bareiss-mathlib-cd1d120172a3",
+        "dep-hex-basic-38d0794d2a3d",
+        "dep-hex-determinant-dedc6f2f05b2",
+        "dep-hex-determinant-mathlib-001818150bfe",
+        "dep-hex-gram-schmidt-b429e7229f1a",
+        "dep-hex-gram-schmidt-mathlib-c5c8f0561e94",
+        "dep-hex-lll-5676b60afa84",
+        "dep-hex-lll-theory-761108380d7b",
+        "dep-hex-matrix-3ce0f3dcaf3b",
+        "dep-hex-matrix-mathlib-60118ab8450f",
+        "dep-hex-row-reduce-e0457cf4a48e",
+        "dep-hex-row-reduce-mathlib-22934275fd44",
+        "dep-iut-d9465c111ec4",
+        "dep-lean4-unicode-basic-0e569d08b644",
+        "dep-leanarchitect-468e8f58fb4a",
+        "dep-leancert-7f91b6eb3567",
+        "dep-leansqlite-f9cdb9eacb5c",
+        "dep-lemmata-a2dd430f283f",
+        "dep-md4lean-31907cc18f48",
+        "dep-oka-75dcdc3faadd",
+        "dep-orbicurve-cores-61616dcd77fb",
+        "dep-pi1-ca7def953193",
+        "dep-primecert-0803c2f6bd28",
+        "dep-primenumbertheoremand-c39a751132c8",
+        "dep-rellich-kondrachov-70f85d4c1bf9",
+        "dep-schoenflies-lean-05a43d29cde0",
+        "dep-sphere-eversion-9c53f91e2a28",
+        "dep-strongpnt-2f5835c32231",
+        "dep-tate-curves-theta-ca6c2279d3ce",
+        "dep-tauceti-3bed7e37f3c5",
+        "dep-tempered-fundamental-groups-2006651f52b7",
+        "dep-zeta-3-irrational-e8785315a01c",
+        "fc-aesop-355695d523e4",
+        "fc-batteries-f2effa3d803f",
+        "fc-cli-e92c9f15fdfa",
+        "fc-importgraph-e928b7254487",
+        "fc-leansearchclient-ddf04cf3949f",
+        "fc-plausible-118aa17ee846",
+        "fc-proofwidgets-106ff4fafc74",
+        "fc-qq-6a489d9af5d0"
+      ],
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "upstream_review": "unchecked",
+      "local_replay": false,
+      "external_report": "bsd-checks-387",
+      "targets": {
+        "AbelianVarietyLFunctionNonvanishing": {
+          "config": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/ComparatorChallenges/AbelianVarietyLFunctionNonvanishing.json",
+          "names": [
+            "OAI.AlgebraicGeometry.AbelianVariety.exists_hasseWeilLFunction_and_nonvanishing"
+          ],
+          "passed": 8,
+          "version": "both author patches"
+        },
+        "ConjugateEigenformRanks": {
+          "config": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/ComparatorChallenges/ConjugateEigenformRanks.json",
+          "names": [
+            "OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.P8.Flute.conjugate_eigenform_ranks"
+          ],
+          "passed": 8,
+          "version": "both author patches"
+        },
+        "EllipticCurveRiemannHypothesis": {
+          "config": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/ComparatorChallenges/EllipticCurveRiemannHypothesis.json",
+          "names": [
+            "OAI.NumberTheory.EllipticCurve.LSeries.riemann_hypothesis"
+          ],
+          "passed": 8,
+          "version": "original"
+        },
+        "EquivariantBSDRank": {
+          "config": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/ComparatorChallenges/EquivariantBSDRank.json",
+          "names": [
+            "OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.P7.equivariant_bsd_rank"
+          ],
+          "passed": 8,
+          "version": "both author patches"
+        },
+        "FCStrongBSD": {
+          "config": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/ComparatorChallenges/FCStrongBSD.json",
+          "names": [
+            "WeierstrassCurve.Affine.Rat.strongBSD"
+          ],
+          "passed": 8,
+          "version": "both author patches"
+        },
+        "KatoMainConjecture": {
+          "config": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/ComparatorChallenges/KatoMainConjecture.json",
+          "names": [
+            "OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Kato.kato_main_conjecture"
+          ],
+          "passed": 8,
+          "version": "both author patches"
+        },
+        "MonodromyIndependence": {
+          "config": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/ComparatorChallenges/MonodromyIndependence.json",
+          "names": [
+            "OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Monodromy.monodromy_independence"
+          ],
+          "passed": 8,
+          "version": "original"
+        },
+        "NumberFieldBSD": {
+          "config": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/ComparatorChallenges/NumberFieldBSD.json",
+          "names": [
+            "OAI.AlgebraicGeometry.AbelianVariety.birchSwinnertonDyer"
+          ],
+          "passed": 8,
+          "version": "both author patches"
+        },
+        "PrescribedSha": {
+          "config": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/ComparatorChallenges/PrescribedSha.json",
+          "names": [
+            "OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Abelian.prescribed_sha"
+          ],
+          "passed": 8,
+          "version": "both author patches"
+        },
+        "SatoTate": {
+          "config": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/ComparatorChallenges/SatoTate.json",
+          "names": [
+            "OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Sato.Equidistribution.sato_tate"
+          ],
+          "passed": 8,
+          "version": "both author patches"
+        },
+        "StrongBSD": {
+          "config": "https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/ComparatorChallenges/StrongBSD.json",
+          "names": [
+            "OAI.NumberTheory.EllipticCurve.BSD.strong_bsd"
+          ],
+          "passed": 8,
+          "version": "both author patches"
+        }
+      }
+    }
+  }
+}

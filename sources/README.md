@@ -4,6 +4,22 @@
 
 The separate [18 December Cogentic collection](cogentic/README.md) has its own versioned file ledger, import graphs and reader. The [December 20 research guide](2026-12-20/README.md) adds 17 papers and reports, two methods records and 146 archive records. The source commands below read the original and dated manifests together. The independent Cogentic CLI still uses its own ledger.
 
+The [December 29 guide](2026-12-29/README.md) adds 30 paper editions and 20 pinned archives. Use `python3 scripts/research.py show bsd-checks-387` for the external check results and `python3 scripts/research.py show fc-dec29` for the registry update.
+
+## Millennium Prize status
+
+On December 29, 2026, [Clay’s index](https://www.claymath.org/millennium-problems/) grouped the seven problems as follows.
+
+| Clay classification | Problems |
+| --- | --- |
+| Active | Birch and Swinnerton-Dyer, Navier–Stokes, Riemann Hypothesis |
+| Unsolved | Hodge, P vs NP, Yang–Mills and the mass gap |
+| Solved | Poincaré |
+
+[Clay’s December 23 update](https://www.claymath.org/news/millennium-prize-problems-update-2/) discusses the announced Riemann proof and the December 19 BSD proposal. The [December 25 release](2026-12-29/README.md) goes beyond the earlier rank statement to address the leading coefficient. The [Navier–Stokes construction](https://openai.com/index/navier-stokes-solution/) uses an external force. The unforced regularity question remains separate.
+
+The [prize rules](https://www.claymath.org/millennium-problems/rules/) require publication in a qualifying outlet, at least two years from that publication and general acceptance by the mathematical community. Announcement dates alone cannot establish eligibility.
+
 ## Find a source
 
 Run from the repository root with Python 3.11 or later. These commands work offline.
