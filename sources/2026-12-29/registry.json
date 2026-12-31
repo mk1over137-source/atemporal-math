@@ -1,0 +1,1943 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-29",
+  "snapshots": [
+    {
+      "source_id": "fc-20261225",
+      "source": "https://github.com/google-deepmind/formal-conjectures/tree/573f52e92af7af89f2d5edb40592f00a0f971517",
+      "archive_commit_utc": "2026-12-25T09:35:11+00:00",
+      "changes": {
+        "added": 312,
+        "changed": 234,
+        "removed": 4
+      },
+      "claims": 6508,
+      "dependency_pins": {
+        "Cli": "50810f72af7618bee62fe9800dc26e806c188703",
+        "LeanSearchClient": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "Qq": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "TauCeti": "d91980bdc255e6e50506be147ad9bcb88eb9fcc0",
+        "aesop": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "batteries": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "importGraph": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "plausible": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "proofwidgets": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      "labels": {
+        "open": 2544,
+        "solved": 3964
+      },
+      "placeholders": 6277,
+      "previous": "eba4bb653e77d345ced35adab1a25d20ca460701",
+      "revision": "573f52e92af7af89f2d5edb40592f00a0f971517",
+      "lean_toolchain": "leanprover/lean4:v4.36.0",
+      "excluded_statements": [
+        "FormalConjectures/ErdosProblems/387.lean#L57",
+        "FormalConjectures/Paper/DegreeSequencesTriangleFree.lean#L299"
+      ]
+    },
+    {
+      "source_id": "fc-20261229",
+      "source": "https://github.com/google-deepmind/formal-conjectures/tree/c8b869aeaa24002d8dc79ffdaab3165a7212cf40",
+      "archive_commit_utc": "2026-12-29T11:29:49+00:00",
+      "changes": {
+        "added": 213,
+        "changed": 83
+      },
+      "claims": 6721,
+      "dependency_pins": {
+        "Cli": "50810f72af7618bee62fe9800dc26e806c188703",
+        "LeanSearchClient": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "Qq": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "TauCeti": "d91980bdc255e6e50506be147ad9bcb88eb9fcc0",
+        "aesop": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "batteries": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "importGraph": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "plausible": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "proofwidgets": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+      },
+      "labels": {
+        "open": 2657,
+        "solved": 4064
+      },
+      "placeholders": 6481,
+      "previous": "573f52e92af7af89f2d5edb40592f00a0f971517",
+      "revision": "c8b869aeaa24002d8dc79ffdaab3165a7212cf40",
+      "lean_toolchain": "leanprover/lean4:v4.36.0",
+      "excluded_statements": [
+        "FormalConjectures/ErdosProblems/387.lean#L57",
+        "FormalConjectures/Paper/DegreeSequencesTriangleFree.lean#L299"
+      ]
+    }
+  ],
+  "newly_labeled_solved": [
+    {
+      "name": "Arxiv.«2610.09474».chromaticNumber_le_three_of_not_isIntegral",
+      "url": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/Arxiv/2610.09474/MonomialCayleyGraphs.lean#L61",
+      "inline_placeholder": true,
+      "formal_proof_urls": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000121&version=1"
+      ]
+    },
+    {
+      "name": "BealConjecture.beal_conjecture",
+      "url": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/Wikipedia/BealConjecture.lean#L47",
+      "inline_placeholder": true,
+      "formal_proof_urls": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000279"
+      ]
+    },
+    {
+      "name": "Catalan.pillais_conjecture",
+      "url": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/Wikipedia/Catalan.lean#L54",
+      "inline_placeholder": true,
+      "formal_proof_urls": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000014"
+      ]
+    },
+    {
+      "name": "ChowlaLiouvilleConjecture.chowla_liouville_conjecture",
+      "url": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/Wikipedia/ChowlaLiouvilleConjecture.lean#L65",
+      "inline_placeholder": true,
+      "formal_proof_urls": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000089&version=2"
+      ]
+    },
+    {
+      "name": "ColossallyAbundantNumber.alaoglu_erdos_prime_powers_rational_conjecture",
+      "url": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/Wikipedia/ColossallyAbundantNumber.lean#L186",
+      "inline_placeholder": true,
+      "formal_proof_urls": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000097"
+      ]
+    },
+    {
+      "name": "Erdos1199.erdos_1199",
+      "url": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/1199.lean#L47",
+      "inline_placeholder": true,
+      "formal_proof_urls": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000064&version=1"
+      ]
+    },
+    {
+      "name": "Erdos208.erdos_208.parts.i",
+      "url": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/208.lean#L45",
+      "inline_placeholder": true,
+      "formal_proof_urls": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000061"
+      ]
+    },
+    {
+      "name": "Erdos367.erdos_367.parts.i",
+      "url": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/367.lean#L51",
+      "inline_placeholder": true,
+      "formal_proof_urls": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000058"
+      ]
+    },
+    {
+      "name": "Erdos373.erdos_373.variants.maximal_solution",
+      "url": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/373.lean#L107",
+      "inline_placeholder": true,
+      "formal_proof_urls": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000040&version=1",
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000190&version=1"
+      ]
+    },
+    {
+      "name": "Erdos373.erdos_373.variants.suranyi",
+      "url": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/373.lean#L120",
+      "inline_placeholder": true,
+      "formal_proof_urls": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000145&version=1"
+      ]
+    },
+    {
+      "name": "Erdos389.erdos_389",
+      "url": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/389.lean#L46",
+      "inline_placeholder": true,
+      "formal_proof_urls": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000124&version=1"
+      ]
+    },
+    {
+      "name": "Erdos396.erdos_396",
+      "url": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/396.lean#L46",
+      "inline_placeholder": true,
+      "formal_proof_urls": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000124&version=1"
+      ]
+    },
+    {
+      "name": "Erdos436.erdos_436.parts.ii",
+      "url": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/436.lean#L91",
+      "inline_placeholder": true,
+      "formal_proof_urls": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000112"
+      ]
+    },
+    {
+      "name": "Erdos727.erdos_727",
+      "url": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/727.lean#L47",
+      "inline_placeholder": true,
+      "formal_proof_urls": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000124&version=1"
+      ]
+    },
+    {
+      "name": "Erdos727.erdos_727.variants.k_2",
+      "url": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/727.lean#L57",
+      "inline_placeholder": false,
+      "formal_proof_urls": []
+    },
+    {
+      "name": "Erdos738.erdos_738",
+      "url": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/738.lean#L50",
+      "inline_placeholder": true,
+      "formal_proof_urls": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000233"
+      ]
+    },
+    {
+      "name": "Erdos782.erdos_782.parts.ii",
+      "url": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/782.lean#L106",
+      "inline_placeholder": true,
+      "formal_proof_urls": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000017"
+      ]
+    },
+    {
+      "name": "Erdos885.erdos_885",
+      "url": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/885.lean#L70",
+      "inline_placeholder": true,
+      "formal_proof_urls": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000014"
+      ]
+    },
+    {
+      "name": "Erdos943.erdos_943",
+      "url": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/943.lean#L50",
+      "inline_placeholder": true,
+      "formal_proof_urls": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000012"
+      ]
+    },
+    {
+      "name": "FermatCatalanConjecture.fermat_catalan",
+      "url": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/Wikipedia/FermatCatalanConjecture.lean#L63",
+      "inline_placeholder": true,
+      "formal_proof_urls": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000149"
+      ]
+    },
+    {
+      "name": "Green69.green_69",
+      "url": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/GreensOpenProblems/69.lean#L96",
+      "inline_placeholder": true,
+      "formal_proof_urls": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000042"
+      ]
+    },
+    {
+      "name": "Hall.weak_hall_conjecture",
+      "url": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/Wikipedia/Hall.lean#L88",
+      "inline_placeholder": true,
+      "formal_proof_urls": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000152"
+      ]
+    },
+    {
+      "name": "KnuthStableMarriage.minimum_proposals",
+      "url": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/Paper/KnuthStableMarriage.lean#L85",
+      "inline_placeholder": true,
+      "formal_proof_urls": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000077&version=1"
+      ]
+    },
+    {
+      "name": "TarskiExponentialFunctionProblem.tarski_exponential_function_problem",
+      "url": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/Wikipedia/TarskiExponentialFunctionProblem.lean#L79",
+      "inline_placeholder": true,
+      "formal_proof_urls": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000024"
+      ]
+    },
+    {
+      "name": "WrittenOnTheWallII.GraphConjecture298.conjecture298",
+      "url": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/WrittenOnTheWallII/GraphConjecture298.lean#L55",
+      "inline_placeholder": true,
+      "formal_proof_urls": [
+        "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000015"
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/Arxiv/0805.3777/TensorRank.lean#L308",
+      "id": "PALOMAR-2026-12-19-000098",
+      "version": 1,
+      "name_match": false,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000098&version=1",
+      "commit": "dec780451a401f7bc7b92788fc0cccdab88d2298",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "4f50f4b89eaa0344cc419ca0637f5826c34c606df8d214b4317dadea4e033090",
+        "license": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "record": "e7829030eb3edcdf4ef83c580e32a9bb9405c27c1b13c39ba40bada45e80a5d4",
+        "solution": "619c7e3d75286fae834e4327876d458e7d29fdfde378dedd828a0d36be0ad3c9"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/Arxiv/2408.13346/PartitionsElementarySymmetric.lean#L75",
+      "id": "PALOMAR-2026-12-24-000294",
+      "version": 1,
+      "name_match": false,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000294",
+      "commit": "4f978aff8d9c6fc29a6e5039850aa26ddfbd5f96",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "4fa9f66cefe0c620b08e60caab3d0976a7120e7980473826b4087c87eaa20cdc",
+        "license": "01b5511ddaf991ba779db4ac58003d9ebd2083b1d08bbeabfefdc0df52e33426",
+        "record": "e840eb7e1142b805128492fbd1c12647cdab2833732d04e7566692586d4d868b",
+        "solution": "1b47046fcdac4ec3c1d6f1171db4385c514392c09d963a8ac31e98487eca3894"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/Arxiv/2507.17780/1.lean#L62",
+      "id": "PALOMAR-2026-12-18-000093",
+      "version": 1,
+      "name_match": false,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000093&version=1",
+      "commit": "b9bb8e8c7bc5557018457114838eab3034e8bb7f",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "b967141f7ba0c343c4331da2e00fe7c152aef944c13feb578736364f312c9cea",
+        "license": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "record": "ad802e16df199aa9bb28b755121d95bbb9a80608bbed11e312d06e4147ad1c72",
+        "solution": "3a7fae1bdcadf355148b92864bb549175c2852b238cc0633f67f9e4f62a346b2"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/Arxiv/2610.09474/MonomialCayleyGraphs.lean#L61",
+      "id": "PALOMAR-2026-12-25-000121",
+      "version": 1,
+      "name_match": false,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000121&version=1",
+      "commit": "f8b9cf4f7636cb8d13b6a9d1c83bd1b4f3ec255b",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "7a8fe29d8565632caf810c3ab38feb37bf795ad3e940ac0bb84af3c5c01c7e95",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "02ae54ed84f429f8fa51fb5e990ce6ad50e6f94e087561ef4201630ed5831590",
+        "solution": "37180b614aaac3ad98f3d432a23161bcabc6805f1284aaa49566ded583d9720b"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/Wikipedia/BealConjecture.lean#L47",
+      "id": "PALOMAR-2026-12-19-000279",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000279",
+      "commit": "b983dc20cfa993e97a8c79e54010049a09a25ea3",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "965d4ce6f25fb42c9069dc97744b6c5dc482148a0caab2b41c248256b447026e",
+        "license": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "record": "652cbde08868d64583d83bcddb79eb2c571ad2b8778a6436fa1587a0e74a8f9c",
+        "solution": "2f82f8b5b8d42895e93efeb13e1b2d63a78ce006c7c6646b574614f57cf9a358"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/Wikipedia/Catalan.lean#L54",
+      "id": "PALOMAR-2026-12-19-000014",
+      "version": 1,
+      "name_match": false,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000014",
+      "commit": "05781d5809eb2f13b2f67b2d608cb9300439d77f",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "5e89a9d79b00298668958b7ef7016c7e2bb1bf6641fd05a6c41cb25213496781",
+        "license": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "record": "fd59f7dca7bd0a31c993d4f329d676c77b69d055f368ab1373fe295164522a30",
+        "solution": "b93c53e156c6ed4761d276ed41bedbecdef779f83bf6c3973ade66fed5568266"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/Wikipedia/ChowlaLiouvilleConjecture.lean#L65",
+      "id": "PALOMAR-2026-12-18-000089",
+      "version": 2,
+      "name_match": false,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000089&version=2",
+      "commit": "f84ef6cf387ae0a6f45338b3ccc21b2e5c5a065d",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "787e339f7ae525c798f937201ab47818703fb7251b0e519b33a6c4b5f39180c8",
+        "license": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "record": "d929ba116aff227e739b2bc4499b1eb8acc83fec2f383edb544e42228149394c",
+        "solution": "11b0fa59d2977c1767c77f7618ad32742e7217a9095b7039224fdd9b12c2998e"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/Wikipedia/ColossallyAbundantNumber.lean#L186",
+      "id": "PALOMAR-2026-12-19-000097",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000097",
+      "commit": "718922c74061d83e54d24dcba6246f2320d7128b",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "aa803757094dfabf92a918b3d7e01318ba1516d94ea1f8cbd695566adba7ba76",
+        "license": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "record": "6f2554f5c3b7060aa0a7cc22b7478777872df0e667ba06d64e55695552fb02f0",
+        "solution": "5fec5fa0c00a853c13cf8997ba92b0b20d5267ce0d87e9ff15b951c99e63f21e"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/OptimizationConstants/6a.lean#L77",
+      "id": "PALOMAR-2026-12-18-000160",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000160&version=1",
+      "commit": "d44f353325895e72fe86d2250650c735d517d1df",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "801e03d7a84d939bfb58929b1e35fe39169379fedecb06a07c375204c49e295b",
+        "license": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "record": "f77a9d8f86341e33d86f41b09ec946ee7d6e2710d690b1db5b3213bf2716190c",
+        "solution": "c96419ca2917da00a149ac5f6d548abe830bdfe82862b2f3ca8456f4da710baf"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/OptimizationConstants/6a.lean#L64",
+      "id": "PALOMAR-2026-12-18-000160",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000160&version=1",
+      "commit": "d44f353325895e72fe86d2250650c735d517d1df",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "801e03d7a84d939bfb58929b1e35fe39169379fedecb06a07c375204c49e295b",
+        "license": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "record": "f77a9d8f86341e33d86f41b09ec946ee7d6e2710d690b1db5b3213bf2716190c",
+        "solution": "c96419ca2917da00a149ac5f6d548abe830bdfe82862b2f3ca8456f4da710baf"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/1143.lean#L141",
+      "id": "PALOMAR-2026-12-25-000002",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000002",
+      "commit": "92faf5dd6598776f3832e9f17688a1752ad75540",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "4efdbd481dc6271ea8a448e8bc7477e109a81f65787a3af5eecf251214fe1961",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "ee914f6b9e23495bb656bc0a71cf6b8f157483ea46325f4ed44a6d90a790ce28",
+        "solution": "fdac8180a1f15b83bf44185a7dea99244b89962bf09b01aa92c1edb692beb1a4"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/1143.lean#L130",
+      "id": "PALOMAR-2026-12-25-000002",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000002",
+      "commit": "92faf5dd6598776f3832e9f17688a1752ad75540",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "4efdbd481dc6271ea8a448e8bc7477e109a81f65787a3af5eecf251214fe1961",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "ee914f6b9e23495bb656bc0a71cf6b8f157483ea46325f4ed44a6d90a790ce28",
+        "solution": "fdac8180a1f15b83bf44185a7dea99244b89962bf09b01aa92c1edb692beb1a4"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/1144.lean#L71",
+      "id": "PALOMAR-2026-12-19-000057",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000057",
+      "commit": "697b6acea81a61f4016ae817c339863d94ffb0a2",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "9e3eb1aa7306f2ba634b4efe7f8b129bb4d90d439e4afd87651c3a6d1bceeccb",
+        "license": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "record": "9854465f0928a4e8c9b2c091f8b2a1b102ddb18b477bb7637d2594323b94b293",
+        "solution": "6c27947282218d2df83118078491f19af07ab405a8d46f4f61a46abb826465c7"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/1157.lean#L66",
+      "id": "PALOMAR-2026-12-24-000211",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000211",
+      "commit": "31952914eb801c8ac8d7f37de94569beb88a7d4e",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "b38e66f05d987844b910432f9c0b42fd3a02eb70158c380d9ea49391cde827a3",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "3eaf6da81eb65ef4dfcefc9c5c6ebe46904875ec41776cbbc19a2cfabf031451",
+        "solution": "9f90ff03a770f1ed6843b93e148ead5b28ea2cf9e5a17f71dbbff41aba85ce9e"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/1199.lean#L47",
+      "id": "PALOMAR-2026-12-09-000064",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000064&version=1",
+      "commit": "fe89b6601e7a779f9a0a9832644ef2b1dbdcad17",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "ce2bd34f974c7c0e96ed42f323920d1d54bbab9f0e08eedf610f813e6f752a68",
+        "license": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "record": "bd5fc83faed063597065d95d81c6286e210bc9cd80e1f73780dad5524bcff7b7",
+        "solution": "3178cadc7cb405beb6b2e54fbc813f4c2d9f2890e75a04de826fc01b44e2aba1"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/161.lean#L94",
+      "id": "PALOMAR-2026-12-21-000075",
+      "version": 1,
+      "name_match": false,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000075&version=1",
+      "commit": "eeb8646d28cbc0061ace233dbd76fa68626a4581",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "45628f08b29649c1b4f93d56a08415a0271e538aa72b6dc934d32e02573d336a",
+        "license": "caf3777b11b87bbf7155c0bda435899e1e2f91a1fb49a1dd9b697636be882444",
+        "record": "536b6c856126b01494b5b9097712b3eb64c65a730051337919af48e08107e1e4",
+        "solution": "4c764fcb9afae5c4e2005cf48cbbf6aad98f4e023d84db6f5fb41e1369776d03"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/161.lean#L329",
+      "id": "PALOMAR-2026-12-21-000075",
+      "version": 1,
+      "name_match": false,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000075&version=1",
+      "commit": "eeb8646d28cbc0061ace233dbd76fa68626a4581",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "45628f08b29649c1b4f93d56a08415a0271e538aa72b6dc934d32e02573d336a",
+        "license": "caf3777b11b87bbf7155c0bda435899e1e2f91a1fb49a1dd9b697636be882444",
+        "record": "536b6c856126b01494b5b9097712b3eb64c65a730051337919af48e08107e1e4",
+        "solution": "4c764fcb9afae5c4e2005cf48cbbf6aad98f4e023d84db6f5fb41e1369776d03"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/161.lean#L273",
+      "id": "PALOMAR-2026-12-21-000075",
+      "version": 1,
+      "name_match": false,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000075&version=1",
+      "commit": "eeb8646d28cbc0061ace233dbd76fa68626a4581",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "45628f08b29649c1b4f93d56a08415a0271e538aa72b6dc934d32e02573d336a",
+        "license": "caf3777b11b87bbf7155c0bda435899e1e2f91a1fb49a1dd9b697636be882444",
+        "record": "536b6c856126b01494b5b9097712b3eb64c65a730051337919af48e08107e1e4",
+        "solution": "4c764fcb9afae5c4e2005cf48cbbf6aad98f4e023d84db6f5fb41e1369776d03"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/161.lean#L299",
+      "id": "PALOMAR-2026-12-21-000075",
+      "version": 1,
+      "name_match": false,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000075&version=1",
+      "commit": "eeb8646d28cbc0061ace233dbd76fa68626a4581",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "45628f08b29649c1b4f93d56a08415a0271e538aa72b6dc934d32e02573d336a",
+        "license": "caf3777b11b87bbf7155c0bda435899e1e2f91a1fb49a1dd9b697636be882444",
+        "record": "536b6c856126b01494b5b9097712b3eb64c65a730051337919af48e08107e1e4",
+        "solution": "4c764fcb9afae5c4e2005cf48cbbf6aad98f4e023d84db6f5fb41e1369776d03"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/161.lean#L284",
+      "id": "PALOMAR-2026-12-21-000075",
+      "version": 1,
+      "name_match": false,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000075&version=1",
+      "commit": "eeb8646d28cbc0061ace233dbd76fa68626a4581",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "45628f08b29649c1b4f93d56a08415a0271e538aa72b6dc934d32e02573d336a",
+        "license": "caf3777b11b87bbf7155c0bda435899e1e2f91a1fb49a1dd9b697636be882444",
+        "record": "536b6c856126b01494b5b9097712b3eb64c65a730051337919af48e08107e1e4",
+        "solution": "4c764fcb9afae5c4e2005cf48cbbf6aad98f4e023d84db6f5fb41e1369776d03"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/161.lean#L314",
+      "id": "PALOMAR-2026-12-21-000075",
+      "version": 1,
+      "name_match": false,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000075&version=1",
+      "commit": "eeb8646d28cbc0061ace233dbd76fa68626a4581",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "45628f08b29649c1b4f93d56a08415a0271e538aa72b6dc934d32e02573d336a",
+        "license": "caf3777b11b87bbf7155c0bda435899e1e2f91a1fb49a1dd9b697636be882444",
+        "record": "536b6c856126b01494b5b9097712b3eb64c65a730051337919af48e08107e1e4",
+        "solution": "4c764fcb9afae5c4e2005cf48cbbf6aad98f4e023d84db6f5fb41e1369776d03"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/201.lean#L274",
+      "id": "PALOMAR-2026-12-20-000147",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000147",
+      "commit": "a9f2a2503ddb76c0ebfaeca35fe0a73b2897704d",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "3fb80fdc7988f11e698a7ddd580a1bdb44de4901d43e094a707a140ddf97354c",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "0c7b052d6388cda7a502d00bd2bd1b61538775bf205a84f009501b6f6a397cd0",
+        "solution": "7256ec25df32eb02930d6c798a0b23e331db286180895d9842180e909584ce71"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/208.lean#L45",
+      "id": "PALOMAR-2026-12-19-000061",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000061",
+      "commit": "87931bb4580e5e9846def9cd66d1cf8e6760aadc",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "47ecaa734946839e39282615272a4fb4478ae5a0e24a04e99f3597a658f6af24",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "46bfb06067e990d281cf1d6bf98a5c82a80710970cf5420df3cbe94ad3077062",
+        "solution": "399eae133eebf4230d3dfb530f0def3fda2efbc2c0f32d82a6c91c1245e02ec7"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/242.lean#L81",
+      "id": "PALOMAR-2026-12-24-000088",
+      "version": 1,
+      "name_match": false,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000088",
+      "commit": "8df70bd1964a2c29b498a476f07954a7df0bf063",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "f1d093dbcb743e12577ecbbb16eff3a73a643e4f5928401a4e4d2d69edd30120",
+        "license": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "record": "730798660f8ccf68c7cf93b53c6be64c696fe706de0489179ed7a165d655891f",
+        "solution": "e0c9212625d622d4f12f157a2e81fa1d618946be062fef9aa615f2c83624196b"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/256.lean#L238",
+      "id": "PALOMAR-2026-12-21-000013",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000013",
+      "commit": "30965e00292c68ae8c1d933a9c15b08b9f24d229",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "00fa2c9fe2d7e9cfa821c25e7d0cca3f4da362d50291e784982fb65edd27c5bf",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "16960a10cffb256e404c81d285c6b1ae0f61d89511e5f10736a69f14a04bd617",
+        "solution": "7f372cf4c4ca659c1b4d75f222d39128fe8895aa3330d10194045545ea84834d"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/256.lean#L255",
+      "id": "PALOMAR-2026-12-21-000013",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000013",
+      "commit": "30965e00292c68ae8c1d933a9c15b08b9f24d229",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "00fa2c9fe2d7e9cfa821c25e7d0cca3f4da362d50291e784982fb65edd27c5bf",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "16960a10cffb256e404c81d285c6b1ae0f61d89511e5f10736a69f14a04bd617",
+        "solution": "7f372cf4c4ca659c1b4d75f222d39128fe8895aa3330d10194045545ea84834d"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/256.lean#L229",
+      "id": "PALOMAR-2026-12-25-000074",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000074",
+      "commit": "648e311f3e7ac819b027478e59b1f6eabd980384",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "b78e32d9c6db23c9983297887cea099559383dd9a8e167706cb13e9e58926ea2",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "0dd39e29b78a1a5a3ae3f2a9c76b58d528aa53c527fc9619927cc3f8f1d61b07",
+        "solution": "b14f3bc4906723a8f9f96b541932eb84a0538fa133c5a644de421745caebcd55"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/265.lean#L145",
+      "id": "PALOMAR-2026-12-21-000012",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000012",
+      "commit": "30965e00292c68ae8c1d933a9c15b08b9f24d229",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "f6c612a5eba7c22203050306c39d772af640f20c84308472324f1a714daa3b1f",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "c97b6e408b7bd232f5da82c36f372cb08217f4ffa24de8542b98c9b0f9e40bf5",
+        "solution": "54c750647cb0e7bd9a23e732d76bf339590c135b581e63066fc627e95949b3d6"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/291.lean#L161",
+      "id": "PALOMAR-2026-12-15-000066",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000066",
+      "commit": "75f940f5a3b1a2e11a7a17985c1fcc2a1a785ad7",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "6ac8eacdea1eb59f9e771d11568df832dec3a2219085c8d5b1c4f10fb72fbc4f",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "c5b0a09dfd2b4815a069a6f6c2026a964df7b40f7fbfd17968ffa82f3623abf7",
+        "solution": "157d37272e9f36be15625defbc7fe99282929ccc3dd6eac309f5f36d31d75123"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/367.lean#L51",
+      "id": "PALOMAR-2026-12-19-000058",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000058",
+      "commit": "ca2c2781a5521dee10a441b05ef5a468542f0773",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "7d31d69705e721f06153eed0b024b533f87aa71111357800d4192550664de663",
+        "license": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "record": "73b903b1a914a7da0c59b3611ad89726c9b651975d300c904d0679e8fb27e67a",
+        "solution": "89c5ec9cdea6a8c327a5f8ab7c9ad863862414da34497e85ff978df72e456c3c"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/373.lean#L107",
+      "id": "PALOMAR-2026-12-21-000040",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000040&version=1",
+      "commit": "0c18f3fc71e73e2b027c76bc0ba819a902fa8b38",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "b8a56f61c008d59c6af90a3bfa406a2cf9bf195fdd8410830314ce7e4dda646c",
+        "license": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "record": "a806f942445a416e4dfa151148bdba68fe1f06cd9635e9f646327e2efabbfb77",
+        "solution": "94e953b826b63ccc52cc3fac2dfe70df28d4c5440f95941ee538c6855ae917ae"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/373.lean#L107",
+      "id": "PALOMAR-2026-12-24-000190",
+      "version": 1,
+      "name_match": false,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000190&version=1",
+      "commit": "d37238ba0ed0a95c1abd5b8a01bedc886091d2af",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "87a4f920b0bb6e9ad5cc512ea7e30b5126ba4dcd7e106514d0ca50adfbbc60ea",
+        "license": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "record": "94fcba56b8fdf0c67ccc81d259bda61d7587bf0c164d5f7afc1d650314a0190b",
+        "solution": "dfd453c03253fe40dfb5291547caf4c03746b69ac90da122732e9b5c3c4721ba"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/373.lean#L120",
+      "id": "PALOMAR-2026-12-19-000145",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000145&version=1",
+      "commit": "4bed305bd6c6483ccb9302893305b21e50e759c0",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "fbbb6f3c4f95e2390d012eac5281983d1ece95b1a4c3235834a1066f623ac9a9",
+        "license": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "record": "a4bd86794cb985d707f74d3999dcaaf0fd6a38748216fa01fb4ce9fe4b707c43",
+        "solution": "270c7a0087ed8d529645e6c5bd5a11a2d92f27b21ededc60154913d2131a8bac"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/389.lean#L46",
+      "id": "PALOMAR-2026-12-21-000124",
+      "version": 1,
+      "name_match": false,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000124&version=1",
+      "commit": "4369a1b6c0ec7d63c384330ac943abe4e8265591",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "9612da746886e3d397a1a1fc47145529bb15ff9080536c584a2f91b5d3f9dc23",
+        "license": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "record": "1c662d7828c6a4186999c5e40659a07a31c41660a260fc114a3950be009e1be1",
+        "solution": "a30ef50bb8bd9ae5c987525ee2a93074dfeccb4f8dec5fb088880abf34fd2c08"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/396.lean#L46",
+      "id": "PALOMAR-2026-12-21-000124",
+      "version": 1,
+      "name_match": false,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000124&version=1",
+      "commit": "4369a1b6c0ec7d63c384330ac943abe4e8265591",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "9612da746886e3d397a1a1fc47145529bb15ff9080536c584a2f91b5d3f9dc23",
+        "license": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "record": "1c662d7828c6a4186999c5e40659a07a31c41660a260fc114a3950be009e1be1",
+        "solution": "a30ef50bb8bd9ae5c987525ee2a93074dfeccb4f8dec5fb088880abf34fd2c08"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/436.lean#L91",
+      "id": "PALOMAR-2026-12-21-000112",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000112",
+      "commit": "390af4092413f2f48b383e03a6c1e70369fdd96b",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "69fb63e2f27494c8b1d2968aba4e7649a63e6547b63a1373c14adba82a415692",
+        "license": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "record": "409c572684a455927116a96f158b04916cbb11e1faae8861fa66229816da3ab4",
+        "solution": "03894e824b5d9df510af84c47921f94e7e78107bc734e1a937341c6314c54606"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/521.lean#L86",
+      "id": "PALOMAR-2026-11-28-000036",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000036",
+      "commit": "91682349a459455d83ef7607935b4297f0616176",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "c6e312c73ecfbbc59dfe081594dd7e003ca535b7e9e956779ad2f2fc3628be9a",
+        "license": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "record": "330e9b7b36548110a79f691291ab75dcc95db74d7b7ceba8ae4e70a2d7e069e4",
+        "solution": "97caa13faae7563dd251b84492296934037b2af315ce920702e5dd79057fd224"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/521.lean#L86",
+      "id": "PALOMAR-2026-12-22-000051",
+      "version": 1,
+      "name_match": false,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000051&version=1",
+      "commit": "a96c404c94a15838ef3a3d365abb6a7bea99315d",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "5d3f2ca7b58e0a2086b23096002cc0cea22c088126e54c138a6e6172f2f9cd15",
+        "license": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "record": "3bdf88a5507f781dba801cea8441fda69cb1923378c31b97daa459d5ac2f3f23",
+        "solution": "c79f62f9dbad9750525ccf500a3e7a8809213e451f560cb5cb9cf849e733467a"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/530.lean#L67",
+      "id": "PALOMAR-2026-12-20-000144",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000144",
+      "commit": "a9f2a2503ddb76c0ebfaeca35fe0a73b2897704d",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "2dc9ba5738d10a1b15ffe193af08f800c3ffe468c822b01bb74478254d2c48a2",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "fa071ef217bae2605cac5cc9d893bfaf24cd1b7d778c55c5b6d637d6284abf1a",
+        "solution": "cf3077b374db4bd306996b7e38f381ec3b9c88a6d3537645d97dfb06ac49437b"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/531.lean#L157",
+      "id": "PALOMAR-2026-12-25-000001",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000001",
+      "commit": "4a46655bf7347b5f669a9968031a088a348e9a99",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "2c611ba57f7bcd0be0262eb7da642a77a8ec3f75ea5efd23042f8d9e5b28f1c2",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "316b3830d226c4279b51e8d1ae6515c2d19e700eecd4f4f6d8fe76b782656e6e",
+        "solution": "7c7289786e6ba4587615bbe50310e4678ff0beddc023996a4ed7dcb732f9cd51"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/620.lean#L134",
+      "id": "PALOMAR-2026-12-22-000190",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000190",
+      "commit": "b215cd2d7e7a721b8687c3bab5263c6ce71bc9f6",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "2945d62501ca8bc9836b31af5dd00bd409527e5a9495873ba4a27e2baa2f253f",
+        "license": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "record": "fdabd547c48c0276cb6437a98281e0312a7611eaadbf3d940032b3da266821cd",
+        "solution": "459efac2a636c361da01a46e85607c4b4b5cc8865fbe9954d28fe2552dc29864"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/643.lean#L109",
+      "id": "PALOMAR-2026-12-22-000035",
+      "version": 1,
+      "name_match": false,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000035&version=1",
+      "commit": "57cc26ad84b742b29d251150967179918b5765a7",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "5fd7a234c92936a223afc3a27611eeadb64907b796558ccd9b979d9f67c78148",
+        "license": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "record": "3a33250f9aa9bbc958359bf25597b5f5f72361393a8e5da4cae5f2187f87361d",
+        "solution": "3a93ecd689ab3f58aae1e820201cfee6a31ce9cb2b7e09fa1b44699a465421c0"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/660.lean#L69",
+      "id": "PALOMAR-2026-12-25-000093",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000093&version=1",
+      "commit": "4e37b379c91893a074d837c2e62feff3190a6ca2",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "4ecf0be16f311c78e199adf083ad88254e5741a564a3b6a161daa7ea4420bc8e",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "f615f2104bfd071a0d6e9f1e9345f379d175bb92c1fc813113a05c986ac5126b",
+        "solution": "f18dc839bedfd8e52482d673fe9d14aa7c4dc8f924cd485586851568856a7b87"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/701.lean#L47",
+      "id": "PALOMAR-2026-09-17-000004",
+      "version": 1,
+      "name_match": false,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-09-17-000004",
+      "commit": "c46f715af9d400523eb0d4c9c0d2335abbdc9fdd",
+      "license": "MIT",
+      "files": {
+        "challenge": "d471c93aff90d96d7b1cfe1ed8c731a5e15d6a58c3108cf7ea9fc7869440958c",
+        "license": "61d4f45a3ce22bf7e785e04a02108ffdc5a3eef623152d810170ff541ac7a2f1",
+        "record": "6dd4c24d0d7e258472fababf49e68275ae0812143f0d51608e8dab47c63b2262",
+        "solution": "82158e09f5b256a1f5a0dc841b15c3d2730b63ba20d5da8b004edfca60cbb667"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/701.lean#L47",
+      "id": "PALOMAR-2026-12-22-000050",
+      "version": 1,
+      "name_match": false,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000050&version=1",
+      "commit": "26908e821b96d55ff30d5dc164a6493987482f45",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "88db515281e38e2a2bc8c7284e9314168468476e83434fb6c3266c2153e63daf",
+        "license": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "record": "12bb22686b5a3cbf1d663d6364a05e2141a8aac219836b9dcd0f15fc99bd5feb",
+        "solution": "81da77d549ddb05e27b8737293adc52aa6545d864d4c713ba7cae9123c98ebe7"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/727.lean#L47",
+      "id": "PALOMAR-2026-12-21-000124",
+      "version": 1,
+      "name_match": false,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000124&version=1",
+      "commit": "4369a1b6c0ec7d63c384330ac943abe4e8265591",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "9612da746886e3d397a1a1fc47145529bb15ff9080536c584a2f91b5d3f9dc23",
+        "license": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "record": "1c662d7828c6a4186999c5e40659a07a31c41660a260fc114a3950be009e1be1",
+        "solution": "a30ef50bb8bd9ae5c987525ee2a93074dfeccb4f8dec5fb088880abf34fd2c08"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/738.lean#L50",
+      "id": "PALOMAR-2026-12-19-000233",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000233",
+      "commit": "c01d2030ce6c7541d08bf26ab0b5e8411e1a5fff",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "74f6cd6a1399507fcb0ef143d70215ec2f1610ade2fa17a7c33817269813c9b7",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "c83a503a466e3587ec18db1c4ec6d6adadf25cf188f6399137b4b49e486909d0",
+        "solution": "393af7ee4acbfbf0bf934a8817fc81c4d97424876b5a61c804d2dee4fcc66d3f"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/782.lean#L106",
+      "id": "PALOMAR-2026-12-09-000017",
+      "version": 1,
+      "name_match": false,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000017",
+      "commit": "ac8b5d36f4d7a27f20d610944f8b01251253e20e",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "6beeeac5033850404f96914995338ab823edcf75821dedf9a2ab636fc491a805",
+        "license": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c",
+        "record": "d4cae223949da8bfbba3ca414ff4d45e72bd94b259502cf7fb99d6ad6096bdcb",
+        "solution": "db05bf4559c12ba52a7cdd05536a70ddb3f0915810a79e3f5c0bf0bfcf1dc378"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/800.lean#L42",
+      "id": "PALOMAR-2026-12-21-000091",
+      "version": 1,
+      "name_match": false,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000091",
+      "commit": "7ad2a7f59987b2242bed77da044fa0759cf2ccad",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "eb947a76afe0f0341f2233e079b8d964355550b2cbb5eefed6cca4bb7a16dcde",
+        "license": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "record": "01b19f63fe0f847af281ee72b553c423eaff9e2312deece8a826346b51d86f7f",
+        "solution": "44d82eabc6cc02681ae6960c42660d31015cba22de248cd506596520be167cfd"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/833.lean#L45",
+      "id": "PALOMAR-2026-12-22-000163",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000163",
+      "commit": "934f05d5015b1a1bf005272c3b27a86a42159c89",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "2b7dbb913c049770f6ac4717d47cffd2f243a9486225a375b0d26ad75503dfd3",
+        "license": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "record": "e8652a22d48aaf7d4d9ab58a16203c4cb7f72ee86bfd5d85d15b60a3f54fdee9",
+        "solution": "062331ea19ac316ec8b6ce2731b84029144a83c3c62a39dbac446cc5cfe29fe6"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/885.lean#L70",
+      "id": "PALOMAR-2026-12-09-000014",
+      "version": 1,
+      "name_match": false,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000014",
+      "commit": "5e43cafd72cb61ad0868000b32196170ba608a0e",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "7b740a14e9d3af28f33a2c05a0590abc68099fb6fde56e017dccb9f1a892bdd9",
+        "license": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c",
+        "record": "730a5fb2e081cde1d6db2fce8e37972f83d455148eb3f0d98c7ddceb4602c4b8",
+        "solution": "a6e19f366616098c6cfa12287fc550457224740187f06f18d2bf1106f40be978"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/936.lean#L85",
+      "id": "PALOMAR-2026-12-15-000038",
+      "version": 1,
+      "name_match": false,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000038&version=1",
+      "commit": "bc8f84e5f5aa38826af2c1759cad6a37704e4c2f",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "497a6dbd65cf76aac44ce627e75562a0361a4e9ecb4b8ac1f44118b596d7e2bc",
+        "license": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c",
+        "record": "a71be33a7cd617b763fda7bbb64e86aa24dd8ab546f5a0100b89e6a968151c87",
+        "solution": "ec23d836e08d7358c6d5c5368bc2a16dd6b5c48ba69826efbd95901f64f62418"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/936.lean#L99",
+      "id": "PALOMAR-2026-12-15-000038",
+      "version": 1,
+      "name_match": false,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000038&version=1",
+      "commit": "bc8f84e5f5aa38826af2c1759cad6a37704e4c2f",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "497a6dbd65cf76aac44ce627e75562a0361a4e9ecb4b8ac1f44118b596d7e2bc",
+        "license": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c",
+        "record": "a71be33a7cd617b763fda7bbb64e86aa24dd8ab546f5a0100b89e6a968151c87",
+        "solution": "ec23d836e08d7358c6d5c5368bc2a16dd6b5c48ba69826efbd95901f64f62418"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/936.lean#L71",
+      "id": "PALOMAR-2026-12-15-000038",
+      "version": 1,
+      "name_match": false,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000038&version=1",
+      "commit": "bc8f84e5f5aa38826af2c1759cad6a37704e4c2f",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "497a6dbd65cf76aac44ce627e75562a0361a4e9ecb4b8ac1f44118b596d7e2bc",
+        "license": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c",
+        "record": "a71be33a7cd617b763fda7bbb64e86aa24dd8ab546f5a0100b89e6a968151c87",
+        "solution": "ec23d836e08d7358c6d5c5368bc2a16dd6b5c48ba69826efbd95901f64f62418"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/943.lean#L50",
+      "id": "PALOMAR-2026-12-18-000012",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-18-000012",
+      "commit": "6f4b70168ca5613fe06c02062d35f09acc12c220",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "d07314592a4e85a159d44ad62df011cdac7d09971274e2bc2c324903021971b7",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "a047840e0b2cbfdff0e8c35bebd0d6c8270c1594c0dc6de5f3517e020ae2b17b",
+        "solution": "2ca83d066ab44e250d5358db292d7c8b7190eb0acecd5a9f1797939c1b2cbd67"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/956.lean#L94",
+      "id": "PALOMAR-2026-10-04-000008",
+      "version": 1,
+      "name_match": false,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-04-000008&version=1",
+      "commit": "2afe25fe500b036dfabef8e00c369a434bfff763",
+      "license": "MIT",
+      "files": {
+        "challenge": "6ec31f963a6d2c13b5023f483f8d41f0e7f3a3aba47707df3f952bc87282f450",
+        "license": "c79bfb397f7c2b17f1d45dc97bb224e01773dba31da0fb8c47ca55bf92b64697",
+        "record": "68e0f469aba66534963c5b5da6edf690cac8c3e1a4532e261d3d615ff438e8a0",
+        "solution": "bded807e139fff39ca1c064581ca032d2c2d32fb1ece793f0d4ebaab982c28c7"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/956.lean#L115",
+      "id": "PALOMAR-2026-10-04-000008",
+      "version": 1,
+      "name_match": false,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-04-000008&version=1",
+      "commit": "2afe25fe500b036dfabef8e00c369a434bfff763",
+      "license": "MIT",
+      "files": {
+        "challenge": "6ec31f963a6d2c13b5023f483f8d41f0e7f3a3aba47707df3f952bc87282f450",
+        "license": "c79bfb397f7c2b17f1d45dc97bb224e01773dba31da0fb8c47ca55bf92b64697",
+        "record": "68e0f469aba66534963c5b5da6edf690cac8c3e1a4532e261d3d615ff438e8a0",
+        "solution": "bded807e139fff39ca1c064581ca032d2c2d32fb1ece793f0d4ebaab982c28c7"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/ErdosProblems/956.lean#L104",
+      "id": "PALOMAR-2026-10-04-000008",
+      "version": 1,
+      "name_match": false,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-04-000008&version=1",
+      "commit": "2afe25fe500b036dfabef8e00c369a434bfff763",
+      "license": "MIT",
+      "files": {
+        "challenge": "6ec31f963a6d2c13b5023f483f8d41f0e7f3a3aba47707df3f952bc87282f450",
+        "license": "c79bfb397f7c2b17f1d45dc97bb224e01773dba31da0fb8c47ca55bf92b64697",
+        "record": "68e0f469aba66534963c5b5da6edf690cac8c3e1a4532e261d3d615ff438e8a0",
+        "solution": "bded807e139fff39ca1c064581ca032d2c2d32fb1ece793f0d4ebaab982c28c7"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/Other/EvenOddLatinSquares.lean#L180",
+      "id": "PALOMAR-2026-12-21-000015",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000015",
+      "commit": "30965e00292c68ae8c1d933a9c15b08b9f24d229",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "989d0a5041a898ba910e208d8fafeff81e169ef53c865eaed4ae2241e532697c",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "7f8d5e99d60b6693456a338f101b83cb2aaaccd40ebac5a5b10663c806ccafc6",
+        "solution": "4c35956c8b1ff3d22962ba31122941aa6dac3cdaee9a3c87681ca45211435bb7"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/Wikipedia/FermatCatalanConjecture.lean#L63",
+      "id": "PALOMAR-2026-12-19-000149",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000149",
+      "commit": "35d5260f86f12ddfdf084d557ee6e80b2f8f403b",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "112d06584a1b8c0e0a3a0b81981938e90160774697423e061b8dfac2f926d5a3",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "23ee78be480691370069f1bcf6c16ca0c69b9b6f69d7c2282c94daf7b07d226d",
+        "solution": "517a9fed94cc3c8a1dcd8156636b2539a35aa8644f61e73c496db1cfcf929474"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/GreensOpenProblems/14.lean#L196",
+      "id": "PALOMAR-2026-12-25-000062",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000062&version=1",
+      "commit": "be7a7c56d61515fab5931690603b5c8359cccc7a",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "0b225b524f173dfb7f2f2dee38040a6a12283d1396d576691f5c2bceefefd24e",
+        "license": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "record": "aba8aecad098dca7d98c5b36fbbeae81b0d073ec964e6b7f975c8b197c715eca",
+        "solution": "e097bf53d87b58f07d3867da8bf72cd7ea266ce60848427b47dc911ad2519e44"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/GreensOpenProblems/38.lean#L118",
+      "id": "PALOMAR-2026-12-21-000090",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000090",
+      "commit": "f8b8a56fc4b486c23255324385b8cc13c20c7a71",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "bc2f6c82d00161a5ed461d66a2b62f487cbf8e3531ed570b80de21ab8a13505a",
+        "license": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "record": "3dac680b0ba5f46e7ef1676adb4b5086bd8b01f3f18b484cbc0421cd93930d3d",
+        "solution": "e0cd2ce26631bdabeb737c50e6fc318d956982a2b38f3803a4f95499ab49f087"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/GreensOpenProblems/49.lean#L56",
+      "id": "PALOMAR-2026-09-06-000006",
+      "version": 1,
+      "name_match": false,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-09-06-000006",
+      "commit": "3d7898164ebff70a809dce618f9082a7b39e7850",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "e18e68d155fa1fd42f218532380094f707c265435b7d38ad4b4e9f035ffb0540",
+        "license": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "record": "20a50a2f5f4b3052159442b6fe422e3d9c04e723c43baccd4217c6b424966902",
+        "solution": "5e6565453518eacc143dfa6e0fc7f4790707073d7411642443cfd21f0ac12063"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/GreensOpenProblems/69.lean#L96",
+      "id": "PALOMAR-2026-12-16-000042",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000042",
+      "commit": "c52faea1bb9a4a0cca7cc0535314d53e7b17723d",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "db13bb43dee2331328be8374edeec55efe79182adc9eac9512eea9f431b42541",
+        "license": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "record": "249e4fb2ce114cedd299928cec36cdf5af5354f4b0a80a5e2ee71d530e5152e5",
+        "solution": "95e19904b602bf0e5ac5f590d0948ab062c9adbfb52e179c0ed8117e0cb5c613"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/Wikipedia/Hall.lean#L88",
+      "id": "PALOMAR-2026-12-19-000152",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000152",
+      "commit": "a79b8ec24f73dcbcb67d9abf15d80d30d1514bd4",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "21d3c768e6c027499ccf51066b15c1732b760bfaee20528f0470e01a660b9a4f",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "e6901baf225be6ac325793b5cca1cd60a117cc3355c10db9fea0b92b16e96bfc",
+        "solution": "92e56e84bba83cb74183ba3196973fd1893b21560d8c333e0082e095e89de8f3"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/Paper/KnuthStableMarriage.lean#L85",
+      "id": "PALOMAR-2026-12-14-000077",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000077&version=1",
+      "commit": "f00b3fb59b8e13d7e2c57041714ca1a9ec58d154",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "fa48b3f3e89754170d1b0442507b3e34a1c232bd3fb3c152d37fe05429428602",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "792dfb63a56f750c468b2698eb694126a5ad6c6d768f0137c8dee21fde494b97",
+        "solution": "134360db6c99ff3f0dc5a9a012a06cb74a36def9ace9eb8d623dda450db54ab4"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/Wikipedia/LinearizationConjecture.lean#L80",
+      "id": "PALOMAR-2026-12-22-000167",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000167",
+      "commit": "5f32b7f67fff3a87055628b994d5015cdf1dd507",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "a0769f3016d70730bfa5424d29d411e25beaebbb7902f24c993dd7226ae38e10",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "e0eb4a840e8d12b511511133a15ee138ad1b2dd3182041f27cdb89df102680da",
+        "solution": "54952d44dd3abb3f53a72295debfb2ad40495e27a4189d24179a8d3514b531d3"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/OEIS/226163.lean#L115",
+      "id": "PALOMAR-2026-12-23-000016",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000016",
+      "commit": "30e985e20dabe597a64e1bd068f676295dc1cd0e",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "495161b22e6aaafcf5eb71949afe6451d1af8a3b958cf84bdb81a8455b41fae4",
+        "license": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "record": "05af55e4bf523227c06d6101770e7bc6472fbdbb8a32635ca26b0056196123dc",
+        "solution": "e60a0b8e8090c6f02b372d540fd30307ea168787103587925242b0357c6351f5"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/Wikipedia/RotaBasisConjecture.lean#L109",
+      "id": "PALOMAR-2026-12-20-000148",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000148",
+      "commit": "a9f2a2503ddb76c0ebfaeca35fe0a73b2897704d",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "7e120de1131b633f2991ef9f27e4aee6953f77c75d8d11ef2caae07ac2440191",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "f88bf47227a0b7734aa626db2bbd8261f7813fbc45d2dafdf3a8923200870456",
+        "solution": "f61af928933825402ba4bac05ba85fce98c043a63851266c2ffb0e7fcf65dabb"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/Other/RuskeySavage.lean#L103",
+      "id": "PALOMAR-2026-12-25-000003",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000003",
+      "commit": "2f34d23dcef3f593dbf40cd2c62714b5adc8f16c",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "f000034576b75ac4836166accd46e8a0aac2814291584549433e2f7505166c9d",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "eed7b7af912f144ed05f1e75b4d63e16e7a859d7660990504c1e367429612b95",
+        "solution": "2453b31f1143265952e6e84d76c47c89f871f09b97f364bfa5ddfd3cc678d2a8"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/Other/SandsSauerWoodrow.lean#L102",
+      "id": "PALOMAR-2026-12-22-000168",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000168",
+      "commit": "12e74f884afa27cff888fcd935358cd025d11bb4",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "d852156c2176dfa503d79d8dec7936f90fb79b8cc7877794bc9f488ff135c7e1",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "11874e89fa998e5ab0c359708be80ef6268b69d2ef56870d89d27693a7bde5ac",
+        "solution": "90462e460838308dbcc7061206413ed2b1eab0645100a77c5b5a6599d135a4a0"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/Wikipedia/TarskiExponentialFunctionProblem.lean#L79",
+      "id": "PALOMAR-2026-12-19-000024",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000024",
+      "commit": "1c54b50c1ae46677805bd24dca0f8018a317d6cc",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "807875c77857c6695585d2a560af1524f8f527b609122945348f3c020b39d212",
+        "license": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "record": "a882d00e57d4b98cd31e674fb6f03bc09b4a39645994c06f8c5a94d7a6f603e4",
+        "solution": "6751265e1b4dddaa48b4bf2a5c7ea088ed061bda4f4f36f375e88f83b2626a62"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/Other/WoodallConjecture.lean#L146",
+      "id": "PALOMAR-2026-12-25-000033",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000033",
+      "commit": "bbb73d6762907752681f889e34b067353257bb54",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "bb6696f179baeb494114da45e80031da20223c0fb5d5d925a2e6d0ae961962f2",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "c28b78709151b2b449901d16af491eabb3d119935ddf1ffc9c603b94604c9453",
+        "solution": "ca265e0369819d97c6f07127a5164c0b27bd9a4f9fbced234b3a82207298eebd"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/Other/WoodallConjecture.lean#L169",
+      "id": "PALOMAR-2026-12-20-000154",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000154",
+      "commit": "a9f2a2503ddb76c0ebfaeca35fe0a73b2897704d",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "9bf68782017c2c9fd30a9e0ffce16479a512300e79d43c197ad5bf68eaa22a1e",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "15d13be0e82f3b3e079f5304717bffdbd74204168fe7c3a48fd40c3d564e5a8e",
+        "solution": "5fe54ea644bdc4d4a69c2a9932e05a8ad8beef02c1f46c4b24158dc367bdcf7c"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/Other/WoodallConjecture.lean#L117",
+      "id": "PALOMAR-2026-12-25-000033",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000033",
+      "commit": "bbb73d6762907752681f889e34b067353257bb54",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "bb6696f179baeb494114da45e80031da20223c0fb5d5d925a2e6d0ae961962f2",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "c28b78709151b2b449901d16af491eabb3d119935ddf1ffc9c603b94604c9453",
+        "solution": "ca265e0369819d97c6f07127a5164c0b27bd9a4f9fbced234b3a82207298eebd"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/WrittenOnTheWallII/GraphConjecture283.lean#L49",
+      "id": "PALOMAR-2026-12-24-000290",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000290&version=1",
+      "commit": "87e8a1babcc073f1cf12e05bd773f5137ac7602d",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "4908ce33497611c58da041576e7f2692a434031a85bc95f1541200647f1591de",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "fb20a8dd172709b50656d4cc1d2a56f506c9366dd119f0f88e4e901bf64d921b",
+        "solution": "144668350dbb856e4f894110d39094da77a16b6468fa177a76370405efc69131"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/WrittenOnTheWallII/GraphConjecture284.lean#L49",
+      "id": "PALOMAR-2026-12-24-000290",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000290&version=1",
+      "commit": "87e8a1babcc073f1cf12e05bd773f5137ac7602d",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "4908ce33497611c58da041576e7f2692a434031a85bc95f1541200647f1591de",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "fb20a8dd172709b50656d4cc1d2a56f506c9366dd119f0f88e4e901bf64d921b",
+        "solution": "144668350dbb856e4f894110d39094da77a16b6468fa177a76370405efc69131"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/WrittenOnTheWallII/GraphConjecture286.lean#L51",
+      "id": "PALOMAR-2026-12-24-000290",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000290&version=1",
+      "commit": "87e8a1babcc073f1cf12e05bd773f5137ac7602d",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "4908ce33497611c58da041576e7f2692a434031a85bc95f1541200647f1591de",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "fb20a8dd172709b50656d4cc1d2a56f506c9366dd119f0f88e4e901bf64d921b",
+        "solution": "144668350dbb856e4f894110d39094da77a16b6468fa177a76370405efc69131"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/WrittenOnTheWallII/GraphConjecture289.lean#L48",
+      "id": "PALOMAR-2026-12-24-000290",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000290&version=1",
+      "commit": "87e8a1babcc073f1cf12e05bd773f5137ac7602d",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "4908ce33497611c58da041576e7f2692a434031a85bc95f1541200647f1591de",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "fb20a8dd172709b50656d4cc1d2a56f506c9366dd119f0f88e4e901bf64d921b",
+        "solution": "144668350dbb856e4f894110d39094da77a16b6468fa177a76370405efc69131"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/WrittenOnTheWallII/GraphConjecture292.lean#L50",
+      "id": "PALOMAR-2026-12-24-000290",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000290&version=1",
+      "commit": "87e8a1babcc073f1cf12e05bd773f5137ac7602d",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "4908ce33497611c58da041576e7f2692a434031a85bc95f1541200647f1591de",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "fb20a8dd172709b50656d4cc1d2a56f506c9366dd119f0f88e4e901bf64d921b",
+        "solution": "144668350dbb856e4f894110d39094da77a16b6468fa177a76370405efc69131"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/WrittenOnTheWallII/GraphConjecture293.lean#L47",
+      "id": "PALOMAR-2026-12-24-000290",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000290&version=1",
+      "commit": "87e8a1babcc073f1cf12e05bd773f5137ac7602d",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "4908ce33497611c58da041576e7f2692a434031a85bc95f1541200647f1591de",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "fb20a8dd172709b50656d4cc1d2a56f506c9366dd119f0f88e4e901bf64d921b",
+        "solution": "144668350dbb856e4f894110d39094da77a16b6468fa177a76370405efc69131"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/WrittenOnTheWallII/GraphConjecture298.lean#L55",
+      "id": "PALOMAR-2026-12-16-000015",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000015",
+      "commit": "cfee575cb25f46c1ba19e422920c6fdd214fd092",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "88dce6b9eb7795f836431a1118e19eb8405fffcceafb4b7a523536835af05367",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "c35666d9cc29cedf34a67bd7ee27c681162c3dfe3bed41eb50dc47a46da411db",
+        "solution": "dd303a5db16b4cb7304f532afcc7462e17de2616186cd743f075085b10d5a2b2"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/WrittenOnTheWallII/GraphConjecture300.lean#L49",
+      "id": "PALOMAR-2026-12-24-000290",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000290&version=1",
+      "commit": "87e8a1babcc073f1cf12e05bd773f5137ac7602d",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "4908ce33497611c58da041576e7f2692a434031a85bc95f1541200647f1591de",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "fb20a8dd172709b50656d4cc1d2a56f506c9366dd119f0f88e4e901bf64d921b",
+        "solution": "144668350dbb856e4f894110d39094da77a16b6468fa177a76370405efc69131"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/WrittenOnTheWallII/GraphConjecture303.lean#L52",
+      "id": "PALOMAR-2026-12-24-000290",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000290&version=1",
+      "commit": "87e8a1babcc073f1cf12e05bd773f5137ac7602d",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "4908ce33497611c58da041576e7f2692a434031a85bc95f1541200647f1591de",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "fb20a8dd172709b50656d4cc1d2a56f506c9366dd119f0f88e4e901bf64d921b",
+        "solution": "144668350dbb856e4f894110d39094da77a16b6468fa177a76370405efc69131"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/WrittenOnTheWallII/GraphConjecture311.lean#L48",
+      "id": "PALOMAR-2026-12-24-000290",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000290&version=1",
+      "commit": "87e8a1babcc073f1cf12e05bd773f5137ac7602d",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "4908ce33497611c58da041576e7f2692a434031a85bc95f1541200647f1591de",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "fb20a8dd172709b50656d4cc1d2a56f506c9366dd119f0f88e4e901bf64d921b",
+        "solution": "144668350dbb856e4f894110d39094da77a16b6468fa177a76370405efc69131"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/WrittenOnTheWallII/GraphConjecture312.lean#L48",
+      "id": "PALOMAR-2026-12-24-000290",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000290&version=1",
+      "commit": "87e8a1babcc073f1cf12e05bd773f5137ac7602d",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "4908ce33497611c58da041576e7f2692a434031a85bc95f1541200647f1591de",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "fb20a8dd172709b50656d4cc1d2a56f506c9366dd119f0f88e4e901bf64d921b",
+        "solution": "144668350dbb856e4f894110d39094da77a16b6468fa177a76370405efc69131"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/WrittenOnTheWallII/GraphConjecture313.lean#L53",
+      "id": "PALOMAR-2026-12-24-000290",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000290&version=1",
+      "commit": "87e8a1babcc073f1cf12e05bd773f5137ac7602d",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "4908ce33497611c58da041576e7f2692a434031a85bc95f1541200647f1591de",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "fb20a8dd172709b50656d4cc1d2a56f506c9366dd119f0f88e4e901bf64d921b",
+        "solution": "144668350dbb856e4f894110d39094da77a16b6468fa177a76370405efc69131"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/WrittenOnTheWallII/GraphConjecture38.lean#L49",
+      "id": "PALOMAR-2026-12-24-000245",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1",
+      "commit": "22771abfa5416d559743605445d66c75a99706bd",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "3f8f553b412c95cec201f416e2db07cdd063845cc0e6b6e68b7ee7ddcf75fe72",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "65196071cb38cfa9fea8b911120929157b5bc8bb83ccf6735a047e4545b86f5e",
+        "solution": "59c8a5d6b1d11adc77ad0e404de9706d07a51174326f34d819aceb25e7ff7302"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/WrittenOnTheWallII/GraphConjecture39.lean#L51",
+      "id": "PALOMAR-2026-12-24-000245",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1",
+      "commit": "22771abfa5416d559743605445d66c75a99706bd",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "3f8f553b412c95cec201f416e2db07cdd063845cc0e6b6e68b7ee7ddcf75fe72",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "65196071cb38cfa9fea8b911120929157b5bc8bb83ccf6735a047e4545b86f5e",
+        "solution": "59c8a5d6b1d11adc77ad0e404de9706d07a51174326f34d819aceb25e7ff7302"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/WrittenOnTheWallII/GraphConjecture42.lean#L50",
+      "id": "PALOMAR-2026-12-24-000245",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1",
+      "commit": "22771abfa5416d559743605445d66c75a99706bd",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "3f8f553b412c95cec201f416e2db07cdd063845cc0e6b6e68b7ee7ddcf75fe72",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "65196071cb38cfa9fea8b911120929157b5bc8bb83ccf6735a047e4545b86f5e",
+        "solution": "59c8a5d6b1d11adc77ad0e404de9706d07a51174326f34d819aceb25e7ff7302"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/WrittenOnTheWallII/GraphConjecture43.lean#L49",
+      "id": "PALOMAR-2026-12-24-000245",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1",
+      "commit": "22771abfa5416d559743605445d66c75a99706bd",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "3f8f553b412c95cec201f416e2db07cdd063845cc0e6b6e68b7ee7ddcf75fe72",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "65196071cb38cfa9fea8b911120929157b5bc8bb83ccf6735a047e4545b86f5e",
+        "solution": "59c8a5d6b1d11adc77ad0e404de9706d07a51174326f34d819aceb25e7ff7302"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/WrittenOnTheWallII/GraphConjecture44.lean#L50",
+      "id": "PALOMAR-2026-12-24-000245",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1",
+      "commit": "22771abfa5416d559743605445d66c75a99706bd",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "3f8f553b412c95cec201f416e2db07cdd063845cc0e6b6e68b7ee7ddcf75fe72",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "65196071cb38cfa9fea8b911120929157b5bc8bb83ccf6735a047e4545b86f5e",
+        "solution": "59c8a5d6b1d11adc77ad0e404de9706d07a51174326f34d819aceb25e7ff7302"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/WrittenOnTheWallII/GraphConjecture46.lean#L51",
+      "id": "PALOMAR-2026-12-24-000245",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1",
+      "commit": "22771abfa5416d559743605445d66c75a99706bd",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "3f8f553b412c95cec201f416e2db07cdd063845cc0e6b6e68b7ee7ddcf75fe72",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "65196071cb38cfa9fea8b911120929157b5bc8bb83ccf6735a047e4545b86f5e",
+        "solution": "59c8a5d6b1d11adc77ad0e404de9706d07a51174326f34d819aceb25e7ff7302"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/WrittenOnTheWallII/GraphConjecture49.lean#L50",
+      "id": "PALOMAR-2026-12-24-000245",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1",
+      "commit": "22771abfa5416d559743605445d66c75a99706bd",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "3f8f553b412c95cec201f416e2db07cdd063845cc0e6b6e68b7ee7ddcf75fe72",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "65196071cb38cfa9fea8b911120929157b5bc8bb83ccf6735a047e4545b86f5e",
+        "solution": "59c8a5d6b1d11adc77ad0e404de9706d07a51174326f34d819aceb25e7ff7302"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/WrittenOnTheWallII/GraphConjecture51.lean#L49",
+      "id": "PALOMAR-2026-12-24-000245",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1",
+      "commit": "22771abfa5416d559743605445d66c75a99706bd",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "3f8f553b412c95cec201f416e2db07cdd063845cc0e6b6e68b7ee7ddcf75fe72",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "65196071cb38cfa9fea8b911120929157b5bc8bb83ccf6735a047e4545b86f5e",
+        "solution": "59c8a5d6b1d11adc77ad0e404de9706d07a51174326f34d819aceb25e7ff7302"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/WrittenOnTheWallII/GraphConjecture52.lean#L51",
+      "id": "PALOMAR-2026-12-24-000245",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1",
+      "commit": "22771abfa5416d559743605445d66c75a99706bd",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "3f8f553b412c95cec201f416e2db07cdd063845cc0e6b6e68b7ee7ddcf75fe72",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "65196071cb38cfa9fea8b911120929157b5bc8bb83ccf6735a047e4545b86f5e",
+        "solution": "59c8a5d6b1d11adc77ad0e404de9706d07a51174326f34d819aceb25e7ff7302"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/WrittenOnTheWallII/GraphConjecture53.lean#L53",
+      "id": "PALOMAR-2026-12-24-000245",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1",
+      "commit": "22771abfa5416d559743605445d66c75a99706bd",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "3f8f553b412c95cec201f416e2db07cdd063845cc0e6b6e68b7ee7ddcf75fe72",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "65196071cb38cfa9fea8b911120929157b5bc8bb83ccf6735a047e4545b86f5e",
+        "solution": "59c8a5d6b1d11adc77ad0e404de9706d07a51174326f34d819aceb25e7ff7302"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/WrittenOnTheWallII/GraphConjecture55.lean#L55",
+      "id": "PALOMAR-2026-12-24-000245",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1",
+      "commit": "22771abfa5416d559743605445d66c75a99706bd",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "3f8f553b412c95cec201f416e2db07cdd063845cc0e6b6e68b7ee7ddcf75fe72",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "65196071cb38cfa9fea8b911120929157b5bc8bb83ccf6735a047e4545b86f5e",
+        "solution": "59c8a5d6b1d11adc77ad0e404de9706d07a51174326f34d819aceb25e7ff7302"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/WrittenOnTheWallII/GraphConjecture56.lean#L52",
+      "id": "PALOMAR-2026-12-24-000245",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1",
+      "commit": "22771abfa5416d559743605445d66c75a99706bd",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "3f8f553b412c95cec201f416e2db07cdd063845cc0e6b6e68b7ee7ddcf75fe72",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "65196071cb38cfa9fea8b911120929157b5bc8bb83ccf6735a047e4545b86f5e",
+        "solution": "59c8a5d6b1d11adc77ad0e404de9706d07a51174326f34d819aceb25e7ff7302"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/WrittenOnTheWallII/GraphConjecture69.lean#L50",
+      "id": "PALOMAR-2026-12-24-000245",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1",
+      "commit": "22771abfa5416d559743605445d66c75a99706bd",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "3f8f553b412c95cec201f416e2db07cdd063845cc0e6b6e68b7ee7ddcf75fe72",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "65196071cb38cfa9fea8b911120929157b5bc8bb83ccf6735a047e4545b86f5e",
+        "solution": "59c8a5d6b1d11adc77ad0e404de9706d07a51174326f34d819aceb25e7ff7302"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/WrittenOnTheWallII/GraphConjecture70.lean#L53",
+      "id": "PALOMAR-2026-12-24-000245",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1",
+      "commit": "22771abfa5416d559743605445d66c75a99706bd",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "3f8f553b412c95cec201f416e2db07cdd063845cc0e6b6e68b7ee7ddcf75fe72",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "65196071cb38cfa9fea8b911120929157b5bc8bb83ccf6735a047e4545b86f5e",
+        "solution": "59c8a5d6b1d11adc77ad0e404de9706d07a51174326f34d819aceb25e7ff7302"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/WrittenOnTheWallII/GraphConjecture71.lean#L55",
+      "id": "PALOMAR-2026-12-24-000245",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1",
+      "commit": "22771abfa5416d559743605445d66c75a99706bd",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "3f8f553b412c95cec201f416e2db07cdd063845cc0e6b6e68b7ee7ddcf75fe72",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "65196071cb38cfa9fea8b911120929157b5bc8bb83ccf6735a047e4545b86f5e",
+        "solution": "59c8a5d6b1d11adc77ad0e404de9706d07a51174326f34d819aceb25e7ff7302"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/WrittenOnTheWallII/GraphConjecture73.lean#L52",
+      "id": "PALOMAR-2026-12-24-000245",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1",
+      "commit": "22771abfa5416d559743605445d66c75a99706bd",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "3f8f553b412c95cec201f416e2db07cdd063845cc0e6b6e68b7ee7ddcf75fe72",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "65196071cb38cfa9fea8b911120929157b5bc8bb83ccf6735a047e4545b86f5e",
+        "solution": "59c8a5d6b1d11adc77ad0e404de9706d07a51174326f34d819aceb25e7ff7302"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/WrittenOnTheWallII/GraphConjecture74.lean#L50",
+      "id": "PALOMAR-2026-12-24-000245",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1",
+      "commit": "22771abfa5416d559743605445d66c75a99706bd",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "3f8f553b412c95cec201f416e2db07cdd063845cc0e6b6e68b7ee7ddcf75fe72",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "65196071cb38cfa9fea8b911120929157b5bc8bb83ccf6735a047e4545b86f5e",
+        "solution": "59c8a5d6b1d11adc77ad0e404de9706d07a51174326f34d819aceb25e7ff7302"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/WrittenOnTheWallII/GraphConjecture75.lean#L59",
+      "id": "PALOMAR-2026-12-24-000245",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1",
+      "commit": "22771abfa5416d559743605445d66c75a99706bd",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "3f8f553b412c95cec201f416e2db07cdd063845cc0e6b6e68b7ee7ddcf75fe72",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "65196071cb38cfa9fea8b911120929157b5bc8bb83ccf6735a047e4545b86f5e",
+        "solution": "59c8a5d6b1d11adc77ad0e404de9706d07a51174326f34d819aceb25e7ff7302"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/WrittenOnTheWallII/GraphConjecture77.lean#L51",
+      "id": "PALOMAR-2026-12-24-000245",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1",
+      "commit": "22771abfa5416d559743605445d66c75a99706bd",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "3f8f553b412c95cec201f416e2db07cdd063845cc0e6b6e68b7ee7ddcf75fe72",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "65196071cb38cfa9fea8b911120929157b5bc8bb83ccf6735a047e4545b86f5e",
+        "solution": "59c8a5d6b1d11adc77ad0e404de9706d07a51174326f34d819aceb25e7ff7302"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/WrittenOnTheWallII/GraphConjecture78.lean#L51",
+      "id": "PALOMAR-2026-12-24-000245",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1",
+      "commit": "22771abfa5416d559743605445d66c75a99706bd",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "3f8f553b412c95cec201f416e2db07cdd063845cc0e6b6e68b7ee7ddcf75fe72",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "65196071cb38cfa9fea8b911120929157b5bc8bb83ccf6735a047e4545b86f5e",
+        "solution": "59c8a5d6b1d11adc77ad0e404de9706d07a51174326f34d819aceb25e7ff7302"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/WrittenOnTheWallII/GraphConjecture79.lean#L50",
+      "id": "PALOMAR-2026-12-24-000245",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1",
+      "commit": "22771abfa5416d559743605445d66c75a99706bd",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "3f8f553b412c95cec201f416e2db07cdd063845cc0e6b6e68b7ee7ddcf75fe72",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "65196071cb38cfa9fea8b911120929157b5bc8bb83ccf6735a047e4545b86f5e",
+        "solution": "59c8a5d6b1d11adc77ad0e404de9706d07a51174326f34d819aceb25e7ff7302"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/WrittenOnTheWallII/GraphConjecture81.lean#L51",
+      "id": "PALOMAR-2026-12-24-000245",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1",
+      "commit": "22771abfa5416d559743605445d66c75a99706bd",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "3f8f553b412c95cec201f416e2db07cdd063845cc0e6b6e68b7ee7ddcf75fe72",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "65196071cb38cfa9fea8b911120929157b5bc8bb83ccf6735a047e4545b86f5e",
+        "solution": "59c8a5d6b1d11adc77ad0e404de9706d07a51174326f34d819aceb25e7ff7302"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/WrittenOnTheWallII/GraphConjecture82.lean#L51",
+      "id": "PALOMAR-2026-12-24-000245",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1",
+      "commit": "22771abfa5416d559743605445d66c75a99706bd",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "3f8f553b412c95cec201f416e2db07cdd063845cc0e6b6e68b7ee7ddcf75fe72",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "65196071cb38cfa9fea8b911120929157b5bc8bb83ccf6735a047e4545b86f5e",
+        "solution": "59c8a5d6b1d11adc77ad0e404de9706d07a51174326f34d819aceb25e7ff7302"
+      }
+    },
+    {
+      "statement": "https://github.com/google-deepmind/formal-conjectures/blob/c8b869aeaa24002d8dc79ffdaab3165a7212cf40/FormalConjectures/WrittenOnTheWallII/GraphConjecture83.lean#L51",
+      "id": "PALOMAR-2026-12-24-000245",
+      "version": 1,
+      "name_match": true,
+      "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000245&version=1",
+      "commit": "22771abfa5416d559743605445d66c75a99706bd",
+      "license": "Apache-2.0",
+      "files": {
+        "challenge": "3f8f553b412c95cec201f416e2db07cdd063845cc0e6b6e68b7ee7ddcf75fe72",
+        "license": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "record": "65196071cb38cfa9fea8b911120929157b5bc8bb83ccf6735a047e4545b86f5e",
+        "solution": "59c8a5d6b1d11adc77ad0e404de9706d07a51174326f34d819aceb25e7ff7302"
+      }
+    }
+  ]
+}

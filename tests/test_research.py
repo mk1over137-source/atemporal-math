@@ -1,10 +1,13 @@
-"""Offline integrity checks for the December 20 research supplement."""
+"""Offline integrity checks for the dated research supplements."""
 
 import copy
 import hashlib
+import io
+import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from scripts import research, sources
 
@@ -20,6 +23,111 @@ class ResearchTests(unittest.TestCase):
         self.assertGreater(item["bytes"], 0)
         self.assertRegex(item["sha256"], r"^[a-f0-9]{64}$")
         self.assertTrue(item["url"].startswith("https://"))
+
+    def cli(self, *args):
+        with patch("sys.argv", ["research.py", *args]), patch("sys.stdout", io.StringIO()) as out:
+            research.main()
+            return out.getvalue()
+
+    def test_combined_releases(self):
+        cards, papers, projects = research.load_releases()
+        latest = json.loads(research.RELEASES[-1].read_text(encoding="utf-8"))
+        self.assertEqual(latest["as_of"], "2026-12-29")
+        self.assertEqual(len(latest["papers"]), 30)
+        self.assertEqual(len(papers), 47)
+        self.assertEqual(papers, {**self.release["papers"], **latest["papers"]})
+        self.assertEqual(cards, {**papers, **self.release["methods"], **latest["updates"]})
+        self.assertEqual(projects, {**self.release["projects"], **latest["projects"]})
+        self.assertEqual([line.split()[0] for line in self.cli("list").splitlines()], list(cards))
+        for slug in (*latest["papers"], *latest["updates"]):
+            card = cards[slug]
+            with self.subTest(slug=slug):
+                self.assertTrue(card["title"].strip() and card["scope"].strip())
+                self.assertTrue(card["source"].startswith("https://"))
+                if "source_id" in card:
+                    self.assertEqual(self.sources[card["source_id"]]["kind"], "archive")
+                if "project" in card:
+                    self.assertIn(card["project"], projects)
+                if slug in papers:
+                    self.check_digest(card["pdf"])
+                    if card.get("project") == "openai-387":
+                        self.check_digest(card["tex"])
+
+    def test_show_project_and_direct_archive(self):
+        cards, papers, projects = research.load_releases()
+        for key, expected_count in (("openai-386", 4), ("openai-387", 9)):
+            slugs = [k for k, p in papers.items() if p.get("project") == key]
+            self.assertEqual(len(slugs), expected_count)
+            result = json.loads(self.cli("show", slugs[0]))
+            project = projects[key]
+            self.assertEqual(result["project"], project)
+            archive = self.sources[project["source_id"]]
+            self.assertEqual(result["archive"], archive)
+            deps = project["dependency_ids"]
+            self.assertEqual(len(deps), len(set(deps)))
+            self.assertEqual(set(archive["related"]), set(deps))
+            self.assertEqual(result["dependencies"], [self.sources[k] for k in deps])
+        slug = next(k for k, card in cards.items() if "source_id" in card)
+        result = json.loads(self.cli("show", slug))
+        self.assertEqual(result["record"], cards[slug])
+        self.assertEqual(result["archive"], self.sources[cards[slug]["source_id"]])
+
+    def test_december_29_evidence(self):
+        cards, _, projects = research.load_releases()
+        targets = projects["openai-387"]["targets"]
+        self.assertEqual(len(targets), 11)
+        self.assertEqual(sum(t["passed"] for t in targets.values()), 88)
+        original = {k for k, t in targets.items() if t["version"] == "original"}
+        self.assertEqual(original, {"EllipticCurveRiemannHypothesis", "MonodromyIndependence"})
+        self.assertTrue(
+            all(
+                t["version"] == "both author patches"
+                for k, t in targets.items()
+                if k not in original
+            )
+        )
+        for fix in cards["bsd-checks-387"]["patches"]:
+            self.check_digest(fix)
+        packages = [c for k, c in cards.items() if k.startswith("gdm-")]
+        self.assertEqual(sum(c["evidence"] == "Formalization added" for c in packages), 3)
+        self.assertEqual(sum(c["evidence"] == "Formalization updated" for c in packages), 11)
+        self.assertEqual(sum(c["package"]["lean_files"] for c in packages), 214)
+        for c in packages:
+            archive = self.sources[c["source_id"]]
+            self.assertEqual(c["source"], archive["page"] + "/" + c["path"])
+            self.assertEqual(len(c["package"]["pins"]), 13)
+
+    def test_december_29_registry(self):
+        registry = research.RELEASES[-1].with_name("registry.json")
+        data = json.loads(registry.read_text(encoding="utf-8"))
+        before, after = data["snapshots"]
+        self.assertEqual(after["previous"], before["revision"])
+        for view in (before, after):
+            self.assertEqual(self.sources[view["source_id"]]["page"], view["source"])
+            self.assertEqual(view["claims"], sum(view["labels"].values()))
+        delta = after["changes"]
+        self.assertEqual(
+            before["claims"] + delta["added"] - delta.get("removed", 0), after["claims"]
+        )
+        solved = data["newly_labeled_solved"]
+        self.assertEqual(len(solved), 25)
+        self.assertEqual(sum(s["inline_placeholder"] for s in solved), 24)
+        citations = data["citations"]
+        self.assertEqual(len(citations), 111)
+        self.assertEqual(len({(c["id"], c["version"]) for c in citations}), 63)
+        self.assertEqual(sum(not c["name_match"] for c in citations), 31)
+
+    def test_duplicate_ids(self):
+        first = research.RELEASES[0]
+        with self.assertRaisesRegex(ValueError, "Duplicate research ID"):
+            research.load_releases((first, first))
+        release = dict(self.release, papers={}, methods={})
+        with patch.object(Path, "read_text", return_value=json.dumps(release)):
+            with self.assertRaisesRegex(ValueError, "Duplicate project ID"):
+                research.load_releases((first, first))
+        with patch.object(Path, "read_text", return_value='{"papers":{"id":{},"id":{}}}'):
+            with self.assertRaisesRegex(ValueError, "Duplicate JSON key"):
+                research.load_releases((first,))
 
     def test_papers_and_methods(self):
         papers = self.release["papers"]

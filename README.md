@@ -64,6 +64,8 @@ For $n\ge3$ the only two-strand torus link $T(2,n)$ with a single band to its mi
 
 [A Lean proof of Yong Li’s Lieb–Oxford bound and a numerical refinement](https://hexagonmath.org/2612.05146v1) appeared on Hexagon on 21 December 2026. For the Lean 4.33.1 sources and verification logs, download [the proof ZIP from Zenodo](https://doi.org/10.5281/zenodo.25466960) or choose `lieb-oxford-li-lean-v1.0.0.zip` from the [GitHub release](https://github.com/mk1over137-source/atemporal-math/releases/tag/lieb-oxford-li-v1.0.0). The proof is distributed separately from the benchmark.
 
+The [December 29 research guide](sources/2026-12-29/README.md) covers eight new OpenAI manuscripts, the corrected finiteness proof, external BSD checks, fourteen DeepMind formalizations and selected model-assisted papers. It identifies which nine challenges needed patched sources and which registry entries still contain placeholders.
+
 The [December 20 research guide](sources/2026-12-20/README.md) covers 17 papers and reports from OpenAI, Anthropic, Google Research, DeepMind and their collaborators. It links full manuscripts, available proof sources and pinned dependencies. The guide separates upstream claims and reported checks from static source evidence. The [registry index](sources/2026-12-20/registry.json) follows two updates to Formal Conjectures and their Palomar references.
 
 ```sh
@@ -100,7 +102,9 @@ The download is about 74 MiB. Each asset is pinned by size and SHA-256. Reproduc
 
 **The popularity baseline beat the primary method.** Of the hybrid’s first ten predictions, five matched. All five were routine arithmetic or typeclass facts. This metric rewards widely used infrastructure. It tells us little about discovering the central argument.
 
-Our test measures retrieval against a [pinned Lean community edition](https://github.com/leanprover-community/riemann-hypothesis/tree/6825a87285a4e3f7504c68d78a5963a2c93ed67c). The Riemann and Dirichlet GRH endpoints share the same eligible target set. Treat them as one experiment. This project has extracted dependency references from the upstream build. Independent kernel verification and prize evaluation are separate questions. [Clay’s announcement](https://www.claymath.org/news/millennium-prize-problems-update/) gives the context.
+Our test measures retrieval against a [pinned Lean community edition](https://github.com/leanprover-community/riemann-hypothesis/tree/6825a87285a4e3f7504c68d78a5963a2c93ed67c). The Riemann and Dirichlet GRH endpoints share the same eligible target set. Treat them as one experiment. We extracted dependencies from the upstream build without independently replaying the proof.
+
+[Clay’s December 23 update](https://www.claymath.org/news/millennium-prize-problems-update-2/) discusses the work of understanding the announced proof. Clay [lists the Riemann Hypothesis as active](sources/README.md#millennium-prize-status). The update announced no prize decision.
 
 ## Use the atlas
 
