@@ -1,6 +1,6 @@
 # Pairwise FCC crystallization for localized radial interactions
 
-Lean 4 companion · version 21 · Mohan Kolli
+Lean 4 companion · version 21 · [Mohan Kolli](https://orcid.org/0009-0008-0270-2045) · [Atemporal Research](https://atemporalresearch.org/)
 
 [Statement](lean/FccClaim.lean) · [Main proof](lean/FccFull.lean) · [Lean reading guide](lean/README.md) · [P01–P42](review/matrix.md) · [Reproduce the checks](checks/REPRODUCTION.md) · [Credits and changes](lean/PROVENANCE.md)
 

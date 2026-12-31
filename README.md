@@ -122,6 +122,10 @@ This is a research sample. Discovery dates are absent from the predictor, but ma
 
 ## License and attribution
 
+Research lead · [Mohan Kolli](https://orcid.org/0009-0008-0270-2045) · [Atemporal Research](https://atemporalresearch.org/)
+
+[Individual mathematical contributions and citation links](CONTRIBUTIONS.md)
+
 Original project code and documentation are available under [Apache 2.0](LICENSE). See [NOTICE](NOTICE) for transformations, upstream authors and data terms. Linked upstream projects retain their own licenses.
 
 Use [CITATION.cff](CITATION.cff) to cite the project and credit the upstream proof sources separately. The Cogentic reader and current artwork arrived after the original release.
