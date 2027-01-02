@@ -1,0 +1,180 @@
+version: "v0.4"
+project:
+  name: "Sharp asymptotics for the free-energy gap in the circular log gas"
+  description: >-
+    For a centred circular log gas, how far below its first splitting
+    threshold can the free-energy deficit lie at high joint relative entropy? We take the supremum of the positive gaps over labelled joint
+    laws with entropy at least t, varying both the intensity and the dependence
+    between particles. At fixed particle count n ≥ 2 and inverse temperature
+    0 < β < 2, we determine the leading coefficient on each of the scales
+    exp(−βt/2) below one, t exp(−t/2) at one and exp(−t/2) above one.
+    One relative equivalent holds uniformly for bounded counts and β in any
+    compact subinterval of (0,2). A second formula describes every sequence
+    approaching β = 1, including repeated crossings. Six additional results
+    specify failures of uniform estimates as the count or the temperature varies.
+  authors: ["Mohan Kolli"]
+  responsible_maintainers: ["Mohan Kolli"]
+  license: Apache-2.0
+sources:
+  - title: "Sharp asymptotics for the free-energy gap in the circular log gas"
+    authors: ["Mohan Kolli"]
+    id: "https://hexagonmath.org/2701.01035v1"
+    type: paper
+    location: "Theorem 1, Limits on uniformity, and Provenance and verification"
+    relationship: formalizes
+    note: >-
+      The paper and formalization were developed together under Mohan Kolli's
+      direction. Hexagon lists him as contributor and records primarily AI-generated
+      text with human understanding set to None. The name follows the byline and citation.
+    license: CC-BY-4.0
+    author_endorsement: participated
+  - title: "Sharp Lieb–Oxford and free-energy bounds for the one-dimensional log gas"
+    authors: ["Mohan Kolli"]
+    id: "https://hexagonmath.org/2612.09804v1"
+    type: paper
+    relationship: adapts
+    location: "Free-energy inequality and circular ensemble normalization"
+    note: "The required earlier proof modules are included in this source tree."
+  - title: "Independent weights and related estimates for the one-dimensional log gas"
+    authors: ["Mohan Kolli"]
+    id: "https://hexagonmath.org/2612.09489v1"
+    type: paper
+    relationship: background
+    location: "The first splitting threshold and the rate question"
+    note: "Provides the question and conventions. Theorem S9 is not assumed as an axiom."
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.25693577"
+    relationship: builds-on
+    note: >-
+      The dependency graph includes 151 LogGas and Thermal source modules
+      from this release. The code here adapts them to Lean's module system.
+classification:
+  arxiv: [math-ph, math.PR, math.CA]
+  msc2020: [82B21, 60B20, 39B62]
+status:
+  scope: >-
+    Seven theorems in the solution, including the three clauses of leading_term.
+    The seven deliberate theorem placeholders in the standalone Challenge are
+    excluded from the proof count. All supporting definitions are specified.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Thermal.Stability.Rate.Leading.leading_term
+      file: Thermal/LeadingMain.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Thermal.Stability.Rate.Leading.count_ceiling
+      file: Thermal/LeadingCount.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Thermal.Stability.Rate.Leading.small_temperature_parameter
+      file: Thermal/LeadingSmall.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Thermal.Stability.Rate.Leading.count_obstruction
+      file: Thermal/LeadingLower.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Thermal.Stability.Rate.Leading.critical_obstruction
+      file: Thermal/LeadingCritical.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Thermal.Stability.Rate.Leading.no_common_upper
+      file: Thermal/LeadingCommon.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Thermal.Stability.Rate.Leading.no_common_lower
+      file: Thermal/LeadingEndpoint.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+automation:
+  methods:
+    - method: agent
+      models: ["Anthropic Claude"]
+      framework: "Claude Code"
+      tool_setup: "Original LogGas static formalization reused from the earlier software."
+    - method: agent
+      models: ["OpenAI Codex"]
+      framework: "Codex"
+      tool_setup: >-
+        Earlier Thermal library, mathematical development of this extension,
+        formal proofs, verification scripts, article drafting and revision.
+        Lean and Mathlib were used to check the formal arguments.
+    - method: agent
+      models: ["Google Gemini"]
+      tool_setup: "AI critiques of the earlier draft and its formal evidence."
+  notes: >-
+    Mohan Kolli directed the project, selected the research and release goals
+    and took responsibility as maintainer. Tool families are listed when
+    precise model versions are unavailable.
+fidelity:
+  divergences: >-
+    Lean uses γ = β/2 and intervals [a,b] inside (0,1). These contain the
+    transformed nonempty compact sets of parameters in the article. At the
+    transition the scale uses 1+t in place of t, which has the same equivalent.
+    The formal proof uses a marginal entropy budget, one-sided entropy estimates
+    and an adjusted trial above the transition. The theorem does not identify
+    the particular trials in the article or verify every intermediate estimate.
+    The example dropping centring is outside the comparison.
+review:
+  status: agent-reviewed
+  reviewers: ["Google Gemini", "OpenAI Codex"]
+  notes: >-
+    Independent AI checks of the preceding argument and evidence informed the
+    revision. The release port received technical checks by the producing
+    system. No fresh independent review of this port, human expert assessment,
+    peer review or endorsement is claimed.
+alignment:
+  namespace: Thermal.Stability.Rate.Leading
+  statements:
+    - source: "Theorem 1, including all three limits"
+      lean: Thermal.Stability.Rate.Leading.leading_term
+      module: Thermal.LeadingMain
+      status: proved
+      note: "One relative error and onset work on each indicated count and parameter range."
+    - source: "Limits on uniformity, increasing the number of particles"
+      lean: Thermal.Stability.Rate.Leading.count_ceiling
+      module: Thermal.LeadingCount
+      status: proved
+      note: "Fix γ and the cutoff first. All sufficiently large counts violate the proposed relative accuracy."
+    - source: "Limits on uniformity, approaching zero"
+      lean: Thermal.Stability.Rate.Leading.small_temperature_parameter
+      module: Thermal.LeadingSmall
+      status: proved
+      note: "The path β = t⁻² violates the equivalent by a positive relative amount."
+    - source: "Limits on uniformity, increasing the number of particles"
+      lean: Thermal.Stability.Rate.Leading.count_obstruction
+      module: Thermal.LeadingLower
+      status: proved
+      note: "Even an onset depending on the count cannot rescue a common upper multiple of the original scale."
+    - source: "Limits on uniformity, approaching the transition"
+      lean: Thermal.Stability.Rate.Leading.critical_obstruction
+      module: Thermal.LeadingCritical
+      status: proved
+      note: "Any proposed upper multiple fails arbitrarily late at each sufficiently close off-critical parameter."
+    - source: "Provenance and verification, additional result"
+      lean: Thermal.Stability.Rate.Leading.no_common_upper
+      module: Thermal.LeadingCommon
+      status: proved
+      note: "A single arbitrarily late cutoff works on a punctured neighbourhood of the transition."
+    - source: "Limits on uniformity, approaching two"
+      lean: Thermal.Stability.Rate.Leading.no_common_lower
+      module: Thermal.LeadingEndpoint
+      status: proved
+      note: "For any positive lower multiple and any fixed cutoff, the lower estimate eventually fails as β increases to two."
+acknowledgements: "Mohan Kolli (https://orcid.org/0009-0008-0270-2045). Atemporal Research (https://atemporalresearch.org/). Lean and Mathlib contributors."

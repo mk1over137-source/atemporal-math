@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Thermal.Stability.Rate.Leading.leading_term",
+    "Thermal.Stability.Rate.Leading.count_ceiling",
+    "Thermal.Stability.Rate.Leading.small_temperature_parameter",
+    "Thermal.Stability.Rate.Leading.count_obstruction",
+    "Thermal.Stability.Rate.Leading.critical_obstruction",
+    "Thermal.Stability.Rate.Leading.no_common_upper",
+    "Thermal.Stability.Rate.Leading.no_common_lower"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

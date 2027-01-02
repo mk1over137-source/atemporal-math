@@ -1,0 +1,26 @@
+Sharp asymptotics for the free-energy gap in the circular log gas: Lean 4 formalization
+Version 1.0.0
+Copyright 2026–2027 Mohan Kolli
+https://orcid.org/0009-0008-0270-2045
+Atemporal Research (https://atemporalresearch.org/)
+
+Distributed under the Apache License 2.0. See LICENSE.
+
+This distribution includes 151 modules adapted from
+Sharp Lieb–Oxford and free-energy bounds for the one-dimensional log gas:
+Lean 4 formalization and programs, version 1.0.0, copyright 2026 Mohan Kolli,
+https://doi.org/10.5281/zenodo.25693577. The original software is distributed
+under the Apache License 2.0. The manuscript and its supplement are separate
+works. The LogGas library was developed with Anthropic Claude. The original
+Thermal library was developed with OpenAI Codex. This distribution omits
+the earlier interval programs and independent modules outside the proof graph.
+
+Mohan Kolli directed this work. OpenAI Codex developed the extension, wrote
+the verification code and adapted the sources to the Lean module system.
+Google Gemini supplied AI critiques of an earlier version. The accompanying
+article is a separate work under CC BY 4.0.
+https://hexagonmath.org/2701.01035v1
+
+Lean and Mathlib are external dependencies with their own licenses.
+https://github.com/leanprover/lean4/tree/v4.37.1
+https://github.com/leanprover-community/mathlib4/tree/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf

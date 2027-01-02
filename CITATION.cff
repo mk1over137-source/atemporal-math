@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite this version of the software when using the proof. Cite the article separately for the mathematical result."
+title: "Sharp asymptotics for the free-energy gap in the circular log gas: Lean 4 formalization"
+type: software
+authors:
+  - family-names: Kolli
+    given-names: Mohan
+    orcid: "https://orcid.org/0009-0008-0270-2045"
+    affiliation: Atemporal Research
+version: "1.0.0"
+license: Apache-2.0
+repository-code: "https://github.com/mk1over137-source/atemporal-math"
+url: "https://github.com/mk1over137-source/atemporal-math/tree/log-gas-gap-v1.0.0"
+abstract: >-
+  Lean proofs of the leading asymptotic for the largest positive gap below
+  the first splitting threshold of a centred circular log gas. The
+  formalization includes a uniform equivalent for bounded particle counts
+  and compact interior temperature ranges, the fixed-parameter coefficient,
+  a moving transition law and six obstructions to stronger uniform estimates.
+keywords:
+  - Lean 4
+  - circular beta ensemble
+  - relative entropy
+  - logarithmic interaction
+  - mathematical physics
+  - formal verification
